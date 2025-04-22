@@ -3,7 +3,7 @@
 Build Enzyme-Reaction Data Structure and Update JSON Database
 
 This script ingests two input files:
-  1. A standardized substrate TSV file containing compound information.
+  1. A standardized compound TSV file containing information on substrates and products.
      The compound name field contains a preferred name and alternative names
      separated by " ; ".
   2. An enzyme activity/reaction TSV file (e.g. BAHDv5.tsv) with enzyme-level
