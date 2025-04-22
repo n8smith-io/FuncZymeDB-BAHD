@@ -17,18 +17,20 @@ sequence identifier.
 
 Usage example:
 python build_enz_sub_data_structure.py \
-  --compound_file all_substrates_BAHDv5.tsv \
-  --enzyme_file BAHDv5.tsv \
+  --compound_file BAHDv5_compound_data.tsv \
+  --enzyme_file BAHDv5_activity_data.tsv \
   --output_file BAHDv5.json \
+  --output_fasta BAHDv5.fasta \
   --fetch_seqs \
-  --ncbi_email your.email@example.com \
+  --ncbi_email nss97@cornell.edu \
   --seq_db protein \
-  --output_fasta fetched_sequences.fasta \
+  --output_fasta BAHDv5_fetched_sequences.fasta \
   --merge_seqs \
-  --merged_fasta merged_sequences.fasta \
-  --merge_log merge.log \
-  --manual_fasta manual_sequences.fasta \
+  --merged_fasta BAHDv5_merged_sequences.fasta \
+  --merge_log BAHDv5_seq_merge.log \
+  --manual_fasta BAHDv5_manual_sequences.fasta \
   --manual_merge_log manual_merge_selections.json
+
 """
 
 import argparse
@@ -835,6 +837,10 @@ def main():
         # Pass the manual merge dictionary to reuse previous selections if available.
         header_mapping = merge_duplicate_seqs(combined_file, args.merged_fasta, args.merge_log, manual_merge_dict)
         update_fasta_ids(enzyme_registry, header_mapping)
+
+    # Write final FASTA output
+    # needs logic to consider combinations of fetching, manual, and merging seqs
+    # fix this in comment above: Assumes fetched_sequences.fasta exists
 
     # --- Export updated JSON database ---
     export_data(enzyme_registry, compound_registry, args.output_file)
