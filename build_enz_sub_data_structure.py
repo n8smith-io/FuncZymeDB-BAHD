@@ -10,18 +10,38 @@ This script ingests two input files:
      activity data and reaction participants (substrate, donor, acceptor, product).
 
 The script creates/updates a JSON file that serves as a static database
-of enzymes, reactions, and compounds. The classes are designed so that the
-source INDEX from the original TSV is stored in each object for traceability.
+of enzymes, reactions, and compounds. It also optionally fetches amino acid
+sequences using stored accessions and merges duplicate sequences. For enzymes,
+a new attribute "fasta_id" is maintained that references the chosen (merged)
+sequence identifier.
 
 Usage example:
-    python build_data.py --substrate_file substrates.tsv --enzyme_file BAHDv5.tsv --output_file enzyme_data.json
+python build_enz_sub_data_structure.py \
+  --substrate_file all_substrates_BAHDv5.tsv \
+  --enzyme_file BAHDv5.tsv \
+  --output_file BAHDv5.json \
+  --fetch_seqs \
+  --ncbi_email your.email@example.com \
+  --seq_db protein \
+  --output_fasta fetched_sequences.fasta \
+  --merge_seqs \
+  --merged_fasta merged_sequences.fasta \
+  --merge_log merge.log \
+  --manual_fasta manual_sequences.fasta \
+  --manual_merge_log manual_merge_selections.json
 """
 
 import argparse
 import csv
 import json
 import sys
+import subprocess
+import re
+import time
+import textwrap
+from collections import defaultdict
 from typing import Dict, Set, Optional, List, Tuple
+from Bio import Entrez
 
 NA = "NA"
 
@@ -111,15 +131,15 @@ class Compound:
 class Enzyme:
     """
     Represents an enzyme with its identifying information. The unique enzyme id is computed as
-    <ENZYME_COMMON_NAME>_<GENBANK_PROT> (or using UNIPROT_ID/ALT_ID as fallbacks). The original row
+    <ENZYME_COMMON_NAME>_<GENBANK_PROT> (or using UNIPROT_ID/ALT_ID/NA as fallbacks). The original row
     INDEX values are stored in rows_index for traceability.
     """
     def __init__(self, common_name: str = NA, full_name: str = NA, organism: str = NA,
-                citation: Optional[Dict[str, str]] = None,
-                sequence_ids: Optional[Dict[str, str]] = None,
-                additional_metadata: Optional[Dict[str, str]] = None,
-                initial_row_index: str = NA,
-                manual_seq: bool = False):
+                 citation: Optional[Dict[str, str]] = None,
+                 sequence_ids: Optional[Dict[str, str]] = None,
+                 additional_metadata: Optional[Dict[str, str]] = None,
+                 initial_row_index: str = NA,
+                 manual_seq: bool = False):
         self.common_name = common_name
         self.full_name = full_name
         self.organism = organism
@@ -133,6 +153,12 @@ class Enzyme:
             })
         self.sequence_ids = sequence_ids if sequence_ids else {}
         self.additional_metadata = additional_metadata if additional_metadata else {}
+        self.orthology_data = {
+            "orthologous_group": NA,
+            "panther_family": NA,
+            "panther_subfamily": NA,
+            "clade": NA
+        }
         self.rows_index: Set[str] = {initial_row_index}
         if self.sequence_ids.get("GENBANK_PROT", NA) != NA:
             self.enzyme_id = f"{self.common_name}_{self.sequence_ids.get('GENBANK_PROT')}"
@@ -145,6 +171,8 @@ class Enzyme:
         self.reactions: Set["Reaction"] = set()
         self.associated_compounds: Set[Compound] = set()
         self.manual_seq = manual_seq
+        # fasta_id Initially, it is set to NA. If this is not NA, the enzyme has a sequence.
+        self.fasta_id = NA
 
     def add_reaction(self, reaction: "Reaction"):
         """Add a Reaction to this enzyme and update associated compounds."""
@@ -163,10 +191,12 @@ class Enzyme:
             "citations": [ {**cit, "rows_index": list(cit["rows_index"])} for cit in self.citations ],
             "sequence_ids": self.sequence_ids,
             "additional_metadata": self.additional_metadata,
+            "orthology_data": self.orthology_data,  # New line added
             "rows_index": list(self.rows_index),
             "reactions": [rxn.rows_index for rxn in self.reactions],
             "associated_compounds": [comp.canonical_name for comp in self.associated_compounds],
-            "manual_seq": self.manual_seq
+            "manual_seq": self.manual_seq,
+            "fasta_id": self.fasta_id
         }
 
 class Reaction:
@@ -231,16 +261,13 @@ def parse_compound_str(compound_str: str, role: Optional[str] = None,
     Returns a set of Compound objects.
     """
     compounds = set()
-    # If empty or "NA", return a single compound with NA values.
     if compound_str.strip() == "" or compound_str.strip().upper() == NA:
         compounds.add(Compound(NA))
         return compounds
 
-    # Split compounds using " ; " as the separator.
     for comp_part in compound_str.split(";"):
         parts = [p.strip() for p in comp_part.split("|")]
         if len(parts) != 4:
-            # Optionally log or warn about a malformed compound string.
             continue
         name = parts[0] if parts[0] else NA
         pubchem = parts[1].replace("CID:", "").strip() if "CID:" in parts[1] else NA
@@ -261,8 +288,6 @@ def import_substrate_file(filename: str) -> Tuple[Dict[str, Compound], Dict[str,
     Reads the standardized substrate TSV file and returns:
       - compound_registry: Dictionary of Compound objects keyed by their canonical name.
       - name_lookup: Dictionary mapping lower-case names (canonical and alternatives) to the Compound.
-    Assumes that the substrate file has at least a "COMPOUND_NAME" field and other fields
-    like INCHIKEY, CID, CHEBI, SMILES, AROMATIC, ALIPHATIC, SUBSTRATE_TYPE, etc.
     """
     compound_registry: Dict[str, Compound] = {}
     name_lookup: Dict[str, Compound] = {}
@@ -271,14 +296,11 @@ def import_substrate_file(filename: str) -> Tuple[Dict[str, Compound], Dict[str,
         with open(filename, newline="", encoding="utf-8-sig", errors="replace") as tsvfile:
             reader = csv.DictReader(tsvfile, delimiter="\t")
             for row in reader:
-                # Split compound name field by " ; " to get preferred and alternative names.
-                # Here, the first token (after trimming) is used as canonical.
                 names_list = [name.strip() for name in row["COMPOUND_NAME"].split(";") if name.strip()]
                 if not names_list:
-                    continue  # Log warning if needed.
+                    continue
                 canonical = names_list[0]
                 alternative_names = set(names_list)
-                # Convert AROMATIC and ALIPHATIC to booleans (assuming "1" means True).
                 aromatic = row.get("AROMATIC", "0").strip() == "1"
                 aliphatic = row.get("ALIPHATIC", "0").strip() == "1"
                 substrate_type = row.get("SUBSTRATE_TYPE", NA)
@@ -300,7 +322,6 @@ def import_substrate_file(filename: str) -> Tuple[Dict[str, Compound], Dict[str,
                 key_lower = canonical.lower()
                 if key_lower in name_lookup:
                     existing_comp = name_lookup[key_lower]
-                    #existing_comp.add_alternative_names(names)
                     existing_comp.add_source_index(row.get("ROW_ID", NA))
                     existing_comp.update_role(substrate_type)
                     comp = existing_comp
@@ -318,7 +339,7 @@ def ingest_enzyme_record(record: Dict[str, str],
                            compound_registry: Dict[str, Compound],
                            name_lookup: Dict[str, Compound],
                            nonmatch_logs: Dict[str, Set[str]]):
-    rows_index = record.get("INDEX", NA)  # Original row index
+    rows_index = record.get("INDEX", NA)
     common_name = record.get("ENZYME_COMMON_NAME", NA)
     full_name = record.get("ENZYME_FULL_NAME", NA)
     organism = record.get("SPECIES", NA)
@@ -329,7 +350,6 @@ def ingest_enzyme_record(record: Dict[str, str],
         "PMID": record.get("PMID", NA)
     }
 
-    # Compute sequence IDs and additional metadata BEFORE using unique_id
     sequence_ids = {
         "GENBANK_PROT": record.get("GENBANK_PROT", NA),
         "GENBANK_NUC": record.get("GENBANK_NUC", NA),
@@ -341,14 +361,12 @@ def ingest_enzyme_record(record: Dict[str, str],
     additional_metadata = {
         "FAMILY": record.get("FAMILY", NA),
         "KINGDOM": record.get("KINGDOM", NA),
-        "PFAM_BAHD": record.get("PFAM_BAHD", NA),
+        "PFAM_DOMAIN": record.get("PFAM_DOMAIN", NA),
         "EC_NUMBER": record.get("EC_NUMBER", NA)
     }
 
-    # Extract manual_seq? and convert to boolean (e.g., "1", "true", "yes" → True)
     manual_seq = record.get("manual_seq?", NA).strip().lower() in {"1", "true", "yes"}
 
-    # Compute unique enzyme id using priority...
     if sequence_ids.get("GENBANK_PROT", NA) != NA:
         unique_id = f"{common_name}_{sequence_ids.get('GENBANK_PROT')}"
     elif sequence_ids.get("UNIPROT_ID", NA) != NA:
@@ -358,10 +376,11 @@ def ingest_enzyme_record(record: Dict[str, str],
     else:
         unique_id = f"{common_name}_NA"
 
+    unique_id = sanitize_id(unique_id)
+
     if unique_id in enzyme_registry:
         enzyme = enzyme_registry[unique_id]
         enzyme.rows_index.add(rows_index)
-        # Update citations as before...
         updated = False
         for cit in enzyme.citations:
             if cit["DOI"] == citation["DOI"] and cit["TITLE"] == citation["TITLE"] and cit["PMID"] == citation["PMID"]:
@@ -382,10 +401,8 @@ def ingest_enzyme_record(record: Dict[str, str],
                         manual_seq=manual_seq)
         enzyme_registry[unique_id] = enzyme
 
-    # Extract RHEA_ID for the reaction:
     rhea_id = record.get("RHEA_ID", NA)
 
-    # Helper to match compounds and log non-matches separately by column name.
     def match_and_update(compounds: Set[Compound], col_name: str) -> Set[Compound]:
         matched = set()
         for comp in compounds:
@@ -410,13 +427,11 @@ def ingest_enzyme_record(record: Dict[str, str],
     acceptors = match_and_update(parse_compound_str(record.get("ACCEPTOR", NA), role="acceptor", index=rows_index), "ACCEPTOR")
     products = match_and_update(parse_compound_str(record.get("PRODUCT", NA), index=rows_index), "PRODUCT")
 
-    # After matching compounds (substrates, donors, acceptors, products), compute the reaction-specific ID:
     all_compounds = substrates.union(donors, acceptors, products)
     sorted_names = sorted(comp.canonical_name for comp in all_compounds if comp.canonical_name != NA)
     reaction_specific_id = "_+_".join(sorted_names) if sorted_names else NA
     reaction_metadata = {"row_index": rows_index}
 
-    # Then, when creating the Reaction object, pass the new values:
     reaction = Reaction(
         rows_index, 
         enzyme,
@@ -428,6 +443,7 @@ def ingest_enzyme_record(record: Dict[str, str],
         rhea_id=rhea_id,
         reaction_specific_id=reaction_specific_id
     )
+    enzyme.add_reaction(reaction)
 
 def export_data(enzyme_registry: Dict[str, Enzyme],
                 compound_registry: Dict[str, Compound],
@@ -437,11 +453,9 @@ def export_data(enzyme_registry: Dict[str, Enzyme],
     Reactions are aggregated from each enzyme's reaction set and stored as a dictionary
     keyed by the reaction's rows_index.
     """
-    # Aggregate full reaction details from all enzymes in a dictionary
     reactions = {}
     for enzyme in enzyme_registry.values():
         for rxn in enzyme.reactions:
-            # Use rows_index as unique key for each reaction
             reactions[rxn.rows_index] = rxn.to_dict()
 
     data = {
@@ -456,27 +470,298 @@ def export_data(enzyme_registry: Dict[str, Enzyme],
     except Exception as e:
         print(f"Error exporting data to {filename}: {e}")
 
+def update_fasta_ids(enzyme_registry: Dict[str, Enzyme], header_mapping: Dict[str, str]) -> None:
+    """
+    Update the fasta_id attribute for each enzyme based on the merged header mapping.
+    This ensures that all enzymes with identical sequences will have the same fasta_id,
+    even if that differs from their original enzyme_id.
+    """
+    for enzyme in enzyme_registry.values():
+        if enzyme.fasta_id != NA:
+            # Look up the current fasta_id in the mapping; if found, update it.
+            enzyme.fasta_id = header_mapping.get(enzyme.fasta_id, enzyme.fasta_id)
+
+def sanitize_id(s: str) -> str:
+    """
+    Remove non-ASCII characters from the given string.
+    This helps ensure that the unique identifiers used as JSON keys are clean.
+    """
+    return s.encode("ascii", "ignore").decode("ascii")
+
+# =============================================================================
+# Functions for sequence fetching
+# =============================================================================
+
+def fetch_fasta(accession: str, db: str) -> Optional[str]:
+    """Fetch the FASTA record for a given GenBank accession."""
+    try:
+        handle = Entrez.efetch(db=db, id=accession, rettype="fasta", retmode="text")
+        fasta_data = handle.read()
+        handle.close()
+        return fasta_data
+    except Exception as e:
+        print(f"Error fetching {accession}: {e}")
+        return None
+
+def fetch_sequences_for_enzymes(enzyme_registry: Dict[str, Enzyme], output_fasta: str, email: str, db: str) -> None:
+    """
+    Fetch FASTA sequences for enzymes using only the GENBANK_PROT accession.
+    When a sequence is successfully fetched, update the GENBANK_PROT field with the refined accession,
+    and recompute enzyme_id and fasta_id accordingly.
+    Skip enzymes with manual_seq True.
+    """
+    Entrez.email = email
+    with open(output_fasta, "w") as outfile, open("failed_seq_retrieval.log", "w") as logf:
+        for enzyme in enzyme_registry.values():
+            # Only fetch if GENBANK_PROT is available and manual_seq is False.
+            accession = enzyme.sequence_ids.get("GENBANK_PROT", NA)
+            if enzyme.manual_seq or accession == NA:
+                continue  # Skip manual sequences or those without a valid GENBANK_PROT accession.
+            print(f"Fetching sequence for {enzyme.enzyme_id} (accession: {accession})")
+            result = fetch_fasta(accession, db)
+            candidate = accession
+            # Attempt to clean candidate if necessary:
+            if result is None:
+                candidate = candidate.replace("�", "")
+                if candidate != accession:
+                    print(f"Retrying with � removed: {candidate}")
+                    result = fetch_fasta(candidate, db)
+            if result is None:
+                m = re.search(r'\.(\d+)$', candidate)
+                if m and m.group(1) != "1":
+                    candidate = re.sub(r'\.(\d+)$', ".1", candidate)
+                    print(f"Retrying with non-1 integer replaced: {candidate}")
+                    result = fetch_fasta(candidate, db)
+            if result is None:
+                if not re.search(r'\.\d+$', candidate):
+                    candidate = candidate + ".1"
+                    print(f"Retrying with .1 appended: {candidate}")
+                    result = fetch_fasta(candidate, db)
+            if result:
+                # Update the enzyme's GENBANK_PROT with the refined accession.
+                refined_accession = candidate
+                enzyme.sequence_ids["GENBANK_PROT"] = refined_accession
+                # Recompute enzyme_id and update fasta_id accordingly.
+                enzyme.enzyme_id = sanitize_id(f"{enzyme.common_name}_{refined_accession}")
+                enzyme.fasta_id = enzyme.enzyme_id
+                # Update FASTA header to match the new enzyme_id.
+                lines = result.splitlines()
+                new_header = f">{enzyme.enzyme_id}"
+                lines[0] = new_header
+                new_fasta = "\n".join(lines)
+                outfile.write(new_fasta)
+                if not new_fasta.endswith("\n"):
+                    outfile.write("\n")
+            else:
+                logf.write(f"{accession}\n")
+            time.sleep(0.01)
+    print(f"All sequences have been written to {output_fasta}")
+    print("Failed fetches have been logged to failed_seq_retrieval.log")
+
+def import_manual_sequences(manual_fasta: str, enzyme_registry: Dict[str, Enzyme]) -> None:
+    """
+    Import manual sequences from a FASTA file and update the fasta_id attribute for enzymes with manual_seq True.
+    The FASTA file should have headers matching the enzyme_id (without the leading '>').
+    """
+    manual_sequences = {}
+    with open(manual_fasta, "r", encoding="utf-8", errors="replace") as f:
+        header = None
+        seq_lines = []
+        for line in f:
+            line = line.rstrip("\n")
+            if line.startswith(">"):
+                if header is not None:
+                    manual_sequences[header] = "".join(seq_lines)
+                header = line[1:].strip()  # Remove ">"
+                seq_lines = []
+            else:
+                seq_lines.append(line)
+        if header is not None:
+            manual_sequences[header] = "".join(seq_lines)
+    
+    # Update enzyme records: for each enzyme with manual_seq True, update fasta_id if a manual sequence is provided.
+    for enzyme in enzyme_registry.values():
+        if enzyme.manual_seq:
+            if enzyme.enzyme_id in manual_sequences:
+                # Update fasta_id to be the manual header (which should match enzyme_id).
+                enzyme.fasta_id = enzyme.enzyme_id
+                print(f"Updated manual sequence for enzyme: {enzyme.enzyme_id}")
+            else:
+                print(f"Warning: No manual sequence found for enzyme: {enzyme.enzyme_id}")
+
+# =============================================================================
+# Functions for duplicate sequence merging
+# =============================================================================
+
+def get_fasta_tab(input_fasta: str) -> List[str]:
+    """
+    Use seqkit to convert the FASTA file to a tab-delimited format.
+    The output is expected to have two columns: header and sequence.
+    """
+    try:
+        result = subprocess.check_output(["seqkit", "fx2tab", input_fasta],
+                                         universal_newlines=True)
+        return result.strip().splitlines()
+    except subprocess.CalledProcessError as e:
+        sys.exit("Error running seqkit: " + str(e))
+    except FileNotFoundError:
+        sys.exit("seqkit not found. Please install seqkit and ensure it is in your PATH.")
+
+def choose_best_header(headers: List[str], manual_merge_dict: Dict[str, str] = None) -> Tuple[str, Optional[str]]:
+    """
+    Given a list of headers (from the same species group for an identical sequence), choose the best header.
+    The process:
+      1. Filter candidates by the fewest underscore characters.
+      2. Reorder candidates by length (shortest first) and lexicographical order.
+      3. Compute a candidate key as "|".join(candidates_sorted).
+      4. If a manual merge dictionary is provided and the key exists, return the stored selection.
+      5. Otherwise, prompt the user for input.
+         If the user input is invalid, default to the first (shortest) candidate.
+    
+    Returns a tuple (chosen_header, manual_selection_log) where the log is a string if manual input was performed,
+    or None if the selection was automatic (via the dictionary or if only one candidate exists).
+    """
+    min_unders = min(h.count("_") for h in headers)
+    candidates = [h for h in headers if h.count("_") == min_unders]
+    candidates_sorted = sorted(candidates, key=lambda x: (len(x), x))
+    candidate_key = "|".join(candidates_sorted)
+    
+    if manual_merge_dict is not None and candidate_key in manual_merge_dict:
+        chosen = manual_merge_dict[candidate_key]
+        return chosen, f"Using pre-existing manual selection for [{candidate_key}]: {chosen}"
+    
+    if len(candidates_sorted) == 1:
+        return candidates_sorted[0], None
+    else:
+        print("Multiple tied headers found:")
+        for idx, cand in enumerate(candidates_sorted, start=1):
+            print(f"{idx}: {cand}")
+        selection = input("Enter the number of the best header: ")
+        try:
+            selection_idx = int(selection) - 1
+            if selection_idx < 0 or selection_idx >= len(candidates_sorted):
+                raise ValueError("Selection index out of range")
+            chosen = candidates_sorted[selection_idx]
+            manual_log = f"Manual selection for tied headers [{candidate_key}]: {', '.join(candidates_sorted)}. Chosen: {chosen}"
+            print(manual_log)
+            if manual_merge_dict is not None:
+                manual_merge_dict[candidate_key] = chosen
+            return chosen, manual_log
+        except Exception as e:
+            print("Invalid selection. Defaulting to the shortest candidate.")
+            default_choice = candidates_sorted[0]
+            default_log = f"Invalid manual selection for [{candidate_key}]; defaulted to: {default_choice}"
+            if manual_merge_dict is not None:
+                manual_merge_dict[candidate_key] = default_choice
+            return default_choice, default_log
+
+def write_output(merged: Dict, output_fasta: str, wrap: int = 60) -> None:
+    """
+    Write the merged unique sequences into the output FASTA file.
+    """
+    with open(output_fasta, "w") as f:
+        for (seq, species_code), header in merged.items():
+            f.write(f">{header}\n")
+            for i in range(0, len(seq), wrap):
+                f.write(seq[i:i+wrap] + "\n")
+
+def write_log(log_entries: List[str], log_file: str) -> None:
+    """
+    Write the duplicate merge log entries into a log file.
+    """
+    with open(log_file, "w") as f:
+        for entry in log_entries:
+            f.write(entry + "\n\n")
+
+def process_lines(lines: List[str], manual_merge_dict: Dict[str, str] = None):
+    header_mapping = {}  # mapping from original header to chosen header
+    seq_dict = defaultdict(lambda: defaultdict(list))
+    
+    for line in lines:
+        parts = line.split("\t")
+        if len(parts) < 2:
+            continue
+        header, sequence = parts[0], parts[1]
+        species_code = header[:4]  # assumes species code is first 4 characters
+        seq_dict[sequence][species_code].append(header)
+    
+    merged = {}
+    log_entries = []
+    header_mapping = {}
+    for seq, species_groups in seq_dict.items():
+        for species_code, headers in species_groups.items():
+            if len(headers) > 1:
+                chosen, manual_log = choose_best_header(headers, manual_merge_dict)
+                log_entry = f"Sequence: {seq}\n  Species group ({species_code}) duplicates:\n    Kept: {chosen}\n    Merged: {', '.join(headers)}"
+                if manual_log:
+                    log_entry += f"\n    {manual_log}"
+                log_entries.append(log_entry)
+                for h in headers:
+                    header_mapping[h] = chosen
+            else:
+                chosen = headers[0]
+                header_mapping[chosen] = chosen
+            merged[(seq, species_code)] = chosen
+    return merged, log_entries, header_mapping
+
+def merge_duplicate_seqs(input_fasta: str, output_fasta: str, log_file: str, manual_merge_dict: Dict[str, str] = None) -> Dict[str, str]:
+    lines = get_fasta_tab(input_fasta)
+    merged, log_entries, header_mapping = process_lines(lines)
+    write_output(merged, output_fasta)
+    write_log(log_entries, log_file)
+    print(f"Merged FASTA file written to: {output_fasta}")
+    print(f"Duplicate merge log written to: {log_file}")
+    return header_mapping
+
 # =============================================================================
 # Main function to parse arguments and process the files
 # =============================================================================
 
 def main():
-    parser = argparse.ArgumentParser(description="Build and update the enzyme reaction JSON database.")
+    parser = argparse.ArgumentParser(description="Build and update the enzyme reaction JSON database, with optional sequence fetching and merging.")
     parser.add_argument("--substrate_file", required=True,
                         help="Path to the standardized substrate TSV file.")
     parser.add_argument("--enzyme_file", required=True,
                         help="Path to the enzyme activity/reaction TSV file (e.g., BAHDv5.tsv).")
     parser.add_argument("--output_file", required=True,
                         help="Path to output JSON file for the updated database.")
-
+    # Arguments for sequence fetching and merging functionality.
+    parser.add_argument("--fetch_seqs", action="store_true",
+                        help="Fetch amino acid sequences using GenBank accessions from enzyme data (using GENBANK_PROT).")
+    parser.add_argument("--ncbi_email", type=str, default="",
+                        help="Email for NCBI Entrez (required if --fetch_seqs is used).")
+    parser.add_argument("--seq_db", type=str, default="protein",
+                        help="NCBI database to query (default: protein) for sequence fetching.")
+    parser.add_argument("--output_fasta", type=str, default="fetched_sequences.fasta",
+                        help="Output FASTA file for fetched sequences (used if --fetch_seqs is specified).")
+    parser.add_argument("--manual_fasta", type=str, default="",
+                        help="Path to manually constructed FASTA file for enzymes with manual_seq True.")
+    parser.add_argument("--combined_fasta", type=str, default="combined_sequences.fasta",
+                        help="Temporary file for combining fetched and manual sequences.")
+    parser.add_argument("--merge_seqs", action="store_true",
+                        help="Merge duplicate sequences in the combined FASTA file using seqkit.")
+    parser.add_argument("--merged_fasta", type=str, default="merged_sequences.fasta",
+                        help="Output FASTA file for merged unique sequences.")
+    parser.add_argument("--merge_log", type=str, default="merge.log",
+                        help="Log file for duplicate merge process.")
+    parser.add_argument("--manual_merge_log", type=str, default="",
+                        help="Path to a JSON file storing manual merge selections. If provided and the file exists, previous selections are reused.")
     args = parser.parse_args()
 
-    # Registries to hold our objects.
+    # --- Load manual merge dictionary if provided ---
+    manual_merge_dict = {}
+    if args.manual_merge_log:
+        try:
+            with open(args.manual_merge_log, "r") as mm_file:
+                manual_merge_dict = json.load(mm_file)
+            print(f"Loaded manual merge selections from {args.manual_merge_log}")
+        except Exception as e:
+            print(f"No manual merge log loaded (using empty dictionary): {e}")
+
+    # --- Build the database ---
     enzyme_registry: Dict[str, Enzyme] = {}
     compound_registry: Dict[str, Compound] = {}
-    # A lookup dictionary for compounds using lower-case names.
     name_lookup: Dict[str, Compound] = {}
-    # A set to log any compound names from the enzyme file that were not found in the substrate file.
     nonmatch_logs: Dict[str, Set[str]] = {
         "SUBSTRATE": set(),
         "DONOR": set(),
@@ -485,7 +770,6 @@ def main():
     }
 
     print("Importing substrate file...")
-    # Ingest the substrate file and populate compound_registry and name_lookup.
     comp_reg, name_lookup = import_substrate_file(args.substrate_file)
     compound_registry.update(comp_reg)
     print(f"Imported {len(compound_registry)} substrate compounds.")
@@ -501,15 +785,54 @@ def main():
         sys.exit(1)
     print(f"Processed {len(enzyme_registry)} enzyme records.")
 
-    # Log non-matches, if any.
     for col in ["SUBSTRATE", "DONOR", "ACCEPTOR", "PRODUCT"]:
         if nonmatch_logs[col]:
             print(f"Non-matches for {col} column:")
             for nm in sorted(nonmatch_logs[col]):
                 print(f" - {nm}")
 
-    # Export the updated data to a JSON file.
+    # --- Sequence Processing ---
+    # 1. Fetch sequences (only for enzymes with a valid GENBANK_PROT and manual_seq False)
+    if args.fetch_seqs:
+        if not args.ncbi_email:
+            sys.exit("Error: --ncbi_email is required when using --fetch_seqs")
+        fetch_sequences_for_enzymes(enzyme_registry, args.output_fasta, args.ncbi_email, args.seq_db)
+    
+    # 2. Combine fetched sequences and manual sequences
+    # If a manual FASTA is provided, append its contents to the fetched sequences file.
+    # (Assumes fetched_sequences.fasta exists; if not, it may be empty.)
+    if args.manual_fasta:
+        with open(args.combined_fasta, "w") as combined_out:
+            # First, write fetched sequences.
+            try:
+                with open(args.output_fasta, "r") as f:
+                    combined_out.write(f.read())
+            except FileNotFoundError:
+                pass
+            # Then, append manual sequences.
+            with open(args.manual_fasta, "r", encoding="utf-8", errors="replace") as f:
+                combined_out.write(f.read())
+        combined_file = args.combined_fasta
+    else:
+        combined_file = args.output_fasta
+
+    # 3. Merge duplicate sequences from the combined FASTA file.
+    if args.merge_seqs:
+        # Pass the manual merge dictionary to reuse previous selections if available.
+        header_mapping = merge_duplicate_seqs(combined_file, args.merged_fasta, args.merge_log, manual_merge_dict)
+        update_fasta_ids(enzyme_registry, header_mapping)
+
+    # --- Export updated JSON database ---
     export_data(enzyme_registry, compound_registry, args.output_file)
+
+    # --- Save manual merge dictionary if provided ---
+    if args.manual_merge_log:
+        try:
+            with open(args.manual_merge_log, "w") as mm_file:
+                json.dump(manual_merge_dict, mm_file, indent=2)
+            print(f"Manual merge selections saved to {args.manual_merge_log}")
+        except Exception as e:
+            print(f"Error writing manual merge log: {e}")
 
 if __name__ == "__main__":
     main()
