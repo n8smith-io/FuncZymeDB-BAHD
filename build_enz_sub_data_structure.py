@@ -17,7 +17,7 @@ sequence identifier.
 
 Usage example:
 python build_enz_sub_data_structure.py \
-  --substrate_file all_substrates_BAHDv5.tsv \
+  --compound_file all_substrates_BAHDv5.tsv \
   --enzyme_file BAHDv5.tsv \
   --output_file BAHDv5.json \
   --fetch_seqs \
@@ -59,9 +59,9 @@ class Compound:
                  pubchem_id: str = NA, chebi_id: str = NA,
                  smiles: str = NA, verified_smiles: str = NA,
                  aromatic: bool = False, aliphatic: bool = False,
-                 substrate_type: str = NA,
+                 compound_type: str = NA,
                  compound_notes: str = NA, verified_by: str = NA,
-                 source_indexes: Optional[Set[str]] = None,
+                 row_index: Optional[Set[str]] = None,
                  alternative_names: Optional[Set[str]] = None,
                  classification: Optional[Dict[str, str]] = None):
         self.canonical_name = canonical_name
@@ -74,26 +74,27 @@ class Compound:
         self.verified_smiles = verified_smiles
         self.aromatic = aromatic
         self.aliphatic = aliphatic
-        # Set role flags based on substrate_type (case-insensitive)
-        self.is_donor = substrate_type.strip().lower() == "donor"
-        self.is_acceptor = substrate_type.strip().lower() == "acceptor"
+        # Set role flags based on compound_type (case-insensitive)
+        self.is_donor = compound_type.strip().lower() == "donor"
+        self.is_acceptor = compound_type.strip().lower() == "acceptor"
+        self.is_product = compound_type.strip().lower() == "product"
         self.compound_notes = compound_notes
         self.verified_by = verified_by
-        self.source_indexes = source_indexes if source_indexes else set()
+        self.row_index = row_index if row_index else set()
         self.classification = classification if classification else {}
 
     def add_alternative_names(self, names: Set[str]):
         """Add new alternative names."""
         self.alternative_names.update(names)
     
-    def add_source_index(self, index: str):
+    def add_row_index(self, index: str):
         """Add a source INDEX (from the original data) to the set."""
         if index and index != NA:
-            self.source_indexes.add(index)
+            self.row_index.add(index)
     
-    def update_role(self, substrate_type: str):
-        """Update role flags (donor/acceptor) based on substrate_type string."""
-        stype = substrate_type.strip().lower()
+    def update_role(self, compound_type: str):
+        """Update role flags (donor/acceptor) based on compound_type string."""
+        stype = compound_type.strip().lower()
         if stype == "donor":
             self.is_donor = True
         elif stype == "acceptor":
@@ -113,9 +114,10 @@ class Compound:
             "aliphatic": self.aliphatic,
             "is_donor": self.is_donor,
             "is_acceptor": self.is_acceptor,
+            "is_product": self.is_product,
             "compound_notes": self.compound_notes,
             "verified_by": self.verified_by,
-            "source_indexes": list(self.source_indexes),
+            "row_index": list(self.row_index),
             "classification": self.classification
         }
     
@@ -132,7 +134,7 @@ class Enzyme:
     """
     Represents an enzyme with its identifying information. The unique enzyme id is computed as
     <ENZYME_COMMON_NAME>_<GENBANK_PROT> (or using UNIPROT_ID/ALT_ID/NA as fallbacks). The original row
-    INDEX values are stored in rows_index for traceability.
+    INDEX values are stored in row_index for traceability.
     """
     def __init__(self, common_name: str = NA, full_name: str = NA, organism: str = NA,
                  citation: Optional[Dict[str, str]] = None,
@@ -149,7 +151,7 @@ class Enzyme:
                 "DOI": citation.get("DOI", NA),
                 "TITLE": citation.get("TITLE", NA),
                 "PMID": citation.get("PMID", NA),
-                "rows_index": {initial_row_index}
+                "row_index": {initial_row_index}
             })
         self.sequence_ids = sequence_ids if sequence_ids else {}
         self.additional_metadata = additional_metadata if additional_metadata else {}
@@ -159,7 +161,7 @@ class Enzyme:
             "panther_subfamily": NA,
             "clade": NA
         }
-        self.rows_index: Set[str] = {initial_row_index}
+        self.row_index: Set[str] = {initial_row_index}
         if self.sequence_ids.get("GENBANK_PROT", NA) != NA:
             self.enzyme_id = f"{self.common_name}_{self.sequence_ids.get('GENBANK_PROT')}"
         elif self.sequence_ids.get("UNIPROT_ID", NA) != NA:
@@ -177,7 +179,7 @@ class Enzyme:
     def add_reaction(self, reaction: "Reaction"):
         """Add a Reaction to this enzyme and update associated compounds."""
         self.reactions.add(reaction)
-        self.rows_index.add(reaction.rows_index)  # Use rows_index here instead of reaction.index
+        self.row_index.add(reaction.row_index)  # Use row_index here instead of reaction.index
         for comp in reaction.get_participant_compounds():
             self.associated_compounds.add(comp)
 
@@ -188,12 +190,12 @@ class Enzyme:
             "common_name": self.common_name,
             "full_name": self.full_name,
             "organism": self.organism,
-            "citations": [ {**cit, "rows_index": list(cit["rows_index"])} for cit in self.citations ],
+            "citations": [ {**cit, "row_index": list(cit["row_index"])} for cit in self.citations ],
             "sequence_ids": self.sequence_ids,
             "additional_metadata": self.additional_metadata,
             "orthology_data": self.orthology_data,  # New line added
-            "rows_index": list(self.rows_index),
-            "reactions": [rxn.rows_index for rxn in self.reactions],
+            "row_index": list(self.row_index),
+            "reactions": [rxn.row_index for rxn in self.reactions],
             "associated_compounds": [comp.canonical_name for comp in self.associated_compounds],
             "manual_seq": self.manual_seq,
             "fasta_id": self.fasta_id
@@ -201,9 +203,9 @@ class Enzyme:
 
 class Reaction:
     """
-    Represents a reaction catalyzed by an enzyme. The original row INDEX is stored in rows_index.
+    Represents a reaction catalyzed by an enzyme. The original row INDEX is stored in row_index.
     """
-    def __init__(self, rows_index: str, enzyme: Enzyme,
+    def __init__(self, row_index: str, enzyme: Enzyme,
                  substrates: Optional[Set[Compound]] = None,
                  donors: Optional[Set[Compound]] = None,
                  acceptors: Optional[Set[Compound]] = None,
@@ -211,7 +213,7 @@ class Reaction:
                  reaction_metadata: Optional[Dict[str, str]] = None,
                  rhea_id: str = NA,
                  reaction_specific_id: str = NA):
-        self.rows_index = rows_index  # Unique row index from the source
+        self.row_index = row_index  # Unique row index from the source
         self.enzyme = enzyme
         self.substrates = substrates if substrates else set()
         self.donors = donors if donors else set()
@@ -227,7 +229,7 @@ class Reaction:
     
     def to_dict(self) -> Dict:
         return {
-            "reaction_index": self.rows_index,
+            "reaction_index": self.row_index,
             "enzyme_id": self.enzyme.enzyme_id,
             "substrates": [comp.canonical_name for comp in self.substrates],
             "donors": [comp.canonical_name for comp in self.donors],
@@ -239,12 +241,12 @@ class Reaction:
         }
     
     def __hash__(self):
-        return hash(self.rows_index)
+        return hash(self.row_index)
 
     def __eq__(self, other):
         if not isinstance(other, Reaction):
             return False
-        return self.rows_index == other.rows_index
+        return self.row_index == other.row_index
 
 # =============================================================================
 # Utility functions for parsing and ingesting data
@@ -277,7 +279,7 @@ def parse_compound_str(compound_str: str, role: Optional[str] = None,
                             inchi_key=inchi_key,
                             pubchem_id=pubchem,
                             chebi_id=chebi)
-        compound.add_source_index(index)
+        compound.add_row_index(index)
         if role:
             compound.update_role(role)
         compounds.add(compound)
@@ -303,7 +305,7 @@ def import_substrate_file(filename: str) -> Tuple[Dict[str, Compound], Dict[str,
                 alternative_names = set(names_list)
                 aromatic = row.get("AROMATIC", "0").strip() == "1"
                 aliphatic = row.get("ALIPHATIC", "0").strip() == "1"
-                substrate_type = row.get("SUBSTRATE_TYPE", NA)
+                compound_type = row.get("COMPOUND_TYPE", NA)
                 comp = Compound(
                     canonical_name=canonical,
                     alternative_names=alternative_names,
@@ -314,16 +316,16 @@ def import_substrate_file(filename: str) -> Tuple[Dict[str, Compound], Dict[str,
                     verified_smiles=row.get("VERIFIED_SMILES", NA).strip(),
                     aromatic=aromatic,
                     aliphatic=aliphatic,
-                    substrate_type=substrate_type,
+                    compound_type=compound_type,
                     compound_notes=row.get("COMPOUND_NOTES", NA).strip(),
                     verified_by=row.get("VERIFIED_BY", NA).strip(),
-                    source_indexes={row.get("ROW_ID", NA)}
+                    row_index={row.get("ROW_ID", NA)}
                 )
                 key_lower = canonical.lower()
                 if key_lower in name_lookup:
                     existing_comp = name_lookup[key_lower]
-                    existing_comp.add_source_index(row.get("ROW_ID", NA))
-                    existing_comp.update_role(substrate_type)
+                    existing_comp.add_row_index(row.get("ROW_ID", NA))
+                    existing_comp.update_role(compound_type)
                     comp = existing_comp
                 else:
                     compound_registry[canonical] = comp
@@ -339,7 +341,7 @@ def ingest_enzyme_record(record: Dict[str, str],
                            compound_registry: Dict[str, Compound],
                            name_lookup: Dict[str, Compound],
                            nonmatch_logs: Dict[str, Set[str]]):
-    rows_index = record.get("INDEX", NA)
+    row_index = record.get("INDEX", NA)
     common_name = record.get("ENZYME_COMMON_NAME", NA)
     full_name = record.get("ENZYME_FULL_NAME", NA)
     organism = record.get("SPECIES", NA)
@@ -380,11 +382,11 @@ def ingest_enzyme_record(record: Dict[str, str],
 
     if unique_id in enzyme_registry:
         enzyme = enzyme_registry[unique_id]
-        enzyme.rows_index.add(rows_index)
+        enzyme.row_index.add(row_index)
         updated = False
         for cit in enzyme.citations:
             if cit["DOI"] == citation["DOI"] and cit["TITLE"] == citation["TITLE"] and cit["PMID"] == citation["PMID"]:
-                cit["rows_index"].add(rows_index)
+                cit["row_index"].add(row_index)
                 updated = True
                 break
         if not updated and citation.get("DOI", NA) != NA:
@@ -392,12 +394,12 @@ def ingest_enzyme_record(record: Dict[str, str],
                 "DOI": citation.get("DOI", NA),
                 "TITLE": citation.get("TITLE", NA),
                 "PMID": citation.get("PMID", NA),
-                "rows_index": {rows_index}
+                "row_index": {row_index}
             })
     else:
         enzyme = Enzyme(common_name, full_name, organism,
                         citation, sequence_ids, additional_metadata,
-                        initial_row_index=rows_index,
+                        initial_row_index=row_index,
                         manual_seq=manual_seq)
         enzyme_registry[unique_id] = enzyme
 
@@ -409,31 +411,38 @@ def ingest_enzyme_record(record: Dict[str, str],
             key = comp.canonical_name.lower()
             if key in name_lookup:
                 substrate_comp = name_lookup[key]
-                substrate_comp.add_source_index(rows_index)
+                substrate_comp.add_row_index(row_index)
                 if comp.is_donor:
                     substrate_comp.is_donor = True
                 if comp.is_acceptor:
                     substrate_comp.is_acceptor = True
                 matched.add(substrate_comp)
+                # The two lines of code below this comment may result in a compound being identified as both a product and another compound type
+                # This may be appropriate, but I haven't yet made a final determination
+                if col_name == "PRODUCT":
+                    substrate_comp.is_product = True
             else:
                 nonmatch_logs[col_name].add(comp.canonical_name)
                 matched.add(comp)
+                # any brand‐new compound from the PRODUCT column is a product
+                if col_name == "PRODUCT":
+                    comp.is_product = True
                 compound_registry[comp.canonical_name] = comp
                 name_lookup[comp.canonical_name.lower()] = comp
         return matched
 
-    substrates = match_and_update(parse_compound_str(record.get("SUBSTRATE", NA), index=rows_index), "SUBSTRATE")
-    donors = match_and_update(parse_compound_str(record.get("DONOR", NA), role="donor", index=rows_index), "DONOR")
-    acceptors = match_and_update(parse_compound_str(record.get("ACCEPTOR", NA), role="acceptor", index=rows_index), "ACCEPTOR")
-    products = match_and_update(parse_compound_str(record.get("PRODUCT", NA), index=rows_index), "PRODUCT")
+    substrates = match_and_update(parse_compound_str(record.get("SUBSTRATE", NA), index=row_index), "SUBSTRATE")
+    donors = match_and_update(parse_compound_str(record.get("DONOR", NA), role="donor", index=row_index), "DONOR")
+    acceptors = match_and_update(parse_compound_str(record.get("ACCEPTOR", NA), role="acceptor", index=row_index), "ACCEPTOR")
+    products = match_and_update(parse_compound_str(record.get("PRODUCT", NA), index=row_index), "PRODUCT")
 
     all_compounds = substrates.union(donors, acceptors, products)
     sorted_names = sorted(comp.canonical_name for comp in all_compounds if comp.canonical_name != NA)
     reaction_specific_id = "_+_".join(sorted_names) if sorted_names else NA
-    reaction_metadata = {"row_index": rows_index}
+    reaction_metadata = {"row_index": row_index}
 
     reaction = Reaction(
-        rows_index, 
+        row_index, 
         enzyme,
         substrates=substrates,
         donors=donors,
@@ -451,12 +460,12 @@ def export_data(enzyme_registry: Dict[str, Enzyme],
     """
     Exports the enzyme, compound, and reaction registries to a JSON file.
     Reactions are aggregated from each enzyme's reaction set and stored as a dictionary
-    keyed by the reaction's rows_index.
+    keyed by the reaction's row_index.
     """
     reactions = {}
     for enzyme in enzyme_registry.values():
         for rxn in enzyme.reactions:
-            reactions[rxn.rows_index] = rxn.to_dict()
+            reactions[rxn.row_index] = rxn.to_dict()
 
     data = {
         "enzymes": {eid: enzyme.to_dict() for eid, enzyme in enzyme_registry.items()},
@@ -718,26 +727,31 @@ def merge_duplicate_seqs(input_fasta: str, output_fasta: str, log_file: str, man
 # =============================================================================
 
 def main():
-    parser = argparse.ArgumentParser(description="Build and update the enzyme reaction JSON database, with optional sequence fetching and merging.")
-    parser.add_argument("--substrate_file", required=True,
-                        help="Path to the standardized substrate TSV file.")
+    parser = argparse.ArgumentParser(description="Build and update an enzyme and compound JSON database, with optional GenBank/manual sequence fetching and duplicate merging.")
+    #
+    parser.add_argument("--compound_file", required=True,
+                        help="Path to the standardized compound TSV file.")
     parser.add_argument("--enzyme_file", required=True,
                         help="Path to the enzyme activity/reaction TSV file (e.g., BAHDv5.tsv).")
     parser.add_argument("--output_file", required=True,
                         help="Path to output JSON file for the updated database.")
-    # Arguments for sequence fetching and merging functionality.
+    parser.add_argument("--output_fasta", type=str, default="final_sequences.fasta",
+                        help="Final comprehensive output FASTA file for fetched, manual, and/or merged sequences.")
+    # Arguments for fetching sequences from GenBank
     parser.add_argument("--fetch_seqs", action="store_true",
                         help="Fetch amino acid sequences using GenBank accessions from enzyme data (using GENBANK_PROT).")
     parser.add_argument("--ncbi_email", type=str, default="",
                         help="Email for NCBI Entrez (required if --fetch_seqs is used).")
     parser.add_argument("--seq_db", type=str, default="protein",
                         help="NCBI database to query (default: protein) for sequence fetching.")
-    parser.add_argument("--output_fasta", type=str, default="fetched_sequences.fasta",
+    parser.add_argument("--fetched_fasta", type=str, default="fetched_sequences.fasta",
                         help="Output FASTA file for fetched sequences (used if --fetch_seqs is specified).")
+    # Arguments for integrating manually gathered sequences
     parser.add_argument("--manual_fasta", type=str, default="",
                         help="Path to manually constructed FASTA file for enzymes with manual_seq True.")
-    parser.add_argument("--combined_fasta", type=str, default="combined_sequences.fasta",
+    parser.add_argument("--combined_fasta", type=str, default="fetched_and_manual_sequences.fasta",
                         help="Temporary file for combining fetched and manual sequences.")
+    # Arguments for merging duplicate sequences and logging naming convention choices
     parser.add_argument("--merge_seqs", action="store_true",
                         help="Merge duplicate sequences in the combined FASTA file using seqkit.")
     parser.add_argument("--merged_fasta", type=str, default="merged_sequences.fasta",
@@ -769,8 +783,8 @@ def main():
         "PRODUCT": set()
     }
 
-    print("Importing substrate file...")
-    comp_reg, name_lookup = import_substrate_file(args.substrate_file)
+    print("Importing compound file...")
+    comp_reg, name_lookup = import_substrate_file(args.compound_file)
     compound_registry.update(comp_reg)
     print(f"Imported {len(compound_registry)} substrate compounds.")
 
@@ -796,7 +810,7 @@ def main():
     if args.fetch_seqs:
         if not args.ncbi_email:
             sys.exit("Error: --ncbi_email is required when using --fetch_seqs")
-        fetch_sequences_for_enzymes(enzyme_registry, args.output_fasta, args.ncbi_email, args.seq_db)
+        fetch_sequences_for_enzymes(enzyme_registry, args.fetched_fasta, args.ncbi_email, args.seq_db)
     
     # 2. Combine fetched sequences and manual sequences
     # If a manual FASTA is provided, append its contents to the fetched sequences file.
@@ -805,7 +819,7 @@ def main():
         with open(args.combined_fasta, "w") as combined_out:
             # First, write fetched sequences.
             try:
-                with open(args.output_fasta, "r") as f:
+                with open(args.fetched_fasta, "r") as f:
                     combined_out.write(f.read())
             except FileNotFoundError:
                 pass
@@ -814,7 +828,7 @@ def main():
                 combined_out.write(f.read())
         combined_file = args.combined_fasta
     else:
-        combined_file = args.output_fasta
+        combined_file = args.fetched_fasta
 
     # 3. Merge duplicate sequences from the combined FASTA file.
     if args.merge_seqs:
