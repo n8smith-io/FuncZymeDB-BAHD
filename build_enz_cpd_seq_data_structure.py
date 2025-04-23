@@ -28,9 +28,7 @@ import json
 import sys
 import subprocess
 import re
-import time
 import os
-#import textwrap
 from collections import defaultdict
 from typing import Dict, Set, Optional, List, Tuple
 from Bio import Entrez
@@ -121,7 +119,7 @@ class Compound:
         if not isinstance(other, Compound):
             return False
         return self.canonical_name.lower() == other.canonical_name.lower()
-
+    
 class Enzyme:
     """
     Represents an enzyme with its identifying information. The unique enzyme id is computed as
