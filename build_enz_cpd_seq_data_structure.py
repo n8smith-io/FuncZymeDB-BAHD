@@ -12,15 +12,14 @@ This script performs the following steps:
   7. Output a final JSON file (--output_file) and a final FASTA file (--output_fasta).
 
 Usage example:
-python build_enz_sub_data_structure.py \
+python build_enz_cpd_seq_data_structure.py \
   --compound_file BAHDv5_compound_data.tsv \
   --enzyme_file BAHDv5_activity_data.tsv \
   --output_file BAHDv5.json \
   --output_fasta BAHDv5.fasta \
   --fetch_seqs --ncbi_email nss97@cornell.edu --seq_db protein \
   --manual_fasta BAHDv5_manual_sequences.fasta \
-  --merge_seqs --merge_log BAHDv5_seq_merge.log \
-  --merge_record BAHDv5_seq_merge_record.json
+  --merge_seqs --merge_log BAHDv5_seq_merge.log
 """
 
 import argparse
@@ -30,6 +29,7 @@ import sys
 import subprocess
 import re
 import time
+import os
 #import textwrap
 from collections import defaultdict
 from typing import Dict, Set, Optional, List, Tuple
@@ -241,7 +241,7 @@ class Reaction:
         return self.row_index == other.row_index
 
 # =============================================================================
-# Utility functions for parsing and ingesting data
+# Functions for parsing and ingesting data
 # =============================================================================
 
 def parse_compound_str(compound_str: str, role: Optional[str] = None,
@@ -555,7 +555,7 @@ def fetch_sequences_for_enzymes(enzyme_registry: Dict[str, Enzyme], output_fasta
                     outfile.write("\n")
             else:
                 logf.write(f"{accession}\n")
-            time.sleep(0.01)
+            #time.sleep(0.01)
     print(f"All sequences have been written to {output_fasta}")
     print("Failed fetches have been logged to failed_seq_fetches.log")
 
@@ -674,6 +674,45 @@ def write_log(log_entries: List[str], log_file: str) -> None:
         for entry in log_entries:
             f.write(entry + "\n\n")
 
+def parse_merge_log(log_file: str) -> Dict[str, str]:
+    """
+    Parse a merge log file (human-readable) and return a manual_merge_dict
+    mapping candidate_key ("|"-joined sorted headers) to chosen header.
+    """
+    manual = {}
+    with open(log_file, "r") as f:
+        entry_lines = []
+        for line in f:
+            line = line.rstrip("\n")
+            if line == "":
+                # process block
+                choices = None
+                chosen = None
+                for l in entry_lines:
+                    if l.strip().startswith("Choices:"):
+                        choices = [h.strip() for h in l.split("Choices:")[1].split(",")]
+                    if l.strip().startswith("Chosen:"):
+                        chosen = l.split("Chosen:")[1].strip()
+                if choices and chosen:
+                    key = "|".join(choices)
+                    manual[key] = chosen
+                entry_lines = []
+            else:
+                entry_lines.append(line)
+        # process last block if no trailing blank line
+        if entry_lines:
+            choices = None
+            chosen = None
+            for l in entry_lines:
+                if l.strip().startswith("Choices:"):
+                    choices = [h.strip() for h in l.split("Choices:")[1].split(",")]
+                if l.strip().startswith("Chosen:"):
+                    chosen = l.split("Chosen:")[1].strip()
+            if choices and chosen:
+                key = "|".join(choices)
+                manual[key] = chosen
+    return manual
+
 def process_lines(lines: List[str], manual_merge_dict: Dict[str, str] = None):
     header_mapping = {}  # mapping from original header to chosen header
     seq_dict = defaultdict(lambda: defaultdict(list))
@@ -714,7 +753,7 @@ def process_lines(lines: List[str], manual_merge_dict: Dict[str, str] = None):
 
 def merge_duplicate_seqs(input_fasta: str, output_fasta: str, log_file: str, manual_merge_dict: Dict[str, str] = None) -> Dict[str, str]:
     lines = get_fasta_tab(input_fasta)
-    merged, log_entries, header_mapping = process_lines(lines)
+    merged, log_entries, header_mapping = process_lines(lines, manual_merge_dict)
     write_output(merged, output_fasta)
     write_log(log_entries, log_file)
     print(f"Merged FASTA file written to: {output_fasta}")
@@ -751,19 +790,13 @@ def main():
                         help="Merge duplicate sequences in the output FASTA file using seqkit.")
     parser.add_argument("--merge_log", type=str, default="merge.log",
                         help="Log file for duplicate merge process.")
-    parser.add_argument("--merge_record", type=str, default="",
-                        help="Path to a JSON file storing naming selections for merged duplicate sequences. If provided and the file exists, previous selections are reused.")
     args = parser.parse_args()
 
-    # --- Load manual merge dictionary if provided ---
+    # --- Load previous merge choices from the human-readable merge log ---
     manual_merge_dict = {}
-    if args.merge_record:
-        try:
-            with open(args.merge_record, "r") as mm_file:
-                manual_merge_dict = json.load(mm_file)
-            print(f"Loaded manual merge selections from {args.merge_record}")
-        except Exception as e:
-            print(f"No manual merge log loaded (using empty dictionary): {e}")
+    if args.merge_seqs and os.path.exists(args.merge_log):
+        manual_merge_dict = parse_merge_log(args.merge_log)
+        print(f"Loaded merge choices from {args.merge_log}")
 
     # --- Build the database ---
     enzyme_registry: Dict[str, Enzyme] = {}
@@ -828,15 +861,6 @@ def main():
 
     # --- Export updated JSON database ---
     export_data(enzyme_registry, compound_registry, args.output_file)
-
-    # --- Save manual merge dictionary if provided ---
-    if args.merge_record:
-        try:
-            with open(args.merge_record, "w") as mm_file:
-                json.dump(manual_merge_dict, mm_file, indent=2)
-            print(f"Manual merge selections saved to {args.merge_record}")
-        except Exception as e:
-            print(f"Error writing manual merge log: {e}")
 
 if __name__ == "__main__":
     main()
