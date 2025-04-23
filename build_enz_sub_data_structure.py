@@ -1,19 +1,15 @@
 #!/usr/bin/env python3
 """
-Build Enzyme-Reaction Data Structure and Update JSON Database
+Builds an enzyme, compound, and activity database with optional sequence handling.
 
-This script ingests two input files:
-  1. A standardized compound TSV file containing information on substrates and products.
-     The compound name field contains a preferred name and alternative names
-     separated by " ; ".
-  2. An enzyme activity/reaction TSV file (e.g. BAHDv5.tsv) with enzyme-level
-     activity data and reaction participants (substrate, donor, acceptor, product).
-
-The script creates/updates a JSON file that serves as a static database
-of enzymes, reactions, and compounds. It also optionally fetches amino acid
-sequences using stored accessions and merges duplicate sequences. For enzymes,
-a new attribute "fasta_id" is maintained that references the chosen (merged)
-sequence identifier.
+This script performs the following steps:
+  1. Read a standardized compound TSV file (with COMPOUND_TYPE for donor, acceptor, product).
+  2. Read an enzyme activity TSV file (with SUBSTRATE, DONOR, ACCEPTOR, PRODUCT columns).
+  3. Build or update a JSON database of enzymes, reactions, and compounds.
+  4. Optionally fetch sequences from NCBI using GENBANK_PROT accessions (--fetch_seqs).
+  5. Optionally append manually curated FASTA sequences for enzymes marked manual_seq (--manual_fasta).
+  6. Optionally merge duplicate sequences in-place in the final FASTA file using seqkit (--merge_seqs).
+  7. Output a final JSON file (--output_file) and a final FASTA file (--output_fasta).
 
 Usage example:
 python build_enz_sub_data_structure.py \
@@ -21,16 +17,10 @@ python build_enz_sub_data_structure.py \
   --enzyme_file BAHDv5_activity_data.tsv \
   --output_file BAHDv5.json \
   --output_fasta BAHDv5.fasta \
-  --fetch_seqs \
-  --ncbi_email nss97@cornell.edu \
-  --seq_db protein \
-  --output_fasta BAHDv5_fetched_sequences.fasta \
-  --merge_seqs \
-  --merged_fasta BAHDv5_merged_sequences.fasta \
-  --merge_log BAHDv5_seq_merge.log \
+  --fetch_seqs --ncbi_email nss97@cornell.edu --seq_db protein \
   --manual_fasta BAHDv5_manual_sequences.fasta \
-  --manual_merge_log manual_merge_selections.json
-
+  --merge_seqs --merge_log BAHDv5_seq_merge.log \
+  --merge_record BAHDv5_seq_merge_record.json
 """
 
 import argparse
@@ -40,7 +30,7 @@ import sys
 import subprocess
 import re
 import time
-import textwrap
+#import textwrap
 from collections import defaultdict
 from typing import Dict, Set, Optional, List, Tuple
 from Bio import Entrez
@@ -522,7 +512,7 @@ def fetch_sequences_for_enzymes(enzyme_registry: Dict[str, Enzyme], output_fasta
     Skip enzymes with manual_seq True.
     """
     Entrez.email = email
-    with open(output_fasta, "w") as outfile, open("failed_seq_retrieval.log", "w") as logf:
+    with open(output_fasta, "w") as outfile, open("failed_seq_fetches.log", "w") as logf:
         for enzyme in enzyme_registry.values():
             # Only fetch if GENBANK_PROT is available and manual_seq is False.
             accession = enzyme.sequence_ids.get("GENBANK_PROT", NA)
@@ -567,7 +557,7 @@ def fetch_sequences_for_enzymes(enzyme_registry: Dict[str, Enzyme], output_fasta
                 logf.write(f"{accession}\n")
             time.sleep(0.01)
     print(f"All sequences have been written to {output_fasta}")
-    print("Failed fetches have been logged to failed_seq_retrieval.log")
+    print("Failed fetches have been logged to failed_seq_fetches.log")
 
 def import_manual_sequences(manual_fasta: str, enzyme_registry: Dict[str, Enzyme]) -> None:
     """
@@ -666,7 +656,7 @@ def choose_best_header(headers: List[str], manual_merge_dict: Dict[str, str] = N
                 manual_merge_dict[candidate_key] = default_choice
             return default_choice, default_log
 
-def write_output(merged: Dict, output_fasta: str, wrap: int = 60) -> None:
+def write_output(merged: Dict, output_fasta: str, wrap: int = 10000) -> None:
     """
     Write the merged unique sequences into the output FASTA file.
     """
@@ -705,7 +695,14 @@ def process_lines(lines: List[str], manual_merge_dict: Dict[str, str] = None):
                 chosen, manual_log = choose_best_header(headers, manual_merge_dict)
                 log_entry = f"Sequence: {seq}\n  Species group ({species_code}) duplicates:\n    Kept: {chosen}\n    Merged: {', '.join(headers)}"
                 if manual_log:
-                    log_entry += f"\n    {manual_log}"
+                    # manual_log: "Manual selection for tied headers [key]: cand1, cand2, ... . Chosen: chosen_cand"
+                    parts = manual_log.split(']:', 1)
+                    if len(parts) == 2:
+                        choices_and = parts[1]
+                        choices = choices_and.rsplit('. Chosen', 1)[0].strip()
+                        chosen_str = choices_and.split('Chosen:')[1].strip()
+                        log_entry += f"\n    Choices: {choices}"
+                        log_entry += f"\n    Chosen: {chosen_str}"
                 log_entries.append(log_entry)
                 for h in headers:
                     header_mapping[h] = chosen
@@ -732,45 +729,39 @@ def main():
     parser = argparse.ArgumentParser(description="Build and update an enzyme and compound JSON database, with optional GenBank/manual sequence fetching and duplicate merging.")
     #
     parser.add_argument("--compound_file", required=True,
-                        help="Path to the standardized compound TSV file.")
+                        help="Path to the standardized compound TSV input file.")
     parser.add_argument("--enzyme_file", required=True,
-                        help="Path to the enzyme activity/reaction TSV file (e.g., BAHDv5.tsv).")
-    parser.add_argument("--output_file", required=True,
-                        help="Path to output JSON file for the updated database.")
-    parser.add_argument("--output_fasta", type=str, default="final_sequences.fasta",
-                        help="Final comprehensive output FASTA file for fetched, manual, and/or merged sequences.")
+                        help="Path to the enzyme activity TSV input file.")
+    parser.add_argument("--output_file", type=str, default="enzymes.json",
+                        help="Path to output JSON file for the enzyme database.")
+    parser.add_argument("--output_fasta", type=str, default="sequences.fasta",
+                        help="Final output FASTA file for fetched, manual, and/or merged sequences.")
     # Arguments for fetching sequences from GenBank
     parser.add_argument("--fetch_seqs", action="store_true",
-                        help="Fetch amino acid sequences using GenBank accessions from enzyme data (using GENBANK_PROT).")
+                        help="Fetch sequences using GenBank accessions from enzyme data (GENBANK_PROT field).")
     parser.add_argument("--ncbi_email", type=str, default="",
                         help="Email for NCBI Entrez (required if --fetch_seqs is used).")
     parser.add_argument("--seq_db", type=str, default="protein",
                         help="NCBI database to query (default: protein) for sequence fetching.")
-    parser.add_argument("--fetched_fasta", type=str, default="fetched_sequences.fasta",
-                        help="Output FASTA file for fetched sequences (used if --fetch_seqs is specified).")
     # Arguments for integrating manually gathered sequences
     parser.add_argument("--manual_fasta", type=str, default="",
                         help="Path to manually constructed FASTA file for enzymes with manual_seq True.")
-    parser.add_argument("--combined_fasta", type=str, default="fetched_and_manual_sequences.fasta",
-                        help="Temporary file for combining fetched and manual sequences.")
     # Arguments for merging duplicate sequences and logging naming convention choices
     parser.add_argument("--merge_seqs", action="store_true",
-                        help="Merge duplicate sequences in the combined FASTA file using seqkit.")
-    parser.add_argument("--merged_fasta", type=str, default="merged_sequences.fasta",
-                        help="Output FASTA file for merged unique sequences.")
+                        help="Merge duplicate sequences in the output FASTA file using seqkit.")
     parser.add_argument("--merge_log", type=str, default="merge.log",
                         help="Log file for duplicate merge process.")
-    parser.add_argument("--manual_merge_log", type=str, default="",
-                        help="Path to a JSON file storing manual merge selections. If provided and the file exists, previous selections are reused.")
+    parser.add_argument("--merge_record", type=str, default="",
+                        help="Path to a JSON file storing naming selections for merged duplicate sequences. If provided and the file exists, previous selections are reused.")
     args = parser.parse_args()
 
     # --- Load manual merge dictionary if provided ---
     manual_merge_dict = {}
-    if args.manual_merge_log:
+    if args.merge_record:
         try:
-            with open(args.manual_merge_log, "r") as mm_file:
+            with open(args.merge_record, "r") as mm_file:
                 manual_merge_dict = json.load(mm_file)
-            print(f"Loaded manual merge selections from {args.manual_merge_log}")
+            print(f"Loaded manual merge selections from {args.merge_record}")
         except Exception as e:
             print(f"No manual merge log loaded (using empty dictionary): {e}")
 
@@ -790,7 +781,7 @@ def main():
     compound_registry.update(comp_reg)
     print(f"Imported {len(compound_registry)} substrate compounds.")
 
-    print("Processing enzyme activity/reaction file...")
+    print("Processing enzyme activity file...")
     try:
         with open(args.enzyme_file, newline="", encoding="utf-8-sig", errors="replace") as tsvfile:
             reader = csv.DictReader(tsvfile, delimiter="\t")
@@ -808,49 +799,42 @@ def main():
                 print(f" - {nm}")
 
     # --- Sequence Processing ---
-    # 1. Fetch sequences (only for enzymes with a valid GENBANK_PROT and manual_seq False)
+    # Always write to the final FASTA file specified by --output_fasta
+    # 1. Initialize/clear the final FASTA
+    with open(args.output_fasta, "w") as f:
+        pass
+
+    # 2. Fetch sequences (if requested)
     if args.fetch_seqs:
         if not args.ncbi_email:
             sys.exit("Error: --ncbi_email is required when using --fetch_seqs")
-        fetch_sequences_for_enzymes(enzyme_registry, args.fetched_fasta, args.ncbi_email, args.seq_db)
-    
-    # 2. Combine fetched sequences and manual sequences
-    # If a manual FASTA is provided, append its contents to the fetched sequences file.
-    # (Assumes fetched_sequences.fasta exists; if not, it may be empty.)
+        fetch_sequences_for_enzymes(enzyme_registry, args.output_fasta, args.ncbi_email, args.seq_db)
+
+    # 3. Append manual sequences (if provided)
     if args.manual_fasta:
-        with open(args.combined_fasta, "w") as combined_out:
-            # First, write fetched sequences.
-            try:
-                with open(args.fetched_fasta, "r") as f:
-                    combined_out.write(f.read())
-            except FileNotFoundError:
-                pass
-            # Then, append manual sequences.
-            with open(args.manual_fasta, "r", encoding="utf-8", errors="replace") as f:
-                combined_out.write(f.read())
-        combined_file = args.combined_fasta
-    else:
-        combined_file = args.fetched_fasta
+        try:
+            with open(args.manual_fasta, "r", encoding="utf-8", errors="replace") as mf, \
+                 open(args.output_fasta, "a") as out:
+                out.write(mf.read())
+        except FileNotFoundError:
+            print(f"Warning: manual FASTA file {args.manual_fasta} not found.")
 
-    # 3. Merge duplicate sequences from the combined FASTA file.
+    # 4. Merge duplicate sequences in-place (if requested)
     if args.merge_seqs:
-        # Pass the manual merge dictionary to reuse previous selections if available.
-        header_mapping = merge_duplicate_seqs(combined_file, args.merged_fasta, args.merge_log, manual_merge_dict)
+        header_mapping = merge_duplicate_seqs(
+            args.output_fasta, args.output_fasta, args.merge_log, manual_merge_dict
+        )
         update_fasta_ids(enzyme_registry, header_mapping)
-
-    # Write final FASTA output
-    # needs logic to consider combinations of fetching, manual, and merging seqs
-    # fix this in comment above: Assumes fetched_sequences.fasta exists
 
     # --- Export updated JSON database ---
     export_data(enzyme_registry, compound_registry, args.output_file)
 
     # --- Save manual merge dictionary if provided ---
-    if args.manual_merge_log:
+    if args.merge_record:
         try:
-            with open(args.manual_merge_log, "w") as mm_file:
+            with open(args.merge_record, "w") as mm_file:
                 json.dump(manual_merge_dict, mm_file, indent=2)
-            print(f"Manual merge selections saved to {args.manual_merge_log}")
+            print(f"Manual merge selections saved to {args.merge_record}")
         except Exception as e:
             print(f"Error writing manual merge log: {e}")
 
