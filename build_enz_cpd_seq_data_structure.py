@@ -608,7 +608,18 @@ def get_fasta_tab(input_fasta: str) -> List[str]:
     except FileNotFoundError:
         sys.exit("seqkit not found. Please install seqkit and ensure it is in your PATH.")
 
-def choose_best_header(headers: List[str], manual_merge_dict: Dict[str, str] = None) -> Tuple[str, Optional[str]]:
+def sort_headers(headers: List[str]) -> List[str]:
+    """
+    Sort a list of FASTA headers by fewest underscores,
+    then by length, then lexicographically.
+    """
+    # 1) find minimal underscore count
+    min_unders = min(h.count("_") for h in headers)
+    candidates = [h for h in headers if h.count("_") == min_unders]
+    # 2) sort by (length, lexicographic)
+    return sorted(candidates, key=lambda x: (len(x), x))
+
+def choose_best_header(headers: List[str], manual_merge_dict: Dict[str, str] = None) -> str:
     """
     Given a list of headers (from the same species group for an identical sequence), choose the best header.
     The process:
@@ -618,21 +629,18 @@ def choose_best_header(headers: List[str], manual_merge_dict: Dict[str, str] = N
       4. If a manual merge dictionary is provided and the key exists, return the stored selection.
       5. Otherwise, prompt the user for input.
          If the user input is invalid, default to the first (shortest) candidate.
-    
-    Returns a tuple (chosen_header, manual_selection_log) where the log is a string if manual input was performed,
-    or None if the selection was automatic (via the dictionary or if only one candidate exists).
+    Returns the chosen header as a string.
     """
-    min_unders = min(h.count("_") for h in headers)
-    candidates = [h for h in headers if h.count("_") == min_unders]
-    candidates_sorted = sorted(candidates, key=lambda x: (len(x), x))
+    candidates_sorted = sort_headers(headers)
     candidate_key = "|".join(candidates_sorted)
     
     if manual_merge_dict is not None and candidate_key in manual_merge_dict:
         chosen = manual_merge_dict[candidate_key]
-        return chosen, f"Using pre-existing manual selection for [{candidate_key}]: {chosen}"
+        print(f"Automatically applying saved merge choice for headers [{candidate_key}]: {chosen}")
+        return chosen
     
     if len(candidates_sorted) == 1:
-        return candidates_sorted[0], None
+        return candidates_sorted[0]
     else:
         print("Multiple tied headers found:")
         for idx, cand in enumerate(candidates_sorted, start=1):
@@ -647,14 +655,14 @@ def choose_best_header(headers: List[str], manual_merge_dict: Dict[str, str] = N
             print(manual_log)
             if manual_merge_dict is not None:
                 manual_merge_dict[candidate_key] = chosen
-            return chosen, manual_log
+            return chosen
         except Exception as e:
             print("Invalid selection. Defaulting to the shortest candidate.")
             default_choice = candidates_sorted[0]
             default_log = f"Invalid manual selection for [{candidate_key}]; defaulted to: {default_choice}"
             if manual_merge_dict is not None:
                 manual_merge_dict[candidate_key] = default_choice
-            return default_choice, default_log
+            return default_choice
 
 def write_output(merged: Dict, output_fasta: str, wrap: int = 10000) -> None:
     """
@@ -694,7 +702,9 @@ def parse_merge_log(log_file: str) -> Dict[str, str]:
                     if l.strip().startswith("Chosen:"):
                         chosen = l.split("Chosen:")[1].strip()
                 if choices and chosen:
-                    key = "|".join(choices)
+                    # Sort choices to match choose_best_header
+                    sorted_choices = sort_headers(choices)
+                    key = "|".join(sorted_choices)
                     manual[key] = chosen
                 entry_lines = []
             else:
@@ -709,7 +719,9 @@ def parse_merge_log(log_file: str) -> Dict[str, str]:
                 if l.strip().startswith("Chosen:"):
                     chosen = l.split("Chosen:")[1].strip()
             if choices and chosen:
-                key = "|".join(choices)
+                # Sort choices to match choose_best_header
+                sorted_choices = sort_headers(choices)
+                key = "|".join(sorted_choices)
                 manual[key] = chosen
     return manual
 
@@ -731,17 +743,15 @@ def process_lines(lines: List[str], manual_merge_dict: Dict[str, str] = None):
     for seq, species_groups in seq_dict.items():
         for species_code, headers in species_groups.items():
             if len(headers) > 1:
-                chosen, manual_log = choose_best_header(headers, manual_merge_dict)
-                log_entry = f"Sequence: {seq}\n  Species group ({species_code}) duplicates:\n    Kept: {chosen}\n    Merged: {', '.join(headers)}"
-                if manual_log:
-                    # manual_log: "Manual selection for tied headers [key]: cand1, cand2, ... . Chosen: chosen_cand"
-                    parts = manual_log.split(']:', 1)
-                    if len(parts) == 2:
-                        choices_and = parts[1]
-                        choices = choices_and.rsplit('. Chosen', 1)[0].strip()
-                        chosen_str = choices_and.split('Chosen:')[1].strip()
-                        log_entry += f"\n    Choices: {choices}"
-                        log_entry += f"\n    Chosen: {chosen_str}"
+                chosen = choose_best_header(headers, manual_merge_dict)
+                # Build a log entry with lines for sorted header choices and the chosen header
+                sorted_choices = sort_headers(headers)
+                log_entry = (
+                    f"Sequence: {seq}\n"
+                    f"  Species group ({species_code}) duplicates:\n"
+                    f"    Choices: {', '.join(sorted_choices)}\n"
+                    f"    Chosen: {chosen}"
+                )
                 log_entries.append(log_entry)
                 for h in headers:
                     header_mapping[h] = chosen
