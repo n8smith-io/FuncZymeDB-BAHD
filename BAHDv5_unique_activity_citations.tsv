@@ -1,0 +1,685 @@
+enzymes	acceptor	donor	unique_assay_count
+Wvil_BAT1_Wvil_BAHD8|Wvil_BAT2_Wvil_BAHD14|Wvil_BAT3_Wvil_BAHD39|Wvil_BAT4_Wvil_BAHD40|Wvil_BAT7_Wvil_BAHD3	(+)-Borneol	Acetyl-CoA	1
+Schi_CFAT_URQ03862.1	(+)-secoisolariciresinol	Acetyl-CoA	1
+Wvil_BAT1_Wvil_BAHD8|Wvil_BAT2_Wvil_BAHD14|Wvil_BAT3_Wvil_BAHD39|Wvil_BAT4_Wvil_BAHD40|Wvil_BAT5_Wvil_BAHD50|Wvil_BAT6_Wvil_BAHD28|Wvil_BAT7_Wvil_BAHD3|Wvil_BAT8_Wvil_BAHD53	(-)-Borneol	Acetyl-CoA	1
+Hvul_THT7_HORVU4Hr1G077780.1|Hvul_THT8_HORVU4Hr1G077790	(1H-indol-3-yl)methylamine	Cinnamoyl-CoA	1
+Squi_ASAT4H_QNR60312.1	(2,3,4,5,6-Pentahydroxycyclohexyl) decanoate	Acetyl-CoA	1
+Schi_CFAT_URQ03862.1	(E)-3-phenyl-2-methyl-2-propenol	Acetyl-CoA	1
+Cblu_RAS_CAK55166.1|Pcam_RAS_QDF44405.1	(R)-3-(4-hydroxyphenyl)lactate	p-Coumaroyl-CoA	1
+Ntab_PHT_NA	1,3-Diaminopropane	Caffeoyl-CoA	1
+Vrad_ACC_NA	1-Aminocyclopropanecarboxylic acid	Malonyl-CoA	1
+Achi_AT16_PSS01274.1|Aeri_AT9_AIC83789.1	1-Butanol	2-(methylsulfanyl)Acetyl-CoA	1
+Achi_AT16_PSS01274.1	1-Butanol	3-(methylsulfanyl)Propionyl-CoA	1
+Achi_AT16_PSS01274.1|Aeri_AT9_AIC83789.1|Atha_CHAT_AAN09797.1|Cmar_GAAT_NA|Cmel_AAT1_CAA94432.1|Fana_SAAT_AAG13130.1|Mdom_AAT1_AAU14879.2|Phyb_BPBT_AAU06226.1|Rhyb_AAT1_AAW31948.1|Sche_AAT10422_BCJ78482.1|Schm_AAT11306_BCJ78485.1|Sgal_AAT10483_BCJ78483.1|Shab_AAT11777_BCJ78486.1|Slyc_AAT11287_NA|Slyc_AAT1_XP_004244681.1|Sneo_AAT10247_BCJ78484.1|Spen_AAT10716_NA|Spen_AAT12560_BCJ78487.1|Spen_AAT1_AIW04708.1|Spim_AAT11589_BCJ78481.1	1-Butanol	Acetyl-CoA	10
+Achi_AT16_PSS01274.1|Phyb_BPBT_AAT68601.1|Phyb_BPBT_AAU06226.1	1-Butanol	Benzoyl-CoA	3
+Achi_AT16_PSS01274.1|Aeri_AT9_AIC83789.1	1-Butanol	Butyryl-CoA	1
+Atha_DCF_AAQ62868.1	1-Butanol	Feruloyl-CoA	1
+Achi_AT16_PSS01274.1|Aeri_AT9_AIC83789.1	1-Butanol	Hexanoyl-CoA	1
+Achi_AT16_PSS01274.1|Aeri_AT9_AIC83789.1	1-Butanol	Octanoyl-CoA	1
+Achi_AT16_PSS01274.1|Aeri_AT9_AIC83789.1|Cmel_AAT1_CAA94432.1	1-Butanol	Propionyl-CoA	2
+Pper_AAT1_QEZ90730.1	1-Decanol	4-hydroxydecanoyl-CoA	1
+Atha_CHAT_AAN09797.1|Cmar_GAAT_NA|Fana_SAAT_AAG13130.1|Fves_VAAT_CAC09062.1	1-Decanol	Acetyl-CoA	4
+Mema_HFT_MeHFT	1-Decanol	Caffeoyl-CoA	1
+Mema_HFT_MeHFT|Mema_HFT_NA|Ptri_FHT1_AGJ03151.1	1-Decanol	Feruloyl-CoA	2
+Mema_HFT_MeHFT|Sfal_HFT-like_KAH8954438.1	1-Decanol	p-Coumaroyl-CoA	2
+Atha_HHT3_NP_201161.1|Mema_HFT_NA	1-Dodecanol	Caffeoyl-CoA	2
+Atha_ASFT_NP_851111.1|Atha_FACT_AAN13119.1|Atha_HHT3_NP_201161.1|Mema_HFT_MeHFT|Mema_HFT_NA|Ptri_FHT1_AGJ03151.1|Stub_FHT_NP_001275190.1	1-Dodecanol	Feruloyl-CoA	6
+Atha_HHT3_NP_201161.1	1-Dodecanol	p-Coumaroyl-CoA	1
+Atha_CHAT_AAN09797.1|Cmar_GAAT_NA|Cmel_AAT1_CAA94432.1|Fana_SAAT_AAG13130.1|Fves_VAAT_CAC09062.1	1-Heptanol	Acetyl-CoA	5
+Atha_ASFT_NP_851111.1|Atha_HHT1_AAL34170.1|Mema_HFT_MeHFT|Ptri_FHT1_AGJ03151.1	1-Heptanol	Feruloyl-CoA	4
+Atha_ASFT_NP_851111.1	1-Hexadecanol	Feruloyl-CoA	1
+Pper_AAT1_QEZ90730.1	1-Hexanol	4-hydroxydecanoyl-CoA	1
+Atha_CHAT_AAN09797.1|Cmar_GAAT_NA|Cmel_AAT1_CAA94432.1|Fana_SAAT_AAG13130.1|Fves_VAAT_CAC09062.1|Mdom_AAT1_AAU14879.2|Rhyb_AAT1_AAW31948.1|Sgal_AAT10483_BCJ78483.1|Slyc_AAT11287_NA|Slyc_AAT1_XP_004244681.1|Spen_AAT10716_NA|Spen_AAT1_AIW04708.1|Spim_AAT11589_BCJ78481.1|Vvin_AAT2_XP_002264599.1	1-Hexanol	Acetyl-CoA	10
+Mdom_AAT1_AAU14879.2	1-Hexanol	Butyryl-CoA	1
+Atha_DCF_AAQ62868.1|Mema_HFT_MeHFT|Ptri_FHT1_AGJ03151.1	1-Hexanol	Feruloyl-CoA	3
+Cmel_AAT1_CAA94432.1|Mdom_AAT1_AAU14879.2	1-Hexanol	Hexanoyl-CoA	2
+Cmel_AAT1_CAA94432.1	1-Hexanol	Propionyl-CoA	1
+Atha_PMAT2_NP_189609.1	1-Naphthol glucoside	Malonyl-CoA	1
+Ntab_MAT1_BAD93691.1	1-Naphtol glucoside	Malonyl-CoA	1
+Cmar_GAAT_NA|Fana_SAAT_AAG13130.1|Fves_VAAT_CAC09062.1	1-Nonanol	Acetyl-CoA	3
+Atha_CHAT_AAN09797.1|Cmar_GAAT_NA|Fana_SAAT_AAG13130.1|Fves_VAAT_CAC09062.1|Msap_AAT_CAC09063.1|Paxi_CFAT_ABG75942.1|Phyb_AAT_AAW31948.1|Phyb_BPBT_AAU06226.1|Rhyb_AAT1_AAW31948.1	1-Octanol	Acetyl-CoA	8
+Phyb_BPBT_AAU06226.1	1-Octanol	Benzoyl-CoA	1
+Atha_ASFT_NP_851111.1|Atha_HHT1_AAL34170.1	1-Octanol	Feruloyl-CoA	2
+Slyc_AAT1_XP_004244681.1|Spen_AAT1_AIW04708.1	1-Pentanol	Acetyl-CoA	1
+Obas_CAAT1_QKK36036.1|Phyb_AAT_AAW31948.1|Phyb_CFAT_ABG75942.1	1-Phenylethanol	Acetyl-CoA	3
+Phyb_BPBT_NA	1-Phenylethanol	Benzoyl-CoA	1
+Achi_AT16_PSS01274.1|Aeri_AT9_AIC83789.1	1-Propanol	2-(methylsulfanyl)Acetyl-CoA	1
+Achi_AT16_PSS01274.1	1-Propanol	3-(methylsulfanyl)Propionyl-CoA	1
+Pper_AAT1_QEZ90730.1	1-Propanol	4-hydroxydecanoyl-CoA	1
+Aeri_AT9_AIC83789.1|Fana_SAAT_AAG13130.1|Fves_VAAT_CAC09062.1|Sche_AAT10422_BCJ78482.1|Schm_AAT11306_BCJ78485.1|Sgal_AAT10483_BCJ78483.1|Shab_AAT11777_BCJ78486.1|Slyc_AAT11287_NA|Slyc_AAT1_XP_004244681.1|Sneo_AAT10247_BCJ78484.1|Spen_AAT10716_NA|Spen_AAT12560_BCJ78487.1|Spen_AAT1_AIW04708.1|Spim_AAT11589_BCJ78481.1	1-Propanol	Acetyl-CoA	5
+Achi_AT16_PSS01274.1|Aeri_AT9_AIC83789.1	1-Propanol	Benzoyl-CoA	1
+Atha_DCF_AAQ62868.1	1-Propanol	Feruloyl-CoA	1
+Achi_AT16_PSS01274.1|Aeri_AT9_AIC83789.1	1-Propanol	Hexanoyl-CoA	1
+Achi_AT16_PSS01274.1	1-Propanol	Octanoyl-CoA	1
+Aeri_AT9_AIC83789.1	1-Propanol	Propionyl-CoA	1
+Achi_FHT_PSR89440.1|Atha_ASFT_NP_851111.1|Mema_HFT_MeHFT|Mema_HFT_NA|Ptri_FHT1_AGJ03151.1|Stub_FHT_NP_001275190.1	1-Tetradecanol	Feruloyl-CoA	5
+Cmar_GAAT_NA	1-amino-2-ethylcyclopropane-1-carboxylic acid	Acetyl-CoA	1
+Vrad_ACC_NA	1-amino-2-ethylcyclopropane-1-carboxylic acid	Malonyl-CoA	1
+Tcus_DBAT_AAF27621.1|Twal_DBAT_AFD32413.1	10-Deacetylbaccatin III	Acetyl-CoA	2
+Tspe_DBAT_NA	10-Deacetylbaccatin III	Cyclopropanecarbonyl-CoA	1
+Tspe_DBAT_NA	10-Deacetylbaccatin III	Propionyl-CoA	1
+Bser_AT1_QXN66176.1	11-Keto-beta-boswellic acid	Acetyl-CoA	1
+Lalb_HMT_BAD89275.1	13-Hydroxymultiflorine	Benzoyl-CoA	1
+Lalb_HMT_BAD89275.1	13-Hydroxymultiflorine	Crotonyl-CoA	1
+Lalb_HMT_BAD89275.1	13-Hydroxymultiflorine	Propionyl-CoA	1
+Lalb_HMT_BAD89275.1	13-Hydroxymultiflorine	Tigloyl-CoA	1
+Lalb_HMT_BAD89275.1	13-hydroxylupanine	Acetyl-CoA	1
+Lalb_HMT_BAD89275.1	13-hydroxylupanine	Benzoyl-CoA	1
+Lalb_HMT_BAD89275.1	13-hydroxylupanine	Crotonyl-CoA	1
+Lalb_HMT_BAD89275.1	13-hydroxylupanine	Propionyl-CoA	1
+Lalb_HMT_BAD89275.1	13-hydroxylupanine	Tigloyl-CoA	1
+Atha_THAA2_AAO63428.1	14-Apo-arabidiol(A2)	Acetyl-CoA	1
+Atha_ASFT_NP_851111.1|Atha_DCF_AAQ62868.1	15-Hydroxypentadecanoic acid	Feruloyl-CoA	2
+Rser_ACT_CAD89104.2	16-Epivellosimine	Acetyl-CoA	1
+Osat_DPW2_LOC_Os01g70025	16-Hydroxyhexadecanoic acid	Caffeoyl-CoA	1
+Achi_FHT_PSR89440.1|Atha_ASFT_NA|Atha_HHT_AAL34170.1|Ntab_HHT_NA|Osat_DPW2_LOC_Os01g70025|Stub_HHT_NA	16-Hydroxyhexadecanoic acid	Feruloyl-CoA	5
+Osat_DPW2_LOC_Os01g70025	16-Hydroxyhexadecanoic acid	Sinapoyl-CoA	1
+Atha_HHT_AAL34170.1|Osat_DPW2_LOC_Os01g70025	16-Hydroxyhexadecanoic acid	p-Coumaroyl-CoA	2
+Aagr_HFT-like_Aagr000038l.49.1|Atha_ASFT_NP_851111.1|Atha_DCF_AAQ62868.1|Atha_HHT1_AAL34170.1|Mema_HFT_MeHFT|Ptri_FHT1_AGJ03151.1	16-hydroxypalmitic acid	Feruloyl-CoA	6
+Atha_HHT1_AAL34170.1|Ptri_FHT1_AGJ03151.1|Sfal_HFT-like_KAH8954438.1	16-hydroxypalmitic acid	p-Coumaroyl-CoA	3
+Atha_THAA1_BAB11062.1	16-keto-3_,7_,15-thaliantriol	Acetyl-CoA	1
+Atha_THAA2_AAO63428.1	16-keto-3_,7_-thaliandiol	Acetyl-CoA	1
+Atha_THAA2_AAO63428.1	16-keto-thalianol	Acetyl-CoA	1
+Atha_DCF_AAQ62868.1	17-hydroxy-heptadecanoic acid	Feruloyl-CoA	1
+Atha_HCT_NP_199704.1|Ppat_HCT1_AMK38063.1|Prad_HCT_ABO52899.1|Smoe_HCT1a_XP_002979061.1	2,3-Dihydroxybenzoate	p-Coumaroyl-CoA	1
+Aagr_HCT6_QPI70575.1|Cblu_HST_CBI83579.1	2,3-Dihydroxybenzoic acid	Caffeoyl-CoA	2
+Cblu_HST_CBI83579.1|Prad_HCT_ABO52899.1	2,3-Dihydroxybenzoic acid	Cinnamoyl-CoA	2
+Cblu_HST_CBI83579.1	2,3-Dihydroxybenzoic acid	Feruloyl-CoA	1
+Aagr_HCT6_QPI70575.1|Cblu_HST_CBI83579.1|Ppat_HCT1_PNR60563.1|Ptri_HCT6_XP_006368492.1|Pvir_HCT2a_AGM90558.1|Smoe_HCT1a_XP_002979061.1	2,3-Dihydroxybenzoic acid	p-Coumaroyl-CoA	3
+Ppat_HCT1_PNR60563.1|Prad_HCT_ABO52899.1|Ptri_HCT6_XP_006368492.1|Pvir_HCT2a_AGM90558.1|Smoe_HCT1a_XP_002979061.1	2,5-Dihydroxybenzoic Acid	p-Coumaroyl-CoA	1
+Lsat_BOS_QYL33117.1	2,6-Diaminopimelic acid (L-DAP)	Oxalyl-CoA	1
+Dcar_HCBT_CAB06429.1	2-Amino-3-chlorobenzoic acid	p-Coumaroyl-CoA	1
+Dcar_HCBT_CAB06429.1	2-Amino-3-methylbenzoic acid	4-Bromocinnamoyl-CoA	1
+Dcar_HCBT_CAB06429.1	2-Amino-3-methylbenzoic acid	p-Coumaroyl-CoA	1
+Dcar_HCBT_CAB06429.1	2-Amino-5-methylbenzoic acid	4-Bromocinnamoyl-CoA	1
+Dcar_HCBT_CAB06429.1	2-Amino-5-methylbenzoic acid	4-Fluorocinnamoyl-CoA	1
+Dcar_HCBT_CAB06429.1	2-Amino-5-methylbenzoic acid	p-Coumaroyl-CoA	1
+Fves_VAAT_CAC09062.1	2-Butanol	Acetyl-CoA	1
+Phor_MAT-7_NA	2-Coumaric acid glucoside	Malonyl-CoA	1
+Tcus_DBBT_AAG38049.1	2-Debenzoyl-7,13-diacetylbaccatin III	Benzoyl-CoA	1
+Fves_VAAT_CAC09062.1	2-Ethoxyethanol	Acetyl-CoA	1
+Phyb_BPBT_AAU06226.1	2-Hexanol	Acetyl-CoA	1
+Phyb_BPBT_AAU06226.1	2-Hexanol	Benzoyl-CoA	1
+Osat_PMT_NP_001403263.1	2-Hydroxyphenethyl alcohol	Caffeoyl-CoA	1
+Osat_PMT_NP_001403263.1	2-Methoxyphenethyl alcohol	Caffeoyl-CoA	1
+Mdom_AAT1_AAU14879.2|Sche_AAT10422_BCJ78482.1|Schm_AAT11306_BCJ78485.1|Sgal_AAT10483_BCJ78483.1|Shab_AAT11777_BCJ78486.1|Slyc_AAT11287_NA|Slyc_AAT1_XP_004244681.1|Sneo_AAT10247_BCJ78484.1|Spen_AAT10716_NA|Spen_AAT12560_BCJ78487.1|Spen_AAT1_AIW04708.1|Spim_AAT11589_BCJ78481.1	2-Methyl-1-butanol	Acetyl-CoA	3
+Slyc_AAT1_XP_004244681.1|Spen_AAT1_AIW04708.1	2-Methyl-1-butanol	Butyryl-CoA	1
+Spen_AAT1_AIW04708.1	2-Methyl-1-butanol	Hexanoyl-CoA	1
+Slyc_AAT1_XP_004244681.1|Spen_AAT1_AIW04708.1	2-Methyl-1-butanol	Propionyl-CoA	1
+Cbre_BEAT_AAC18062.1	2-Naphthaleneethanol	Acetyl-CoA	1
+Atha_PMAT2_NP_189609.1	2-Naphthol glucoside	Malonyl-CoA	1
+Ntab_MAT1_BAD93691.1	2-Naphtol glucoside	Malonyl-CoA	1
+Atha_CHAT_AAN09797.1|Cbre_BEAT_AAC18062.1|Cmar_GAAT_NA|Cmel_AAT1_CAA94432.1|Fana_SAAT_AAG13130.1|Fves_VAAT_CAC09062.1|Msap_AAT_CAC09063.1|Obas_CAAT1_QKK36036.1|Paxi_CFAT_ABG75942.1|Phyb_BPBT_AAU06226.1|Rhyb_AAT1_AAW31948.1|Slyc_AAT1_XP_004244681.1|Spen_AAT1_AIW04708.1|Vvin_AAT2_XP_002264599.1	2-Phenylethanol	Acetyl-CoA	12
+Phyb_BPBT_AAT68601.1|Phyb_BPBT_AAU06226.1	2-Phenylethanol	Benzoyl-CoA	2
+Osat_PMT_NP_001403263.1	2-Phenylethanol	Caffeoyl-CoA	1
+Cmel_AAT1_CAA94432.1	2-Phenylethanol	Hexanoyl-CoA	1
+Cmel_AAT1_CAA94432.1	2-Phenylethanol	Isobutyryl-CoA	1
+Cmel_AAT1_CAA94432.1	2-Phenylethanol	Propionyl-CoA	1
+Osat_PMT_NP_001403263.1	2-Phenylethanol	dihydro-4-coumaroyl-CoA	1
+Osat_PMT_NP_001403263.1	2-Phenylethanol	p-Coumaroyl-CoA	1
+Fana_SAAT_AAG13130.1|Fves_VAAT_CAC09062.1	2-Propanol	Acetyl-CoA	2
+Atha_DCF_AAQ62868.1	20-Hydroxy-eicosanoic acid	Feruloyl-CoA	1
+Dpur_21MaT_NA	21-hydroxypregnenolone	Malonyl-CoA	1
+Atha_BIA1_CAB10319.1	24-Epicastasterone	Acetyl-CoA	1
+Atha_BIA1_CAB10319.1	24-epi-Brassinolide	Acetyl-CoA	1
+Tcus_DBNTBT_AAM75818.1	3'-N-Debenzoyltaxol	Benzoyl-CoA	1
+Atha_BIA1_CAB10319.1	3,24-Diepicastasterone	Acetyl-CoA	1
+Cblu_HCT_CBI83579.1|Pscu_HCT2_CBI83579.1	3,4-Dihydroxybenzylamine	p-Coumaroyl-CoA	1
+Cblu_RAS_CAK55166.1|Lang_AT1_NA|Lang_RAS_ABI48360.1|Lang_RAS_AEA36976.1|Moff_RAS_CBW35684.1	3,4-Dihydroxyphenyllactate	Caffeoyl-CoA	4
+Cblu_RAS_CAK55166.1	3,4-Dihydroxyphenyllactate	Cinnamoyl-CoA	1
+Cblu_RAS_CAK55166.1|Lang_AT1_NA|Lang_RAS_AEA36976.1	3,4-Dihydroxyphenyllactate	Feruloyl-CoA	2
+Cblu_RAS_CAK55166.1|Lang_AT1_NA|Lang_RAS_AEA36976.1	3,4-Dihydroxyphenyllactate	p-Coumaroyl-CoA	3
+Cblu_RAS_NA|Moff_RAS_CBW35684.1|Pscu_RAS_CAK55166.1	3,4-Dihydroxyphenyllactic acid	Caffeoyl-CoA	2
+Cblu_RAS_NA|Moff_RAS_CBW35684.1|Pscu_RAS_CAK55166.1|Sgla_RAS_WYJ75405.1	3,4-Dihydroxyphenyllactic acid	p-Coumaroyl-CoA	3
+Cblu_HST_CBI83579.1	3-Aminobenzoic Acid	Caffeoyl-CoA	1
+Cblu_HST_CBI83579.1	3-Aminobenzoic Acid	Cinnamoyl-CoA	1
+Cblu_HST_CBI83579.1	3-Aminobenzoic Acid	Feruloyl-CoA	1
+Cblu_HST_CBI83579.1|Ppat_HCT1_PNR60563.1|Prad_HCT_ABO52899.1|Ptri_HCT6_XP_006368492.1|Pvir_HCT2a_AGM90558.1|Smoe_HCT1a_XP_002979061.1	3-Aminobenzoic Acid	p-Coumaroyl-CoA	2
+Ccan_HQT_ABO77957.1	3-Feruloylquinic acid	CoA	1
+Phyb_BPBT_AAU06226.1	3-Hexanol	Benzoyl-CoA	1
+Atha_HCT_NP_199704.1|Cblu_HCT_CBI83579.1|Pscu_HCT2_CBI83579.1|Smoe_HCT1a_XP_002979061.1	3-Hydroxyacetophenone	p-Coumaroyl-CoA	2
+Aagr_HCT6_QPI70575.1|Cblu_HST_CBI83579.1|Dcar_HCBT_CAB06427.1	3-Hydroxyanthranilic acid	Caffeoyl-CoA	3
+Cblu_HST_CBI83579.1	3-Hydroxyanthranilic acid	Cinnamoyl-CoA	1
+Cblu_HST_CBI83579.1|Dcar_HCBT_CAB06427.1	3-Hydroxyanthranilic acid	Feruloyl-CoA	2
+Cblu_HST_CBI83579.1|Dcar_HCBT_CAB06427.1	3-Hydroxyanthranilic acid	Sinapoyl-CoA	2
+Aagr_HCT6_QPI70575.1|Atha_HCT_NP_199704.1|Cblu_HST_CBI83579.1|Dcar_HCBT_CAB06427.1|Ppat_HCT1_AMK38063.1|Ppat_HCT1_PNR60563.1|Prad_HCT_ABO52899.1|Ptri_HCT6_XP_006368492.1|Pvir_HCT2a_AGM90558.1|Sgla_HST_WYJ75403.1|Smoe_HCT1a_XP_002979061.1	3-Hydroxyanthranilic acid	p-Coumaroyl-CoA	5
+Atha_HCT_NP_199704.1|Ppat_HCT1_AMK38063.1|Prad_HCT_ABO52899.1|Smoe_HCT1a_XP_002979061.1	3-Hydroxybenzoate	p-Coumaroyl-CoA	1
+Cblu_HST_CBI83579.1	3-Hydroxybenzoic acid	Caffeoyl-CoA	1
+Cblu_HST_CBI83579.1	3-Hydroxybenzoic acid	Cinnamoyl-CoA	1
+Cblu_HST_CBI83579.1	3-Hydroxybenzoic acid	Feruloyl-CoA	1
+Cblu_HST_CBI83579.1|Ppat_HCT1_PNR60563.1|Prad_HCT_ABO52899.1|Ptri_HCT6_XP_006368492.1|Pvir_HCT2a_AGM90558.1|Smoe_HCT1a_XP_002979061.1	3-Hydroxybenzoic acid	p-Coumaroyl-CoA	2
+Paxi_CFAT_ABG75942.1|Phyb_BPBT_AAU06226.1|Ptri_BEBT_AJD25145.1|Ptri_SABT_AJD25144.1|Ptri_SABT_Potri.013G074500	3-Hydroxybenzyl alcohol	Acetyl-CoA	3
+Phyb_BPBT_AAU06226.1|Ptri_BEBT_AJD25145.1|Ptri_SABT_AJD25144.1|Ptri_SABT_Potri.013G074500	3-Hydroxybenzyl alcohol	Benzoyl-CoA	2
+Ntab_MAT1_BAD93691.1	3-Hydroxyflavone glucoside	Malonyl-CoA	1
+Osat_PMT_NP_001403263.1	3-Hydroxyphenethyl alcohol	Caffeoyl-CoA	1
+Dcar_HCBT_CAB06429.1	3-Methoxyanthranilate	p-Coumaroyl-CoA	1
+Osat_PMT_NP_001403263.1	3-Methoxyphenethyl alcohol	Caffeoyl-CoA	1
+Ntab_THT_NA	3-Methoxytyramine	Feruloyl-CoA	1
+Bmul_HQT1_BCY27076.1	3-O-Feruloylquinic Acid	CoA	1
+Osat_PMT_NP_001403263.1	3-Phenyl-1-propanol	Caffeoyl-CoA	1
+Atha_HCT_NP_199704.1|Ppat_HCT1_AMK38063.1|Prad_HCT_ABO52899.1|Smoe_HCT1a_XP_002979061.1	3-aminobenzoate	p-Coumaroyl-CoA	1
+Bmul_HQT1_BCY27076.1	3-p-Coumaroylquinic Acid	CoA	1
+Atha_THAA2_AAO63428.1	3_,16-thaliandiol	Acetyl-CoA	1
+Atha_THAA2_AAO63428.1	3_,7_-dihydroxy-16-keto-thalian-15-yl acetate	Acetyl-CoA	1
+Atha_THAA2_AAO63428.1	3_,7_-thaliandiol	Acetyl-CoA	1
+Ecoc_CS_AGT56097.1	3_-tropine	Benzoyl-CoA	1
+Ecoc_CS_AGT56097.1	3_-tropine	Cinnamoyl-CoA	1
+Dcar_HCBT_NA	4-Hydroxyanthranilic acid	Caffeoyl-CoA	1
+Dcar_HCBT_NA	4-Hydroxyanthranilic acid	Feruloyl-CoA	1
+Dcar_HCBT_NA	4-Hydroxyanthranilic acid	p-Coumaroyl-CoA	1
+Cblu_RAS_CAK55166.1|Cblu_RAS_NA|Lang_AAT1_ABI48360.1|Lang_AT1_ABI48360.1|Lang_AT1_NA|Lang_RAS_AEA36976.1|Moff_RAS_CBW35684.1|Pscu_RAS_CAK55166.1|Sgla_RAS_WYJ75405.1	4-Hydroxyphenyllactic acid	Caffeoyl-CoA	6
+Cblu_RAS_CAK55166.1|Lang_AAT1_ABI48360.1|Lang_AT1_ABI48360.1	4-Hydroxyphenyllactic acid	Cinnamoyl-CoA	2
+Cblu_RAS_CAK55166.1|Lang_AAT1_ABI48360.1|Lang_AT1_ABI48360.1|Lang_AT1_NA|Lang_RAS_AEA36976.1	4-Hydroxyphenyllactic acid	Feruloyl-CoA	3
+Cblu_RAS_CAK55166.1|Cblu_RAS_NA|Lang_AAT1_ABI48360.1|Lang_AT1_ABI48360.1|Lang_AT1_NA|Lang_RAS_AEA36976.1|Mlon_AT1_NA|Mlon_AT2_NA|Mlon_AT3_NA|Mlon_AT4_NA|Mlon_AT6_NA|Moff_RAS_CBW35684.1|Pscu_RAS_CAK55166.1|Sgla_RAS_WYJ75405.1	4-Hydroxyphenyllactic acid	p-Coumaroyl-CoA	8
+Osat_PMT_NP_001403263.1	4-Methoxyphenethyl alcohol	Caffeoyl-CoA	1
+Atha_PMAT2_NP_189609.1|Ntab_MAT1_BAD93691.1|Phor_MAT-7_NA	4-Methylumbelliferyl glucoside	Malonyl-CoA	3
+Osat_PMT_NP_001403263.1	4-Phenyl-1-butanol	Caffeoyl-CoA	1
+Ntab_THT_NA	4-hydroxyphenylpropylamine	Feruloyl-CoA	1
+Dcar_HCBT_CAB06429.1	5-Fluoroanthranilate	p-Coumaroyl-CoA	1
+Dcar_HCBT_NA	5-Hydroxyanthranilate	Caffeoyl-CoA	1
+Asat_HHT1_BAC78633.1|Dcar_HCBT_NA	5-Hydroxyanthranilate	Feruloyl-CoA	2
+Atha_HCT_NP_199704.1|Dcar_HCBT_NA|Ppat_HCT1_AMK38063.1|Prad_HCT_ABO52899.1|Smoe_HCT1a_XP_002979061.1	5-Hydroxyanthranilate	p-Coumaroyl-CoA	2
+Asat_HHT1_NA|Asat_HHT4_QDC27803.1	5-Hydroxyanthranilic Acid	Caffeoyl-CoA	1
+Asat_HHT1_BAC78633.1	5-Hydroxyanthranilic Acid	Feruloyl-CoA	1
+Asat_HHT1_NA|Asat_HHT4_QDC27803.1|Ppat_HCT1_PNR60563.1|Prad_HCT_ABO52899.1|Ptri_HCT6_XP_006368492.1|Pvir_HCT2a_AGM90558.1|Smoe_HCT1a_XP_002979061.1	5-Hydroxyanthranilic Acid	p-Coumaroyl-CoA	2
+Ltri_CAAT1_AHA90802.1	5-Hydroxyconiferyl alcohol	Acetyl-CoA	1
+Ppat_HCT_Pp3c2_29140	5-O-caffeoylshikimate	CoA	1
+Osat_PMT_NP_001403263.1	5-Phenylpentan-1-ol	Caffeoyl-CoA	1
+Atha_PMaT2_BAB02518.1|Dlan_MaT1_QUW17232.1	5alpha-Pregnane-3,20-dione	Malonyl-CoA	1
+Atha_PMaT2_BAB02518.1|Dlan_MaT1_QUW17232.1	5beta-Pregnane-3alpha,21-diol-20-one	Malonyl-CoA	1
+Mtru_MaT1_ABY91220.1|Mtru_MaT2_ABY91222.1|Mtru_MaT3_ABY91221.1	6,4-dihydroxy-7-O-glucosyl-isoflavone	Malonyl-CoA	1
+Atha_BIA1_CAB10319.1	6-deoxo-24-epicastasterone	Acetyl-CoA	1
+Ntab_MAT1_BAD93691.1	7-Hydroxyflavone glucoside	Malonyl-CoA	1
+Post_DPBT_Pos.gene30573	8-Debenzoylpaeoniflorin	Benzoyl-CoA	1
+Tspe_TAX9_NA	9-Dihydro-13-acetylbaccatin III	Acetyl-CoA	1
+Hmur_ACT_BCN87077.1|Hvul_ACT1-1_BAF97626|Hvul_ACT1-2_BAF97627|Hvul_ACT2_BAK00935|Hvul_ACT_AAO73071.1|Osat_AHT1_ANQ47369|Osat_AHT1_Os04g56900|Osat_PHT_BAC79155.1|Slyc_PHT1_UTQ10234.1|Slyc_PHT2_UTQ10235.1|Taes_ACT1-1_BCN87078.1|Taes_ACT1-2_BCN87079.1	Agmatine	Caffeoyl-CoA	4
+Hmur_ACT_BCN87077.1|Hvul_ACT1-1_BAF97626|Hvul_ACT1-2_BAF97627|Hvul_ACT2_BAK00935|Osat_AHT1_ANQ47369|Osat_PHT_BAC79155.1|Taes_ACT1-1_BCN87078.1|Taes_ACT1-2_BCN87079.1	Agmatine	Cinnamoyl-CoA	1
+Atha_ACT1_NP_200924.1|Hmur_ACT_BCN87077.1|Hvul_ACT1-1_AAO73071.1|Hvul_ACT1-1_BAF97626|Hvul_ACT1-2_BAF97627|Hvul_ACT1-2_BAF97627.1|Hvul_ACT2_BAK00935|Hvul_ACT_AAO73071.1|Osat_AHT1_ANQ47369|Osat_AHT1_CAE03579.1|Osat_AHT1_Os04g56900|Osat_PHT_BAC79155.1|Taes_ACT1-1_BCN87078.1|Taes_ACT1-1_NA|Taes_ACT1-2_BCN87079.1|Taes_ACT1-2_NA|Taes_ACT2_AMY96376.1	Agmatine	Feruloyl-CoA	5
+Hmur_ACT_BCN87077.1|Hvul_ACT1-1_AAO73071.1|Hvul_ACT1-1_BAF97626|Hvul_ACT1-2_BAF97627|Hvul_ACT1-2_BAF97627.1|Hvul_ACT2_BAK00935|Hvul_ACT_AAO73071.1|Hvul_ACT_NA|Osat_AHT1_ANQ47369|Osat_AHT1_ANQ47369.1|Osat_AHT1_Os04g56900|Osat_PHT_BAC79155.1|Osat_THT1_ANQ47373.1|Slyc_ACT2_XP_004251197.1|Taes_ACT1-1_BCN87078.1|Taes_ACT1-1_NA|Taes_ACT1-2_BCN87079.1|Taes_ACT1-2_NA|Taes_ACT2_AMY96376.1	Agmatine	p-Coumaroyl-CoA	6
+Aeuc_AAT1_NA|Aeuc_AAT2_NA|Epla_AAT1-1_NA|Epla_AAT1-2_NA|Epla_AAT2-1_NA|Epla_AAT2-2_NA|Epla_AAT2-3_NA|Lery_AAT1_BBV14786.1|Lery_AAT1_NA|Lery_AAT2_NA|Soff_AAT1_NA	Alkannin	Acetyl-CoA	2
+Aeuc_AAT1_NA|Aeuc_AAT2_NA|Epla_AAT1-1_NA|Epla_AAT1-2_NA|Epla_AAT2-1_NA|Epla_AAT2-2_NA|Epla_AAT2-3_NA|Lery_AAT1_BBV14786.1|Lery_AAT1_NA|Lery_AAT2_NA|Soff_AAT1_NA	Alkannin	Isobutyryl-CoA	2
+Aeuc_AAT1_NA|Aeuc_AAT2_NA|Epla_AAT1-1_NA|Epla_AAT1-2_NA|Epla_AAT2-1_NA|Epla_AAT2-2_NA|Epla_AAT2-3_NA|Lery_AAT1_BBV14786.1|Lery_AAT1_NA|Lery_AAT2_NA	Alkannin	Isovaleryl-CoA	2
+Aeuc_AAT2_NA|Epla_AAT2-1_NA|Epla_AAT2-2_NA|Epla_AAT2-3_NA|Lery_AAT2_NA	Alkannin	Tigloyl-CoA	1
+Bser_AT1_QXN66176.1	Alpha-Boswellic acid	Acetyl-CoA	1
+Wvil_BAT3_Wvil_BAHD39	Alpha-Terpineol	Acetyl-CoA	1
+Ihol_3AT2_BAE94328.1	Anthocyanidin 3-rhamnosylglucoside-5-glucoside	p-Coumaroyl-CoA	1
+Atha_5MAT_NP_189600.1	Anthocyanin A10	Malonyl-CoA	1
+Dcar_HCBT_CAB06429.1	Anthranilate	4-Fluorocinnamoyl-CoA	1
+Dcar_HBT_NA|Dcar_HCBT1_CAB06430.1|Dcar_HCBT2_CAB06428.1|Dcar_HCBT2_CAB06430.1|Dcar_HCBT3_CAB06429.1|Dcar_HCBT_CAB06429.1|Dcar_HCBT_CAB06430.1	Anthranilate	Benzoyl-CoA	4
+Dcar_HCBT_CAB06427.1|Dcar_HCBT_NA	Anthranilate	Caffeoyl-CoA	3
+Dcar_HCBT1_CAB06430.1|Dcar_HCBT2_CAB06428.1|Dcar_HCBT2_CAB06430.1|Dcar_HCBT3_CAB06429.1|Dcar_HCBT_CAB06429.1	Anthranilate	Cinnamoyl-CoA	2
+Dcar_HCBT_CAB06429.1	Anthranilate	Dihydrocinnamoyl-CoA	1
+Dcar_HCBT_CAB06427.1|Dcar_HCBT_NA	Anthranilate	Feruloyl-CoA	2
+Dcar_HCBT_CAB06427.1	Anthranilate	Sinapoyl-CoA	1
+Asat_HCBT_BAC78635.1|Dcar_HBT_NA|Dcar_HCBT1_CAB06430.1|Dcar_HCBT2_CAB06428.1|Dcar_HCBT2_CAB06430.1|Dcar_HCBT3_CAB06429.1|Dcar_HCBT_CAB06427.1|Dcar_HCBT_NA|Lang_AT1_ABI48360.1	Anthranilate	p-Coumaroyl-CoA	5
+Gmax_MT7_ABY59019.1	Apigenin 7-O-glucoside�	Malonyl-CoA	1
+Cari_MT_NA|Phor_MAT-7_NA	Apigenin-7-O-Glucoside	Malonyl-CoA	2
+Atha_THAA2_AAO63428.1	Arabidiol	Acetyl-CoA	2
+Amem_AT7-3_WMQ79387.1	Astragaloside IV	Acetyl-CoA	1
+Cari_MT_NA	Astroside	Malonyl-CoA	1
+Tcus_BAPT_AAL92459.1	Baccatin III	(3R)-3-amino-3-phenylpropanoyl-CoA	1
+Pper_AAT1_QEZ90730.1	Benzyl alcohol	4-hydroxydecanoyl-CoA	1
+Atha_CHAT_AAN09797.1|Cbre_BEAT_AAC18062.1|Cmel_AAT1_CAA94432.1|Cmel_AAT3_AAW51125.1|Fana_SAAT_AAG13130.1|Fves_VAAT_CAC09062.1|Jsam_BEAT1_UJH94663.1|Jsam_BEAT2_UJH94664.1|Msap_AAT_CAC09063.1|Obas_CAAT1_QKK36036.1|Obas_CAAT2_QKK36037.1|Paxi_CFAT_ABG75942.1|Phyb_AAT_AAW31948.1|Phyb_BPBT_AAU06226.1|Phyb_CFAT_ABG75942.1|Ptri_BEBT_AJD25145.1|Ptri_SABT_AJD25144.1|Rhyb_AAT1_AAW31948.1|Sche_AAT10422_BCJ78482.1|Schi_CFAT_URQ03862.1|Schm_AAT11306_BCJ78485.1|Sgal_AAT10483_BCJ78483.1|Shab_AAT11777_BCJ78486.1|Slyc_AAT11287_NA|Slyc_AAT1_XP_004244681.1|Sneo_AAT10247_BCJ78484.1|Spen_AAT10716_NA|Spen_AAT12560_BCJ78487.1|Spen_AAT1_AIW04708.1|Spim_AAT11589_BCJ78481.1|Vvin_AAT2_XP_002264599.1	Benzyl alcohol	Acetyl-CoA	16
+Cbre_BEBT_AAN09796.1|Jsam_BEAT1_UJH94663.1|Jsam_BEAT2_UJH94664.1|Ntab_BEBT_AAN09798.1|Phyb_BPBT_AAU06226.1|Phyb_BPBT_NA|Ptri_BEBT_AJD25145.1|Vlab_AMAT_AAW22989.1	Benzyl alcohol	Benzoyl-CoA	7
+Phyb_BPBT_AAU06226.1	Benzyl alcohol	Butyryl-CoA	1
+Osat_PMT_NP_001403263.1	Benzyl alcohol	Caffeoyl-CoA	1
+Ptri_SABT_AJD25144.1	Benzyl alcohol	Cinnamoyl-CoA	1
+Phyb_BPBT_AAU06226.1	Benzyl alcohol	Hexanoyl-CoA	1
+Pnig_BAHD1_QUS53101.1|Pnig_PS_QUS53101.1	Benzylamine	Benzoyl-CoA	1
+Pnig_PS_QUS53101.1	Benzylamine	Hexanoyl-CoA	1
+Pnig_PS_QUS53101.1	Benzylamine	Octanoyl-CoA	1
+Bser_AT1_QXN66176.1	Beta-Boswellic Acid	Acetyl-CoA	1
+Hpol_BAHD3_NA	Betanin	Malonyl-CoA	1
+Sspl_5MAT1_AAL50566.1	Bisdemalonylsalvianin	Malonyl-CoA	1
+Ntab_PHT_NA	Cadaverine	Caffeoyl-CoA	1
+Atha_HCT_BAB10316.1|Ntab_HCT_CAD47830.1|Pvir_HCT2a_AGM90558.1|Stub_HQT_PGSC0003DMS000000585	Caffeoylshikimic acid	CoA	4
+Ltri_CAAT1_AHA90802.1	Caffeyl alcohol	Acetyl-CoA	1
+Fves_VAAT_CAC09062.1	Carveol	Acetyl-CoA	1
+Atha_BIA1_CAB10319.1	Castasterone	Acetyl-CoA	1
+Atha_HCT_NP_199704.1|Ppat_HCT1_AMK38063.1|Ppat_HCT1_PNR60563.1|Prad_HCT_ABO52899.1|Ptri_HCT6_XP_006368492.1|Pvir_HCT2a_AGM90558.1|Smoe_HCT1a_XP_002979061.1	Catechol	p-Coumaroyl-CoA	1
+Slyc_ASAT1_NP_001316332.1	Cellobiose	Isovaleryl-CoA	1
+Mdom_AAT1_AAU14879.2	Chavicol	Acetyl-CoA	1
+Slyc_HQT_CAE46933.1	Chlorogenic Acid	Caffeoyl-CoA	1
+Ccan_HCT_ABO47805.1|Ccan_HQT_ABO77957.1|Ntab_HCT_CAD47830.1	Chlorogenic Acid	CoA	2
+Atha_CHAT_AAN09797.1|Cbre_BEAT_AAC18062.1|Cmel_AAT1_CAA94432.1|Cmel_AAT4_AAW51126.1|Fves_VAAT_CAC09062.1|Obas_CAAT2_QKK36037.1|Paxi_CFAT_ABG75942.1	Cinnamoyl alcohol	Acetyl-CoA	6
+Cbre_BEBT_AAN09796.1|Ptri_SABT_AJD25144.1	Cinnamoyl alcohol	Benzoyl-CoA	2
+Msap_AAT_CAC09063.1|Obas_CAAT2_QKK36037.1|Phyb_BPBT_AAU06226.1|Schi_CFAT_URQ03862.1	Cinnamyl alcohol	Acetyl-CoA	4
+Phyb_BPBT_AAU06226.1|Ptri_SABT_Potri.013G074500	Cinnamyl alcohol	Benzoyl-CoA	2
+Cmar_GAAT_NA|Rhyb_AAT1_AAW31948.1	Citronellol	Acetyl-CoA	2
+Phor_MAT-7_NA	Coniferin	Malonyl-CoA	1
+Ltri_APS1_AHA90804.1|Ltri_PPS1_AHA90806.1	Coniferyl 9-acetate	Acetyl-CoA	1
+Ltri_CAAT1_AHA90802.1|Mdom_AAT1_AAU14879.2|Obas_CAAT1_QKK36036.1|Obas_CAAT2_QKK36036.1|Obas_CAAT2_QKK36037.1|Paxi_CFAT_ABG75942.1|Phyb_CFAT_ABG75942.1|Pmum_CFAT1_PmBAHD67-69|Ptri_PHBMT1_AJD79571.1|Schi_CFAT_URQ03862.1	Coniferyl alcohol	Acetyl-CoA	7
+Hcan_PMT_GWHGACDB058585.1|Ptri_PHBMT1_AJD79571.1|Ptri_SABT_AJD25144.1|Ptri_SABT_Potri.013G074500	Coniferyl alcohol	Benzoyl-CoA	3
+Mdom_AAT1_AAU14879.2	Coniferyl alcohol	Butyryl-CoA	1
+Asin_FMT_AHL24755.1|Asin_FMT_NA|Osat_FMT_NP_001407227.1|Pvir_FMT_KAG2630178.1|Sbic_FMT_XP_002441966.1|Zmay_FMT_AQK78565.1	Coniferyl alcohol	Feruloyl-CoA	3
+Mdom_AAT1_AAU14879.2	Coniferyl alcohol	Hexanoyl-CoA	1
+Bdis_PMT_CDG41682.1|Hcan_PMT_GWHGACDB058585.1|Osat_FMT_NP_001407227.1|Osat_PMT1_BAG87540.1|Osat_PMT2_BAG91648.1|Osat_PMT_NP_001403263.1|Pvir_FMT_Pavir.3KG495300|Pvir_PMT_KAG2616253.1|Pvir_PMT_XP_039799183.1|Sbic_FMT_XP_002441966.1|Sbic_PMT_XP_002439238.1|Zmay_FMT_Zm00001d035246_T001	Coniferyl alcohol	p-Coumaroyl-CoA	4
+Ptri_HBMT1_PNT60021.1|Ptri_PHBMT1_AJD79571.1	Coniferyl alcohol	p-Hydroxybenzoyl-CoA	2
+Atha_5MAT_NP_189600.1	Cyanidin 3-Coumaroylglucoside 5-glucoside	Malonyl-CoA	1
+Dmor_3MAT2_AAQ63616.1|Dmor_3MaT2_BAF50706.1|Dpin_3MAT_AAO12206.1|Pcru_3MAT_AAO38058.1	Cyanidin 3-O-6'-O-malonylglucoside	Malonyl-CoA	4
+Dmor_3MAT2_AAQ63616.1	Cyanidin 3-O-6'-O-malonylglucoside	Methylmalonyl-CoA	1
+Dmor_3MAT2_AAQ63616.1	Cyanidin 3-O-6'-O-malonylglucoside	Succinyl-CoA	1
+Gtri_5AT_BAA74428.1	Cyanidin 3-O-acetyl-5-O-glucoside	Caffeoyl-CoA	1
+Gtri_5AT_BAA74428.1	Cyanidin 3-O-acetyl-5-O-glucoside	p-Coumaroyl-CoA	1
+Gtri_5AT_BAA74428.1	Cyanidin 3-O-malonyl-5-O-glucoside	Caffeoyl-CoA	1
+Zmay_Aat1_NP_001148286.2	Cyanidin 3-O-malonyl-5-O-glucoside	Malonyl-CoA	1
+Zmay_Aat1_NP_001148286.2	Cyanidin 3-O-malonyl-5-O-glucoside	Succinyl-CoA	1
+Gtri_5AT_BAA74428.1	Cyanidin 3-O-malonyl-5-O-glucoside	p-Coumaroyl-CoA	1
+Pfru_3AT_BAA93475.1	Cyanidin 3-O-rutinoside	Caffeoyl-CoA	1
+Pfru_3AT_BAA93475.1	Cyanidin 3-O-rutinoside	p-Coumaroyl-CoA	1
+Vvin_3AT_AKF15588.1	Cyanin	Acetyl-CoA	1
+Atha_3AT1_NP_171890.1|Atha_3AT2_NP_171849.3|Gtri_5AT_BAA74428.1|Pfru_3AT_BAA93475.1|Pfru_AT208_BAA93475.1	Cyanin	Caffeoyl-CoA	3
+Atha_3AT1_NP_171890.1|Atha_3AT2_NP_171849.3	Cyanin	Feruloyl-CoA	1
+Atha_3AT1_NP_171890.1|Atha_3AT2_NP_171849.3|Atha_5MAT_NP_189600.1	Cyanin	Malonyl-CoA	2
+Atha_3AT2_NP_171849.3	Cyanin	Sinapoyl-CoA	1
+Atha_3AT1_NP_171890.1|Atha_3AT2_NP_171849.3|Gtri_5AT_BAA74428.1|Gtri_5AT_NA|Pfru_3AT_BAA93475.1|Slyc_HCT_XP_004235891.1	Cyanin	p-Coumaroyl-CoA	5
+Cblu_RAS_CAK55166.1	D-phenyllactate	Caffeoyl-CoA	1
+Cblu_RAS_CAK55166.1	D-phenyllactate	Cinnamoyl-CoA	1
+Cblu_RAS_CAK55166.1	D-phenyllactate	Feruloyl-CoA	1
+Cblu_RAS_CAK55166.1	D-phenyllactate	p-Coumaroyl-CoA	1
+Cblu_RAS_CAK55166.1	D-tyrosine	Caffeoyl-CoA	1
+Cblu_RAS_CAK55166.1	D-tyrosine	Cinnamoyl-CoA	1
+Cblu_RAS_CAK55166.1	D-tyrosine	p-Coumaroyl-CoA	1
+Cblu_RAS_CAK55166.1|Tpra_HDT_AXB87812.1	DL-Dopa	Caffeoyl-CoA	2
+Cblu_RAS_CAK55166.1	DL-Dopa	Cinnamoyl-CoA	1
+Tpra_HDT_AXB87812.1	DL-Dopa	Feruloyl-CoA	1
+Cblu_RAS_CAK55166.1|Tpra_HDT_AXB87812.1	DL-Dopa	p-Coumaroyl-CoA	2
+Atha_PMAT1_NP_568561.4|Cari_MT_NA|Gmax_IF7MaT_NP_001237760.1|Gmax_IMaT1_AQY54373.1|Gmax_IMaT3_AQY54374.1|Gmax_MT7_ABY59019.1|Lpur_3MaT1_AAS77404.1|Mtru_MaT1_ABY91220.1|Mtru_MaT2_ABY91222.1|Mtru_MaT3_ABY91221.1|Vhyb_3MaT1_AAS77402.1	Daidzin	Malonyl-CoA	8
+Gmax_IF7MaT_NP_001237760.1	Daidzin	Methylmalonyl-CoA	1
+Cros_DAT_AAC99311.1|Cros_DAT_AAW51126.1	Deacetylvindoline	Acetyl-CoA	2
+Egra_5AT_BAF49288.1|Gtri_53AAT_BAA74428.1	Delphinidin 3,5,3'-triglucoside	Caffeoyl-CoA	1
+Gtri_5AT_BAA74428.1|Pfru_3AT_BAA93475.1	Delphinidin 3,5-O-diglucoside	Caffeoyl-CoA	2
+Gtri_5AT_BAA74428.1|Pfru_3AT_BAA93475.1	Delphinidin 3,5-O-diglucoside	p-Coumaroyl-CoA	2
+Gtri_5AT_BAA74428.1|Gtri_5AT_NA|Gtri_GAT_BAA93452.1|Pfru_AT208_BAA93475.1	Delphinidin 3,5-diglucoside	Caffeoyl-CoA	3
+Gtri_5AT_BAA74428.1|Gtri_5AT_NA|Ihol_3AT1_BAE72676.1	Delphinidin 3,5-diglucoside	p-Coumaroyl-CoA	3
+Atha_5MAT_NP_189600.1	Delphinidin 3-Coumaroylrutinoside 5-glucoside	Malonyl-CoA	1
+Vvin_3AT_AKF15588.1	Delphinidin 3-O-glucoside	Acetyl-CoA	1
+Pfru_3AT_BAA93475.1	Delphinidin 3-O-glucoside	Caffeoyl-CoA	1
+Cter_A6''MaT_NA|Dmor_3MAT3_BAF50706.1|Dmor_3MaT3_BAF50706.1|Dpin_3MAT_AAO12206.1|Lpur_3MaT1_AAS77404.1|Pcru_3MAT_AAO38058.1|Vhyb_3MaT1_AAS77402.1|Zmay_Aat1_NP_001148286.2	Delphinidin 3-O-glucoside	Malonyl-CoA	6
+Dmor_3MAT3_BAF50706.1|Zmay_Aat1_NP_001148286.2	Delphinidin 3-O-glucoside	Succinyl-CoA	2
+Pfru_3AT_BAA93475.1	Delphinidin 3-O-glucoside	p-Coumaroyl-CoA	1
+Dmor_3MAT1_AAQ63615.1|Dmor_3MAT2_AAQ63616.1	Delphinidin-3-O-glucoside	Malonyl-CoA	1
+Dmor_3MAT1_AAQ63615.1|Dmor_3MAT2_AAQ63616.1	Delphinidin-3-O-glucoside	Methylmalonyl-CoA	1
+Dmor_3MAT1_AAQ63615.1|Dmor_3MAT2_AAQ63616.1	Delphinidin-3-O-glucoside	Succinyl-CoA	1
+Atha_PMaT1_NP_568561.4|Atha_PMaT2_BAB02518.1|Dlan_MaT1_QUW17232.1|Dlan_MaT2_QWS71079.1	Desoxycortone	Malonyl-CoA	1
+Phor_MAT-7_NA	Dhurrin	Malonyl-CoA	1
+Zmay_CAT_ACF87722.1	Dihydrosinapyl alcohol	Caffeoyl-CoA	1
+Zmay_CAT_ACF87722.1	Dihydrosinapyl alcohol	Feruloyl-CoA	1
+Zmay_CAT_ACF87722.1	Dihydrosinapyl alcohol	p-Coumaroyl-CoA	1
+Cann_SHT_AAK15312.1|Ntab_THT_NA|Psom_THT_NA|Stub_THT_pTHT3	Dopamine	Feruloyl-CoA	4
+Cblu_HCT_CBI83579.1|Pscu_HCT2_CBI83579.1|Slyc_HCT_XP_004235891.1|Slyc_THT1-3_AAL99189.1|Slyc_THT7-1_AAL99190.1|Slyc_THT7-8_AAL99191.1	Dopamine	p-Coumaroyl-CoA	3
+Csin_HCT2_THG02040.1	Epicatechin	Caffeoyl-CoA	1
+Gmax_MT7_ABY59019.1|Osat_MaT-2_BAG96218.1	Eriodictyol 7-O-glucoside�	Malonyl-CoA	2
+Achi_AT16_PSS01274.1|Aeri_AT9_AIC83789.1	Ethanol	2-(methylsulfanyl)Acetyl-CoA	1
+Aeri_AT9_AIC83789.1	Ethanol	3-(methylsulfanyl)Propionyl-CoA	1
+Aeri_AT9_AIC83789.1|Fana_SAAT_AAG13130.1|Fves_VAAT_CAC09062.1|Phyb_BPBT_AAU06226.1|Rhyb_AAT1_AAW31948.1|Spen_AAT1_AIW04708.1	Ethanol	Acetyl-CoA	6
+Achi_AT16_PSS01274.1|Aeri_AT9_AIC83789.1|Lori_AAT1_WKK95849.1|Phyb_BPBT_AAT68601.1|Phyb_BPBT_AAU06226.1|Vlab_AMAT_NP_201551.1	Ethanol	Benzoyl-CoA	5
+Vlab_AMAT_NP_201551.1	Ethanol	Butyryl-CoA	1
+Aeri_AT9_AIC83789.1	Ethanol	Hexanoyl-CoA	1
+Achi_AT16_PSS01274.1|Aeri_AT9_AIC83789.1	Ethanol	Octanoyl-CoA	1
+Achi_AT16_PSS01274.1|Aeri_AT9_AIC83789.1	Ethanol	Propionyl-CoA	1
+Fves_VAAT_CAC09062.1|Mdom_AAT1_AAU14879.2|Paxi_CFAT_ABG75942.1	Eugenol	Acetyl-CoA	3
+Fves_VAAT_CAC09062.1	Farnesol	Acetyl-CoA	1
+Cari_MT_NA|Mtru_MaT1_ABY91220.1|Mtru_MaT2_ABY91222.1|Mtru_MaT3_ABY91221.1	Formononetin 7-O-glucoside	Malonyl-CoA	3
+Arac_HPT1_QAA12830.1	Fukiic acid	Caffeoyl-CoA	1
+Arac_HPT1_QAA12830.1	Fukinolic acid	CoA	1
+Fana_SAAT_AAG13130.1|Fves_VAAT_CAC09062.1	Furfurylalcohol	Acetyl-CoA	2
+Pvul_HHHT_AOX15526.1	Galactaric acid	Caffeoyl-CoA	1
+Pvul_HHHT_AOX15526.1	Galactaric acid	Feruloyl-CoA	1
+Pvul_HHHT_AOX15526.1	Galactaric acid	p-Coumaroyl-CoA	1
+Rser_ACT_CAD89104.2|Rser_VS_CAD89104.2	Gardneral	Acetyl-CoA	2
+Cari_MT_NA|Gmax_IF7MaT_NP_001237760.1|Gmax_IMaT1_AQY54373.1|Gmax_IMaT3_AQY54374.1|Gmax_MT7_ABY59019.1|Lpur_3MaT1_AAS77404.1|Mtru_MaT1_ABY91220.1|Mtru_MaT2_ABY91222.1|Mtru_MaT3_ABY91221.1|Osat_MaT-2_BAG96218.1|Vhyb_3MaT1_AAS77402.1	Genistin	Malonyl-CoA	8
+Gmax_IF7MaT_NP_001237760.1	Genistin	Succinyl-CoA	1
+Atha_HCT_NP_199704.1|Ppat_HCT1_AMK38063.1|Prad_HCT_ABO52899.1|Smoe_HCT1a_XP_002979061.1	Gentisate	p-Coumaroyl-CoA	1
+Atha_CHAT_AAN09797.1|Cang_AT20_QLI57449.1|Cmar_GAAT_NA|Cmel_AAT4_AAW51126.1|Fves_VAAT_CAC09062.1|Lint_AAT-3_AIW81431.1|Lint_AAT-4_AIW81431.1|Msap_AAT_CAC09063.1|Paxi_CFAT_ABG75942.1|Phyb_AAT_AAW31948.1|Phyb_BPBT_AAU06226.1|Rhyb_AAT1_AAW31948.1|Wvil_BAT1_Wvil_BAHD8|Wvil_BAT2_Wvil_BAHD14|Wvil_BAT3_Wvil_BAHD39|Wvil_BAT4_Wvil_BAHD40|Wvil_BAT5_Wvil_BAHD50|Wvil_BAT6_Wvil_BAHD28|Wvil_BAT7_Wvil_BAHD3|Wvil_BAT8_Wvil_BAHD53	Geraniol	Acetyl-CoA	11
+Cang_AT20_QLI57449.1|Phyb_BPBT_AAU06226.1	Geraniol	Benzoyl-CoA	2
+Pvul_HHHT_AOX15526.1	Glucaric acid	Caffeoyl-CoA	1
+Pvul_HHHT_AOX15526.1	Glucaric acid	Feruloyl-CoA	1
+Pvul_HHHT_AOX15526.1	Glucaric acid	p-Coumaroyl-CoA	1
+Osat_HCT4_BAS96510.1|Osat_HCT4_NA|Osat_HCT4_XP_015641749.1|Osat_HCT_NP_001408294.1	Glycerol	Caffeoyl-CoA	2
+Osat_HCT4_BAS96510.1|Osat_HCT4_NA|Osat_HCT4_XP_015641749.1|Osat_HCT_NP_001408294.1	Glycerol	Feruloyl-CoA	2
+Osat_HCT4_BAS96510.1|Osat_HCT4_NA|Osat_HCT4_XP_015641749.1|Osat_HCT_NP_001408294.1	Glycerol	p-Coumaroyl-CoA	2
+Gmax_IMaT1_AQY54373.1|Gmax_IMaT3_AQY54374.1	Glycitein 7-O-glucoside	Malonyl-CoA	1
+Gmax_IMaT1_AQY54373.1|Gmax_IMaT3_AQY54374.1|Gmax_MT7_ABY59019.1	Glycitin	Malonyl-CoA	2
+Cros_MAT_AAO13736.1|Cros_TAT_AAO13736.1|Cros_TAT_AQP25667.1	Horhammericine	Acetyl-CoA	4
+Atha_HCT_NP_199704.1|Ppat_HCT1_AMK38063.1|Ppat_HCT1_PNR60563.1|Prad_HCT_ABO52899.1|Ptri_HCT6_XP_006368492.1|Pvir_HCT2a_AGM90558.1|Smoe_HCT1a_XP_002979061.1	Hydroquinone	p-Coumaroyl-CoA	1
+Slyc_GAME36_Solyc08g075210|Slyc_GAME36_XP_004246214.1	Hydroxysolamargine	Acetyl-CoA	1
+Slyc_GAME36_XP_004246214.1	Hydroxysolamargine	Butyryl-CoA	1
+Slyc_GAME36_Solyc08g075210|Slyc_GAME36_XP_004246214.1	Hydroxytomatine	Acetyl-CoA	1
+Slyc_GAME36_XP_004246214.1	Hydroxytomatine	Butyryl-CoA	1
+Slyc_GAME36_XP_004246214.1	Hydroxytomatine	Hexanoyl-CoA	1
+Slyc_GAME36_XP_004246214.1	Hydroxytomatine	Isovaleryl-CoA	1
+Slyc_GAME36_XP_004246214.1	Hydroxytomatine	Octanoyl-CoA	1
+Osat_PMT_NP_001403263.1	Hydroxytyrosol	Caffeoyl-CoA	1
+Sind_AT1_BEE35702.1|Sind_AT2_BEE35703.1	Hydroxytyrosol 1-O-glucoside	Caffeoyl-CoA	1
+Squi_ASAT3H_UTN00743.1	I2:12 (2,10)	Decanoyl-CoA	1
+Squi_TAITAT_QNR60311.1	I3:22(2,10,10)	Acetyl-CoA	1
+Squi_TAITAT_QNR60311.1	I3:24(2,10,12)	Acetyl-CoA	1
+Cari_MT_NA	Indoxyl-beta-D-glucoside	Malonyl-CoA	1
+Cmel_AAT3_AAW51125.1	Isoamyl alcohol	2-methylbutanoyl-CoA	1
+Cmel_AAT3_AAW51125.1|Fana_SAAT_AAG13130.1|Fves_VAAT_CAC09062.1|Rhyb_AAT1_AAW31948.1|Sche_AAT10422_BCJ78482.1|Schm_AAT11306_BCJ78485.1|Sgal_AAT10483_BCJ78483.1|Shab_AAT11777_BCJ78486.1|Slyc_AAT11287_NA|Slyc_AAT1_XP_004244681.1|Sneo_AAT10247_BCJ78484.1|Spen_AAT10716_NA|Spen_AAT12560_BCJ78487.1|Spen_AAT1_AIW04708.1|Spim_AAT11589_BCJ78481.1|Vvin_AAT2_XP_002264599.1	Isoamyl alcohol	Acetyl-CoA	7
+Phyb_BPBT_AAT68601.1	Isoamyl alcohol	Benzoyl-CoA	1
+Cmel_AAT3_AAW51125.1	Isoamyl alcohol	Hexanoyl-CoA	1
+Cmel_AAT3_AAW51125.1	Isoamyl alcohol	Isobutyryl-CoA	1
+Cmel_AAT3_AAW51125.1	Isoamyl alcohol	Propionyl-CoA	1
+Wvil_BAT1_Wvil_BAHD8|Wvil_BAT3_Wvil_BAHD39|Wvil_BAT4_Wvil_BAHD40|Wvil_BAT5_Wvil_BAHD50|Wvil_BAT7_Wvil_BAHD3	Isoborneol	Acetyl-CoA	1
+Sche_AAT10422_BCJ78482.1|Schm_AAT11306_BCJ78485.1|Sgal_AAT10483_BCJ78483.1|Shab_AAT11777_BCJ78486.1|Slyc_AAT11287_NA|Slyc_AAT1_XP_004244681.1|Sneo_AAT10247_BCJ78484.1|Spen_AAT10716_NA|Spen_AAT12560_BCJ78487.1|Spen_AAT1_AIW04708.1|Spim_AAT11589_BCJ78481.1	Isobutanol	Acetyl-CoA	2
+Pnig_PAS_QUS53100.1	Isobutylamine	3,4-methylenedioxy cinnamoyl-CoA	1
+Cchi_AT3_NP_001311698.1	Isobutylamine	8-Methyl-6-nonenoyl-CoA	1
+Cchi_AT3_AAV66310.1|Cchi_AT3_NP_001311698.1	Isobutylamine	8-Nonenoyl-CoA	1
+Pnig_BAHD2_QUS53100.1|Pnig_PAS_QUS53100.1	Isobutylamine	Piperoyl-CoA	1
+Mdom_AAT1_AAU14879.2	Isochavicol	Acetyl-CoA	1
+Mdom_AAT1_AAU14879.2|Paxi_CFAT_ABG75942.1	Isoeugenol	Acetyl-CoA	2
+Lpur_3MaT1_AAS77404.1|Vhyb_3MaT1_AAS77402.1	Isoquercitin	Acetyl-CoA	1
+Atha_3AT1_NP_171890.1|Atha_3AT2_NP_171849.3|Atha_PMaT2_BAB02518.1|Cter_A6''MaT_NA|Dlan_MaT1_QUW17232.1|Dlan_MaT2_QWS71079.1|Dmor_3MAT1_AAQ63615.1|Dmor_3MAT2_AAQ63616.1|Dpin_3MAT_AAO12206.1|Lpur_3MAT1_AAS77404.1|Lpur_3MaT1_AAS77404.1|Mtru_MaT1_ABY91220.1|Ntab_MAT1_BAD93691.1|Vhyb_3MaT1_AAS77402.1	Isoquercitin	Malonyl-CoA	8
+Dmor_3MAT1_AAQ63615.1|Dmor_3MAT2_AAQ63616.1|Lpur_3MAT1_AAS77404.1|Lpur_3MaT1_AAS77404.1|Vhyb_3MaT1_AAS77402.1	Isoquercitin	Methylmalonyl-CoA	2
+Dmor_3MAT1_AAQ63615.1|Dmor_3MAT2_AAQ63616.1|Lpur_3MAT1_AAS77404.1|Lpur_3MaT1_AAS77404.1|Vhyb_3MaT1_AAS77402.1	Isoquercitin	Succinyl-CoA	2
+Mtru_MaT1_ABY91220.1	Isoquercitrin	Malonyl-CoA	1
+Cter_A6''MaT_NA|Gmax_MT7_ABY59019.1|Osat_MaT-2_BAG96218.1	Isorhamnetin 3-O-glucoside	Malonyl-CoA	3
+Atha_3AT1_NP_171890.1|Atha_3AT2_NP_171849.3|Atha_PMAT1_NP_568561.4|Atha_PMaT1_NP_568561.4|Cter_A6''MaT_NA|Dlan_MaT1_QUW17232.1|Dlan_MaT2_QWS71079.1|Ntab_MAT1_BAD93691.1	Kaempferol 3-O-glucoside	Malonyl-CoA	5
+Atha_3AT1_NP_171890.1|Atha_3AT2_NP_171849.3|Atha_PMAT2_NP_189609.1|Cari_MT_NA|Ntab_MAT1_BAD93691.1	Kaempferol 7-O-glucoside	Malonyl-CoA	4
+Vvin_3AT_AKF15588.1	Kuromanin	Acetyl-CoA	1
+Pfru_3AT_BAA93475.1|Pfru_AT208_BAA93475.1|Vvin_3AT_AKF15588.1	Kuromanin	Caffeoyl-CoA	2
+Atha_3AT1_NP_171890.1|Atha_3AT2_NP_171849.3|Cter_A6''MaT_NA|Dmor_3MAT1_AAQ63615.1|Dmor_3MAT2_AAQ63616.1|Dmor_3MAT3_BAF50706.1|Dmor_3MaT1_BAF50706.1|Dmor_3MaT3_BAF50706.1|Dpin_3MAT_AAO12206.1|Lpur_3MaT1_AAS77404.1|Pcru_3MAT_AAO38058.1|Vhyb_3MaT1_AAS77402.1|Zmay_Aat1_NP_001148286.2	Kuromanin	Malonyl-CoA	8
+Dmor_3MAT1_AAQ63615.1|Dmor_3MAT2_AAQ63616.1	Kuromanin	Methylmalonyl-CoA	1
+Dmor_3MAT1_AAQ63615.1|Dmor_3MAT2_AAQ63616.1|Dmor_3MAT3_BAF50706.1|Pcru_3MAT_AAO38058.1|Zmay_Aat1_NP_001148286.2	Kuromanin	Succinyl-CoA	4
+Atha_3AT1/2_NA|Pfru_3AT_BAA93475.1|Vvin_3AT_AKF15588.1	Kuromanin	p-Coumaroyl-CoA	2
+Lsat_DS_QYL33117.1	L-2,3-Diaminopropionate	Oxalyl-CoA	1
+Lsat_BOS_QYL33117.1	L-2,3-Diaminopropionic acid	Acetyl-CoA	1
+Lsat_BOS_QYL33117.1	L-2,3-Diaminopropionic acid	Glutaryl-CoA	1
+Lsat_BOS_QYL33117.1	L-2,3-Diaminopropionic acid	Malonyl-CoA	1
+Lsat_BOS_QYL33117.1	L-2,3-Diaminopropionic acid	Oxalyl-CoA	1
+Tpra_HDT1_AXB87812.1	L-dopa	Caffeoyl-CoA	1
+Tpra_HDT1_AXB87812.1	L-dopa	Feruloyl-CoA	1
+Tpra_HDT1_AXB87812.1	L-dopa	Sinapoyl-CoA	1
+Tpra_HDT1_AXB87812.1	L-dopa	p-Coumaroyl-CoA	1
+Tpra_HDT1_AXB87812.1	L-isoleucine	Caffeoyl-CoA	1
+Tpra_HDT1_AXB87812.1	L-isoleucine	Feruloyl-CoA	1
+Tpra_HDT1_AXB87812.1	L-isoleucine	Sinapoyl-CoA	1
+Tpra_HDT1_AXB87812.1	L-isoleucine	p-Coumaroyl-CoA	1
+Tpra_HMT_ACI16631.1	L-malic acid	Caffeoyl-CoA	1
+Tpra_HMT_ACI16631.1	L-malic acid	Feruloyl-CoA	1
+Tpra_HMT_ACI16631.1	L-malic acid	p-Coumaroyl-CoA	1
+Cblu_RAS_CAK55166.1|Tpra_HDT1_AXB87812.1	L-phenylalanine	Caffeoyl-CoA	2
+Cblu_RAS_CAK55166.1	L-phenylalanine	Cinnamoyl-CoA	1
+Tpra_HDT1_AXB87812.1	L-phenylalanine	Feruloyl-CoA	1
+Tpra_HDT1_AXB87812.1	L-phenylalanine	Sinapoyl-CoA	1
+Cblu_RAS_CAK55166.1|Tpra_HDT1_AXB87812.1	L-phenylalanine	p-Coumaroyl-CoA	2
+Ppat_HCT_Pp3c2_29140V3.1	L-threonic acid	p-Coumaroyl-CoA	1
+Slyc_ASAT1_NP_001316332.1	Lactose	Isovaleryl-CoA	1
+Lint_AAT-3_AIW81431.1|Lint_AAT-4_AIW81431.1	Lavandulol	Acetyl-CoA	1
+Fves_VAAT_CAC09062.1|Phyb_BPBT_AAU06226.1|Rhyb_AAT1_AAW31948.1	Linalool	Acetyl-CoA	3
+Phyb_BPBT_AAU06226.1	Linalool	Benzoyl-CoA	1
+Osat_MaT-2_BAG96218.1	Luteolin 4'-O-glucoside	Malonyl-CoA	1
+Gmax_MT7_ABY59019.1	Luteolin 4'-O-glucoside�	Malonyl-CoA	1
+Cari_MT_NA|Gmax_MT7_ABY59019.1	Luteolin 7-O-glucoside	Malonyl-CoA	2
+Cari_MT_NA	Maackiain 3-O-glucoside	Malonyl-CoA	1
+Epur_HMT_UHJ19789.2|Tpra_HCT2_ACI16630.1|Tpra_HCT2_ACI16631.1|Tpra_HMT_ACI16631.1	Malic acid	Caffeoyl-CoA	5
+Epur_HMT_UHJ19789.2|Tpra_HCT2_ACI16631.1	Malic acid	Feruloyl-CoA	2
+Epur_HMT_UHJ19789.2|Tpra_HCT2_ACI16630.1|Tpra_HCT2_ACI16631.1|Tpra_HCT2_NA|Tpra_HMT_ACI16631.1	Malic acid	p-Coumaroyl-CoA	5
+Slyc_ASAT1_NP_001316332.1	Maltose	Isovaleryl-CoA	1
+Vvin_3AT_AKF15588.1	Malvidin 3-O-glucoside	Acetyl-CoA	1
+Vvin_3AT_AKF15588.1	Malvidin 3-O-glucoside	Caffeoyl-CoA	1
+Atha_3AT1_NP_171890.1|Atha_3AT2_NP_171849.3|Cter_A6''MaT_NA|Vvin_3AT_AKF15588.1	Malvidin 3-O-glucoside	Malonyl-CoA	3
+Slyc_HCT_XP_004235891.1|Vvin_3AT_AKF15588.1	Malvidin 3-O-glucoside	p-Coumaroyl-CoA	2
+Ihol_3AT1_BAE72676.1	Malvidin 3-O-rhamnosyl-glucoside-5-O-glucoside	p-Coumaroyl-CoA	1
+Atha_5MAT_NP_189600.1	Malvin	Malonyl-CoA	2
+Achi_AT16_PSS01274.1	Methanol	2-(methylsulfanyl)Acetyl-CoA	1
+Dzib_AAT_NA|Fana_SAAT_AAG13130.1|Fves_VAAT_CAC09062.1|Vlab_AMAT_NP_201551.1	Methanol	Acetyl-CoA	4
+Vlab_AMAT_AAW22989.1	Methanol	Anthraniloyl-CoA	1
+Achi_AT16_PSS01274.1|Aeri_AT9_AIC83789.1|Lori_AAT1_WKK95849.1	Methanol	Benzoyl-CoA	2
+Vlab_AMAT_NP_201551.1	Methanol	Butyryl-CoA	1
+Aeri_AT9_AIC83789.1	Methanol	Propionyl-CoA	1
+Atha_ASFT_NP_851111.1	Methyl-15-hydroxypentadecanoate	Feruloyl-CoA	1
+EcocBAHD7_AGT56097.1|EcocBAHD8_AGT56098.1|Ecoc_BAHD8_AGT56098.1|Ecoc_CS_AGT56097.1	Methylecgonine	Benzoyl-CoA	1
+EcocBAHD7_AGT56097.1|EcocBAHD8_AGT56098.1|Ecoc_BAHD8_AGT56098.1|Ecoc_CS_AGT56097.1	Methylecgonine	Cinnamoyl-CoA	1
+Cros_TAT_AAO13736.1|Cros_TAT_AQP25667.1	Minovincinine	Acetyl-CoA	2
+Gtri_5AT_BAA74428.1	Monodemalonylsalvianin	Caffeoyl-CoA	1
+Sspl_5MaT2_AAR26385.1	Monodemalonylsalvianin	Malonyl-CoA	1
+Gtri_5AT_BAA74428.1	Monodemalonylsalvianin	p-Coumaroyl-CoA	1
+Tcan_TAX10_AAM75818.1	N-debenzoyl-2-deoxytaxol	Benzoyl-CoA	1
+Tcan_TAX10_AAM75818.1	N-debenzoyltaxol	Benzoyl-CoA	1
+Atha_HCT_NP_199704.1|Pscu_HCT2_CBI83579.1|Smoe_HCT1a_XP_002979061.1	Naringenin	p-Coumaroyl-CoA	1
+Mtru_MaT1_ABY91220.1|Mtru_MaT2_ABY91222.1|Mtru_MaT3_ABY91221.1|Osat_MaT-2_BAG96218.1	Naringenin 7-O-glucoside	Malonyl-CoA	2
+Mtru_MaT1_ABY91220.1|Mtru_MaT2_ABY91222.1|Mtru_MaT3_ABY91221.1	Naringin	Malonyl-CoA	2
+Cmar_GAAT_NA|Fves_VAAT_CAC09062.1|Lint_AAT-3_AIW81431.1|Lint_AAT-4_AIW81431.1|Msap_AAT_CAC09063.1|Rhyb_AAT1_AAW31948.1|Wvil_BAT1_Wvil_BAHD8|Wvil_BAT2_Wvil_BAHD14|Wvil_BAT3_Wvil_BAHD39|Wvil_BAT4_Wvil_BAHD40|Wvil_BAT5_Wvil_BAHD50|Wvil_BAT6_Wvil_BAHD28|Wvil_BAT7_Wvil_BAHD3|Wvil_BAT8_Wvil_BAHD53	Nerol	Acetyl-CoA	5
+Stub_THT_pTHT3	Noradrenaline	Feruloyl-CoA	1
+Ntab_THT_NA|Slyc_THT1-3_AAL99189.1|Slyc_THT7-1_AAL99190.1|Slyc_THT7-8_AAL99191.1	Noradrenaline	p-Coumaroyl-CoA	2
+Psom_SALAT_AAK73661.1	Nudaurine	Acetyl-CoA	1
+Slyc_THT1-3_AAL99189.1|Slyc_THT7-1_AAL99190.1|Slyc_THT7-8_AAL99191.1	Octopamine	p-Coumaroyl-CoA	1
+Stub_FHT_NP_001275190.1	Palmitic Acid	Feruloyl-CoA	1
+Gtri_5AT_BAA74428.1|Pfru_3AT_BAA93475.1	Pelargonidin 3,5-diglucoside	Caffeoyl-CoA	2
+Atha_3AT1_NP_171890.1|Atha_3AT2_NP_171849.3|Atha_5MAT_NP_189600.1	Pelargonidin 3,5-diglucoside	Malonyl-CoA	1
+Gtri_5AT_BAA74428.1|Pfru_3AT_BAA93475.1	Pelargonidin 3,5-diglucoside	p-Coumaroyl-CoA	2
+Gtri_5AT_BAA74428.1	Pelargonidin 3-O-acetyl-5-O-glucoside	Caffeoyl-CoA	1
+Gtri_5AT_BAA74428.1	Pelargonidin 3-O-acetyl-5-O-glucoside	p-Coumaroyl-CoA	1
+Pfru_3AT_BAA93475.1	Pelargonidin 3-O-glucoside	Caffeoyl-CoA	1
+Atha_3AT1_NP_171890.1|Atha_3AT2_NP_171849.3|Cter_A6''MaT_NA|Dmor_3MAT3_BAF50706.1|Dmor_3MaT3_BAF50706.1|Lpur_3MaT1_AAS77404.1|Pcru_3MAT_AAO38058.1|Vhyb_3MaT1_AAS77402.1|Zmay_Aat1_NP_001148286.2	Pelargonidin 3-O-glucoside	Malonyl-CoA	6
+Dmor_3MAT3_BAF50706.1|Zmay_Aat1_NP_001148286.2	Pelargonidin 3-O-glucoside	Succinyl-CoA	2
+Pfru_3AT_BAA93475.1	Pelargonidin 3-O-glucoside	p-Coumaroyl-CoA	1
+Dmor_3MAT1_AAQ63615.1|Dmor_3MAT2_AAQ63616.1|Dpin_3MAT_AAO12206.1	Pelargonidin-3-O-beta-D-glucoside	Malonyl-CoA	2
+Dmor_3MAT1_AAQ63615.1|Dmor_3MAT2_AAQ63616.1|Dpin_3MAT_AAO12206.1	Pelargonidin-3-O-beta-D-glucoside	Methylmalonyl-CoA	2
+Dmor_3MAT1_AAQ63615.1|Dmor_3MAT2_AAQ63616.1|Dpin_3MAT_AAO12206.1	Pelargonidin-3-O-beta-D-glucoside	Succinyl-CoA	2
+Atha_5MAT_NP_189600.1	Peonidin 3,5-diglucoside	Malonyl-CoA	1
+Vvin_3AT_AKF15588.1	Peonidin 3-O-glucoside	Acetyl-CoA	1
+Cter_A6''MaT_NA|Pcru_3MAT_AAO38058.1|Zmay_Aat1_NP_001148286.2	Peonidin 3-O-glucoside	Malonyl-CoA	3
+Zmay_Aat1_NP_001148286.2	Peonidin 3-O-glucoside	Succinyl-CoA	1
+Fves_VAAT_CAC09062.1	Perilla alcohol	Acetyl-CoA	1
+Atha_5MAT_NP_189600.1	Petunidin 3-Coumaroylrutinoside 5-glucoside	Malonyl-CoA	1
+Cter_A6''MaT_NA	Petunidin 3-O-glucoside	Malonyl-CoA	1
+Ihol_3AT1_BAE72676.1	Petunidin-3-O-rhamnosyl-glucoside-5-O-glucoside	p-Coumaroyl-CoA	1
+Lang_AT1_ABI48360.1	Phenethylamine	Caffeoyl-CoA	1
+Cann_SHT_AAK15312.1|Ntab_THT_NA	Phenethylamine	Feruloyl-CoA	2
+Lang_AAT1_ABI48360.1|Lang_AT1_ABI48360.1	Phenethylamine	p-Coumaroyl-CoA	1
+Atha_PMAT2_NP_189609.1|Atha_PMaT2_BAB02518.1|Lpur_3MaT1_AAS77404.1|Vhyb_3MaT1_AAS77402.1	Phenyl beta-D-glucopyranoside	Malonyl-CoA	3
+Cblu_RAS_CAK55166.1	Phenyllactate	Caffeoyl-CoA	1
+Cblu_RAS_CAK55166.1	Phenyllactate	Cinnamoyl-CoA	1
+Cblu_RAS_CAK55166.1	Phenyllactate	Feruloyl-CoA	1
+Cblu_RAS_CAK55166.1	Phenyllactate	p-Coumaroyl-CoA	1
+Ecoc_HQT_AFF19203.1	Phenyllactic acid	p-Coumaroyl-CoA	1
+Pnig_PAS_QUS53100.1	Piperidine	3,4-methylenedioxy cinnamoyl-CoA	1
+Pnig_BAHD1_QUS53101.1|Pnig_PS_QUS53101.1	Piperidine	Benzoyl-CoA	1
+Pnig_BAHD1_QUS53101.1|Pnig_PS_QUS53101.1	Piperidine	Hexanoyl-CoA	1
+Pnig_BAHD1_QUS53101.1|Pnig_PS_QUS53101.1	Piperidine	Octanoyl-CoA	1
+Pnig_BAHD2_QUS53100.1|Pnig_PAS_QUS53100.1|Pnig_PS_QUS53101.1	Piperidine	Piperoyl-CoA	1
+Arac_HPT1_QAA12830.1	Piscidic acid	Caffeoyl-CoA	1
+Arac_HPT1_QAA12830.1	Piscidic acid	Feruloyl-CoA	1
+Arac_HPT1_QAA12830.1	Piscidic acid	Sinapoyl-CoA	1
+Arac_HPT1_QAA12830.1	Piscidic acid	p-Coumaroyl-CoA	1
+Cari_MT_NA	Pratensein 7-O-glucoside	Malonyl-CoA	1
+Atha_HCT_NP_199704.1|Ppat_HCT1_AMK38063.1|Ppat_HCT1_PNR60563.1|Prad_HCT_ABO52899.1|Ptri_HCT6_XP_006368492.1|Pvir_HCT2a_AGM90558.1|Smoe_HCT1a_XP_002979061.1	Protocatechuate	p-Coumaroyl-CoA	1
+Ntab_PHT_NA	Putrescine	4-Fluorocinnamoyl-CoA	1
+Osat_PHT3_LOC_Os09g37180|Osat_PHT4_LOC_Os09g37200	Putrescine	Benzoyl-CoA	1
+Atha_AT3G47170_NP_190301.2|Atha_AT5G07080_OAO95042.1|Atha_PHT_NP_190301.2|Atha_PHT_OAO95042.1|Cint_SHT1_AXY93625.1|Cint_SHT2_AXY93626.1|Natt_AT1_AET80688.1|Natt_DH29_AET80686.1|Ntab_PHT_NA|Osat_AHT1_ANQ47369|Osat_PHT3_LOC_Os09g37180|Osat_PHT4_LOC_Os09g37200|Slyc_PHT1_UTQ10234.1|Slyc_PHT2_UTQ10235.1|Taes_ACT1-1_BCN87078.1|Taes_ACT1-2_BCN87079.1	Putrescine	Caffeoyl-CoA	7
+Cint_SHT1_AXY93625.1|Cint_SHT2_AXY93626.1|Ntab_PHT_NA|Osat_AHT1_ANQ47369|Osat_PHT3_LOC_Os09g37180|Osat_PHT4_LOC_Os09g37200|Taes_ACT1-1_BCN87078.1|Taes_ACT1-2_BCN87079.1	Putrescine	Cinnamoyl-CoA	4
+Slyc_PHT1_UTQ10234.1|Slyc_PHT2_UTQ10235.1	Putrescine	Dihydrocaffeoyl-CoA	1
+Atha_ACT1_NP_200924.1|Cint_SHT1_AXY93625.1|Cint_SHT2_AXY93626.1|Natt_DH29_AET80686.1|Ntab_PHT_NA|Osat_AHT1_ANQ47369|Osat_PHT3_BAC79154.1|Osat_PHT3_LOC_Os09g37180|Osat_PHT4_EAZ09944.1|Osat_PHT4_LOC_Os09g37200|Osat_PHT_BAC79155.1|Slyc_PHT1_UTQ10234.1|Slyc_PHT2_UTQ10235.1|Taes_ACT1-1_BCN87078.1|Taes_ACT1-2_BCN87079.1	Putrescine	Feruloyl-CoA	8
+Ntab_PHT_NA	Putrescine	MethylenedioxyCinnamoyl-CoA	1
+Atha_SDT_NA|Atha_SDT_NP_179932.1|Ntab_PHT_NA|Osat_PHT3_LOC_Os09g37180|Osat_PHT4_LOC_Os09g37200	Putrescine	Sinapoyl-CoA	4
+Bdis_PHT_NA|Hmur_ACT_BCN87077.1|Hvul_ACT1-1_BAF97626|Hvul_ACT1-2_BAF97627|Hvul_ACT2_BAK00935|Ntab_PHT_NA|Osat_AHT1_ANQ47369|Osat_PHT2_Os06g08610|Osat_PHT3_BAC79154.1|Osat_PHT3_EAZ09943.1|Osat_PHT3_LOC_Os09g37180|Osat_PHT3_Os09g37180|Osat_PHT4_EAZ09944.1|Osat_PHT4_LOC_Os09g37200|Osat_PHT_BAC79155.1|Osat_TBT1_Os06g08580|Sita_PHT_NA|Slyc_ACT2_XP_004251197.1|Taes_ACT1-1_BCN87078.1|Taes_ACT1-2_BCN87079.1	Putrescine	p-Coumaroyl-CoA	6
+Pnig_PAS_QUS53100.1	Pyrrolidine	3,4-methylenedioxy cinnamoyl-CoA	1
+Pnig_BAHD2_QUS53100.1|Pnig_PAS_QUS53100.1	Pyrrolidine	Piperoyl-CoA	1
+Cari_MT_NA	Quercetagitrin	Malonyl-CoA	1
+Ccro_AT1_AXB26761.1|Ccro_AT2_AXB26761.1	Quercetin 3-O-sophoroside	Acetyl-CoA	1
+Ccro_AT1_AXB26761.1|Ccro_AT2_AXB26761.1	Quercetin 3-O-sophoroside	Caffeoyl-CoA	1
+Ccro_AT1_AXB26761.1|Ccro_AT2_AXB26761.1	Quercetin 3-O-sophoroside	Feruloyl-CoA	1
+Ccro_AT1_AXB26761.1|Ccro_AT2_AXB26761.1	Quercetin 3-O-sophoroside	p-Coumaroyl-CoA	1
+Cari_MT_NA|Ntab_MAT1_BAD93691.1	Quercetin 7-O-glucoside	Malonyl-CoA	2
+Ccan_HCT_ABO47805.1|Ccan_HQT_ABO77957.1|Ccar_HQT1_CAM84302.2|Ccar_HQT2_ACJ23164.1|Cint_HQT1_ANN12610.1|Cint_HQT2_ANN12611.1|Cint_HQT3_ANN12612.1|Cint_SHT1_AXY93625.1|Cint_SHT2_AXY93626.1|Ecoc_HQT_AFF19203.1|Epur_HQT_QRI59127.1|Ntab_HCT_CAD47830.1|Ntab_HQT_CAE46932.1|Pvir_HCT1a_BAO20883.1|Pvir_HCT2a_AGM90558.1|Pvir_HCTLike1_AFY17066.1|Slyc_HQT_CAE46933.1|Tpra_HCT1A_ACI16630.1	Quinate	Caffeoyl-CoA	10
+Cint_SHT1_AXY93625.1|Cint_SHT2_AXY93626.1	Quinate	Cinnamoyl-CoA	1
+Cint_SHT1_AXY93625.1|Cint_SHT2_AXY93626.1|Epur_HQT_QRI59127.1	Quinate	Feruloyl-CoA	2
+Cbra_HQT-like_GBG71902.1|Ccar_HQT1_CAM84302.2|Ccar_HQT2_ACJ23164.1|Cint_HQT1_ANN12610.1|Cint_HQT2_ANN12611.1|Cint_HQT3_ANN12612.1|Ecoc_HQT_AFF19203.1|Epur_HQT_QRI59127.1|Mpol_HCT_PTQ49430.1|Ntab_HCT_CAD47830.1|Ntab_HQT_CAE46932.1|Ppat_HCT1_AMK38063.1|Pvir_HCT1a_BAO20883.1|Pvir_HCT2a_AGM90558.1|Pvir_HCTLike1_AFY17066.1|Slyc_HCT_XP_004235891.1|Slyc_HQT_CAE46933.1|Tpra_HCT1A_ACI16630.1	Quinate	p-Coumaroyl-CoA	10
+Bmul_HQT1_BCY27076.1	Quinic acid	3,4-dihydroxy-5-methoxycinnamoyl-CoA	1
+Bmul_HQT1_BCY27076.1|Ccan_HCT_ABO47805.1|Ccan_HCT_NA|Ccan_HQT_ABO77957.1|Ccar_HCT_AAZ80046.1|Ccar_HQT_ABK79689.1|Ccar_HQT_ABK79690.1|Cint_HCT1_ANN12608.1|Cint_HCT2_ANN12609.1|Cint_HQT1_ANN12610.1|Cint_HQT2_ANN12611.1|Cint_HQT3_ANN12612.1|Csco_HQT1_CAM84302.2|Csco_HQT2_ACJ23164.1|Csin_HCT1_NA|Csin_HCT2_NA|Csin_HCT2_THG02040.1|Ctin_HCT_CtNewGene_3476|Ecoc_HQT_AFF19203.1|Ejap_CQT_NA|Epur_HCT_QRI59128.1|Epur_HQT_NA|Epur_HQT_QRI59127.1|Hann_HQT1_QBM78938.1|Hann_HQT2_QBM78939.1|Hann_HQT3_QBM78940.1|Ibat_HQT_BAA87043.1|Lesc_HQT_CAE46933.1|Ljap_HQT_ACZ52698.1|Lmaa_HCT_EVM0020487|Lmaa_HQT1_EVM0002941|Lmaa_HQT2_EVM0009055|Nala_HQT_NA|Ntab_HQT_CAD47830.1|Ntab_HQT_CAE46932.1|Ntab_HQT_NA|Sgla_HQT1_WYJ75404.1|Sgla_HQT2_WYJ75406.1|Slyc_HQT_CAE46933.1|Tant_HQT1_QBQ52948.1|Tant_HQT2_QBQ52948.1	Quinic acid	Caffeoyl-CoA	24
+Ibat_HCGQT_NA|Ibat_QHT_NA	Quinic acid	Caffeoyl-d-glucose (CoA)	1
+Bmul_HQT1_BCY27076.1|Epur_HQT_NA|Epur_HQT_QRI59127.1	Quinic acid	Feruloyl-CoA	3
+Bmul_HQT1_BCY27076.1	Quinic acid	Sinapoyl-CoA	1
+Atha_HCT_BAB10316.1|Bmul_HQT1_BCY27076.1|Bmul_HQT1_BDR61289.1|Ccan_HCT_NA|Ccar_HCT_AAZ80046.1|Ccar_HQT_ABK79689.1|Ccar_HQT_ABK79690.1|Ccro_HCT_WKA69991.1|Cint_HCT1_ANN12608.1|Cint_HCT2_ANN12609.1|Cint_HQT1_ANN12610.1|Cint_HQT2_ANN12611.1|Cint_HQT3_ANN12612.1|Csco_HQT1_CAM84302.2|Csco_HQT2_ACJ23164.1|Csin_HCT1_NA|Csin_HCT2_NA|Ctin_HCT_CtNewGene_3476|Ecoc_HQT_AFF19203.1|Ejap_CQT_NA|Epur_HCT_QRI59128.1|Epur_HQT_NA|Epur_HQT_QRI59127.1|Hann_HQT1_QBM78938.1|Hann_HQT2_QBM78939.1|Hann_HQT3_QBM78940.1|Ibat_HQT_BAA87043.1|Lesc_HQT_CAE46933.1|Lmaa_HCT_EVM0020487|Lmaa_HQT1_EVM0002941|Lmaa_HQT2_EVM0009055|Mlon_AT1_NA|Mlon_AT2_NA|Mlon_AT3_NA|Mlon_AT4_NA|Mlon_AT6_NA|Mpal_HCT_AXN55971.1|Mpol_HCT_Mapoly0003s0277|Ntab_HCT_CAD47830.1|Ntab_HQT_CAD47830.1|Ntab_HQT_CAE46932.1|Ntab_HQT_NA|Osat_HCT4_NA|Papp_HCT_AXN55972.1|Pcam_HQT_NA|Ppat_HCT_Pp3c2_29140V3.1|Pvir_HCT-Like1_AFY17066.1|Pvir_HCT1a_BAO20883.1|Pvir_HCT2a_AGM90558.1|Sgla_HQT1_WYJ75404.1|Sgla_HQT2_WYJ75406.1|Sgla_HST_WYJ75403.1|Slyc_HQT_CAE46933.1|Some_HCT_XP_002979061.1|Stub_HQT_PGSC0003DMS000000585|Tpra_HST_ACI16630.1	Quinic acid	p-Coumaroyl-CoA	28
+Ibat_HCGQT_NA|Ibat_QHT_NA	Quinic acid	p-coumaroyl D-glucose (CoA)	1
+Ntab_ASAT2_XP_016451255.1	S1:5	Isovaleryl-CoA	1
+Slyc_ASAT2_NP_001316321.1	S1:5(5)	2-methylbutanoyl-CoA	1
+Slyc_ASAT2_NP_001316321.1	S1:5(5)	Lauroyl-CoA	1
+Paxi_ASAT2_AOR06331.1|Ssin_ASAT2_ART34012.1	S1:5(5R2)	2-methylbutanoyl-CoA	2
+Paxi_ASAT2_AOR06331.1	S1:5(5R2)	Isobutyryl-CoA	1
+Paxi_ASAT2_AOR06331.1	S1:5(5R2)	Isocaproyl-CoA	1
+Paxi_ASAT2_AOR06331.1	S1:5(5R2)	Isovaleryl-CoA	1
+Paxi_ASAT2_AOR06331.1|Ssin_ASAT2_ART34012.1	S1:6(6R2)	2-methylbutanoyl-CoA	2
+Paxi_ASAT2_AOR06331.1	S1:6(6R2)	Isobutyryl-CoA	1
+Paxi_ASAT2_AOR06331.1	S1:6(6R2)	Isocaproyl-CoA	1
+Paxi_ASAT2_AOR06331.1	S1:6(6R2)	Isovaleryl-CoA	1
+Paxi_ASAT3_AOR06333.1	S2:10(5,5)	Isocaproyl-CoA	1
+Slyc_ASAT3_AJF98582.1	S2:10(5,5)	Isovaleryl-CoA	1
+Paxi_ASAT3_AOR06333.1	S2:10(5,5)	iC7 (CoA)	1
+Paxi_ASAT3_AOR06333.1	S2:10(5,5)	iC8 (CoA)	1
+Paxi_ASAT3_AOR06333.1	S2:10(5R2,5R4)	Isocaproyl-CoA	1
+Paxi_ASAT3_AOR06333.1	S2:10(5R2,5R4)	iC7 (CoA)	1
+Paxi_ASAT3_AOR06333.1	S2:10(5R2,5R4)	iC8 (CoA)	1
+Ssin_ASAT3_ART34013.1	S2:11(5,6)	aiC6-CoA	1
+Ssin_ASAT3_ART34013.1	S2:12(6,6)	aiC6-CoA	1
+Slyc_ASAT3_AJF98582.1	S2:17(5,12)	Isovaleryl-CoA	1
+Shab_ASAT2_ALU64009.1|Slyc_ASAT4_NP_001266253.1	S3:15(5,5,5)	Acetyl-CoA	2
+Paxi_ASAT4_AOR06334.1	S3:16(5R2,5R4,6R3)	2-methylbutanoyl-CoA	1
+Paxi_ASAT4_AOR06334.1	S3:17(5R2.5R4.7R3)	2-methylbutanoyl-CoA	1
+Paxi_ASAT4_AOR06334.1	S3:18(5R2,5R4,8R3)	2-methylbutanoyl-CoA	1
+Shab_ASAT2_ALU64009.1|Slyc_ASAT4_NP_001266253.1	S3:22(5,5,12)	Acetyl-CoA	2
+Ssin_ASAT5_ART34014.1	S4:19(2,5,6,6)	2-methylbutanoyl-CoA	1
+Ssin_ASAT5_ART34014.1	S4:19(2,5,6,6)	Acetyl-CoA	1
+Ssin_ASAT5_ART34014.1	S4:20(2,6,6,6)	2-methylbutanoyl-CoA	1
+Ssin_ASAT5_ART34014.1	S4:20(2,6,6,6)	Acetyl-CoA	1
+Lpur_3MaT1_AAS77404.1|Vhyb_3MaT1_AAS77402.1	Salicin	Malonyl-CoA	1
+Ptri_SABT_AJD25144.1|Ptri_SABT_Potri.013G074500	Salicyl alcohol	Acetyl-CoA	1
+Ptri_SABT_AJD25144.1	Salicyl alcohol	Benzoyl-CoA	1
+Ptri_SABT_AJD25144.1|Ptri_SABT_Potri.013G074500	Salicyl alcohol	Cinnamoyl-CoA	1
+Sind_AT1_BEE35702.1|Sind_AT1_XP_011083883.1|Sind_AT2_BEE35703.1	Salidroside	Caffeoyl-CoA	2
+Lrob_AT1_WEX29780.1|Oeur_AT1_XP_022859703.1|Pbar_AT1_WEX29777.1|Rglu_AT1_WEX29776.1|Sind_AT1_XP_011083883.1|Sind_SHCT_XP_011083883.1	Salidroside	p-Coumaroyl-CoA	1
+Psom_SALAT_AAK73661.1	Salutaridinol	Acetyl-CoA	1
+Mlon_AT4_NA	Salvianolic Acid A	p-Coumaroyl-CoA	1
+Atha_PMAT2_NP_189609.1|Ntab_MAT1_BAD93691.1	Scopolin	Malonyl-CoA	2
+Osat_TBT1_Os11g42290	Serotonin	Benzoyl-CoA	1
+Cann_SHT_NA	Serotonin	Caffeoyl-CoA	1
+Cann_SHT_AAK15312.1|Cann_SHT_NA|Hvul_THT7_HORVU4Hr1G077780.1|Hvul_THT8_HORVU4Hr1G077790	Serotonin	Cinnamoyl-CoA	3
+Cann_SHT_AAK15312.1|Cann_SHT_NA|Hvul_THT2_HORVU1Hr1G019410.1	Serotonin	Feruloyl-CoA	4
+Cann_SHT_NA	Serotonin	Sinapoyl-CoA	1
+Atha_SHT_NP_201551.1|Cann_SHT_AAK15312.1|Cann_SHT_NA|Osat_TBT1_ANQ47375.1|Osat_THT1_ANQ47373.1	Serotonin	p-Coumaroyl-CoA	4
+Aagr_HCT6_QPI70575.1|Atha_HCT_BAB10316.1|Cblu_HST_CBI83579.1|Ccan_HCT_ABO47805.1|Ccan_HQT_ABO77957.1|Ccar_HCT_AAZ80046.1|Ccar_HQT1_CAM84302.2|Ccar_HQT2_ACJ23164.1|Ccro_HCT_WKA69991.1|Cint_HCT1_ANN12608.1|Cint_HCT2_ANN12609.1|Cint_SHT1_AXY93625.1|Cint_SHT2_AXY93626.1|Csco_HQT2_ACJ23164.1|Csin_HCT1_NA|Csin_HCT2_NA|Csin_HCT2_THG02040.1|Ctin_HCT_CtNewGene_3476|Epur_HCT_NA|Epur_HCT_QRI59128.1|Epur_HQT_QRI59127.1|Hann_HCT1_QBM78941.1|Hann_HCT2_QBM78942.1|Lang_AT1_ABI48360.1|Lesc_HQT_CAE46933.1|Mlon_AT1_NA|Mlon_AT2_NA|Mlon_AT3_NA|Mlon_AT4_NA|Mlon_AT6_NA|Mpal_HCT_AXN55971.1|Ntab_HCT_CAD47830.1|Ntab_HQT_CAE46932.1|Osat_HCT_NP_001408294.1|Papp_HCT_AXN55972.1|Pnig_HCT1_AEN02914.1|Pvir_HCT1a_BAO20883.1|Sgla_HST_WYJ75403.1|Slyc_HQT_CAE46933.1|Some_HCT_XP_002979061.1|Tant_HQT1_QBQ52948.1|Tant_HQT2_QBQ52948.1|Tpra_HCT1A_ACI16630.1|Tpra_HCT1_NA	Shikimic acid	Caffeoyl-CoA	26
+Cblu_HST_CBI83579.1|Cint_SHT1_AXY93625.1|Cint_SHT2_AXY93626.1	Shikimic acid	Cinnamoyl-CoA	2
+Cblu_HST_CBI83579.1|Ccro_HCT_WKA69991.1|Cint_SHT1_AXY93625.1|Cint_SHT2_AXY93626.1|Mpal_HCT_AXN55971.1|Ntab_HCT_CAD47830.1|Osat_HCT_NP_001408294.1|Papp_HCT_AXN55972.1|Pnig_HCT1_AEN02914.1|Some_HCT_XP_002979061.1	Shikimic acid	Feruloyl-CoA	7
+Cblu_HST_CBI83579.1	Shikimic acid	Sinapoyl-CoA	1
+Aagr_HCT6_QPI70575.1|Atha_HCT_NA|Atha_HCT_NP_199704.1|Bmul_HQT1_BDR61289.1|Cblu_HCT_CBI83579.1|Cblu_HST_CBI83579.1|Ccar_HCT_AAZ80046.1|Ccar_HQT2_ACJ23164.1|Ccro_HCT_WKA69991.1|Cint_HCT1_ANN12608.1|Cint_HCT2_ANN12609.1|Csat_HCT_AEJ88365.1|Csco_HQT2_ACJ23164.1|Csin_HCT1_NA|Csin_HCT2_NA|Ctin_HCT_CtNewGene_3476|Ecoc_HQT_AFF19203.1|Epur_HCT_QRI59128.1|Epur_HQT_QRI59127.1|Hann_HCT1_QBM78941.1|Hann_HCT2_QBM78942.1|Lang_AT1_ABI48360.1|Lesc_HQT_CAE46933.1|Mlon_AT1_NA|Mlon_AT2_NA|Mlon_AT3_NA|Mlon_AT4_NA|Mlon_AT6_NA|Mpal_HCT_AXN55971.1|Mpol_HCT_Mapoly0003s0277|Mpol_HCT_PTQ49430.1|Ntab_HCT_CAD47830.1|Ntab_HQT_CAE46932.1|Osat_HCT4_BAS96510.1|Osat_HCT_NP_001408294.1|Papp_HCT_AXN55972.1|Pcam_HCT_NA|Pnig_HCT1_AEN02914.1|Pnig_HCT6_NA|Ppat_HCT1_AMK38063.1|Ppat_HCT1_PNR60563.1|Ppat_HCT_Pp3c2_29140V3.1|Prad_HCT_ABO52899.1|Pscu_HCT2_CBI83579.1|Ptri_HCT6_XP_006368492.1|Pvir_HCT1a_BAO20883.1|Pvir_HCT2a_AGM90558.1|Sbic_HCT_NA|Sbic_HCT_XP_002452435.1|Sgla_HQT1_WYJ75404.1|Sgla_HST_WYJ75403.1|Slyc_HCT_XP_004235891.1|Slyc_HQT_CAE46933.1|Smoe_HCT1a_XP_002979061.1|Some_HCT_XP_002979061.1|Stub_HQT_PGSC0003DMS000000585|Tpra_HCT1A_ACI16630.1|Tpra_HCT1_ACI16630.1|Tpra_HCT1_NA|Tpra_HST_ACI16630.1	Shikimic acid	p-Coumaroyl-CoA	34
+Aeuc_SAT2_NA|Epla_SAT1-1_NA|Epla_SAT1-2_NA|Epla_SAT2-1_NA|Epla_SAT2-2_NA|Lery_SAT1_BBV14785.1|Lery_SAT1_NA|Lery_SAT2_NA	Shikonin	Acetyl-CoA	2
+Aeuc_SAT2_NA|Epla_SAT1-1_NA|Epla_SAT1-2_NA|Epla_SAT2-1_NA|Epla_SAT2-2_NA|Lery_SAT1_BBV14785.1|Lery_SAT1_NA|Lery_SAT2_NA	Shikonin	Isobutyryl-CoA	2
+Epla_SAT1-1_NA|Epla_SAT1-2_NA|Epla_SAT2-1_NA|Epla_SAT2-2_NA|Lery_SAT1_BBV14785.1|Lery_SAT1_NA|Lery_SAT2_NA	Shikonin	Isovaleryl-CoA	2
+Epla_SAT1-1_NA|Epla_SAT1-2_NA	Shikonin	Tigloyl-CoA	1
+Dpin_3MAT_AAO12206.1|Sspl_5MAT1_AAL50566.1	Shisonin	Malonyl-CoA	2
+Ltri_APS1_AHA90804.1|Ltri_PPS1_AHA90806.1	Sinapyl 9-acetate	Acetyl-CoA	1
+Ltri_CAAT1_AHA90802.1|Osat_PMT_NP_001403263.1|Paxi_CFAT_ABG75942.1|Ptri_PHBMT1_AJD79571.1|Schi_CFAT_URQ03862.1	Sinapyl alcohol	Acetyl-CoA	5
+Hcan_PMT_GWHGACDB058585.1|Ptri_PHBMT1_AJD79571.1	Sinapyl alcohol	Benzoyl-CoA	2
+Osat_PMT_NP_001403263.1	Sinapyl alcohol	Caffeoyl-CoA	1
+Asin_FMT_AHL24755.1|Osat_FMT_NP_001407227.1|Osat_PMT_NP_001403263.1|Pvir_FMT_KAG2630178.1|Sbic_FMT_XP_002441966.1|Zmay_FMT_AQK78565.1	Sinapyl alcohol	Feruloyl-CoA	2
+Bdis_PMT_CDG41682.1|Hcan_PMT_GWHGACDB058585.1|Osat_FMT_NP_001407227.1|Osat_PMT1_BAG87540.1|Osat_PMT2_BAG91648.1|Osat_PMT_NP_001403263.1|Pvir_FMT_KAG2630178.1|Pvir_PMT_KAG2616253.1|Sbic_FMT_XP_002441966.1|Sbic_PMT_XP_002439238.1|Zmay_FMT_Zm00001d035246_T001	Sinapyl alcohol	p-Coumaroyl-CoA	5
+Ptri_HBMT1_PNT60021.1|Ptri_PHBMT1_AJD79571.1	Sinapyl alcohol	p-Hydroxybenzoyl-CoA	2
+Gmax_SSAcT1_KRH01153.1	Soyasaponin A1	Acetyl-CoA	1
+Mdom_SHT_NA	Spermidine	4-Bromocinnamic acid (CoA)	1
+Mdom_SHT_NA	Spermidine	4-Chlorocinnamic acid (CoA)	1
+Mdom_SHT_NA	Spermidine	4-Fluorocinnamoyl-CoA	1
+Mdom_SHT_NA	Spermidine	4-Methylcinnamic acid (CoA)	1
+Atha_SDT_NP_190301.2|Atha_SHT_AAD12025.1|Atha_SHT_OAO95042.1|Cint_SHT1_AXY93625.1|Cint_SHT2_AXY93626.1|Mdom_SHT_ALF00095.1|Natt_DH29_AET80686.1|Ntab_SHT_QNO39110.1|Osat_AHT1_ANQ47369|Rcom_SHT_QNO39108.1|Taes_ACT1-1_BCN87078.1|Taes_ACT1-2_BCN87079.1	Spermidine	Caffeoyl-CoA	7
+Atha_SHT_SALK_055511|Cint_SHT1_AXY93625.1|Cint_SHT2_AXY93626.1|Mdom_SHT_NA|Osat_AHT1_ANQ47369|Taes_ACT1-1_BCN87078.1|Taes_ACT1-2_BCN87079.1	Spermidine	Cinnamoyl-CoA	2
+Mdom_SHT_NA	Spermidine	Dihydroferulic Acid (CoA)	1
+Atha_AT5G07080_OAO95042.1|Atha_PHT_OAO95042.1|Atha_SCT_NA|Atha_SCT_NP_180087.1|Atha_SHT_AAD12025.1|Atha_SHT_KAG7641285.1|Atha_SHT_NA|Atha_SHT_OAO95042.1|Cint_SHT1_AXY93625.1|Cint_SHT2_AXY93626.1|Mdom_SHT_ALF00095.1|Mdom_SHT_NA|Natt_AT1_AET80688.1|Ntab_SHT_QNO39110.1|Osat_AHT1_ANQ47369|Rcan_SHT_QNO39111.1|Rcom_SHT_QNO39108.1|Slyc_SHT_QNO39109.1|Taes_ACT1-1_BCN87078.1|Taes_ACT1-2_BCN87079.1|Vvin_SHT_QNO39112.1	Spermidine	Feruloyl-CoA	8
+Atha_SCT_NA|Atha_SCT_NP_180087.1|Atha_SDT_NA|Atha_SDT_NP_179932.1|Atha_SDT_NP_190301.2|Atha_SHT_AAD12025.1	Spermidine	Sinapoyl-CoA	4
+Ntab_SHT_QNO39110.1	Spermidine	m-Coumaric acid (CoA)	1
+Ntab_SHT_QNO39110.1	Spermidine	o-Coumaric acid (CoA)	1
+Atha_SCT_AAP81804.1|Atha_SCT_NA|Atha_SCT_NP_180087.1|Atha_SDT_NP_179932.1|Atha_SHT_AAD12025.1|Atha_SHT_NA|Atha_SHT_OAO95042.1|Cint_SHT1_NA|Cint_SHT2_AXY93626.1|Cint_SHT2_NA|Hmur_ACT_BCN87077.1|Hvul_ACT1-1_BAF97626|Hvul_ACT1-2_BAF97627|Hvul_ACT2_BAK00935|Mdom_SHT_ALF00095.1|Natt_AT1_AET80688.1|Ntab_SHT_QNO39110.1|Osat_AHT1_ANQ47369|Rcan_SHT_QNO39111.1|Rcom_SHT_QNO39108.1|Slyc_SHT_QNO39109.1|Taes_ACT1-1_BCN87078.1|Taes_ACT1-2_BCN87079.1|Vvin_SHT_QNO39112.1	Spermidine	p-Coumaroyl-CoA	9
+Ntab_SHT_QNO39110.1	Spermidine	p-Dihydrocoumaric acid (CoA)	1
+Cint_SHT1_AXY93625.1|Cint_SHT2_AXY93626.1|Osat_AHT1_ANQ47369|Smel_SHT_AKP24035.1|Smel_SpmHT_AKP24035.1|Sric_SHT_AMB21755.1|Sric_SpmHT_AMB21755.1|Taes_ACT1-1_BCN87078.1|Taes_ACT1-2_BCN87079.1	Spermine	Caffeoyl-CoA	3
+Cint_SHT1_AXY93625.1|Cint_SHT2_AXY93626.1|Osat_AHT1_ANQ47369|Taes_ACT1-1_BCN87078.1|Taes_ACT1-2_BCN87079.1	Spermine	Cinnamoyl-CoA	2
+Atha_AT5G07080_OAO95042.1|Atha_PHT_OAO95042.1|Cint_SHT1_AXY93625.1|Cint_SHT2_AXY93626.1|Osat_AHT1_ANQ47369|Smel_SHT_AKP24035.1|Smel_SpmHT_AKP24035.1|Sric_SHT_AMB21755.1|Sric_SpmHT_AMB21755.1|Taes_ACT1-1_BCN87078.1|Taes_ACT1-2_BCN87079.1	Spermine	Feruloyl-CoA	5
+Atha_SDT_NA|Atha_SDT_NP_179932.1	Spermine	Sinapoyl-CoA	1
+Cint_ACT1_NA|Cint_SHT1_AXY93625.1|Cint_SHT1_NA|Cint_SHT2_AXY93626.1|Cint_SHT2_NA|Hmur_ACT_BCN87077.1|Hvul_ACT1-1_BAF97626|Hvul_ACT1-2_BAF97627|Hvul_ACT2_BAK00935|Osat_AHT1_ANQ47369|Smel_SHT_AKP24035.1|Smel_SpmHT_AKP24035.1|Sric_SHT_AMB21755.1|Sric_SHT_NA|Sric_SpmHT_AMB21755.1|Taes_ACT1-1_BCN87078.1|Taes_ACT1-2_BCN87079.1	Spermine	p-Coumaroyl-CoA	5
+Osat_MaT-2_BAG96218.1	Spiraeoside	Malonyl-CoA	1
+Paxi_ASAT1_AOR06331.1|Ssin_ASAT1_ART34011.1	Sucrose	2-methylbutanoyl-CoA	2
+Ntab_ASAT1_XP_016480914.1	Sucrose	Acetyl-CoA	1
+Ntab_ASAT1_XP_016480914.1	Sucrose	Isobutyryl-CoA	1
+Ntab_ASAT1_XP_016480914.1|Paxi_ASAT1_AOR06331.1|Slyc_ASAT1_NP_001316332.1	Sucrose	Isovaleryl-CoA	3
+Ssin_ASAT1_ART34011.1	Sucrose	aiC6-CoA	1
+Cros_TAT_AAO13736.1|Cros_TAT_AQP25667.1	Tabersonine	Acetyl-CoA	2
+Epur_HTT_QRI59126.1|Epur_HTT_QRI59128.1|Epur_HTT_isoform_38121	Tartaric acid	Caffeoyl-CoA	2
+Epur_HTT_QRI59126.1|Epur_HTT_QRI59128.1|Epur_HTT_isoform_38121	Tartaric acid	Feruloyl-CoA	2
+Epur_HTT_QRI59126.1|Epur_HTT_QRI59128.1|Epur_HTT_isoform_38121	Tartaric acid	p-Coumaroyl-CoA	2
+Atha_THAA2_AAO63428.1	Thalianol	Acetyl-CoA	2
+Ppat_HCT1_AMK38063.1	Threonate	p-Coumaroyl-CoA	1
+Atha_THAA2_AAO63428.1	Tirucalla-7,24-dien-3beta-ol(Tr1)	Acetyl-CoA	1
+Slyc_ASAT1_NP_001316332.1	Trehalose	Isovaleryl-CoA	1
+Osat_TBT1_ANQ47375.1|Osat_TBT1_Os11g42290|Osat_TBT2_ANQ47376.1|Osat_TBT2_Os11g42370|Osat_THT1_ANQ47373.1	Tryptamine	Benzoyl-CoA	1
+Cann_THT_AAK15312.1|Osat_TBT1_ANQ47375.1|Osat_THT1_ANQ47373.1|Osat_THT1_Os10g0379100|Osat_THT2_NP_001410871.1|Osat_THT2_Os10g0380100	Tryptamine	Caffeoyl-CoA	2
+Cann_THT_AAK15312.1|Hvul_THT2_HORVU1Hr1G019410.1|Hvul_THT7_HORVU4Hr1G077780.1|Hvul_THT8_HORVU4Hr1G077790	Tryptamine	Cinnamoyl-CoA	2
+Cann_SHT_AAK15312.1|Cann_THT_AAK15312.1|Hvul_THT2_HORVU1Hr1G019410.1|Hvul_THT7_HORVU4Hr1G077780.1|Hvul_THT8_HORVU4Hr1G077790|Osat_TBT1_Os10g23310|Osat_THT2_NP_001410871.1|Osat_THT2_Os09g37200;Os10g23820	Tryptamine	Feruloyl-CoA	4
+Cann_THT_AAK15312.1	Tryptamine	Sinapoyl-CoA	1
+Cann_THT_AAK15312.1|Hvul_THT2_HORVU1Hr1G019410.1|Hvul_THT7_HORVU4Hr1G077780.1|Hvul_THT8_HORVU4Hr1G077790|Lang_AT1_ABI48360.1|Osat_TBT1_ANQ47375.1|Osat_TBT1_Os11g42290|Osat_THT1_ANQ47373.1|Osat_THT1_Os10g0379100|Osat_THT2_NP_001410871.1|Osat_THT2_Os10g0380100	Tryptamine	p-Coumaroyl-CoA	4
+Tpra_HDT1_AXB87812.1|Tpra_HDT_AXB87812.1	Tryptophan	Caffeoyl-CoA	2
+Tpra_HDT1_AXB87812.1|Tpra_HDT_AXB87812.1	Tryptophan	Feruloyl-CoA	2
+Tpra_HDT1_AXB87812.1	Tryptophan	Sinapoyl-CoA	1
+Tpra_HDT1_AXB87812.1|Tpra_HDT_AXB87812.1	Tryptophan	p-Coumaroyl-CoA	2
+Lang_AAT1_ABI48360.1|Lang_AT1_ABI48360.1|Ntab_THT_CAB55503.1|Ntab_THT_NA|Psom_THT_NA|Stub_THT_pTHT3	Tyramine	Caffeoyl-CoA	5
+Lang_AAT1_ABI48360.1|Lang_AT1_ABI48360.1|Ntab_THT_NA|Psom_THT_NA|Stub_THT_pTHT3	Tyramine	Cinnamoyl-CoA	4
+Cann_SHT_AAK15312.1|Cann_THT_AAX15704.1|Hvul_THT2_HORVU1Hr1G019410.1|Lang_AAT1_ABI48360.1|Lang_AT1_ABI48360.1|Ntab_THT_CAB55503.1|Ntab_THT_NA|Psom_THT_NA|Stub_THT_pTHT3	Tyramine	Feruloyl-CoA	9
+Ntab_THT_NA|Psom_THT_NA|Stub_THT_pTHT3	Tyramine	Sinapoyl-CoA	3
+Cann_SHT_NA|Cann_THT_AAX15704.1|Lang_AAT1_ABI48360.1|Lang_AT1_ABI48360.1|Ntab_THT_CAB55503.1|Ntab_THT_NA|Osat_THT1_ANQ47373.1|Osat_THT2_NP_001410871.1|Psom_THT_NA|Slyc_HCT_XP_004235891.1|Slyc_THT1-3_AAL99189.1|Slyc_THT7-1_AAL99190.1|Slyc_THT7-8_AAL99191.1|Stub_THT_pTHT3	Tyramine	p-Coumaroyl-CoA	10
+Tpra_HDT1_AXB87812.1	Tyrosine	2-Fluorocinnamoyl-CoA	1
+Tpra_HDT1_AXB87812.1	Tyrosine	2-Trifluoromethylcinnamoyl-CoA	1
+Cblu_RAS_CAK55166.1|Tpra_HCT_ATN39915.1|Tpra_HDT1_AXB87812.1|Tpra_HDT_ATN39915.1|Tpra_HDT_AXB87812.1	Tyrosine	Caffeoyl-CoA	4
+Cblu_RAS_CAK55166.1	Tyrosine	Cinnamoyl-CoA	1
+Tpra_HDT1_AXB87812.1|Tpra_HDT_AXB87812.1	Tyrosine	Feruloyl-CoA	2
+Tpra_HDT1_AXB87812.1	Tyrosine	Sinapoyl-CoA	1
+Cblu_RAS_CAK55166.1|Tpra_HDT1_AXB87812.1|Tpra_HDT_AXB87812.1	Tyrosine	p-Coumaroyl-CoA	3
+Osat_PMT_NP_001403263.1	Tyrosol	Caffeoyl-CoA	1
+Ntab_MAT1_BAD93691.1	Umbelliferone glucoside	Malonyl-CoA	1
+Cann_AT_NA|Cspp_AT3_Pun1|Slyc_AT_NA	Vanillylamine	Nonanoic Acid (CoA)	1
+Cann_TAT_AAX15704.1|Cchi_AT3_AAV66309.1|Paer_AT_AAG08212.1|Slyc_AT_AAL99189.1	Vanillylamine	Nonanoyl-CoA	1
+Cchi_AT3_NP_001311698.1	Vanillylamine (Vanilloylamine)	8-Methyl-6-nonenoyl-CoA	1
+Cchi_AT3_NP_001311698.1	Vanillylamine (Vanilloylamine)	8-Nonenoyl-CoA	1
+Cchi_AT3_NP_001311698.1	Vanillylamine (Vanilloylamine)	Hexanoyl-CoA	1
+Spot_AT_UQZ09635.1	Wieland-gumlich aldehyde 6 (caracurine VII)	Acetyl-CoA	1
+Snux_AT_UQZ09626.1	Wieland-gumlich aldehyde 6 (caracurine VII)	Malonyl-CoA	1
+Sole_SOAP10_KNA12459.1	Yossoside IV	Acetyl-CoA	1
+Sole_SOAP10_KNA12459.1	Yossoside VI	Acetyl-CoA	1
+Sole_SOAP10_KNA12459.1	Yossoside XII	Acetyl-CoA	1
+Cmel_AAT1_CAA94432.1|Cmel_AAT4_AAW51126.1|Fana_SAAT_AAG13130.1|Fves_VAAT_CAC09062.1	Z-2-hexen-1-ol	Acetyl-CoA	3
+Atha_HHT1_AAL34170.1	Z-2-hexen-1-ol	Feruloyl-CoA	1
+Atha_THAA2_AAO63428.1	_-amyrin	Acetyl-CoA	1
+Atha_5MAT_NP_189600.1	anthocyanin A3	Malonyl-CoA	1
+Atha_5MAT_NP_189600.1	anthocyanin A6	Malonyl-CoA	2
+Atha_5MAT_NP_189600.1	anthocyanin A7	Malonyl-CoA	1
+Osat_AT10_BAD33123.1	arabinoxylan	p-Coumaroyl-CoA	1
+Atha_CHAT_AAN09797.1|Cmar_GAAT_NA|Fana_SAAT_AAG13130.1|Fves_VAAT_CAC09062.1|Phyb_BPBT_AAU06226.1|Rhyb_AAT1_AAW31948.1|Sche_AAT10422_BCJ78482.1|Schm_AAT11306_BCJ78485.1|Sgal_AAT10483_BCJ78483.1|Shab_AAT11777_BCJ78486.1|Slyc_AAT11287_NA|Slyc_AAT1_XP_004244681.1|Sneo_AAT10247_BCJ78484.1|Spen_AAT10716_NA|Spen_AAT12560_BCJ78487.1|Spen_AAT1_AIW04708.1|Spim_AAT11589_BCJ78481.1	cis-3-Hexen-1-ol	Acetyl-CoA	8
+Phyb_BPBT_AAU06226.1	cis-3-Hexen-1-ol	Benzoyl-CoA	1
+Atha_PMAT1_NP_568561.4	flavonol 3-O-_-D-glucoside	Malonyl-CoA	1
+Atha_PMAT1_NP_568561.4	flavonol 7-O-_-D-glucoside	Malonyl-CoA	1
+Cari_IF7MaT_NA	isoflavone 7-O-glucoside	Malonyl-CoA	1
+Atha_THAA2_AAO63428.1	lupan-3_,20-diol	Acetyl-CoA	1
+Atha_THAA2_AAO63428.1	lupeol	Acetyl-CoA	1
+Squi_ASAT1H_UTN00742.1	myo-inositol	Decanoyl-CoA	1
+Squi_ASAT1H_UTN00742.1	myo-inositol	Lauroyl-CoA	1
+Ccro_AT1_AXB26761.1|Ccro_AT2_AXB26762.1	myricetin 3-O-[_-D-glucosyl-(1_2)-_-L-rhamnoside]	Acetyl-CoA	1
+Ccro_AT1_AXB26761.1|Ccro_AT1_DN66658_c0_g1_i2|Ccro_AT2_AXB26762.1|Ccro_AT2_DN66658_c0_g1_i1	myricetin 3-O-[_-D-glucosyl-(1_2)-_-L-rhamnoside]	Caffeoyl-CoA	1
+Ccro_AT1_AXB26761.1|Ccro_AT2_AXB26762.1	myricetin 3-O-[_-D-glucosyl-(1_2)-_-L-rhamnoside]	Feruloyl-CoA	1
+Cter_A6''MaT_NA	myricetin 3-O-[_-D-glucosyl-(1_2)-_-L-rhamnoside]	Malonyl-CoA	1
+Ccro_AT1_AXB26761.1|Ccro_AT2_AXB26762.1	myricetin 3-O-[_-D-glucosyl-(1_2)-_-L-rhamnoside]	p-Coumaroyl-CoA	1
+Cari_MT_NA	orobol 7-O-glucoside	Malonyl-CoA	1
+Ltri_CAAT1_AHA90802.1|Mdom_AAT1_AAU14879.2|Paxi_CFAT_ABG75942.1|Schi_CFAT_URQ03862.1	p-Coumaroyl alcohol	Acetyl-CoA	4
+Mdom_AAT1_AAU14879.2	p-Coumaroyl alcohol	Butyryl-CoA	1
+Osat_PMT_NP_001403263.1	p-Coumaroyl alcohol	Caffeoyl-CoA	1
+Asin_FMT_AHL24755.1|Osat_FMT_NP_001407227.1|Pvir_FMT_KAG2630178.1|Sbic_FMT_NP_001407227.1|Zmay_FMT_AQK78565.1	p-Coumaroyl alcohol	Feruloyl-CoA	2
+Mdom_AAT1_AAU14879.2	p-Coumaroyl alcohol	Hexanoyl-CoA	1
+Osat_PMT_NP_001403263.1|Pvir_PMT_XP_039799183.1|Sbic_PMT_XP_002439238.1	p-Coumaroyl alcohol	p-Coumaroyl-CoA	2
+Tpra_HCT2_ACI16631.1	p-Coumaroylmalic acid	CoA	1
+Ntab_HCT_CAD47830.1	p-Coumaroylshikimic acid	CoA	1
+Phyb_BPBT_AAU06226.1|Schi_CFAT_URQ03862.1	p-Hydroxybenzyl alcohol	Acetyl-CoA	2
+Atha_PMAT2_NP_189609.1|Lpur_3MAT1_AAS77404.1|Lpur_3MaT1_AAS77404.1|Phor_MAT-7_NA|Vhyb_3MaT1_AAS77402.1	p-Nitrophenyl-�-d-glucopyranoside	Malonyl-CoA	3
+Lpur_3MAT1_AAS77404.1	p-Nitrophenyl-�-d-glucopyranoside	Methylmalonyl-CoA	1
+Lpur_3MAT1_AAS77404.1	p-Nitrophenyl-�-d-glucopyranoside	Succinyl-CoA	1
+Asch_AKS1_URS65387.1|Asch_AKS2_URS65387.1	rhazimol	Acetyl-CoA	1
+Tcus_TAT_AAF34254.1	taxadien-5alpha-ol	Acetyl-CoA	1
+Atha_CHAT_AAN09797.1|Cmel_AAT1_CAA94432.1|Fana_SAAT_AAG13130.1|Fves_VAAT_CAC09062.1|Msap_AAT_CAC09063.1	trans-2-Hexen-1-ol	Acetyl-CoA	4
+Fana_SAAT_AAG13130.1|Fves_VAAT_CAC09062.1	trans-3-Hexen-1-ol	Acetyl-CoA	2
