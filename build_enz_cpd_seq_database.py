@@ -12,7 +12,7 @@ This script performs the following steps:
   7. Output a final JSON file (--output_file) and a final FASTA file (--output_fasta).
 
 Usage example:
-python build_enz_cpd_seq_data_structure.py \
+python build_enz_cpd_seq_database.py \
   --compound_file BAHDv5_compound_data.tsv \
   --enzyme_file BAHDv5_activity_data.tsv \
   --output_file BAHDv5.json \
@@ -32,6 +32,7 @@ import os
 from collections import defaultdict
 from typing import Dict, Set, Optional, List, Tuple
 from Bio import Entrez
+from datetime import datetime
 
 NA = "NA"
 
@@ -869,6 +870,26 @@ def main():
 
     # --- Export updated JSON database ---
     export_data(enzyme_registry, compound_registry, args.output_file)
+
+    # Add process metadata for build step
+    try:
+        with open(args.output_file, 'r') as jf:
+            db = json.load(jf)
+        db.setdefault('processes_run', {})['build_database'] = {
+            'time': datetime.now().isoformat(),
+            'input': [
+                ('compound_file', args.compound_file),
+                ('enzyme_file', args.enzyme_file)
+            ],
+            'output': [
+                ('output_file', args.output_file),
+                ('output_fasta', args.output_fasta)
+            ]
+        }
+        with open(args.output_file, 'w') as jf:
+            json.dump(db, jf, indent=2)
+    except Exception as e:
+        print(f"Warning: failed to write process metadata: {e}")
 
 if __name__ == "__main__":
     main()
