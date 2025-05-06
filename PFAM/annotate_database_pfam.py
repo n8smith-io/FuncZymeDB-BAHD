@@ -2,10 +2,10 @@
 """
 annotate_database_pfam.py
 
-Given an HMMER --tblout and a JSON enzyme database (plus optional FASTA),
-update each enzyme's additional_metadata ["PFAM_DOMAIN"] based on whether
-its sequence passed the gethering (GA) cutoff, filter the FASTA accordingly,
-and record process metadata.
+Given a tabular output of hmmsearch (--hmm_out), a JSON enzyme database (--json_db)
+and an optional FASTA file (--fasta), update each enzyme's additional_metadata
+["PFAM_DOMAIN"] based on whether its sequence passed the gethering (GA) cutoff,
+filter the FASTA accordingly, and record process metadata.
 """
 
 import argparse
@@ -34,11 +34,15 @@ def parse_args():
     )
     parser.add_argument(
         "--json_out", dest="json_out", default=None,
-        help="Output JSON path defaults to input basename + '.pfam' + extension. Never overwrites unless manually set."
+        help="Output JSON path defaults to input basename + '.pfam' + input extension. Never overwrites unless manually set."
     )
     parser.add_argument(
         "--fasta_out", dest="fasta_out", default=None,
-        help="Output FASTA path defaults to input basename + '.pfam' + extension. Never overwrites unless manually set."
+        help="Output FASTA path defaults to input basename + '.pfam' + input extension. Never overwrites unless manually set."
+    )
+    parser.add_argument(
+        "--person", required=True,
+        help="The person who is running this code. Initials or name."
     )
     return parser.parse_args()
 
@@ -52,7 +56,7 @@ def read_tblout(tbl_path):
                 continue
             cols = line.split()
             seq_id = cols[0]
-            model_acc = cols[3]            # e.g. "PF02458.20"
+            model_acc = cols[3]            # e.g. "PF02458"
             if pfam_id is None:
                 pfam_id = model_acc.split(".")[0]
             passed.add(seq_id)
@@ -82,23 +86,28 @@ def main():
     with open(args.json_db) as jf:
         data = json.load(jf)
 
-    # Track modified enzyme_ids
-    modified = []
-    for enz_key, enz in data.get("enzymes", {}).items():
-        seq_id = enz.get("enzyme_id") or enz.get("fasta_id")
-        if not seq_id:
-            continue
-        old_val = enz.get("additional_metadata", {}).get("PFAM_DOMAIN")
-        new_val = domain if seq_id in passed_ids else "NA"
-        # update if changed or not present
-        if old_val != new_val:
-            enz.setdefault("additional_metadata", {})["PFAM_DOMAIN"] = new_val
-            modified.append(seq_id)
+    # Update PFAM_DOMAIN for every enzyme based on fasta_id, and record enzyme_ids updated
+    updated_entries = set()
+    for enzyme_id, enz in data.get("enzymes", {}).items():
+        fasta_id = enz.get("fasta_id")
+        # If no sequence was provided, set domain to "NA"
+        if not fasta_id:
+            new_val = "NA"
+        else:
+            # Assign the PFAM domain if the sequence passed, otherwise "NA"
+            new_val = domain if fasta_id in passed_ids else "NA"
+
+        # Write the PFAM_DOMAIN unconditionally
+        enz.setdefault("additional_metadata", {})["PFAM_DOMAIN"] = new_val
+
+        # Record the enzyme_id (the JSON key)
+        updated_entries.add(enzyme_id)
 
     # Add process metadata
     proc = data.setdefault("processes_run", {})
     proc["pfam_annotation"] = {
         "time": datetime.now().isoformat(),
+        "person": args.person,
         "input": [
             ("hmm_out", args.hmm_out),
             ("json_db", args.json_db),
@@ -106,14 +115,14 @@ def main():
         "output": [
             ("json_out", json_out),
         ] + ([ ("fasta_out", fasta_out) ] if fasta_out else []),
-        "modified_entries": modified
+        "updated_entries": list(updated_entries)
     }
 
     # Write updated JSON
     with open(json_out, "w") as of:
         json.dump(data, of, indent=2)
 
-    print(f"Wrote updated JSON to {json_out}  ({len(modified)} entries modified)")
+    print(f"Wrote updated JSON to {json_out}  (updated {len(updated_entries)} entries)")
 
     # If FASTA provided, filter and write
     if args.fasta:
@@ -123,7 +132,6 @@ def main():
         )
         count = SeqIO.write(records, fasta_out, "fasta")
         print(f"Wrote {count} filtered sequences to {fasta_out}")
-
 
 if __name__ == "__main__":
     main()
