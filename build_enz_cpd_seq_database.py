@@ -17,6 +17,7 @@ python build_enz_cpd_seq_database.py \
   --enzyme_file BAHDv5_activity_data.tsv \
   --output_file BAHDv5.json \
   --output_fasta BAHDv5.fasta \
+  --person NS \
   --fetch_seqs --ncbi_email nss97@cornell.edu --seq_db protein \
   --manual_fasta BAHDv5_manual_sequences.fasta \
   --merge_seqs --merge_log BAHDv5_seq_merge.log
@@ -784,6 +785,8 @@ def main():
                         help="Path to output JSON file for the enzyme database.")
     parser.add_argument("--output_fasta", type=str, default="sequences.fasta",
                         help="Final output FASTA file for fetched, manual, and/or merged sequences.")
+    parser.add_argument("--person", required=True,
+                        help="The person who is running this code. Initials or name.")
     # Arguments for fetching sequences from GenBank
     parser.add_argument("--fetch_seqs", action="store_true",
                         help="Fetch sequences using GenBank accessions from enzyme data (GENBANK_PROT field).")
@@ -877,6 +880,7 @@ def main():
             db = json.load(jf)
         db.setdefault('processes_run', {})['build_database'] = {
             'time': datetime.now().isoformat(),
+            'person': args.person,
             'input': [
                 ('compound_file', args.compound_file),
                 ('enzyme_file', args.enzyme_file)

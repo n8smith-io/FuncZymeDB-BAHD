@@ -76,7 +76,7 @@ def main():
         fasta_out = args.fasta_out or default_out_path(args.fasta, "pfam")
 
     # Parse tblout
-    passed_ids, domain = read_tblout(args.tblout)
+    passed_ids, domain = read_tblout(args.hmm_out)
 
     # Load JSON database
     with open(args.json_db) as jf:
@@ -100,7 +100,7 @@ def main():
     proc["pfam_annotation"] = {
         "time": datetime.now().isoformat(),
         "input": [
-            ("tblout", args.tblout),
+            ("hmm_out", args.hmm_out),
             ("json_db", args.json_db),
         ] + ([ ("fasta", args.fasta) ] if args.fasta else []),
         "output": [
