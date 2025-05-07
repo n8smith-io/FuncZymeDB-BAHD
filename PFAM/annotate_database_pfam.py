@@ -6,6 +6,15 @@ Given a tabular output of hmmsearch (--hmm_out), a JSON enzyme database (--json_
 and an optional FASTA file (--fasta), update each enzyme's additional_metadata
 ["PFAM_DOMAIN"] based on whether its sequence passed the gethering (GA) cutoff,
 filter the FASTA accordingly, and record process metadata.
+
+Usage example:
+python PFAM/annotate_database_pfam.py \
+  --hmm PFAM/BAHDv5_PFAM02458_hits.cut_ga.tbl \
+  --enz_db BAHDv5.json \
+  --output_db BAHDv5.pfam.json \
+  --output_fasta BAHDv5.pfam.fasta \
+  --person NS
+
 """
 
 import argparse
@@ -20,25 +29,25 @@ def parse_args():
         description="Annotate PFAM_DOMAIN in JSON enzyme DB and filter FASTA"
     )
     parser.add_argument(
-        "-hmm", "--hmm_out", required=True,
-        help="HMMER --tblout file (cut_ga)"
+        "-m", "--hmm", required=True,
+        help="HMMER tabular output file (run with cut_ga parameter)."
     )
     parser.add_argument(
-        "-j", "--json_db", required=True,
-        dest="json_db",
-        help="Path to JSON database file with top-level key 'enzymes'"
+        "-e", "--enz_db", required=True,
+        dest="enz_db",
+        help="Input JSON database file containing enzyme entries."
     )
     parser.add_argument(
         "-f", "--fasta",
-        help="(Optional) Path to input FASTA file of query sequences"
+        help="(Optional) Input FASTA file of query sequences."
     )
     parser.add_argument(
-        "--json_out", dest="json_out", default=None,
-        help="Output JSON path defaults to input basename + '.pfam' + input extension. Never overwrites unless manually set."
+        "--output_db", dest="output_db", default=None,
+        help="Updated JSON database file defaults to input basename + '.pfam' + input extension. Never overwrites unless manually set."
     )
     parser.add_argument(
-        "--fasta_out", dest="fasta_out", default=None,
-        help="Output FASTA path defaults to input basename + '.pfam' + input extension. Never overwrites unless manually set."
+        "--output_fasta", dest="output_fasta", default=None,
+        help="Updated FASTA file defaults to input basename + '.pfam' + input extension. Never overwrites unless manually set."
     )
     parser.add_argument(
         "--person", required=True,
@@ -74,16 +83,16 @@ def main():
     args = parse_args()
 
     # Determine output paths
-    json_out = args.json_out or default_out_path(args.json_db, "pfam")
-    fasta_out = None
+    output_db = args.output_db or default_out_path(args.enz_db, "pfam")
+    output_fasta = None
     if args.fasta:
-        fasta_out = args.fasta_out or default_out_path(args.fasta, "pfam")
+        output_fasta = args.output_fasta or default_out_path(args.fasta, "pfam")
 
     # Parse tblout
-    passed_ids, domain = read_tblout(args.hmm_out)
+    passed_ids, domain = read_tblout(args.hmm)
 
     # Load JSON database
-    with open(args.json_db) as jf:
+    with open(args.enz_db) as jf:
         data = json.load(jf)
 
     # Update PFAM_DOMAIN and fasta_id based on whether fasta_id passed the GA cutoff, recording enzyme_ids updated
@@ -107,25 +116,25 @@ def main():
         updated_entries.add(enzyme_id)
 
     # Add process metadata
-    proc = data.setdefault("processes_run", {})
+    proc = data.setdefault("log", {})
     proc["pfam_annotation"] = {
         "time": datetime.now().isoformat(),
         "person": args.person,
         "input": [
-            ("hmm_out", args.hmm_out),
-            ("json_db", args.json_db),
+            ("hmm_out", args.hmm),
+            ("enz_db", args.enz_db),
         ] + ([ ("fasta", args.fasta) ] if args.fasta else []),
         "output": [
-            ("json_out", json_out),
-        ] + ([ ("fasta_out", fasta_out) ] if fasta_out else []),
+            ("output_db", output_db),
+        ] + ([ ("fasta_out", output_fasta) ] if output_fasta else []),
         "updated_entries": list(updated_entries)
     }
 
     # Write updated JSON
-    with open(json_out, "w") as of:
+    with open(output_db, "w") as of:
         json.dump(data, of, indent=2)
 
-    print(f"Wrote updated JSON to {json_out}  (updated {len(updated_entries)} entries)")
+    print(f"Wrote updated JSON to {output_db}  (updated {len(updated_entries)} entries)")
 
     # If FASTA provided, filter and write
     if args.fasta:
@@ -133,8 +142,8 @@ def main():
             rec for rec in SeqIO.parse(args.fasta, "fasta")
             if rec.id in passed_ids
         )
-        count = SeqIO.write(records, fasta_out, "fasta")
-        print(f"Wrote {count} filtered sequences to {fasta_out}")
+        count = SeqIO.write(records, output_fasta, "fasta")
+        print(f"Wrote {count} filtered sequences to {output_fasta}")
 
 if __name__ == "__main__":
     main()

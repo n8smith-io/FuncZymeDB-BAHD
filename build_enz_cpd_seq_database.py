@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds an enzyme, compound, and activity database with optional sequence handling.
+Builds an enzyme, compound, and sequence database with optional sequence handling.
 
 This script performs the following steps:
   1. Read a standardized compound TSV file (with COMPOUND_TYPE for donor, acceptor, product).
@@ -14,8 +14,8 @@ This script performs the following steps:
 Usage example:
 python build_enz_cpd_seq_database.py \
   --compound_file BAHDv5_compound_data.tsv \
-  --enzyme_file BAHDv5_activity_data.tsv \
-  --output_file BAHDv5.json \
+  --activity_file BAHDv5_activity_data.tsv \
+  --output_db BAHDv5.json \
   --output_fasta BAHDv5.fasta \
   --person NS \
   --fetch_seqs --ncbi_email nss97@cornell.edu --seq_db protein \
@@ -779,10 +779,10 @@ def main():
     #
     parser.add_argument("--compound_file", required=True,
                         help="Path to the standardized compound TSV input file.")
-    parser.add_argument("--enzyme_file", required=True,
+    parser.add_argument("--activity_file", required=True,
                         help="Path to the enzyme activity TSV input file.")
-    parser.add_argument("--output_file", type=str, default="enzymes.json",
-                        help="Path to output JSON file for the enzyme database.")
+    parser.add_argument("--output_db", type=str, default="enz_db.json",
+                        help="Output JSON database file (default: enz_db.json).")
     parser.add_argument("--output_fasta", type=str, default="sequences.fasta",
                         help="Final output FASTA file for fetched, manual, and/or merged sequences.")
     parser.add_argument("--person", required=True,
@@ -828,12 +828,12 @@ def main():
 
     print("Processing enzyme activity file...")
     try:
-        with open(args.enzyme_file, newline="", encoding="utf-8-sig", errors="replace") as tsvfile:
+        with open(args.activity_file, newline="", encoding="utf-8-sig", errors="replace") as tsvfile:
             reader = csv.DictReader(tsvfile, delimiter="\t")
             for record in reader:
                 ingest_enzyme_record(record, enzyme_registry, compound_registry, name_lookup, nonmatch_logs)
     except Exception as e:
-        print(f"Error reading enzyme file {args.enzyme_file}: {e}")
+        print(f"Error reading enzyme activity file {args.activity_file}: {e}")
         sys.exit(1)
     print(f"Processed {len(enzyme_registry)} enzyme records.")
 
@@ -872,25 +872,25 @@ def main():
         update_fasta_ids(enzyme_registry, header_mapping)
 
     # --- Export updated JSON database ---
-    export_data(enzyme_registry, compound_registry, args.output_file)
+    export_data(enzyme_registry, compound_registry, args.output_db)
 
     # Add process metadata for build step
     try:
-        with open(args.output_file, 'r') as jf:
+        with open(args.output_db, 'r') as jf:
             db = json.load(jf)
-        db.setdefault('processes_run', {})['build_database'] = {
+        db.setdefault('log', {})['build_database'] = {
             'time': datetime.now().isoformat(),
             'person': args.person,
             'input': [
                 ('compound_file', args.compound_file),
-                ('enzyme_file', args.enzyme_file)
+                ('activity_file', args.activity_file)
             ],
             'output': [
-                ('output_file', args.output_file),
+                ('output_db', args.output_db),
                 ('output_fasta', args.output_fasta)
             ]
         }
-        with open(args.output_file, 'w') as jf:
+        with open(args.output_db, 'w') as jf:
             json.dump(db, jf, indent=2)
     except Exception as e:
         print(f"Warning: failed to write process metadata: {e}")
