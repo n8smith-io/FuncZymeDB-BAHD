@@ -86,21 +86,24 @@ def main():
     with open(args.json_db) as jf:
         data = json.load(jf)
 
-    # Update PFAM_DOMAIN for every enzyme based on fasta_id, and record enzyme_ids updated
+    # Update PFAM_DOMAIN and fasta_id based on whether fasta_id passed the GA cutoff, recording enzyme_ids updated
     updated_entries = set()
     for enzyme_id, enz in data.get("enzymes", {}).items():
         fasta_id = enz.get("fasta_id")
-        # If no sequence was provided, set domain to "NA"
-        if not fasta_id:
-            new_val = "NA"
+
+        # Determine if this sequence should be kept
+        if fasta_id and fasta_id in passed_ids:
+            # passed cutoff: retain fasta_id and assign PFAM domain
+            new_val = domain
         else:
-            # Assign the PFAM domain if the sequence passed, otherwise "NA"
-            new_val = domain if fasta_id in passed_ids else "NA"
+            # did not pass or missing: remove from fasta and set PFAM domain to NA
+            new_val = "NA"
+            enz["fasta_id"] = "NA"
 
         # Write the PFAM_DOMAIN unconditionally
         enz.setdefault("additional_metadata", {})["PFAM_DOMAIN"] = new_val
 
-        # Record the enzyme_id (the JSON key)
+        # Record the enzyme_id for metadata
         updated_entries.add(enzyme_id)
 
     # Add process metadata
