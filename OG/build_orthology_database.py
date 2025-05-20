@@ -51,7 +51,9 @@ def load_lineages(lineages_tsv_path):
                 "clade3": row["CLADE3"].strip(),
                 "clade4": row["CLADE4"].strip(),
                 "clade5": row["CLADE5"].strip(),
-                "clade6": row["CLADE6"].strip()
+                "clade6": row["CLADE6"].strip(),
+                "clade7": row["CLADE7"].strip(),
+                "clade8": row["CLADE8"].strip()
             }
             organism_lineages[binomial] = lineage
             if row["GENOME_DOWNLOAD"].strip().lower() == "yes":
@@ -86,11 +88,11 @@ def populate_species_and_lineages(orthogroups, enzyme_db, prefix_map, organism_l
                 if lineage and key in lineage:
                     clade_values.add(lineage[key])
             og_data["lineages"][key] = list(clade_values)
-        # Determine narrowest lineage for this orthogroup
+        # Determine narrowest lineage for this orthogroup, ignoring NA entries
         for key in lineage_keys:
-            values = og_data["lineages"][key]
-            if len(values) == 1:
-                og_data["narrowest_lineage"] = values[0]
+            non_na = [v for v in og_data["lineages"][key] if v != NA]
+            if len(non_na) == 1:
+                og_data["narrowest_lineage"] = non_na[0]
                 break
         else:
             og_data["narrowest_lineage"] = NA
@@ -164,7 +166,7 @@ def main():
     args = parser.parse_args()
 
     # Define lineage keys for later use
-    lineage_keys = ["species", "genus", "family", "order", "clade1", "clade2", "clade3", "clade4", "clade5", "clade6"]
+    lineage_keys = ["species", "genus", "family", "order", "clade1", "clade2", "clade3", "clade4", "clade5", "clade6", "clade7", "clade8"]
 
     # Load data
     enzyme_db = load_enzyme_db(args.enz_db)
