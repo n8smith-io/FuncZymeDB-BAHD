@@ -91,7 +91,7 @@
       "manual_seq": false,
       "fasta_id": "Arac_HPT1_QAA12830.1",
       "structure_files": [
-        "structure/structures/Arac_HPT1_QAA12830.1/structure_file/AF-D4NUX0-F1-model_v4.cif"
+        "structure/structures/Arac_HPT1_QAA12830.1/structure_file/AF-D4NUX0-F1-model_v4.pdb"
       ]
     },
     "Asat_HHT1_BAC78633.1": {
@@ -152,7 +152,7 @@
       "manual_seq": false,
       "fasta_id": "Asat_HHT1_BAC78633.1",
       "structure_files": [
-        "structure/structures/Asat_HHT1_BAC78633.1/structure_file/AF-Q7XXP3-F1-model_v4.cif"
+        "structure/structures/Asat_HHT1_BAC78633.1/structure_file/AF-Q7XXP3-F1-model_v4.pdb"
       ]
     },
     "Asin_FMT_AHL24755.1": {
@@ -236,7 +236,7 @@
       "manual_seq": false,
       "fasta_id": "Asin_FMT_AHL24755.1",
       "structure_files": [
-        "structure/structures/Asin_FMT_AHL24755.1/structure_file/AF-W8NXL9-F1-model_v4.cif"
+        "structure/structures/Asin_FMT_AHL24755.1/structure_file/AF-W8NXL9-F1-model_v4.pdb"
       ]
     },
     "Atha_3AT1_NP_171890.1": {
@@ -420,7 +420,7 @@
       "manual_seq": false,
       "fasta_id": "Atha_3AT2_NP_171849.3",
       "structure_files": [
-        "structure/structures/Atha_3AT2_NP_171849.3/structure_file/AF-A0A2H1ZEA8-F1-model_v4.cif"
+        "structure/structures/Atha_3AT2_NP_171849.3/structure_file/AF-A0A2H1ZEA8-F1-model_v4.pdb"
       ]
     },
     "Atha_AT3G47170_NP_190301.2": {
@@ -471,7 +471,7 @@
       "manual_seq": false,
       "fasta_id": "Atha_SDT_NP_190301.2",
       "structure_files": [
-        "structure/structures/Atha_SDT_NP_190301.2/structure_file/AF-F4JAD2-F1-model_v4.cif"
+        "structure/structures/Atha_SDT_NP_190301.2/structure_file/AF-F4JAD2-F1-model_v4.pdb"
       ]
     },
     "Atha_AT5G07080_OAO95042.1": {
@@ -653,7 +653,7 @@
       "manual_seq": false,
       "fasta_id": "Atha_5MAT_AEE77592.1",
       "structure_files": [
-        "structure/structures/Atha_5MAT_AEE77592.1/structure_file/AF-Q9LJB4-F1-model_v4.cif"
+        "structure/structures/Atha_5MAT_AEE77592.1/structure_file/AF-Q9LJB4-F1-model_v4.pdb"
       ]
     },
     "Atha_ACT1_NP_200924.1": {
@@ -785,7 +785,7 @@
       "manual_seq": false,
       "fasta_id": "Atha_HHT1_AAL34170.1",
       "structure_files": [
-        "structure/structures/Atha_HHT1_AAL34170.1/structure_file/AF-Q94CD1-F1-model_v4.cif"
+        "structure/structures/Atha_HHT1_AAL34170.1/structure_file/AF-Q94CD1-F1-model_v4.pdb"
       ]
     },
     "Atha_HHT1_AAL34170.1": {
@@ -852,7 +852,7 @@
       "manual_seq": false,
       "fasta_id": "Atha_HHT1_AAL34170.1",
       "structure_files": [
-        "structure/structures/Atha_HHT1_AAL34170.1/structure_file/AF-Q94CD1-F1-model_v4.cif"
+        "structure/structures/Atha_HHT1_AAL34170.1/structure_file/AF-Q94CD1-F1-model_v4.pdb"
       ]
     },
     "Atha_CHAT_AAN09797.1": {
@@ -958,7 +958,7 @@
       "manual_seq": false,
       "fasta_id": "Atha_CHAT_AAN09797.1",
       "structure_files": [
-        "structure/structures/Atha_CHAT_AAN09797.1/structure_file/AF-Q9SRQ2-F1-model_v4.cif"
+        "structure/structures/Atha_CHAT_AAN09797.1/structure_file/AF-Q9SRQ2-F1-model_v4.pdb"
       ]
     },
     "Atha_DCF_AAQ62868.1": {
@@ -1033,7 +1033,7 @@
       "manual_seq": false,
       "fasta_id": "Atha_DCF_AAQ62868.1",
       "structure_files": [
-        "structure/structures/Atha_DCF_AAQ62868.1/structure_file/AF-Q6NQK4-F1-model_v4.cif"
+        "structure/structures/Atha_DCF_AAQ62868.1/structure_file/AF-Q6NQK4-F1-model_v4.pdb"
       ]
     },
     "Atha_EPS1_NP_201517.1": {
@@ -1286,7 +1286,7 @@
       "manual_seq": false,
       "fasta_id": "Atha_HCT_BAB10316.1",
       "structure_files": [
-        "structure/structures/Atha_HCT_BAB10316.1/structure_file/AF-Q9FI78-F1-model_v4.cif"
+        "structure/structures/Atha_HCT_BAB10316.1/structure_file/AF-Q9FI78-F1-model_v4.pdb"
       ]
     },
     "Atha_SCT_AAP81804.1": {
@@ -1440,7 +1440,7 @@
       "manual_seq": false,
       "fasta_id": "Atha_SDT_NP_179932.1",
       "structure_files": [
-        "structure/structures/Atha_SDT_NP_179932.1/structure_file/AF-O80467-F1-model_v4.cif"
+        "structure/structures/Atha_SDT_NP_179932.1/structure_file/AF-O80467-F1-model_v4.pdb"
       ]
     },
     "Atha_SHT_KAG7641285.1": {
@@ -1540,7 +1540,7 @@
       "manual_seq": false,
       "fasta_id": "Atha_THAA1_BAB11062.1",
       "structure_files": [
-        "structure/structures/Atha_THAA1_BAB11062.1/structure_file/AF-Q9FI40-F1-model_v4.cif"
+        "structure/structures/Atha_THAA1_BAB11062.1/structure_file/AF-Q9FI40-F1-model_v4.pdb"
       ]
     },
     "Atha_THAA2_AAO63428.1": {
@@ -1652,7 +1652,7 @@
       "manual_seq": false,
       "fasta_id": "Atha_THAA2_AAO63428.1",
       "structure_files": [
-        "structure/structures/Atha_THAA2_AAO63428.1/structure_file/AF-Q9FGV4-F1-model_v4.cif"
+        "structure/structures/Atha_THAA2_AAO63428.1/structure_file/AF-Q9FGV4-F1-model_v4.pdb"
       ]
     },
     "Cang_AT20_QLI57449.1": {
@@ -1720,7 +1720,7 @@
       "manual_seq": false,
       "fasta_id": "Cang_AT20_QLI57449.1",
       "structure_files": [
-        "structure/structures/Cang_AT20_QLI57449.1/structure_file/AF-A0A7D5UIR6-F1-model_v4.cif"
+        "structure/structures/Cang_AT20_QLI57449.1/structure_file/AF-A0A7D5UIR6-F1-model_v4.pdb"
       ]
     },
     "Cbre_BEAT_AAC18062.1": {
@@ -1783,7 +1783,7 @@
       "manual_seq": false,
       "fasta_id": "Cbre_BEAT_AAC18062.1",
       "structure_files": [
-        "structure/structures/Cbre_BEAT_AAC18062.1/structure_file/AF-O64988-F1-model_v4.cif"
+        "structure/structures/Cbre_BEAT_AAC18062.1/structure_file/AF-O64988-F1-model_v4.pdb"
       ]
     },
     "Cbre_BEBT_AAN09796.1": {
@@ -1838,7 +1838,7 @@
       "manual_seq": false,
       "fasta_id": "Cbre_BEBT_AAN09796.1",
       "structure_files": [
-        "structure/structures/Cbre_BEBT_AAN09796.1/structure_file/AF-Q8GT21-F1-model_v4.cif"
+        "structure/structures/Cbre_BEBT_AAN09796.1/structure_file/AF-Q8GT21-F1-model_v4.pdb"
       ]
     },
     "Ccan_HCT_ABO47805.1": {
@@ -1915,7 +1915,7 @@
       "manual_seq": false,
       "fasta_id": "Ccan_HCT_ABO47805.1",
       "structure_files": [
-        "structure/structures/Ccan_HCT_ABO47805.1/structure_file/AF-A4ZKE4-F1-model_v4.cif"
+        "structure/structures/Ccan_HCT_ABO47805.1/structure_file/AF-A4ZKE4-F1-model_v4.pdb"
       ]
     },
     "Ccan_HQT_ABO77957.1": {
@@ -1990,7 +1990,7 @@
       "manual_seq": false,
       "fasta_id": "Ccan_HQT_ABO77957.1",
       "structure_files": [
-        "structure/structures/Ccan_HQT_ABO77957.1/structure_file/AF-A4ZKM4-F1-model_v4.cif"
+        "structure/structures/Ccan_HQT_ABO77957.1/structure_file/AF-A4ZKM4-F1-model_v4.pdb"
       ]
     },
     "Ccro_AT1_AXB26761.1": {
@@ -2068,7 +2068,7 @@
       "manual_seq": false,
       "fasta_id": "Ccro_AT1_AXB26761.1",
       "structure_files": [
-        "structure/structures/Ccro_AT1_AXB26761.1/structure_file/AF-A0A2Z5CVQ4-F1-model_v4.cif"
+        "structure/structures/Ccro_AT1_AXB26761.1/structure_file/AF-A0A2Z5CVQ4-F1-model_v4.pdb"
       ]
     },
     "Ccro_AT2_AXB26761.1": {
@@ -2131,7 +2131,7 @@
       "manual_seq": false,
       "fasta_id": "Ccro_AT1_AXB26761.1",
       "structure_files": [
-        "structure/structures/Ccro_AT1_AXB26761.1/structure_file/AF-A0A2Z5CVK5-F1-model_v4.cif"
+        "structure/structures/Ccro_AT1_AXB26761.1/structure_file/AF-A0A2Z5CVK5-F1-model_v4.pdb"
       ]
     },
     "Ccro_AT2_AXB26762.1": {
@@ -2196,7 +2196,7 @@
       "manual_seq": false,
       "fasta_id": "Ccro_AT2_AXB26762.1",
       "structure_files": [
-        "structure/structures/Ccro_AT2_AXB26762.1/structure_file/AF-A0A2Z5CVK5-F1-model_v4.cif"
+        "structure/structures/Ccro_AT2_AXB26762.1/structure_file/AF-A0A2Z5CVK5-F1-model_v4.pdb"
       ]
     },
     "Ccar_HQT1_CAM84302.2": {
@@ -2255,7 +2255,7 @@
       "manual_seq": false,
       "fasta_id": "Ccar_HQT1_CAM84302.2",
       "structure_files": [
-        "structure/structures/Ccar_HQT1_CAM84302.2/structure_file/AF-D6BK25-F1-model_v4.cif"
+        "structure/structures/Ccar_HQT1_CAM84302.2/structure_file/AF-D6BK25-F1-model_v4.pdb"
       ]
     },
     "Ccar_HQT2_ACJ23164.1": {
@@ -2317,7 +2317,7 @@
       "manual_seq": false,
       "fasta_id": "Ccar_HQT2_ACJ23164.1",
       "structure_files": [
-        "structure/structures/Ccar_HQT2_ACJ23164.1/structure_file/AF-D6BK69-F1-model_v4.cif"
+        "structure/structures/Ccar_HQT2_ACJ23164.1/structure_file/AF-D6BK69-F1-model_v4.pdb"
       ]
     },
     "Cint_HCT1_ANN12608.1": {
@@ -2392,7 +2392,7 @@
       "manual_seq": false,
       "fasta_id": "Cint_HCT1_ANN12608.1",
       "structure_files": [
-        "structure/structures/Cint_HCT1_ANN12608.1/structure_file/AF-A0A193BL32-F1-model_v4.cif"
+        "structure/structures/Cint_HCT1_ANN12608.1/structure_file/AF-A0A193BL32-F1-model_v4.pdb"
       ]
     },
     "Cint_HCT2_ANN12609.1": {
@@ -2467,7 +2467,7 @@
       "manual_seq": false,
       "fasta_id": "Cint_HCT2_ANN12609.1",
       "structure_files": [
-        "structure/structures/Cint_HCT2_ANN12609.1/structure_file/AF-A0A193BL30-F1-model_v4.cif"
+        "structure/structures/Cint_HCT2_ANN12609.1/structure_file/AF-A0A193BL30-F1-model_v4.pdb"
       ]
     },
     "Cint_HQT1_ANN12610.1": {
@@ -2536,7 +2536,7 @@
       "manual_seq": false,
       "fasta_id": "Cint_HQT1_ANN12610.1",
       "structure_files": [
-        "structure/structures/Cint_HQT1_ANN12610.1/structure_file/AF-A0A193BL31-F1-model_v4.cif"
+        "structure/structures/Cint_HQT1_ANN12610.1/structure_file/AF-A0A193BL31-F1-model_v4.pdb"
       ]
     },
     "Cint_HQT2_ANN12611.1": {
@@ -2605,7 +2605,7 @@
       "manual_seq": false,
       "fasta_id": "Cint_HQT2_ANN12611.1",
       "structure_files": [
-        "structure/structures/Cint_HQT2_ANN12611.1/structure_file/AF-A0A193BL33-F1-model_v4.cif"
+        "structure/structures/Cint_HQT2_ANN12611.1/structure_file/AF-A0A193BL33-F1-model_v4.pdb"
       ]
     },
     "Cint_HQT3_ANN12612.1": {
@@ -2674,7 +2674,7 @@
       "manual_seq": false,
       "fasta_id": "Cint_HQT3_ANN12612.1",
       "structure_files": [
-        "structure/structures/Cint_HQT3_ANN12612.1/structure_file/AF-A0A193BL34-F1-model_v4.cif"
+        "structure/structures/Cint_HQT3_ANN12612.1/structure_file/AF-A0A193BL34-F1-model_v4.pdb"
       ]
     },
     "Cint_SHT1_AXY93625.1": {
@@ -2800,7 +2800,7 @@
       "manual_seq": false,
       "fasta_id": "Cint_SHT1_AXY93625.1",
       "structure_files": [
-        "structure/structures/Cint_SHT1_AXY93625.1/structure_file/AF-A0A385JAS3-F1-model_v4.cif"
+        "structure/structures/Cint_SHT1_AXY93625.1/structure_file/AF-A0A385JAS3-F1-model_v4.pdb"
       ]
     },
     "Cint_SHT2_AXY93626.1": {
@@ -2929,7 +2929,7 @@
       "manual_seq": false,
       "fasta_id": "Cint_SHT2_AXY93626.1",
       "structure_files": [
-        "structure/structures/Cint_SHT2_AXY93626.1/structure_file/AF-A0A385JB02-F1-model_v4.cif"
+        "structure/structures/Cint_SHT2_AXY93626.1/structure_file/AF-A0A385JB02-F1-model_v4.pdb"
       ]
     },
     "Cmel_AAT1_CAA94432.1": {
@@ -3029,7 +3029,7 @@
       "manual_seq": false,
       "fasta_id": "Cmel_AAT1_CAA94432.1",
       "structure_files": [
-        "structure/structures/Cmel_AAT1_CAA94432.1/structure_file/AF-A0A5A7VE20-F1-model_v4.cif"
+        "structure/structures/Cmel_AAT1_CAA94432.1/structure_file/AF-A0A5A7VE20-F1-model_v4.pdb"
       ]
     },
     "Cmel_AAT3_AAW51125.1": {
@@ -3100,7 +3100,7 @@
       "manual_seq": false,
       "fasta_id": "Cmel_AAT3_AAW51125.1",
       "structure_files": [
-        "structure/structures/Cmel_AAT3_AAW51125.1/structure_file/AF-Q5I2Q5-F1-model_v4.cif"
+        "structure/structures/Cmel_AAT3_AAW51125.1/structure_file/AF-Q5I2Q5-F1-model_v4.pdb"
       ]
     },
     "Cmel_AAT4_AAW51126.1": {
@@ -3159,7 +3159,7 @@
       "manual_seq": false,
       "fasta_id": "Cmel_AAT4_AAW51126.1",
       "structure_files": [
-        "structure/structures/Cmel_AAT4_AAW51126.1/structure_file/AF-Q5I2Q4-F1-model_v4.cif"
+        "structure/structures/Cmel_AAT4_AAW51126.1/structure_file/AF-Q5I2Q4-F1-model_v4.pdb"
       ]
     },
     "Cros_DAT_AAW51126.1": {
@@ -3210,7 +3210,7 @@
       "manual_seq": false,
       "fasta_id": "Cros_DAT_AAW51126.1",
       "structure_files": [
-        "structure/structures/Cros_DAT_AAW51126.1/structure_file/AF-Q9ZTK5-F1-model_v4.cif"
+        "structure/structures/Cros_DAT_AAW51126.1/structure_file/AF-Q9ZTK5-F1-model_v4.pdb"
       ]
     },
     "Cros_TAT_AAO13736.1": {
@@ -3289,7 +3289,7 @@
       "manual_seq": false,
       "fasta_id": "Cros_TAT_AAO13736.1",
       "structure_files": [
-        "structure/structures/Cros_TAT_AAO13736.1/structure_file/AF-Q8GZU0-F1-model_v4.cif"
+        "structure/structures/Cros_TAT_AAO13736.1/structure_file/AF-Q8GZU0-F1-model_v4.pdb"
       ]
     },
     "Dcar_HCBT2_CAB06430.1": {
@@ -3348,7 +3348,7 @@
       "manual_seq": false,
       "fasta_id": "Dcar_HCBT1_CAB06430.1",
       "structure_files": [
-        "structure/structures/Dcar_HCBT1_CAB06430.1/structure_file/AF-O23917-F1-model_v4.cif"
+        "structure/structures/Dcar_HCBT1_CAB06430.1/structure_file/AF-O23917-F1-model_v4.pdb"
       ]
     },
     "Dmor_3MAT1_AAQ63615.1": {
@@ -3437,7 +3437,7 @@
       "manual_seq": false,
       "fasta_id": "Dmor_3MAT1_AAQ63615.1",
       "structure_files": [
-        "structure/structures/Dmor_3MAT1_AAQ63615.1/structure_file/AF-Q6WB13-F1-model_v4.cif"
+        "structure/structures/Dmor_3MAT1_AAQ63615.1/structure_file/AF-Q6WB13-F1-model_v4.pdb"
       ]
     },
     "Dmor_3MAT2_AAQ63616.1": {
@@ -3536,7 +3536,7 @@
       "manual_seq": false,
       "fasta_id": "Dmor_3MAT2_AAQ63616.1",
       "structure_files": [
-        "structure/structures/Dmor_3MAT2_AAQ63616.1/structure_file/AF-Q6WB12-F1-model_v4.cif"
+        "structure/structures/Dmor_3MAT2_AAQ63616.1/structure_file/AF-Q6WB12-F1-model_v4.pdb"
       ]
     },
     "Dmor_3MAT3_BAF50706.1": {
@@ -3605,7 +3605,7 @@
       "manual_seq": false,
       "fasta_id": "Dmor_3MAT3_BAF50706.1",
       "structure_files": [
-        "structure/structures/Dmor_3MAT3_BAF50706.1/structure_file/AF-A4PHY4-F1-model_v4.cif"
+        "structure/structures/Dmor_3MAT3_BAF50706.1/structure_file/AF-A4PHY4-F1-model_v4.pdb"
       ]
     },
     "Dpin_3MAT_AAO12206.1": {
@@ -3684,7 +3684,7 @@
       "manual_seq": false,
       "fasta_id": "Dpin_3MAT_AAO12206.1",
       "structure_files": [
-        "structure/structures/Dpin_3MAT_AAO12206.1/structure_file/AF-Q8GSN8-F1-model_v4.cif"
+        "structure/structures/Dpin_3MAT_AAO12206.1/structure_file/AF-Q8GSN8-F1-model_v4.pdb"
       ]
     },
     "Ecoc_BAHD8_AGT56098.1": {
@@ -3808,7 +3808,7 @@
       "manual_seq": false,
       "fasta_id": "EcocBAHD7_AGT56097.1",
       "structure_files": [
-        "structure/structures/EcocBAHD7_AGT56097.1/structure_file/AF-A0A059Q4T4-F1-model_v4.cif"
+        "structure/structures/EcocBAHD7_AGT56097.1/structure_file/AF-A0A059Q4T4-F1-model_v4.pdb"
       ]
     },
     "Ecoc_HQT_AFF19203.1": {
@@ -3891,7 +3891,7 @@
       "manual_seq": false,
       "fasta_id": "Ecoc_HQT_AFF19203.1",
       "structure_files": [
-        "structure/structures/Ecoc_HQT_AFF19203.1/structure_file/AF-H9N9G5-F1-model_v4.cif"
+        "structure/structures/Ecoc_HQT_AFF19203.1/structure_file/AF-H9N9G5-F1-model_v4.pdb"
       ]
     },
     "Epur_HCT_QRI59128.1": {
@@ -3959,7 +3959,7 @@
       "manual_seq": false,
       "fasta_id": "Epur_HTT_QRI59128.1",
       "structure_files": [
-        "structure/structures/Epur_HTT_QRI59128.1/structure_file/AF-A0A890VVY1-F1-model_v4.cif"
+        "structure/structures/Epur_HTT_QRI59128.1/structure_file/AF-A0A890VVY1-F1-model_v4.pdb"
       ]
     },
     "Epur_HTT_QRI59128.1": {
@@ -4028,7 +4028,7 @@
       "manual_seq": false,
       "fasta_id": "Epur_HTT_QRI59128.1",
       "structure_files": [
-        "structure/structures/Epur_HTT_QRI59128.1/structure_file/AF-A0A890VZR5-F1-model_v4.cif"
+        "structure/structures/Epur_HTT_QRI59128.1/structure_file/AF-A0A890VZR5-F1-model_v4.pdb"
       ]
     },
     "Epur_HQT_QRI59127.1": {
@@ -4120,7 +4120,7 @@
       "manual_seq": false,
       "fasta_id": "Epur_HQT_QRI59127.1",
       "structure_files": [
-        "structure/structures/Epur_HQT_QRI59127.1/structure_file/AF-A0A890VUL0-F1-model_v4.cif"
+        "structure/structures/Epur_HQT_QRI59127.1/structure_file/AF-A0A890VUL0-F1-model_v4.pdb"
       ]
     },
     "Fana_SAAT_AAG13130.1": {
@@ -4239,7 +4239,7 @@
       "manual_seq": false,
       "fasta_id": "Fana_SAAT_AAG13130.1",
       "structure_files": [
-        "structure/structures/Fana_SAAT_AAG13130.1/structure_file/AF-Q9FVF1-F1-model_v4.cif"
+        "structure/structures/Fana_SAAT_AAG13130.1/structure_file/AF-Q9FVF1-F1-model_v4.pdb"
       ]
     },
     "Fves_VAAT_CAC09062.1": {
@@ -4394,7 +4394,7 @@
       "manual_seq": false,
       "fasta_id": "Fves_VAAT_CAC09062.1",
       "structure_files": [
-        "structure/structures/Fves_VAAT_CAC09062.1/structure_file/AF-Q8GTM5-F1-model_v4.cif"
+        "structure/structures/Fves_VAAT_CAC09062.1/structure_file/AF-Q8GTM5-F1-model_v4.pdb"
       ]
     },
     "Gmax_IF7MaT_NP_001237760.1": {
@@ -4463,7 +4463,7 @@
       "manual_seq": false,
       "fasta_id": "Gmax_MT7_ABY59019.1",
       "structure_files": [
-        "structure/structures/Gmax_MT7_ABY59019.1/structure_file/AF-A7BIC9-F1-model_v4.cif"
+        "structure/structures/Gmax_MT7_ABY59019.1/structure_file/AF-A7BIC9-F1-model_v4.pdb"
       ]
     },
     "Gmax_IMaT1_AQY54373.1": {
@@ -4539,7 +4539,7 @@
       "manual_seq": false,
       "fasta_id": "Gmax_IMaT1_AQY54373.1",
       "structure_files": [
-        "structure/structures/Gmax_IMaT1_AQY54373.1/structure_file/AF-A0A1X9JQM7-F1-model_v4.cif"
+        "structure/structures/Gmax_IMaT1_AQY54373.1/structure_file/AF-A0A1X9JQM7-F1-model_v4.pdb"
       ]
     },
     "Gmax_IMaT3_AQY54374.1": {
@@ -4615,7 +4615,7 @@
       "manual_seq": false,
       "fasta_id": "Gmax_IMaT3_AQY54374.1",
       "structure_files": [
-        "structure/structures/Gmax_IMaT3_AQY54374.1/structure_file/AF-A0A1Y9TFD9-F1-model_v4.cif"
+        "structure/structures/Gmax_IMaT3_AQY54374.1/structure_file/AF-A0A1Y9TFD9-F1-model_v4.pdb"
       ]
     },
     "Gmax_MT7_ABY59019.1": {
@@ -4698,7 +4698,7 @@
       "manual_seq": false,
       "fasta_id": "Gmax_MT7_ABY59019.1",
       "structure_files": [
-        "structure/structures/Gmax_MT7_ABY59019.1/structure_file/AF-A7BIC9-F1-model_v4.cif"
+        "structure/structures/Gmax_MT7_ABY59019.1/structure_file/AF-A7BIC9-F1-model_v4.pdb"
       ]
     },
     "Gtri_5AT_BAA74428.1": {
@@ -4834,7 +4834,7 @@
       "manual_seq": false,
       "fasta_id": "Gtri_53AAT_BAA74428.1",
       "structure_files": [
-        "structure/structures/Gtri_53AAT_BAA74428.1/structure_file/AF-Q9ZWR8-F1-model_v4.cif"
+        "structure/structures/Gtri_53AAT_BAA74428.1/structure_file/AF-Q9ZWR8-F1-model_v4.pdb"
       ]
     },
     "Hmur_ACT_BCN87077.1": {
@@ -4922,7 +4922,7 @@
       "manual_seq": false,
       "fasta_id": "Hmur_ACT_BCN87077.1",
       "structure_files": [
-        "structure/structures/Hmur_ACT_BCN87077.1/structure_file/AF-A0A810VNI3-F1-model_v4.cif"
+        "structure/structures/Hmur_ACT_BCN87077.1/structure_file/AF-A0A810VNI3-F1-model_v4.pdb"
       ]
     },
     "Hvul_ACT_AAO73071.1": {
@@ -5054,7 +5054,7 @@
       "manual_seq": false,
       "fasta_id": "Hvul_ACT1-1_BAF97626",
       "structure_files": [
-        "structure/structures/Hvul_ACT1-1_BAF97626/structure_file/AF-A9ZPJ6-F1-model_v4.cif"
+        "structure/structures/Hvul_ACT1-1_BAF97626/structure_file/AF-A9ZPJ6-F1-model_v4.pdb"
       ]
     },
     "Hvul_ACT1-2_BAF97627": {
@@ -5129,7 +5129,7 @@
       "manual_seq": false,
       "fasta_id": "Hvul_ACT1-2_BAF97627.1",
       "structure_files": [
-        "structure/structures/Hvul_ACT1-2_BAF97627.1/structure_file/AF-A9ZPJ7-F1-model_v4.cif"
+        "structure/structures/Hvul_ACT1-2_BAF97627.1/structure_file/AF-A9ZPJ7-F1-model_v4.pdb"
       ]
     },
     "Hvul_ACT2_BAK00935": {
@@ -5217,7 +5217,7 @@
       "manual_seq": false,
       "fasta_id": "Hvul_ACT2_BAK00935",
       "structure_files": [
-        "structure/structures/Hvul_ACT2_BAK00935/structure_file/AF-F2E0R3-F1-model_v4.cif"
+        "structure/structures/Hvul_ACT2_BAK00935/structure_file/AF-F2E0R3-F1-model_v4.pdb"
       ]
     },
     "Ihol_3AT1_BAE72676.1": {
@@ -5276,7 +5276,7 @@
       "manual_seq": false,
       "fasta_id": "Ihol_3AT1_BAE72676.1",
       "structure_files": [
-        "structure/structures/Ihol_3AT1_BAE72676.1/structure_file/AF-Q2PGB6-F1-model_v4.cif"
+        "structure/structures/Ihol_3AT1_BAE72676.1/structure_file/AF-Q2PGB6-F1-model_v4.pdb"
       ]
     },
     "Ihol_3AT2_BAE94328.1": {
@@ -5327,7 +5327,7 @@
       "manual_seq": false,
       "fasta_id": "Ihol_3AT2_BAE94328.1",
       "structure_files": [
-        "structure/structures/Ihol_3AT2_BAE94328.1/structure_file/AF-Q1JUJ3-F1-model_v4.cif"
+        "structure/structures/Ihol_3AT2_BAE94328.1/structure_file/AF-Q1JUJ3-F1-model_v4.pdb"
       ]
     },
     "Lalb_HMT_BAD89275.1": {
@@ -5407,7 +5407,7 @@
       "manual_seq": false,
       "fasta_id": "Lalb_HMT_BAD89275.1",
       "structure_files": [
-        "structure/structures/Lalb_HMT_BAD89275.1/structure_file/AF-A0A6A5PB05-F1-model_v4.cif"
+        "structure/structures/Lalb_HMT_BAD89275.1/structure_file/AF-A0A6A5PB05-F1-model_v4.pdb"
       ]
     },
     "Lang_AAT1_ABI48360.1": {
@@ -5487,7 +5487,7 @@
       "manual_seq": false,
       "fasta_id": "Lang_RAS_ABI48360.1",
       "structure_files": [
-        "structure/structures/Lang_RAS_ABI48360.1/structure_file/AF-Q0GA14-F1-model_v4.cif"
+        "structure/structures/Lang_RAS_ABI48360.1/structure_file/AF-Q0GA14-F1-model_v4.pdb"
       ]
     },
     "Lery_AAT1_BBV14786.1": {
@@ -5562,7 +5562,7 @@
       "manual_seq": false,
       "fasta_id": "Lery_AAT1_BBV14786.1",
       "structure_files": [
-        "structure/structures/Lery_AAT1_BBV14786.1/structure_file/AF-A0A7I6W6L4-F1-model_v4.cif"
+        "structure/structures/Lery_AAT1_BBV14786.1/structure_file/AF-A0A7I6W6L4-F1-model_v4.pdb"
       ]
     },
     "Lery_SAT1_BBV14785.1": {
@@ -5637,7 +5637,7 @@
       "manual_seq": false,
       "fasta_id": "Lery_SAT1_BBV14785.1",
       "structure_files": [
-        "structure/structures/Lery_SAT1_BBV14785.1/structure_file/AF-A0A7I6W682-F1-model_v4.cif"
+        "structure/structures/Lery_SAT1_BBV14785.1/structure_file/AF-A0A7I6W682-F1-model_v4.pdb"
       ]
     },
     "Lpur_3MAT1_AAS77404.1": {
@@ -5706,7 +5706,7 @@
       "manual_seq": false,
       "fasta_id": "Lpur_3MAT1_AAS77404.1",
       "structure_files": [
-        "structure/structures/Lpur_3MAT1_AAS77404.1/structure_file/AF-Q6RFS5-F1-model_v4.cif"
+        "structure/structures/Lpur_3MAT1_AAS77404.1/structure_file/AF-Q6RFS5-F1-model_v4.pdb"
       ]
     },
     "Mdom_AAT1_AAU14879.2": {
@@ -5809,7 +5809,7 @@
       "manual_seq": false,
       "fasta_id": "Mdom_AAT1_AAU14879.2",
       "structure_files": [
-        "structure/structures/Mdom_AAT1_AAU14879.2/structure_file/AF-Q64FJ6-F1-model_v4.cif"
+        "structure/structures/Mdom_AAT1_AAU14879.2/structure_file/AF-Q64FJ6-F1-model_v4.pdb"
       ]
     },
     "Mema_HFT_MeHFT": {
@@ -5977,7 +5977,7 @@
       "manual_seq": false,
       "fasta_id": "Moff_RAS_CBW35684.1",
       "structure_files": [
-        "structure/structures/Moff_RAS_CBW35684.1/structure_file/AF-G0LD36-F1-model_v4.cif"
+        "structure/structures/Moff_RAS_CBW35684.1/structure_file/AF-G0LD36-F1-model_v4.pdb"
       ]
     },
     "Msap_AAT_CAC09063.1": {
@@ -6154,7 +6154,7 @@
       "manual_seq": false,
       "fasta_id": "Mtru_MaT1_ABY91220.1",
       "structure_files": [
-        "structure/structures/Mtru_MaT1_ABY91220.1/structure_file/AF-B4Y0U0-F1-model_v4.cif"
+        "structure/structures/Mtru_MaT1_ABY91220.1/structure_file/AF-B4Y0U0-F1-model_v4.pdb"
       ]
     },
     "Mtru_MaT2_ABY91222.1": {
@@ -6250,7 +6250,7 @@
       "manual_seq": false,
       "fasta_id": "Mtru_MaT2_ABY91222.1",
       "structure_files": [
-        "structure/structures/Mtru_MaT2_ABY91222.1/structure_file/AF-G7L650-F1-model_v4.cif"
+        "structure/structures/Mtru_MaT2_ABY91222.1/structure_file/AF-G7L650-F1-model_v4.pdb"
       ]
     },
     "Mtru_MaT3_ABY91221.1": {
@@ -6346,7 +6346,7 @@
       "manual_seq": false,
       "fasta_id": "Mtru_MaT3_ABY91221.1",
       "structure_files": [
-        "structure/structures/Mtru_MaT3_ABY91221.1/structure_file/AF-B4Y0U1-F1-model_v4.cif"
+        "structure/structures/Mtru_MaT3_ABY91221.1/structure_file/AF-B4Y0U1-F1-model_v4.pdb"
       ]
     },
     "Natt_AT1_AET80688.1": {
@@ -6416,7 +6416,7 @@
       "manual_seq": false,
       "fasta_id": "Natt_AT1_AET80688.1",
       "structure_files": [
-        "structure/structures/Natt_AT1_AET80688.1/structure_file/AF-G9HTF7-F1-model_v4.cif"
+        "structure/structures/Natt_AT1_AET80688.1/structure_file/AF-G9HTF7-F1-model_v4.pdb"
       ]
     },
     "Natt_DH29_AET80686.1": {
@@ -6482,7 +6482,7 @@
       "manual_seq": false,
       "fasta_id": "Natt_DH29_AET80686.1",
       "structure_files": [
-        "structure/structures/Natt_DH29_AET80686.1/structure_file/AF-G9HTF5-F1-model_v4.cif"
+        "structure/structures/Natt_DH29_AET80686.1/structure_file/AF-G9HTF5-F1-model_v4.pdb"
       ]
     },
     "Ntab_BEBT_AAN09798.1": {
@@ -6533,7 +6533,7 @@
       "manual_seq": false,
       "fasta_id": "Ntab_BEBT_AAN09798.1",
       "structure_files": [
-        "structure/structures/Ntab_BEBT_AAN09798.1/structure_file/AF-Q8GT20-F1-model_v4.cif"
+        "structure/structures/Ntab_BEBT_AAN09798.1/structure_file/AF-Q8GT20-F1-model_v4.pdb"
       ]
     },
     "Ntab_HCT_CAD47830.1": {
@@ -6648,7 +6648,7 @@
       "manual_seq": false,
       "fasta_id": "Ntab_HQT_CAD47830.1",
       "structure_files": [
-        "structure/structures/Ntab_HQT_CAD47830.1/structure_file/AF-A0A1S4AE23-F1-model_v4.cif"
+        "structure/structures/Ntab_HQT_CAD47830.1/structure_file/AF-A0A1S4AE23-F1-model_v4.pdb"
       ]
     },
     "Ntab_HQT_CAE46932.1": {
@@ -6732,7 +6732,7 @@
       "manual_seq": false,
       "fasta_id": "Ntab_HQT_CAE46932.1",
       "structure_files": [
-        "structure/structures/Ntab_HQT_CAE46932.1/structure_file/AF-Q70G33-F1-model_v4.cif"
+        "structure/structures/Ntab_HQT_CAE46932.1/structure_file/AF-Q70G33-F1-model_v4.pdb"
       ]
     },
     "Ntab_MAT1_BAD93691.1": {
@@ -6823,7 +6823,7 @@
       "manual_seq": false,
       "fasta_id": "Ntab_MAT1_BAD93691.1",
       "structure_files": [
-        "structure/structures/Ntab_MAT1_BAD93691.1/structure_file/AF-Q589Y0-F1-model_v4.cif"
+        "structure/structures/Ntab_MAT1_BAD93691.1/structure_file/AF-Q589Y0-F1-model_v4.pdb"
       ]
     },
     "Obas_CAAT1_QKK36036.1": {
@@ -6902,7 +6902,7 @@
       "manual_seq": false,
       "fasta_id": "Obas_CAAT1_QKK36036.1",
       "structure_files": [
-        "structure/structures/Obas_CAAT1_QKK36036.1/structure_file/AF-A0A6M8Y4L9-F1-model_v4.cif"
+        "structure/structures/Obas_CAAT1_QKK36036.1/structure_file/AF-A0A6M8Y4L9-F1-model_v4.pdb"
       ]
     },
     "Obas_CAAT2_QKK36037.1": {
@@ -6978,7 +6978,7 @@
       "manual_seq": false,
       "fasta_id": "Obas_CAAT2_QKK36037.1",
       "structure_files": [
-        "structure/structures/Obas_CAAT2_QKK36037.1/structure_file/AF-A0A6M8YBM7-F1-model_v4.cif"
+        "structure/structures/Obas_CAAT2_QKK36037.1/structure_file/AF-A0A6M8YBM7-F1-model_v4.pdb"
       ]
     },
     "Osat_PHT_BAC79155.1": {
@@ -7061,7 +7061,7 @@
       "manual_seq": false,
       "fasta_id": "Osat_PHT4_EAZ09944.1",
       "structure_files": [
-        "structure/structures/Osat_PHT4_EAZ09944.1/structure_file/AF-Q7XXN4-F1-model_v4.cif"
+        "structure/structures/Osat_PHT4_EAZ09944.1/structure_file/AF-Q7XXN4-F1-model_v4.pdb"
       ]
     },
     "Osat_AHT1_ANQ47369": {
@@ -7163,7 +7163,7 @@
       "manual_seq": false,
       "fasta_id": "Osat_AHT1_ANQ47369.1",
       "structure_files": [
-        "structure/structures/Osat_AHT1_ANQ47369.1/structure_file/AF-A0A1L2EH67-F1-model_v4.cif"
+        "structure/structures/Osat_AHT1_ANQ47369.1/structure_file/AF-A0A1L2EH67-F1-model_v4.pdb"
       ]
     },
     "Osat_HCT_NP_001408294.1": {
@@ -7232,7 +7232,7 @@
       "manual_seq": false,
       "fasta_id": "Osat_HCT4_BAS96510.1",
       "structure_files": [
-        "structure/structures/Osat_HCT4_BAS96510.1/structure_file/AF-Q5SMM6-F1-model_v4.cif"
+        "structure/structures/Osat_HCT4_BAS96510.1/structure_file/AF-Q5SMM6-F1-model_v4.pdb"
       ]
     },
     "Osat_PHT3_EAZ09943.1": {
@@ -7283,7 +7283,7 @@
       "manual_seq": false,
       "fasta_id": "Osat_PHT3_EAZ09943.1",
       "structure_files": [
-        "structure/structures/Osat_PHT3_EAZ09943.1/structure_file/AF-A2Z3N2-F1-model_v4.cif"
+        "structure/structures/Osat_PHT3_EAZ09943.1/structure_file/AF-A2Z3N2-F1-model_v4.pdb"
       ]
     },
     "Osat_PHT4_EAZ09944.1": {
@@ -7338,7 +7338,7 @@
       "manual_seq": false,
       "fasta_id": "Osat_PHT4_EAZ09944.1",
       "structure_files": [
-        "structure/structures/Osat_PHT4_EAZ09944.1/structure_file/AF-A2Z3N3-F1-model_v4.cif"
+        "structure/structures/Osat_PHT4_EAZ09944.1/structure_file/AF-A2Z3N3-F1-model_v4.pdb"
       ]
     },
     "Osat_PMT_NP_001403263.1": {
@@ -7496,7 +7496,7 @@
       "manual_seq": false,
       "fasta_id": "Osat_PMT1_BAG87540.1",
       "structure_files": [
-        "structure/structures/Osat_PMT1_BAG87540.1/structure_file/AF-Q5JNT2-F1-model_v4.cif"
+        "structure/structures/Osat_PMT1_BAG87540.1/structure_file/AF-Q5JNT2-F1-model_v4.pdb"
       ]
     },
     "Osat_TBT1_ANQ47375.1": {
@@ -7559,7 +7559,7 @@
       "manual_seq": false,
       "fasta_id": "Osat_TBT1_ANQ47375.1",
       "structure_files": [
-        "structure/structures/Osat_TBT1_ANQ47375.1/structure_file/AF-A0A1L2EH62-F1-model_v4.cif"
+        "structure/structures/Osat_TBT1_ANQ47375.1/structure_file/AF-A0A1L2EH62-F1-model_v4.pdb"
       ]
     },
     "Osat_TBT2_ANQ47376.1": {
@@ -7610,7 +7610,7 @@
       "manual_seq": false,
       "fasta_id": "Osat_TBT2_ANQ47376.1",
       "structure_files": [
-        "structure/structures/Osat_TBT2_ANQ47376.1/structure_file/AF-A0A1L2EH65-F1-model_v4.cif"
+        "structure/structures/Osat_TBT2_ANQ47376.1/structure_file/AF-A0A1L2EH65-F1-model_v4.pdb"
       ]
     },
     "Osat_THT1_ANQ47373.1": {
@@ -7681,7 +7681,7 @@
       "manual_seq": false,
       "fasta_id": "Osat_THT1_ANQ47373.1",
       "structure_files": [
-        "structure/structures/Osat_THT1_ANQ47373.1/structure_file/AF-A0A1L2EH73-F1-model_v4.cif"
+        "structure/structures/Osat_THT1_ANQ47373.1/structure_file/AF-A0A1L2EH73-F1-model_v4.pdb"
       ]
     },
     "Osat_THT2_NP_001410871.1": {
@@ -7744,7 +7744,7 @@
       "manual_seq": false,
       "fasta_id": "Osat_THT2_NP_001410871.1",
       "structure_files": [
-        "structure/structures/Osat_THT2_NP_001410871.1/structure_file/AF-Q8LMI4-F1-model_v4.cif"
+        "structure/structures/Osat_THT2_NP_001410871.1/structure_file/AF-Q8LMI4-F1-model_v4.pdb"
       ]
     },
     "Paxi_ASAT1_AOR06331.1": {
@@ -7812,7 +7812,7 @@
       "manual_seq": false,
       "fasta_id": "Paxi_ASAT1_AOR06331.1",
       "structure_files": [
-        "structure/structures/Paxi_ASAT1_AOR06331.1/structure_file/AF-A0A288PXX0-F1-model_v4.cif"
+        "structure/structures/Paxi_ASAT1_AOR06331.1/structure_file/AF-A0A288PXX0-F1-model_v4.pdb"
       ]
     },
     "Paxi_ASAT2_AOR06331.1": {
@@ -7898,7 +7898,7 @@
       "manual_seq": false,
       "fasta_id": "Paxi_ASAT1_AOR06331.1",
       "structure_files": [
-        "structure/structures/Paxi_ASAT1_AOR06331.1/structure_file/AF-A0A288QCY3-F1-model_v4.cif"
+        "structure/structures/Paxi_ASAT1_AOR06331.1/structure_file/AF-A0A288QCY3-F1-model_v4.pdb"
       ]
     },
     "Paxi_ASAT3_AOR06333.1": {
@@ -7977,7 +7977,7 @@
       "manual_seq": false,
       "fasta_id": "Paxi_ASAT3_AOR06333.1",
       "structure_files": [
-        "structure/structures/Paxi_ASAT3_AOR06333.1/structure_file/AF-A0A288PT67-F1-model_v4.cif"
+        "structure/structures/Paxi_ASAT3_AOR06333.1/structure_file/AF-A0A288PT67-F1-model_v4.pdb"
       ]
     },
     "Paxi_ASAT4_AOR06334.1": {
@@ -8046,7 +8046,7 @@
       "manual_seq": false,
       "fasta_id": "Paxi_ASAT4_AOR06334.1",
       "structure_files": [
-        "structure/structures/Paxi_ASAT4_AOR06334.1/structure_file/AF-A0A288PMY3-F1-model_v4.cif"
+        "structure/structures/Paxi_ASAT4_AOR06334.1/structure_file/AF-A0A288PMY3-F1-model_v4.pdb"
       ]
     },
     "Paxi_CFAT_ABG75942.1": {
@@ -8137,7 +8137,7 @@
       "manual_seq": false,
       "fasta_id": "Paxi_CFAT_ABG75942.1",
       "structure_files": [
-        "structure/structures/Paxi_CFAT_ABG75942.1/structure_file/AF-A1XWY7-F1-model_v4.cif"
+        "structure/structures/Paxi_CFAT_ABG75942.1/structure_file/AF-A1XWY7-F1-model_v4.pdb"
       ]
     },
     "Pcru_3MAT_AAO38058.1": {
@@ -8208,7 +8208,7 @@
       "manual_seq": false,
       "fasta_id": "Pcru_3MAT_AAO38058.1",
       "structure_files": [
-        "structure/structures/Pcru_3MAT_AAO38058.1/structure_file/AF-Q84LA6-F1-model_v4.cif"
+        "structure/structures/Pcru_3MAT_AAO38058.1/structure_file/AF-Q84LA6-F1-model_v4.pdb"
       ]
     },
     "Pfru_3AT_BAA93475.1": {
@@ -8305,7 +8305,7 @@
       "manual_seq": false,
       "fasta_id": "Pfru_3AT_BAA93475.1",
       "structure_files": [
-        "structure/structures/Pfru_3AT_BAA93475.1/structure_file/AF-Q9MBC1-F1-model_v4.cif"
+        "structure/structures/Pfru_3AT_BAA93475.1/structure_file/AF-Q9MBC1-F1-model_v4.pdb"
       ]
     },
     "Phyb_BPBT_AAU06226.1": {
@@ -8446,7 +8446,7 @@
       "manual_seq": false,
       "fasta_id": "Phyb_BPBT_AAT68601.1",
       "structure_files": [
-        "structure/structures/Phyb_BPBT_AAT68601.1/structure_file/AF-Q6E593-F1-model_v4.cif"
+        "structure/structures/Phyb_BPBT_AAT68601.1/structure_file/AF-Q6E593-F1-model_v4.pdb"
       ]
     },
     "Pnig_PS_QUS53101.1": {
@@ -8657,7 +8657,7 @@
       "manual_seq": false,
       "fasta_id": "Pper_AAT1_QEZ90730.1",
       "structure_files": [
-        "structure/structures/Pper_AAT1_QEZ90730.1/structure_file/AF-M5WU76-F1-model_v4.cif"
+        "structure/structures/Pper_AAT1_QEZ90730.1/structure_file/AF-M5WU76-F1-model_v4.pdb"
       ]
     },
     "Ppat_HCT1_AMK38063.1": {
@@ -8762,7 +8762,7 @@
       "manual_seq": false,
       "fasta_id": "Ppat_HCT1_AMK38063.1",
       "structure_files": [
-        "structure/structures/Ppat_HCT1_AMK38063.1/structure_file/AF-A0A140DDD6-F1-model_v4.cif"
+        "structure/structures/Ppat_HCT1_AMK38063.1/structure_file/AF-A0A140DDD6-F1-model_v4.pdb"
       ]
     },
     "Prad_HCT_ABO52899.1": {
@@ -8892,7 +8892,7 @@
       "manual_seq": false,
       "fasta_id": "Prad_HCT_ABO52899.1",
       "structure_files": [
-        "structure/structures/Prad_HCT_ABO52899.1/structure_file/AF-A6Y879-F1-model_v4.cif"
+        "structure/structures/Prad_HCT_ABO52899.1/structure_file/AF-A6Y879-F1-model_v4.pdb"
       ]
     },
     "Pscu_HCT2_CBI83579.1": {
@@ -8966,7 +8966,7 @@
       "manual_seq": false,
       "fasta_id": "Pscu_HCT2_CBI83579.1",
       "structure_files": [
-        "structure/structures/Pscu_HCT2_CBI83579.1/structure_file/AF-E8ZAP2-F1-model_v4.cif"
+        "structure/structures/Pscu_HCT2_CBI83579.1/structure_file/AF-E8ZAP2-F1-model_v4.pdb"
       ]
     },
     "Pscu_RAS_CAK55166.1": {
@@ -9028,7 +9028,7 @@
       "manual_seq": false,
       "fasta_id": "Pscu_RAS_CAK55166.1",
       "structure_files": [
-        "structure/structures/Pscu_RAS_CAK55166.1/structure_file/AF-A0PDV5-F1-model_v4.cif"
+        "structure/structures/Pscu_RAS_CAK55166.1/structure_file/AF-A0PDV5-F1-model_v4.pdb"
       ]
     },
     "Psom_SALAT_AAK73661.1": {
@@ -9083,7 +9083,7 @@
       "manual_seq": false,
       "fasta_id": "Psom_SALAT_AAK73661.1",
       "structure_files": [
-        "structure/structures/Psom_SALAT_AAK73661.1/structure_file/AF-Q94FT4-F1-model_v4.cif"
+        "structure/structures/Psom_SALAT_AAK73661.1/structure_file/AF-Q94FT4-F1-model_v4.pdb"
       ]
     },
     "Ptri_BEBT_AJD25145.1": {
@@ -9161,7 +9161,7 @@
       "manual_seq": false,
       "fasta_id": "Ptri_BEBT_AJD25145.1",
       "structure_files": [
-        "structure/structures/Ptri_BEBT_AJD25145.1/structure_file/AF-A0A0B4VSM7-F1-model_v4.cif"
+        "structure/structures/Ptri_BEBT_AJD25145.1/structure_file/AF-A0A0B4VSM7-F1-model_v4.pdb"
       ]
     },
     "Ptri_FHT1_AGJ03151.1": {
@@ -9236,7 +9236,7 @@
       "manual_seq": false,
       "fasta_id": "Ptri_FHT1_AGJ03151.1",
       "structure_files": [
-        "structure/structures/Ptri_FHT1_AGJ03151.1/structure_file/AF-B9GF58-F1-model_v4.cif"
+        "structure/structures/Ptri_FHT1_AGJ03151.1/structure_file/AF-B9GF58-F1-model_v4.pdb"
       ]
     },
     "Ptri_SABT_AJD25144.1": {
@@ -9327,7 +9327,7 @@
       "manual_seq": false,
       "fasta_id": "Ptri_SABT_AJD25144.1",
       "structure_files": [
-        "structure/structures/Ptri_SABT_AJD25144.1/structure_file/AF-B9I6S9-F1-model_v4.cif"
+        "structure/structures/Ptri_SABT_AJD25144.1/structure_file/AF-B9I6S9-F1-model_v4.pdb"
       ]
     },
     "Pvir_HCT1a_BAO20883.1": {
@@ -9406,7 +9406,7 @@
       "manual_seq": false,
       "fasta_id": "Pvir_HCT1a_BAO20883.1",
       "structure_files": [
-        "structure/structures/Pvir_HCT1a_BAO20883.1/structure_file/AF-V5YU80-F1-model_v4.cif"
+        "structure/structures/Pvir_HCT1a_BAO20883.1/structure_file/AF-V5YU80-F1-model_v4.pdb"
       ]
     },
     "Pvir_HCT2a_AGM90558.1": {
@@ -9675,7 +9675,7 @@
       "manual_seq": false,
       "fasta_id": "Pvul_HHHT_AOX15526.1",
       "structure_files": [
-        "structure/structures/Pvul_HHHT_AOX15526.1/structure_file/AF-V7BKA6-F1-model_v4.cif"
+        "structure/structures/Pvul_HHHT_AOX15526.1/structure_file/AF-V7BKA6-F1-model_v4.pdb"
       ]
     },
     "Rhyb_AAT1_AAW31948.1": {
@@ -9798,7 +9798,7 @@
       "manual_seq": false,
       "fasta_id": "Rhyb_AAT1_AAW31948.1",
       "structure_files": [
-        "structure/structures/Rhyb_AAT1_AAW31948.1/structure_file/AF-Q5I6B5-F1-model_v4.cif"
+        "structure/structures/Rhyb_AAT1_AAW31948.1/structure_file/AF-Q5I6B5-F1-model_v4.pdb"
       ]
     },
     "Rser_ACT_CAD89104.2": {
@@ -9855,7 +9855,7 @@
       "manual_seq": false,
       "fasta_id": "Rser_VS_CAD89104.2",
       "structure_files": [
-        "structure/structures/Rser_VS_CAD89104.2/structure_file/AF-Q70PR7-F1-model_v4.cif"
+        "structure/structures/Rser_VS_CAD89104.2/structure_file/AF-Q70PR7-F1-model_v4.pdb"
       ]
     },
     "Sbic_HCT_XP_002452435.1": {
@@ -9906,7 +9906,7 @@
       "manual_seq": false,
       "fasta_id": "Sbic_HCT_XP_002452435.1",
       "structure_files": [
-        "structure/structures/Sbic_HCT_XP_002452435.1/structure_file/AF-C5XXB7-F1-model_v4.cif"
+        "structure/structures/Sbic_HCT_XP_002452435.1/structure_file/AF-C5XXB7-F1-model_v4.pdb"
       ]
     },
     "Shab_ASAT2_ALU64009.1": {
@@ -9961,7 +9961,7 @@
       "manual_seq": false,
       "fasta_id": "Shab_ASAT2_ALU64009.1",
       "structure_files": [
-        "structure/structures/Shab_ASAT2_ALU64009.1/structure_file/AF-A0A0U3J8D4-F1-model_v4.cif"
+        "structure/structures/Shab_ASAT2_ALU64009.1/structure_file/AF-A0A0U3J8D4-F1-model_v4.pdb"
       ]
     },
     "Slyc_ASAT1_NP_001316332.1": {
@@ -10048,7 +10048,7 @@
       "manual_seq": false,
       "fasta_id": "Slyc_ASAT1_NP_001316332.1",
       "structure_files": [
-        "structure/structures/Slyc_ASAT1_NP_001316332.1/structure_file/AF-K4DBH0-F1-model_v4.cif"
+        "structure/structures/Slyc_ASAT1_NP_001316332.1/structure_file/AF-K4DBH0-F1-model_v4.pdb"
       ]
     },
     "Slyc_ASAT2_NP_001316321.1": {
@@ -10103,7 +10103,7 @@
       "manual_seq": false,
       "fasta_id": "Slyc_ASAT2_ALU64015.1",
       "structure_files": [
-        "structure/structures/Slyc_ASAT2_ALU64015.1/structure_file/AF-K4BPQ4-F1-model_v4.cif"
+        "structure/structures/Slyc_ASAT2_ALU64015.1/structure_file/AF-K4BPQ4-F1-model_v4.pdb"
       ]
     },
     "Slyc_ASAT3_AJF98582.1": {
@@ -10181,7 +10181,7 @@
       "manual_seq": false,
       "fasta_id": "Slyc_ASAT3_AJF98582.1",
       "structure_files": [
-        "structure/structures/Slyc_ASAT3_AJF98582.1/structure_file/AF-K4D9Y4-F1-model_v4.cif"
+        "structure/structures/Slyc_ASAT3_AJF98582.1/structure_file/AF-K4D9Y4-F1-model_v4.pdb"
       ]
     },
     "Slyc_ASAT4_NP_001266253.1": {
@@ -10236,7 +10236,7 @@
       "manual_seq": false,
       "fasta_id": "Slyc_ASAT4_AFM77971.1",
       "structure_files": [
-        "structure/structures/Slyc_ASAT4_AFM77971.1/structure_file/AF-A0A3Q7EQZ9-F1-model_v4.cif"
+        "structure/structures/Slyc_ASAT4_AFM77971.1/structure_file/AF-A0A3Q7EQZ9-F1-model_v4.pdb"
       ]
     },
     "Slyc_HQT_CAE46933.1": {
@@ -10322,7 +10322,7 @@
       "manual_seq": false,
       "fasta_id": "Slyc_HQT_CAE46933.1",
       "structure_files": [
-        "structure/structures/Slyc_HQT_CAE46933.1/structure_file/AF-Q70G32-F1-model_v4.cif"
+        "structure/structures/Slyc_HQT_CAE46933.1/structure_file/AF-Q70G32-F1-model_v4.pdb"
       ]
     },
     "Smoe_HCT1a_XP_002979061.1": {
@@ -10466,7 +10466,7 @@
       "manual_seq": false,
       "fasta_id": "Smoe_HCT1a_XP_002979061.1",
       "structure_files": [
-        "structure/structures/Smoe_HCT1a_XP_002979061.1/structure_file/AF-D8S6Z1-F1-model_v4.cif"
+        "structure/structures/Smoe_HCT1a_XP_002979061.1/structure_file/AF-D8S6Z1-F1-model_v4.pdb"
       ]
     },
     "Smel_SpmHT_AKP24035.1": {
@@ -10525,7 +10525,7 @@
       "manual_seq": false,
       "fasta_id": "Smel_SHT_AKP24035.1",
       "structure_files": [
-        "structure/structures/Smel_SHT_AKP24035.1/structure_file/AF-A0A1I9J7Z8-F1-model_v4.cif"
+        "structure/structures/Smel_SHT_AKP24035.1/structure_file/AF-A0A1I9J7Z8-F1-model_v4.pdb"
       ]
     },
     "Sole_SOAP10_KNA12459.1": {
@@ -10584,7 +10584,7 @@
       "manual_seq": false,
       "fasta_id": "Sole_SOAP10_KNA12459.1",
       "structure_files": [
-        "structure/structures/Sole_SOAP10_KNA12459.1/structure_file/AF-A0A0K9QYV8-F1-model_v4.cif"
+        "structure/structures/Sole_SOAP10_KNA12459.1/structure_file/AF-A0A0K9QYV8-F1-model_v4.pdb"
       ]
     },
     "Slyc_AAT1_XP_004244681.1": {
@@ -10679,7 +10679,7 @@
       "manual_seq": false,
       "fasta_id": "Slyc_AAT1_XP_004244681.1",
       "structure_files": [
-        "structure/structures/Slyc_AAT1_XP_004244681.1/structure_file/AF-A0A3Q7HJC7-F1-model_v4.cif"
+        "structure/structures/Slyc_AAT1_XP_004244681.1/structure_file/AF-A0A3Q7HJC7-F1-model_v4.pdb"
       ]
     },
     "Spen_AAT1_AIW04708.1": {
@@ -10782,7 +10782,7 @@
       "manual_seq": false,
       "fasta_id": "Spen_AAT1_AIW04708.1",
       "structure_files": [
-        "structure/structures/Spen_AAT1_AIW04708.1/structure_file/AF-A0A0A0RSG8-F1-model_v4.cif"
+        "structure/structures/Spen_AAT1_AIW04708.1/structure_file/AF-A0A0A0RSG8-F1-model_v4.pdb"
       ]
     },
     "Squi_TAITAT_QNR60311.1": {
@@ -10837,7 +10837,7 @@
       "manual_seq": false,
       "fasta_id": "Squi_TAIAT_QNR60311.1",
       "structure_files": [
-        "structure/structures/Squi_TAIAT_QNR60311.1/structure_file/AF-A0A7H0XNS0-F1-model_v4.cif"
+        "structure/structures/Squi_TAIAT_QNR60311.1/structure_file/AF-A0A7H0XNS0-F1-model_v4.pdb"
       ]
     },
     "Sric_SpmHT_AMB21755.1": {
@@ -10896,7 +10896,7 @@
       "manual_seq": false,
       "fasta_id": "Sric_SHT_AMB21755.1",
       "structure_files": [
-        "structure/structures/Sric_SHT_AMB21755.1/structure_file/AF-A0A6F7XNG7-F1-model_v4.cif"
+        "structure/structures/Sric_SHT_AMB21755.1/structure_file/AF-A0A6F7XNG7-F1-model_v4.pdb"
       ]
     },
     "Sspl_5MAT1_AAL50566.1": {
@@ -10951,7 +10951,7 @@
       "manual_seq": false,
       "fasta_id": "Sspl_5MAT1_AAL50566.1",
       "structure_files": [
-        "structure/structures/Sspl_5MAT1_AAL50566.1/structure_file/AF-Q8W1W9-F1-model_v4.cif"
+        "structure/structures/Sspl_5MAT1_AAL50566.1/structure_file/AF-Q8W1W9-F1-model_v4.pdb"
       ]
     },
     "Ssin_ASAT1_ART34011.1": {
@@ -11016,7 +11016,7 @@
       "manual_seq": false,
       "fasta_id": "Ssin_ASAT1_ART34011.1",
       "structure_files": [
-        "structure/structures/Ssin_ASAT1_ART34011.1/structure_file/AF-A0A1Y0B7F9-F1-model_v4.cif"
+        "structure/structures/Ssin_ASAT1_ART34011.1/structure_file/AF-A0A1Y0B7F9-F1-model_v4.pdb"
       ]
     },
     "Ssin_ASAT2_ART34012.1": {
@@ -11071,7 +11071,7 @@
       "manual_seq": false,
       "fasta_id": "Ssin_ASAT2_ART34012.1",
       "structure_files": [
-        "structure/structures/Ssin_ASAT2_ART34012.1/structure_file/AF-A0A1Y0B7F1-F1-model_v4.cif"
+        "structure/structures/Ssin_ASAT2_ART34012.1/structure_file/AF-A0A1Y0B7F1-F1-model_v4.pdb"
       ]
     },
     "Ssin_ASAT3_ART34013.1": {
@@ -11126,7 +11126,7 @@
       "manual_seq": false,
       "fasta_id": "Ssin_ASAT3_ART34013.1",
       "structure_files": [
-        "structure/structures/Ssin_ASAT3_ART34013.1/structure_file/AF-A0A1Y0B7H1-F1-model_v4.cif"
+        "structure/structures/Ssin_ASAT3_ART34013.1/structure_file/AF-A0A1Y0B7H1-F1-model_v4.pdb"
       ]
     },
     "Ssin_ASAT5_ART34014.1": {
@@ -11188,7 +11188,7 @@
       "manual_seq": false,
       "fasta_id": "Ssin_ASAT5_ART34014.1",
       "structure_files": [
-        "structure/structures/Ssin_ASAT5_ART34014.1/structure_file/AF-A0A1Y0B7G9-F1-model_v4.cif"
+        "structure/structures/Ssin_ASAT5_ART34014.1/structure_file/AF-A0A1Y0B7G9-F1-model_v4.pdb"
       ]
     },
     "Stub_FHT_NP_001275190.1": {
@@ -11257,7 +11257,7 @@
       "manual_seq": false,
       "fasta_id": "Stub_FHT_NP_001275190.1",
       "structure_files": [
-        "structure/structures/Stub_FHT_NP_001275190.1/structure_file/AF-D5FPG8-F1-model_v4.cif"
+        "structure/structures/Stub_FHT_NP_001275190.1/structure_file/AF-D5FPG8-F1-model_v4.pdb"
       ]
     },
     "Taes_ACT1-1_BCN87078.1": {
@@ -11359,7 +11359,7 @@
       "manual_seq": false,
       "fasta_id": "Taes_ACT1-1_BCN87078.1",
       "structure_files": [
-        "structure/structures/Taes_ACT1-1_BCN87078.1/structure_file/AF-A0A3B6DLI8-F1-model_v4.cif"
+        "structure/structures/Taes_ACT1-1_BCN87078.1/structure_file/AF-A0A3B6DLI8-F1-model_v4.pdb"
       ]
     },
     "Taes_ACT1-2_BCN87079.1": {
@@ -11461,7 +11461,7 @@
       "manual_seq": false,
       "fasta_id": "Taes_ACT1-2_BCN87079.1",
       "structure_files": [
-        "structure/structures/Taes_ACT1-2_BCN87079.1/structure_file/AF-A0A3B6DKZ6-F1-model_v4.cif"
+        "structure/structures/Taes_ACT1-2_BCN87079.1/structure_file/AF-A0A3B6DKZ6-F1-model_v4.pdb"
       ]
     },
     "Tcus_BAPT_AAL92459.1": {
@@ -11512,7 +11512,7 @@
       "manual_seq": false,
       "fasta_id": "Tcus_BAPT_AAL92459.1",
       "structure_files": [
-        "structure/structures/Tcus_BAPT_AAL92459.1/structure_file/AF-Q8H2B5-F1-model_v4.cif"
+        "structure/structures/Tcus_BAPT_AAL92459.1/structure_file/AF-Q8H2B5-F1-model_v4.pdb"
       ]
     },
     "Tcus_DBBT_AAG38049.1": {
@@ -11564,7 +11564,7 @@
       "manual_seq": false,
       "fasta_id": "Tcus_DBBT_AAG38049.1",
       "structure_files": [
-        "structure/structures/Tcus_DBBT_AAG38049.1/structure_file/AF-Q1X7Q0-F1-model_v4.cif"
+        "structure/structures/Tcus_DBBT_AAG38049.1/structure_file/AF-Q1X7Q0-F1-model_v4.pdb"
       ]
     },
     "Tcus_DBNTBT_AAM75818.1": {
@@ -11615,7 +11615,7 @@
       "manual_seq": false,
       "fasta_id": "Tcus_DBNTBT_AAM75818.1",
       "structure_files": [
-        "structure/structures/Tcus_DBNTBT_AAM75818.1/structure_file/AF-Q8LL69-F1-model_v4.cif"
+        "structure/structures/Tcus_DBNTBT_AAM75818.1/structure_file/AF-Q8LL69-F1-model_v4.pdb"
       ]
     },
     "Tcus_DBAT_AAF27621.1": {
@@ -11666,7 +11666,7 @@
       "manual_seq": false,
       "fasta_id": "Tcus_DBAT_AAF27621.1",
       "structure_files": [
-        "structure/structures/Tcus_DBAT_AAF27621.1/structure_file/AF-Q6SQJ5-F1-model_v4.cif"
+        "structure/structures/Tcus_DBAT_AAF27621.1/structure_file/AF-Q6SQJ5-F1-model_v4.pdb"
       ]
     },
     "Tcus_TAT_AAF34254.1": {
@@ -11717,7 +11717,7 @@
       "manual_seq": false,
       "fasta_id": "Tcus_TAT_AAF34254.1",
       "structure_files": [
-        "structure/structures/Tcus_TAT_AAF34254.1/structure_file/AF-Q9M6F0-F1-model_v4.cif"
+        "structure/structures/Tcus_TAT_AAF34254.1/structure_file/AF-Q9M6F0-F1-model_v4.pdb"
       ]
     },
     "Tpra_HCT1A_ACI16630.1": {
@@ -11779,7 +11779,7 @@
       "manual_seq": false,
       "fasta_id": "Tpra_HST_ACI16630.1",
       "structure_files": [
-        "structure/structures/Tpra_HST_ACI16630.1/structure_file/AF-B6D7P1-F1-model_v4.cif"
+        "structure/structures/Tpra_HST_ACI16630.1/structure_file/AF-B6D7P1-F1-model_v4.pdb"
       ]
     },
     "Tpra_HCT2_ACI16630.1": {
@@ -11847,7 +11847,7 @@
       "manual_seq": false,
       "fasta_id": "Tpra_HST_ACI16630.1",
       "structure_files": [
-        "structure/structures/Tpra_HST_ACI16630.1/structure_file/AF-B6D7P2-F1-model_v4.cif"
+        "structure/structures/Tpra_HST_ACI16630.1/structure_file/AF-B6D7P2-F1-model_v4.pdb"
       ]
     },
     "Vhyb_3MaT1_AAS77402.1": {
@@ -11942,7 +11942,7 @@
       "manual_seq": false,
       "fasta_id": "Vhyb_3MaT1_AAS77402.1",
       "structure_files": [
-        "structure/structures/Vhyb_3MaT1_AAS77402.1/structure_file/AF-Q6RFS7-F1-model_v4.cif"
+        "structure/structures/Vhyb_3MaT1_AAS77402.1/structure_file/AF-Q6RFS7-F1-model_v4.pdb"
       ]
     },
     "Lpur_3MaT1_AAS77404.1": {
@@ -12037,7 +12037,7 @@
       "manual_seq": false,
       "fasta_id": "Lpur_3MAT1_AAS77404.1",
       "structure_files": [
-        "structure/structures/Lpur_3MAT1_AAS77404.1/structure_file/AF-Q6RFS5-F1-model_v4.cif"
+        "structure/structures/Lpur_3MAT1_AAS77404.1/structure_file/AF-Q6RFS5-F1-model_v4.pdb"
       ]
     },
     "Vlab_AMAT_AAW22989.1": {
@@ -12106,7 +12106,7 @@
       "manual_seq": false,
       "fasta_id": "Vlab_AMAT_AAW22989.1",
       "structure_files": [
-        "structure/structures/Vlab_AMAT_AAW22989.1/structure_file/AF-Q3ZPN4-F1-model_v4.cif"
+        "structure/structures/Vlab_AMAT_AAW22989.1/structure_file/AF-Q3ZPN4-F1-model_v4.pdb"
       ]
     },
     "Vvin_3AT_AKF15588.1": {
@@ -12216,7 +12216,7 @@
       "manual_seq": false,
       "fasta_id": "Vvin_3AT_AKF15588.1",
       "structure_files": [
-        "structure/structures/Vvin_3AT_AKF15588.1/structure_file/AF-D7TU67-F1-model_v4.cif"
+        "structure/structures/Vvin_3AT_AKF15588.1/structure_file/AF-D7TU67-F1-model_v4.pdb"
       ]
     },
     "Vvin_SHT_QNO39112.1": {
@@ -12271,7 +12271,7 @@
       "manual_seq": false,
       "fasta_id": "Vvin_SHT_QNO39112.1",
       "structure_files": [
-        "structure/structures/Vvin_SHT_QNO39112.1/structure_file/AF-A0A7G9XUP9-F1-model_v4.cif"
+        "structure/structures/Vvin_SHT_QNO39112.1/structure_file/AF-A0A7G9XUP9-F1-model_v4.pdb"
       ]
     },
     "Ntab_SHT_QNO39110.1": {
@@ -12355,7 +12355,7 @@
       "manual_seq": false,
       "fasta_id": "Ntab_SHT_QNO39110.1",
       "structure_files": [
-        "structure/structures/Ntab_SHT_QNO39110.1/structure_file/AF-A0A7G9XUP7-F1-model_v4.cif"
+        "structure/structures/Ntab_SHT_QNO39110.1/structure_file/AF-A0A7G9XUP7-F1-model_v4.pdb"
       ]
     },
     "Slyc_SHT_QNO39109.1": {
@@ -12410,7 +12410,7 @@
       "manual_seq": false,
       "fasta_id": "Slyc_SHT_QNO39109.1",
       "structure_files": [
-        "structure/structures/Slyc_SHT_QNO39109.1/structure_file/AF-A0A3Q7H8S7-F1-model_v4.cif"
+        "structure/structures/Slyc_SHT_QNO39109.1/structure_file/AF-A0A3Q7H8S7-F1-model_v4.pdb"
       ]
     },
     "Rcom_SHT_QNO39108.1": {
@@ -12482,7 +12482,7 @@
       "manual_seq": false,
       "fasta_id": "Rcom_SHT_QNO39108.1",
       "structure_files": [
-        "structure/structures/Rcom_SHT_QNO39108.1/structure_file/AF-B9S6C4-F1-model_v4.cif"
+        "structure/structures/Rcom_SHT_QNO39108.1/structure_file/AF-B9S6C4-F1-model_v4.pdb"
       ]
     },
     "Rcan_SHT_QNO39111.1": {
@@ -12537,7 +12537,7 @@
       "manual_seq": false,
       "fasta_id": "Rcan_SHT_QNO39111.1",
       "structure_files": [
-        "structure/structures/Rcan_SHT_QNO39111.1/structure_file/AF-A0A7G9XUP8-F1-model_v4.cif"
+        "structure/structures/Rcan_SHT_QNO39111.1/structure_file/AF-A0A7G9XUP8-F1-model_v4.pdb"
       ]
     },
     "Atha_SHT_AAD12025.1": {
@@ -12613,7 +12613,7 @@
       "manual_seq": false,
       "fasta_id": "Atha_SHT_AAD12025.1",
       "structure_files": [
-        "structure/structures/Atha_SHT_AAD12025.1/structure_file/AF-O64470-F1-model_v4.cif"
+        "structure/structures/Atha_SHT_AAD12025.1/structure_file/AF-O64470-F1-model_v4.pdb"
       ]
     },
     "Mdom_SHT_ALF00095.1": {
@@ -12685,7 +12685,7 @@
       "manual_seq": false,
       "fasta_id": "Mdom_SHT_ALF00095.1",
       "structure_files": [
-        "structure/structures/Mdom_SHT_ALF00095.1/structure_file/AF-A0A0M3UKA9-F1-model_v4.cif"
+        "structure/structures/Mdom_SHT_ALF00095.1/structure_file/AF-A0A0M3UKA9-F1-model_v4.pdb"
       ]
     },
     "Zmay_Aat1_NP_001148286.2": {
@@ -12825,7 +12825,7 @@
       "manual_seq": false,
       "fasta_id": "Zmay_CAT_ACF87722.1",
       "structure_files": [
-        "structure/structures/Zmay_CAT_ACF87722.1/structure_file/AF-B4G029-F1-model_v4.cif"
+        "structure/structures/Zmay_CAT_ACF87722.1/structure_file/AF-B4G029-F1-model_v4.pdb"
       ]
     },
     "Cros_TAT_AQP25667.1": {
@@ -12897,7 +12897,7 @@
       "manual_seq": false,
       "fasta_id": "Cros_TAT_AQP25667.1",
       "structure_files": [
-        "structure/structures/Cros_TAT_AQP25667.1/structure_file/AF-A0A2K8FQU5-F1-model_v4.cif"
+        "structure/structures/Cros_TAT_AQP25667.1/structure_file/AF-A0A2K8FQU5-F1-model_v4.pdb"
       ]
     },
     "Atha_PMAT1_NP_568561.4": {
@@ -12963,7 +12963,7 @@
       "manual_seq": false,
       "fasta_id": "Atha_PMAT1_AED94391.1",
       "structure_files": [
-        "structure/structures/Atha_PMAT1_AED94391.1/structure_file/AF-Q940Z5-F1-model_v4.cif"
+        "structure/structures/Atha_PMAT1_AED94391.1/structure_file/AF-Q940Z5-F1-model_v4.pdb"
       ]
     },
     "Atha_PMAT2_NP_189609.1": {
@@ -13040,7 +13040,7 @@
       "manual_seq": false,
       "fasta_id": "Atha_PMaT2_BAB02518.1",
       "structure_files": [
-        "structure/structures/Atha_PMaT2_BAB02518.1/structure_file/AF-Q9LRQ8-F1-model_v4.cif"
+        "structure/structures/Atha_PMaT2_BAB02518.1/structure_file/AF-Q9LRQ8-F1-model_v4.pdb"
       ]
     },
     "Tpra_HCT_ATN39915.1": {
@@ -13234,7 +13234,7 @@
       "manual_seq": false,
       "fasta_id": "Tpra_HDT1_AXB87812.1",
       "structure_files": [
-        "structure/structures/Tpra_HDT1_AXB87812.1/structure_file/AF-A0A384ZRD3-F1-model_v4.cif"
+        "structure/structures/Tpra_HDT1_AXB87812.1/structure_file/AF-A0A384ZRD3-F1-model_v4.pdb"
       ]
     },
     "Epur_HTT_QRI59126.1": {
@@ -13293,7 +13293,7 @@
       "manual_seq": false,
       "fasta_id": "Epur_HTT_QRI59126.1",
       "structure_files": [
-        "structure/structures/Epur_HTT_QRI59126.1/structure_file/AF-A0A890VZR5-F1-model_v4.cif"
+        "structure/structures/Epur_HTT_QRI59126.1/structure_file/AF-A0A890VZR5-F1-model_v4.pdb"
       ]
     },
     "Asch_AKS1_URS65387.1": {
@@ -13443,7 +13443,7 @@
       "manual_seq": false,
       "fasta_id": "Osat_AT10_BAD33123.1",
       "structure_files": [
-        "structure/structures/Osat_AT10_BAD33123.1/structure_file/AF-Q69UE6-F1-model_v4.cif"
+        "structure/structures/Osat_AT10_BAD33123.1/structure_file/AF-Q69UE6-F1-model_v4.pdb"
       ]
     },
     "Schi_CFAT_URQ03862.1": {
@@ -13952,7 +13952,7 @@
       "manual_seq": false,
       "fasta_id": "Cchi_AT3_AAV66309.1",
       "structure_files": [
-        "structure/structures/Cchi_AT3_AAV66309.1/structure_file/AF-A0A2G3D6U1-F1-model_v4.cif"
+        "structure/structures/Cchi_AT3_AAV66309.1/structure_file/AF-A0A2G3D6U1-F1-model_v4.pdb"
       ]
     },
     "Cchi_AT3_NP_001311698.1": {
@@ -14019,7 +14019,7 @@
       "manual_seq": false,
       "fasta_id": "Cchi_AT3_NP_001311698.1",
       "structure_files": [
-        "structure/structures/Cchi_AT3_NP_001311698.1/structure_file/AF-D2Y3X2-F1-model_v4.cif"
+        "structure/structures/Cchi_AT3_NP_001311698.1/structure_file/AF-D2Y3X2-F1-model_v4.pdb"
       ]
     },
     "Lsat_DS_QYL33117.1": {
@@ -14299,7 +14299,7 @@
       "manual_seq": false,
       "fasta_id": "Ptri_HBMT1_PNT60021.1",
       "structure_files": [
-        "structure/structures/Ptri_HBMT1_PNT60021.1/structure_file/AF-A0A0F6P8M8-F1-model_v4.cif"
+        "structure/structures/Ptri_HBMT1_PNT60021.1/structure_file/AF-A0A0F6P8M8-F1-model_v4.pdb"
       ]
     },
     "Sbic_FMT_XP_002441966.1": {
@@ -14521,7 +14521,7 @@
       "manual_seq": false,
       "fasta_id": "Zmay_FMT_AQK78565.1",
       "structure_files": [
-        "structure/structures/Zmay_FMT_AQK78565.1/structure_file/AF-A0A1D6LF45-F1-model_v4.cif"
+        "structure/structures/Zmay_FMT_AQK78565.1/structure_file/AF-A0A1D6LF45-F1-model_v4.pdb"
       ]
     },
     "Osat_FMT_NP_001407227.1": {
@@ -15025,7 +15025,7 @@
       "manual_seq": false,
       "fasta_id": "Gmax_SSAcT1_KRH01153.1",
       "structure_files": [
-        "structure/structures/Gmax_SSAcT1_KRH01153.1/structure_file/AF-I1N4C1-F1-model_v4.cif"
+        "structure/structures/Gmax_SSAcT1_KRH01153.1/structure_file/AF-I1N4C1-F1-model_v4.pdb"
       ]
     },
     "Slyc_GAME36_XP_004246214.1": {
@@ -15101,7 +15101,7 @@
       "manual_seq": false,
       "fasta_id": "Slyc_GAME36_XP_004246214.1",
       "structure_files": [
-        "structure/structures/Slyc_GAME36_XP_004246214.1/structure_file/AF-A0A3Q7HQH1-F1-model_v4.cif"
+        "structure/structures/Slyc_GAME36_XP_004246214.1/structure_file/AF-A0A3Q7HQH1-F1-model_v4.pdb"
       ]
     },
     "Sind_AT2_BEE35703.1": {
@@ -15162,7 +15162,7 @@
       "manual_seq": false,
       "fasta_id": "Sind_AT2_BEE35703.1",
       "structure_files": [
-        "structure/structures/Sind_AT2_BEE35703.1/structure_file/AF-A0A6I9SRK2-F1-model_v4.cif"
+        "structure/structures/Sind_AT2_BEE35703.1/structure_file/AF-A0A6I9SRK2-F1-model_v4.pdb"
       ]
     },
     "Sind_AT1_BEE35702.1": {
@@ -15223,7 +15223,7 @@
       "manual_seq": false,
       "fasta_id": "Sind_AT1_BEE35702.1",
       "structure_files": [
-        "structure/structures/Sind_AT1_BEE35702.1/structure_file/AF-A0A6I9TRL8-F1-model_v4.cif"
+        "structure/structures/Sind_AT1_BEE35702.1/structure_file/AF-A0A6I9TRL8-F1-model_v4.pdb"
       ]
     },
     "Sind_SHCT_XP_011083883.1": {
@@ -15275,7 +15275,7 @@
       "manual_seq": false,
       "fasta_id": "Sind_AT1_BEE35702.1",
       "structure_files": [
-        "structure/structures/Sind_AT1_BEE35702.1/structure_file/AF-A0A6I9TRL8-F1-model_v4.cif"
+        "structure/structures/Sind_AT1_BEE35702.1/structure_file/AF-A0A6I9TRL8-F1-model_v4.pdb"
       ]
     },
     "Lang_RAS_AEA36976.1": {
@@ -15346,7 +15346,7 @@
       "manual_seq": false,
       "fasta_id": "Lang_RAS_AEA36976.1",
       "structure_files": [
-        "structure/structures/Lang_RAS_AEA36976.1/structure_file/AF-F2YNI5-F1-model_v4.cif"
+        "structure/structures/Lang_RAS_AEA36976.1/structure_file/AF-F2YNI5-F1-model_v4.pdb"
       ]
     },
     "Osat_HCT4_XP_015641749.1": {
@@ -15407,7 +15407,7 @@
       "manual_seq": false,
       "fasta_id": "Osat_HCT4_BAS96510.1",
       "structure_files": [
-        "structure/structures/Osat_HCT4_BAS96510.1/structure_file/AF-Q5SMM6-F1-model_v4.cif"
+        "structure/structures/Osat_HCT4_BAS96510.1/structure_file/AF-Q5SMM6-F1-model_v4.pdb"
       ]
     },
     "Atha_SCT_NP_180087.1": {
@@ -15477,7 +15477,7 @@
       "manual_seq": false,
       "fasta_id": "Atha_SCT_AAP81804.1",
       "structure_files": [
-        "structure/structures/Atha_SCT_AAP81804.1/structure_file/AF-Q8GYW8-F1-model_v4.cif"
+        "structure/structures/Atha_SCT_AAP81804.1/structure_file/AF-Q8GYW8-F1-model_v4.pdb"
       ]
     },
     "Tpra_HCT2_ACI16631.1": {
@@ -15554,7 +15554,7 @@
       "manual_seq": false,
       "fasta_id": "Tpra_HMT_ACI16631.1",
       "structure_files": [
-        "structure/structures/Tpra_HMT_ACI16631.1/structure_file/AF-B6D7P2-F1-model_v4.cif"
+        "structure/structures/Tpra_HMT_ACI16631.1/structure_file/AF-B6D7P2-F1-model_v4.pdb"
       ]
     },
     "Atha_HHT3_NP_201161.1": {
@@ -15615,7 +15615,7 @@
       "manual_seq": false,
       "fasta_id": "Atha_FACT_AAN13119.1",
       "structure_files": [
-        "structure/structures/Atha_FACT_AAN13119.1/structure_file/AF-Q9FFQ7-F1-model_v4.cif"
+        "structure/structures/Atha_FACT_AAN13119.1/structure_file/AF-Q9FFQ7-F1-model_v4.pdb"
       ]
     },
     "Phyb_BPBT_AAT68601.1": {
@@ -15682,7 +15682,7 @@
       "manual_seq": false,
       "fasta_id": "Phyb_BPBT_AAT68601.1",
       "structure_files": [
-        "structure/structures/Phyb_BPBT_AAT68601.1/structure_file/AF-Q6E593-F1-model_v4.cif"
+        "structure/structures/Phyb_BPBT_AAT68601.1/structure_file/AF-Q6E593-F1-model_v4.pdb"
       ]
     },
     "Sfal_HFT-like_KAH8954438.1": {
@@ -15786,7 +15786,7 @@
       "manual_seq": false,
       "fasta_id": "Cbra_HQT-like_GBG71902.1",
       "structure_files": [
-        "structure/structures/Cbra_HQT-like_GBG71902.1/structure_file/AF-A0A388KPD0-F1-model_v4.cif"
+        "structure/structures/Cbra_HQT-like_GBG71902.1/structure_file/AF-A0A388KPD0-F1-model_v4.pdb"
       ]
     },
     "Mpol_HCT_PTQ49430.1": {
@@ -15841,7 +15841,7 @@
       "manual_seq": false,
       "fasta_id": "Mpol_HCT_PTQ49430.1",
       "structure_files": [
-        "structure/structures/Mpol_HCT_PTQ49430.1/structure_file/AF-A0A2R6XTM1-F1-model_v4.cif"
+        "structure/structures/Mpol_HCT_PTQ49430.1/structure_file/AF-A0A2R6XTM1-F1-model_v4.pdb"
       ]
     },
     "Aagr_HFT-like_Aagr000038l.49.1": {
@@ -15944,7 +15944,7 @@
       "manual_seq": false,
       "fasta_id": "Slyc_PHT1_UTQ10234.1",
       "structure_files": [
-        "structure/structures/Slyc_PHT1_UTQ10234.1/structure_file/AF-A0A3Q7J1E2-F1-model_v4.cif"
+        "structure/structures/Slyc_PHT1_UTQ10234.1/structure_file/AF-A0A3Q7J1E2-F1-model_v4.pdb"
       ]
     },
     "Slyc_HCT_XP_004235891.1": {
@@ -16015,7 +16015,7 @@
       "manual_seq": false,
       "fasta_id": "Slyc_HCT_XP_004235891.1",
       "structure_files": [
-        "structure/structures/Slyc_HCT_XP_004235891.1/structure_file/AF-A0A3Q7FTB8-F1-model_v4.cif"
+        "structure/structures/Slyc_HCT_XP_004235891.1/structure_file/AF-A0A3Q7FTB8-F1-model_v4.pdb"
       ]
     },
     "Squi_ASAT1H_UTN00742.1": {
@@ -16142,7 +16142,7 @@
       "manual_seq": false,
       "fasta_id": "Squi_ASAT4H_QNR60312.1",
       "structure_files": [
-        "structure/structures/Squi_ASAT4H_QNR60312.1/structure_file/AF-A0A7H0XNS1-F1-model_v4.cif"
+        "structure/structures/Squi_ASAT4H_QNR60312.1/structure_file/AF-A0A7H0XNS1-F1-model_v4.pdb"
       ]
     },
     "Squi_ASAT3H_UTN00743.1": {
@@ -16252,7 +16252,7 @@
       "manual_seq": false,
       "fasta_id": "Osat_AHT1_CAE03579.1",
       "structure_files": [
-        "structure/structures/Osat_AHT1_CAE03579.1/structure_file/AF-Q7XPK7-F1-model_v4.cif"
+        "structure/structures/Osat_AHT1_CAE03579.1/structure_file/AF-Q7XPK7-F1-model_v4.pdb"
       ]
     },
     "Osat_PHT3_BAC79154.1": {
@@ -16307,7 +16307,7 @@
       "manual_seq": false,
       "fasta_id": "Osat_PHT3_BAC79154.1",
       "structure_files": [
-        "structure/structures/Osat_PHT3_BAC79154.1/structure_file/AF-Q7XXN5-F1-model_v4.cif"
+        "structure/structures/Osat_PHT3_BAC79154.1/structure_file/AF-Q7XXN5-F1-model_v4.pdb"
       ]
     },
     "Osat_MaT-2_BAG96218.1": {
@@ -16390,7 +16390,7 @@
       "manual_seq": false,
       "fasta_id": "Osat_MaT-2_BAG96218.1",
       "structure_files": [
-        "structure/structures/Osat_MaT-2_BAG96218.1/structure_file/AF-Q6K2J2-F1-model_v4.cif"
+        "structure/structures/Osat_MaT-2_BAG96218.1/structure_file/AF-Q6K2J2-F1-model_v4.pdb"
       ]
     },
     "Gtri_53AAT_BAA74428.1": {
@@ -16440,7 +16440,7 @@
       "manual_seq": false,
       "fasta_id": "Gtri_53AAT_BAA74428.1",
       "structure_files": [
-        "structure/structures/Gtri_53AAT_BAA74428.1/structure_file/AF-Q9ZWR8-F1-model_v4.cif"
+        "structure/structures/Gtri_53AAT_BAA74428.1/structure_file/AF-Q9ZWR8-F1-model_v4.pdb"
       ]
     },
     "Egra_5AT_BAF49288.1": {
@@ -16491,7 +16491,7 @@
       "manual_seq": false,
       "fasta_id": "Egra_5AT_BAF49288.1",
       "structure_files": [
-        "structure/structures/Egra_5AT_BAF49288.1/structure_file/AF-A4F1Q5-F1-model_v4.cif"
+        "structure/structures/Egra_5AT_BAF49288.1/structure_file/AF-A4F1Q5-F1-model_v4.pdb"
       ]
     },
     "Lang_RAS_ABI48360.1": {
@@ -16541,7 +16541,7 @@
       "manual_seq": false,
       "fasta_id": "Lang_RAS_ABI48360.1",
       "structure_files": [
-        "structure/structures/Lang_RAS_ABI48360.1/structure_file/AF-Q0GA14-F1-model_v4.cif"
+        "structure/structures/Lang_RAS_ABI48360.1/structure_file/AF-Q0GA14-F1-model_v4.pdb"
       ]
     },
     "Cblu_RAS_CAK55166.1": {
@@ -16765,7 +16765,7 @@
       "manual_seq": false,
       "fasta_id": "Cblu_RAS_CAK55166.1",
       "structure_files": [
-        "structure/structures/Cblu_RAS_CAK55166.1/structure_file/AF-A0PDV5-F1-model_v4.cif"
+        "structure/structures/Cblu_RAS_CAK55166.1/structure_file/AF-A0PDV5-F1-model_v4.pdb"
       ]
     },
     "Tcus_TAX1_AAF34254.1": {
@@ -16823,7 +16823,7 @@
       "manual_seq": false,
       "fasta_id": "Tcus_TAT_AAF34254.1",
       "structure_files": [
-        "structure/structures/Tcus_TAT_AAF34254.1/structure_file/AF-Q9M6F0-F1-model_v4.cif"
+        "structure/structures/Tcus_TAT_AAF34254.1/structure_file/AF-Q9M6F0-F1-model_v4.pdb"
       ]
     },
     "Tcus_TAX19_AAU89980.1": {
@@ -16884,7 +16884,7 @@
       "manual_seq": false,
       "fasta_id": "Tcus_TAX19_AAU89980.1",
       "structure_files": [
-        "structure/structures/Tcus_TAX19_AAU89980.1/structure_file/AF-Q5Y9C6-F1-model_v4.cif"
+        "structure/structures/Tcus_TAX19_AAU89980.1/structure_file/AF-Q5Y9C6-F1-model_v4.pdb"
       ]
     },
     "Phyb_AAT_AAW31948.1": {
@@ -16946,7 +16946,7 @@
       "manual_seq": false,
       "fasta_id": "Phyb_AAT_AAW31948.1",
       "structure_files": [
-        "structure/structures/Phyb_AAT_AAW31948.1/structure_file/AF-Q5I6B5-F1-model_v4.cif"
+        "structure/structures/Phyb_AAT_AAW31948.1/structure_file/AF-Q5I6B5-F1-model_v4.pdb"
       ]
     },
     "Tpra_HST_ACI16630.1": {
@@ -17010,7 +17010,7 @@
       "manual_seq": false,
       "fasta_id": "Tpra_HST_ACI16630.1",
       "structure_files": [
-        "structure/structures/Tpra_HST_ACI16630.1/structure_file/AF-B6D7P1-F1-model_v4.cif"
+        "structure/structures/Tpra_HST_ACI16630.1/structure_file/AF-B6D7P1-F1-model_v4.pdb"
       ]
     },
     "Cblu_HST_CBI83579.1": {
@@ -17183,7 +17183,7 @@
       "manual_seq": false,
       "fasta_id": "Cblu_HST_CBI83579.1",
       "structure_files": [
-        "structure/structures/Cblu_HST_CBI83579.1/structure_file/AF-E8ZAP2-F1-model_v4.cif"
+        "structure/structures/Cblu_HST_CBI83579.1/structure_file/AF-E8ZAP2-F1-model_v4.pdb"
       ]
     },
     "Aeri_AT9_AIC83789.1": {
@@ -17301,7 +17301,7 @@
       "manual_seq": false,
       "fasta_id": "Aeri_AT9_AIC83789.1",
       "structure_files": [
-        "structure/structures/Aeri_AT9_AIC83789.1/structure_file/AF-A0A068BIF1-F1-model_v4.cif"
+        "structure/structures/Aeri_AT9_AIC83789.1/structure_file/AF-A0A068BIF1-F1-model_v4.pdb"
       ]
     },
     "Achi_AT16_PSS01274.1": {
@@ -17416,7 +17416,7 @@
       "manual_seq": false,
       "fasta_id": "Achi_AT16_PSS01274.1",
       "structure_files": [
-        "structure/structures/Achi_AT16_PSS01274.1/structure_file/AF-A0A2R6Q326-F1-model_v4.cif"
+        "structure/structures/Achi_AT16_PSS01274.1/structure_file/AF-A0A2R6Q326-F1-model_v4.pdb"
       ]
     },
     "Twal_DBAT_AFD32413.1": {
@@ -17466,7 +17466,7 @@
       "manual_seq": false,
       "fasta_id": "Twal_DBAT_AFD32413.1",
       "structure_files": [
-        "structure/structures/Twal_DBAT_AFD32413.1/structure_file/AF-H9BIH8-F1-model_v4.cif"
+        "structure/structures/Twal_DBAT_AFD32413.1/structure_file/AF-H9BIH8-F1-model_v4.pdb"
       ]
     },
     "Ltri_CAAT1_AHA90802.1": {
@@ -17535,7 +17535,7 @@
       "manual_seq": false,
       "fasta_id": "Ltri_CAAT1_AHA90802.1",
       "structure_files": [
-        "structure/structures/Ltri_CAAT1_AHA90802.1/structure_file/AF-V5NSZ9-F1-model_v4.cif"
+        "structure/structures/Ltri_CAAT1_AHA90802.1/structure_file/AF-V5NSZ9-F1-model_v4.pdb"
       ]
     },
     "Ltri_APS1_AHA90804.1": {
@@ -17715,7 +17715,7 @@
       "manual_seq": false,
       "fasta_id": "Lint_AAT-3_AIW81431.1",
       "structure_files": [
-        "structure/structures/Lint_AAT-3_AIW81431.1/structure_file/AF-A0A0K0LBP0-F1-model_v4.cif"
+        "structure/structures/Lint_AAT-3_AIW81431.1/structure_file/AF-A0A0K0LBP0-F1-model_v4.pdb"
       ]
     },
     "Lint_AAT-4_AIW81431.1": {
@@ -17773,7 +17773,7 @@
       "manual_seq": false,
       "fasta_id": "Lint_AAT-3_AIW81431.1",
       "structure_files": [
-        "structure/structures/Lint_AAT-3_AIW81431.1/structure_file/AF-A0A0K0LBP0-F1-model_v4.cif"
+        "structure/structures/Lint_AAT-3_AIW81431.1/structure_file/AF-A0A0K0LBP0-F1-model_v4.pdb"
       ]
     },
     "Spen_AAT10716_NA": {
@@ -18003,7 +18003,7 @@
       "manual_seq": false,
       "fasta_id": "Sgal_AAT10483_BCJ78483.1",
       "structure_files": [
-        "structure/structures/Sgal_AAT10483_BCJ78483.1/structure_file/AF-A0A6S6QPR9-F1-model_v4.cif"
+        "structure/structures/Sgal_AAT10483_BCJ78483.1/structure_file/AF-A0A6S6QPR9-F1-model_v4.pdb"
       ]
     },
     "Sneo_AAT10247_BCJ78484.1": {
@@ -18078,7 +18078,7 @@
       "manual_seq": false,
       "fasta_id": "Sneo_AAT10247_BCJ78484.1",
       "structure_files": [
-        "structure/structures/Sneo_AAT10247_BCJ78484.1/structure_file/AF-A0A6S6QP03-F1-model_v4.cif"
+        "structure/structures/Sneo_AAT10247_BCJ78484.1/structure_file/AF-A0A6S6QP03-F1-model_v4.pdb"
       ]
     },
     "Spim_AAT11589_BCJ78481.1": {
@@ -18157,7 +18157,7 @@
       "manual_seq": false,
       "fasta_id": "Spim_AAT11589_BCJ78481.1",
       "structure_files": [
-        "structure/structures/Spim_AAT11589_BCJ78481.1/structure_file/AF-A0A6S6QJP7-F1-model_v4.cif"
+        "structure/structures/Spim_AAT11589_BCJ78481.1/structure_file/AF-A0A6S6QJP7-F1-model_v4.pdb"
       ]
     },
     "Sche_AAT10422_BCJ78482.1": {
@@ -18232,7 +18232,7 @@
       "manual_seq": false,
       "fasta_id": "Sche_AAT10422_BCJ78482.1",
       "structure_files": [
-        "structure/structures/Sche_AAT10422_BCJ78482.1/structure_file/AF-A0A6S6QQG6-F1-model_v4.cif"
+        "structure/structures/Sche_AAT10422_BCJ78482.1/structure_file/AF-A0A6S6QQG6-F1-model_v4.pdb"
       ]
     },
     "Schm_AAT11306_BCJ78485.1": {
@@ -18307,7 +18307,7 @@
       "manual_seq": false,
       "fasta_id": "Schm_AAT11306_BCJ78485.1",
       "structure_files": [
-        "structure/structures/Schm_AAT11306_BCJ78485.1/structure_file/AF-A0A6S6QDC5-F1-model_v4.cif"
+        "structure/structures/Schm_AAT11306_BCJ78485.1/structure_file/AF-A0A6S6QDC5-F1-model_v4.pdb"
       ]
     },
     "Shab_AAT11777_BCJ78486.1": {
@@ -18382,7 +18382,7 @@
       "manual_seq": false,
       "fasta_id": "Shab_AAT11777_BCJ78486.1",
       "structure_files": [
-        "structure/structures/Shab_AAT11777_BCJ78486.1/structure_file/AF-A0A6S6QG78-F1-model_v4.cif"
+        "structure/structures/Shab_AAT11777_BCJ78486.1/structure_file/AF-A0A6S6QG78-F1-model_v4.pdb"
       ]
     },
     "Spen_AAT12560_BCJ78487.1": {
@@ -19020,7 +19020,7 @@
       "manual_seq": false,
       "fasta_id": "Atha_PMaT2_BAB02518.1",
       "structure_files": [
-        "structure/structures/Atha_PMaT2_BAB02518.1/structure_file/AF-Q9LRQ8-F1-model_v4.cif"
+        "structure/structures/Atha_PMaT2_BAB02518.1/structure_file/AF-Q9LRQ8-F1-model_v4.pdb"
       ]
     },
     "Atha_5MAT_BAB01191.1": {
@@ -19116,7 +19116,7 @@
       "manual_seq": false,
       "fasta_id": "Atha_PMAT1_AED94391.1",
       "structure_files": [
-        "structure/structures/Atha_PMAT1_AED94391.1/structure_file/AF-Q940Z5-F1-model_v4.cif"
+        "structure/structures/Atha_PMAT1_AED94391.1/structure_file/AF-Q940Z5-F1-model_v4.pdb"
       ]
     },
     "Osat_FT_NA": {
@@ -19703,7 +19703,7 @@
       "manual_seq": false,
       "fasta_id": "Rser_VS_CAD89104.2",
       "structure_files": [
-        "structure/structures/Rser_VS_CAD89104.2/structure_file/AF-Q70PR7-F1-model_v4.cif"
+        "structure/structures/Rser_VS_CAD89104.2/structure_file/AF-Q70PR7-F1-model_v4.pdb"
       ]
     },
     "Cter_A6''MaT_NA": {
@@ -20240,7 +20240,7 @@
       "manual_seq": false,
       "fasta_id": "Dcar_HCBT3_CAB06429.1",
       "structure_files": [
-        "structure/structures/Dcar_HCBT3_CAB06429.1/structure_file/AF-O24645-F1-model_v4.cif"
+        "structure/structures/Dcar_HCBT3_CAB06429.1/structure_file/AF-O24645-F1-model_v4.pdb"
       ]
     },
     "Vvin_AAT2_XP_002264599.1": {
@@ -20549,7 +20549,7 @@
       "manual_seq": false,
       "fasta_id": "Slyc_PHT1_UTQ10234.1",
       "structure_files": [
-        "structure/structures/Slyc_PHT1_UTQ10234.1/structure_file/AF-A0A3Q7J1E2-F1-model_v4.cif"
+        "structure/structures/Slyc_PHT1_UTQ10234.1/structure_file/AF-A0A3Q7J1E2-F1-model_v4.pdb"
       ]
     },
     "Slyc_PHT2_UTQ10235.1": {
@@ -20611,7 +20611,7 @@
       "manual_seq": false,
       "fasta_id": "Slyc_PHT2_UTQ10235.1",
       "structure_files": [
-        "structure/structures/Slyc_PHT2_UTQ10235.1/structure_file/AF-A0A3Q7J0W2-F1-model_v4.cif"
+        "structure/structures/Slyc_PHT2_UTQ10235.1/structure_file/AF-A0A3Q7J0W2-F1-model_v4.pdb"
       ]
     },
     "Lmaa_HCT_EVM0020487": {
@@ -20907,7 +20907,7 @@
       "manual_seq": false,
       "fasta_id": "Ptri_HBMT1_PNT60021.1",
       "structure_files": [
-        "structure/structures/Ptri_HBMT1_PNT60021.1/structure_file/AF-A0A0F6P8M8-F1-model_v4.cif"
+        "structure/structures/Ptri_HBMT1_PNT60021.1/structure_file/AF-A0A0F6P8M8-F1-model_v4.pdb"
       ]
     },
     "Slyc_ASAT4_AFM77971.1": {
@@ -22362,7 +22362,7 @@
       "manual_seq": false,
       "fasta_id": "Sspl_5MaT2_AAR26385.1",
       "structure_files": [
-        "structure/structures/Sspl_5MaT2_AAR26385.1/structure_file/AF-Q6TXD2-F1-model_v4.cif"
+        "structure/structures/Sspl_5MaT2_AAR26385.1/structure_file/AF-Q6TXD2-F1-model_v4.pdb"
       ]
     },
     "Atha_COSY_AEE31013.1": {
@@ -22414,7 +22414,7 @@
       "manual_seq": false,
       "fasta_id": "Atha_COSY_AEE31013.1",
       "structure_files": [
-        "structure/structures/Atha_COSY_AEE31013.1/structure_file/AF-Q8LF28-F1-model_v4.cif"
+        "structure/structures/Atha_COSY_AEE31013.1/structure_file/AF-Q8LF28-F1-model_v4.pdb"
       ]
     },
     "Stub_COSY_M0ZYT4": {
@@ -22515,7 +22515,7 @@
       "manual_seq": false,
       "fasta_id": "Gmax_COSY_KRH21316.1",
       "structure_files": [
-        "structure/structures/Gmax_COSY_KRH21316.1/structure_file/AF-A0A0R0H5A1-F1-model_v4.cif"
+        "structure/structures/Gmax_COSY_KRH21316.1/structure_file/AF-A0A0R0H5A1-F1-model_v4.pdb"
       ]
     },
     "Sbic_COSY_OQU75851.1": {
@@ -22567,7 +22567,7 @@
       "manual_seq": false,
       "fasta_id": "Sbic_COSY_OQU75851.1",
       "structure_files": [
-        "structure/structures/Sbic_COSY_OQU75851.1/structure_file/AF-C5Z4D6-F1-model_v4.cif"
+        "structure/structures/Sbic_COSY_OQU75851.1/structure_file/AF-C5Z4D6-F1-model_v4.pdb"
       ]
     },
     "Snig_ASAT1_ART34015.1": {
@@ -26686,7 +26686,7 @@
       "manual_seq": false,
       "fasta_id": "Tpra_HST_ACI16630.1",
       "structure_files": [
-        "structure/structures/Tpra_HST_ACI16630.1/structure_file/AF-B6D7P1-F1-model_v4.cif"
+        "structure/structures/Tpra_HST_ACI16630.1/structure_file/AF-B6D7P1-F1-model_v4.pdb"
       ]
     },
     "Atha_BIA1_CAB10319.1": {
@@ -27260,7 +27260,7 @@
       "manual_seq": false,
       "fasta_id": "Lang_RAS_ABI48360.1",
       "structure_files": [
-        "structure/structures/Lang_RAS_ABI48360.1/structure_file/AF-Q0GA14-F1-model_v4.cif"
+        "structure/structures/Lang_RAS_ABI48360.1/structure_file/AF-Q0GA14-F1-model_v4.pdb"
       ]
     },
     "Dcar_HCBT_CAB06430.1": {
@@ -28136,7 +28136,7 @@
       "manual_seq": false,
       "fasta_id": "Cblu_HST_CBI83579.1",
       "structure_files": [
-        "structure/structures/Cblu_HST_CBI83579.1/structure_file/AF-E8ZAP2-F1-model_v4.cif"
+        "structure/structures/Cblu_HST_CBI83579.1/structure_file/AF-E8ZAP2-F1-model_v4.pdb"
       ]
     },
     "Sbic_HCT_NA": {
@@ -30196,7 +30196,7 @@
       "manual_seq": false,
       "fasta_id": "Pfru_3AT_AAL50565.1",
       "structure_files": [
-        "structure/structures/Pfru_3AT_AAL50565.1/structure_file/AF-Q8W1X0-F1-model_v4.cif"
+        "structure/structures/Pfru_3AT_AAL50565.1/structure_file/AF-Q8W1X0-F1-model_v4.pdb"
       ]
     },
     "Sspl_5MaT1_AAL50566": {
@@ -30433,7 +30433,7 @@
       "manual_seq": false,
       "fasta_id": "Dmor_3MAT2_AAQ63616.1",
       "structure_files": [
-        "structure/structures/Dmor_3MAT2_AAQ63616.1/structure_file/AF-Q6WB12-F1-model_v4.cif"
+        "structure/structures/Dmor_3MAT2_AAQ63616.1/structure_file/AF-Q6WB12-F1-model_v4.pdb"
       ]
     },
     "Gmax_SSAcT1_Glyma.18G258000": {
@@ -31028,7 +31028,7 @@
       "manual_seq": false,
       "fasta_id": "Osat_HCT4_BAS96510.1",
       "structure_files": [
-        "structure/structures/Osat_HCT4_BAS96510.1/structure_file/AF-Q5SMM6-F1-model_v4.cif"
+        "structure/structures/Osat_HCT4_BAS96510.1/structure_file/AF-Q5SMM6-F1-model_v4.pdb"
       ]
     },
     "Ptri_SABT_Potri.013G074500": {
@@ -31198,7 +31198,7 @@
       "manual_seq": false,
       "fasta_id": "Osat_AHT1_ANQ47369.1",
       "structure_files": [
-        "structure/structures/Osat_AHT1_ANQ47369.1/structure_file/AF-A0A1L2EH67-F1-model_v4.cif"
+        "structure/structures/Osat_AHT1_ANQ47369.1/structure_file/AF-A0A1L2EH67-F1-model_v4.pdb"
       ]
     },
     "Hvul_ACT1-2_BAF97627.1": {
@@ -31252,7 +31252,7 @@
       "manual_seq": false,
       "fasta_id": "Hvul_ACT1-2_BAF97627.1",
       "structure_files": [
-        "structure/structures/Hvul_ACT1-2_BAF97627.1/structure_file/AF-A9ZPJ7-F1-model_v4.cif"
+        "structure/structures/Hvul_ACT1-2_BAF97627.1/structure_file/AF-A9ZPJ7-F1-model_v4.pdb"
       ]
     },
     "Taes_ACT1-1_NA": {
@@ -31404,7 +31404,7 @@
       "manual_seq": false,
       "fasta_id": "Tpra_HDT1_AXB87812.1",
       "structure_files": [
-        "structure/structures/Tpra_HDT1_AXB87812.1/structure_file/AF-A0A384ZRD3-F1-model_v4.cif"
+        "structure/structures/Tpra_HDT1_AXB87812.1/structure_file/AF-A0A384ZRD3-F1-model_v4.pdb"
       ]
     },
     "Atha_SHT_NA": {
@@ -31882,7 +31882,7 @@
       "manual_seq": false,
       "fasta_id": "Ppat_HCT1_AMK38063.1",
       "structure_files": [
-        "structure/structures/Ppat_HCT1_AMK38063.1/structure_file/AF-A0A140DDD6-F1-model_v4.cif"
+        "structure/structures/Ppat_HCT1_AMK38063.1/structure_file/AF-A0A140DDD6-F1-model_v4.pdb"
       ]
     },
     "Ppat_HCT_Pp3c2_29140V3.1": {
@@ -31991,7 +31991,7 @@
       "manual_seq": false,
       "fasta_id": "Csco_HQT1_CAM84302.2",
       "structure_files": [
-        "structure/structures/Csco_HQT1_CAM84302.2/structure_file/AF-D6BK25-F1-model_v4.cif"
+        "structure/structures/Csco_HQT1_CAM84302.2/structure_file/AF-D6BK25-F1-model_v4.pdb"
       ]
     },
     "Csco_HQT2_ACJ23164.1": {
@@ -32052,7 +32052,7 @@
       "manual_seq": false,
       "fasta_id": "Csco_HQT2_ACJ23164.1",
       "structure_files": [
-        "structure/structures/Csco_HQT2_ACJ23164.1/structure_file/AF-D6BK69-F1-model_v4.cif"
+        "structure/structures/Csco_HQT2_ACJ23164.1/structure_file/AF-D6BK69-F1-model_v4.pdb"
       ]
     },
     "EcocBAHD7_AGT56097.1": {
@@ -33183,7 +33183,7 @@
       "manual_seq": false,
       "fasta_id": "Cchi_AT3_AAV66310.1",
       "structure_files": [
-        "structure/structures/Cchi_AT3_AAV66310.1/structure_file/AF-D2Y3X2-F1-model_v4.cif"
+        "structure/structures/Cchi_AT3_AAV66310.1/structure_file/AF-D2Y3X2-F1-model_v4.pdb"
       ]
     },
     "Pfru_AT208_BAA93475.1": {
@@ -107308,7 +107308,7 @@
       ]
     },
     "build_structures_database": {
-      "time": "2025-06-02T17:10:02.783372",
+      "time": "2025-06-03T12:55:32.308846",
       "person": "NS",
       "input_db": "BAHDv5.pfam.og.json",
       "structures_dir": "structure/structures",

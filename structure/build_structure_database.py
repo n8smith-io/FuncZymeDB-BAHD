@@ -258,18 +258,18 @@ def main():
                 if isinstance(af_json, list) and af_json:
                     # Choose the latest entry (first object)
                     entry = af_json[0]
-                    cif_url = entry.get("cifUrl") or entry.get("bcifUrl")
-                    if cif_url:
-                        print(f"[DEBUG] Downloading CIF from: {cif_url}")
-                        with urlrequest.urlopen(cif_url, timeout=10) as resp_cif:
-                            cif_data = resp_cif.read()
-                        cif_filename = os.path.basename(cif_url)
-                        af_path = os.path.join(struct_folder, cif_filename)
+                    pdb_url = entry.get("pdbUrl")
+                    if pdb_url:
+                        print(f"[DEBUG] Downloading PDB from: {pdb_url}")
+                        with urlrequest.urlopen(pdb_url, timeout=10) as resp_pdb:
+                            pdb_data = resp_pdb.read()
+                        pdb_filename = os.path.basename(pdb_url)
+                        af_path = os.path.join(struct_folder, pdb_filename)
                         with open(af_path, "wb") as fh2:
-                            fh2.write(cif_data)
+                            fh2.write(pdb_data)
                         structure_files.append(af_path)
                     else:
-                        print(f"[DEBUG]   → No 'cifUrl' or 'bcifUrl' found in API response for {confirmed_uniprot}")
+                        print(f"[DEBUG]   → No 'pdbUrl' found in API response for {confirmed_uniprot}")
                 else:
                     print(f"[DEBUG]   → Empty or invalid API response for {confirmed_uniprot}: {af_json}")
             except urlerror.HTTPError as e:
