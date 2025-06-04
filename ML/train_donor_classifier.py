@@ -2,6 +2,8 @@
 """
 train_donor_classifier.py
 
+v2
+
 Fetch embeddings for each enzyme (by fasta_id), build binary labels for "aromatic donor" and "aliphatic donor",
 and perform 5-fold stratified cross-validation on four different models:
   1) Layer-concatenated logistic regression (2 080 dims)
@@ -40,6 +42,8 @@ from sklearn.model_selection import StratifiedKFold
 from sklearn.manifold import TSNE
 import matplotlib.pyplot as plt
 from collections import defaultdict
+import pandas as pd
+#from umap import UMAP
 
 ####### 1) Argument parsing #######
 
@@ -321,7 +325,7 @@ def train_and_eval_logistic(
         penalty='l2',
         solver='lbfgs',
         scoring='roc_auc',
-        max_iter=5000,
+        max_iter=10000,
         n_jobs=-1
     )
     lr.fit(X_train_np, y_train_np)
@@ -482,6 +486,8 @@ def cross_validate(
     results = {
         "lc_logistic":  {"arom_auc": [], "arom_prec": [], "arom_rec": [], "arom_f1": [],
                          "alip_auc": [], "alip_prec": [], "alip_rec": [], "alip_f1": []},
+        "lc_logistic_l1":  {"arom_auc": [], "arom_prec": [], "arom_rec": [], "arom_f1": [],
+                            "alip_auc": [], "alip_prec": [], "alip_rec": [], "alip_f1": []},
         "lc_mlp":       {"arom_auc": [], "arom_prec": [], "arom_rec": [], "arom_f1": [],
                          "alip_auc": [], "alip_prec": [], "alip_rec": [], "alip_f1": []},
         "mp_logistic":  {"arom_auc": [], "arom_prec": [], "arom_rec": [], "arom_f1": [],
@@ -533,6 +539,45 @@ def cross_validate(
 
         print(f"  [Fold {fold_idx}] LC-Logistic → Arom: AUC={auc_ar_lc:.3f}, Prec={prec_ar_lc:.3f}, Rec={rec_ar_lc:.3f}, F1={f1_ar_lc:.3f} | "
               f"Alip: AUC={auc_al_lc:.3f}, Prec={prec_al_lc:.3f}, Rec={rec_al_lc:.3f}, F1={f1_al_lc:.3f}")
+
+        #### 9.1b) Layer-Concatenated Logistic Regression with L1 penalty ####
+        # Use LogisticRegressionCV with penalty='l1', solver='saga'
+        def train_and_eval_logistic_l1(X_train_np, y_train_np, X_val_np, y_val_np, pos_label=1):
+            lr = LogisticRegressionCV(
+                Cs=[0.01, 0.1, 1, 10],
+                cv=3,
+                penalty='l1',
+                solver='saga',
+                scoring='roc_auc',
+                max_iter=10000,
+                n_jobs=-1
+            )
+            lr.fit(X_train_np, y_train_np)
+            probs = lr.predict_proba(X_val_np)[:, 1]
+            auc = roc_auc_score(y_val_np, probs)
+            preds = (probs >= 0.5).astype(int)
+            prec = precision_score(y_val_np, preds, zero_division=0)
+            rec  = recall_score(y_val_np, preds, zero_division=0)
+            f1   = f1_score(y_val_np, preds, zero_division=0)
+            return (auc, prec, rec, f1)
+
+        auc_ar_l1, prec_ar_l1, rec_ar_l1, f1_ar_l1 = train_and_eval_logistic_l1(
+            X_tr_lc_np, y_ar_tr_np, X_va_lc_np, y_ar_va_np
+        )
+        auc_al_l1, prec_al_l1, rec_al_l1, f1_al_l1 = train_and_eval_logistic_l1(
+            X_tr_lc_np, y_al_tr_np, X_va_lc_np, y_al_va_np
+        )
+        results["lc_logistic_l1"]["arom_auc"].append(auc_ar_l1)
+        results["lc_logistic_l1"]["arom_prec"].append(prec_ar_l1)
+        results["lc_logistic_l1"]["arom_rec"].append(rec_ar_l1)
+        results["lc_logistic_l1"]["arom_f1"].append(f1_ar_l1)
+        results["lc_logistic_l1"]["alip_auc"].append(auc_al_l1)
+        results["lc_logistic_l1"]["alip_prec"].append(prec_al_l1)
+        results["lc_logistic_l1"]["alip_rec"].append(rec_al_l1)
+        results["lc_logistic_l1"]["alip_f1"].append(f1_al_l1)
+
+        print(f"  [Fold {fold_idx}] LC-Logistic-L1 → Arom: AUC={auc_ar_l1:.3f}, Prec={prec_ar_l1:.3f}, Rec={rec_ar_l1:.3f}, F1={f1_ar_l1:.3f} | "
+              f"Alip: AUC={auc_al_l1:.3f}, Prec={prec_al_l1:.3f}, Rec={rec_al_l1:.3f}, F1={f1_al_l1:.3f}")
 
         #### 9.2) Layer-Concatenated MLP (2 080 → 128 → 2) ####
         (auc_ar_lc_mlp, prec_ar_lc_mlp, rec_ar_lc_mlp, f1_ar_lc_mlp,
@@ -652,7 +697,87 @@ def cross_validate(
     plt.savefig(out_tsne_al, dpi=120)
     plt.close()
 
-    print(f"[INFO] Saved t-SNE plots to:\n  {out_tsne_ar}\n  {out_tsne_al}")
+    # Plot 3: colored by category (aromatic-only, aliphatic-only, both, none)
+    # Build categories
+    categories = []
+    for a, b in zip(y_ar_all, y_al_all):
+        if a == 1 and b == 1:
+            categories.append("both")
+        elif a == 1:
+            categories.append("aromatic")
+        elif b == 1:
+            categories.append("aliphatic")
+        else:
+            categories.append("none")
+    df_tsne = pd.DataFrame({
+        "tsne1": X_tsne[:, 0],
+        "tsne2": X_tsne[:, 1],
+        "category": categories
+    })
+    color_map = {"aromatic": "red", "aliphatic": "blue", "both": "green", "none": "gray"}
+    plt.figure(figsize=(7, 6))
+    for cat, color in color_map.items():
+        mask = df_tsne["category"] == cat
+        plt.scatter(df_tsne.loc[mask, "tsne1"], df_tsne.loc[mask, "tsne2"], label=cat, c=color, alpha=0.7, edgecolor='k', linewidths=0.2)
+    plt.title("t-SNE of Enzyme Embeddings (colored by Category)")
+    plt.xlabel("t-SNE 1")
+    plt.ylabel("t-SNE 2")
+    plt.legend(title="Category")
+    plt.tight_layout()
+    out_tsne_cat = os.path.join(results_dir, "tsne_category.png")
+    plt.savefig(out_tsne_cat, dpi=120)
+    plt.close()
+
+    print(f"[INFO] Saved t-SNE plots to:\n  {out_tsne_ar}\n  {out_tsne_al}\n  {out_tsne_cat}")
+
+    """
+    # 12) UMAP on all embeddings for visualization
+    print("[INFO] Running UMAP on all mean-pooled embeddings for visualization...")
+    umap_model = UMAP(n_components=2, random_state=42)
+    X_umap = umap_model.fit_transform(X_all_np)
+
+    # Plot 1: colored by aromatic label (UMAP)
+    plt.figure(figsize=(7, 6))
+    scatter_u1 = plt.scatter(X_umap[:, 0], X_umap[:, 1], c=y_ar_all, cmap="coolwarm", alpha=0.7)
+    plt.title("UMAP of Enzyme Embeddings (colored by Aromatic Donor)")
+    plt.xlabel("UMAP 1")
+    plt.ylabel("UMAP 2")
+    cbar_u1 = plt.colorbar(scatter_u1, ticks=[0, 1])
+    cbar_u1.set_label("Aromatic Donor")
+    plt.tight_layout()
+    out_umap_ar = os.path.join(results_dir, "umap_aromatic.png")
+    plt.savefig(out_umap_ar, dpi=120)
+    plt.close()
+
+    # Plot 2: colored by aliphatic label (UMAP)
+    plt.figure(figsize=(7, 6))
+    scatter_u2 = plt.scatter(X_umap[:, 0], X_umap[:, 1], c=y_al_all, cmap="coolwarm", alpha=0.7)
+    plt.title("UMAP of Enzyme Embeddings (colored by Aliphatic Donor)")
+    plt.xlabel("UMAP 1")
+    plt.ylabel("UMAP 2")
+    cbar_u2 = plt.colorbar(scatter_u2, ticks=[0, 1])
+    cbar_u2.set_label("Aliphatic Donor")
+    plt.tight_layout()
+    out_umap_al = os.path.join(results_dir, "umap_aliphatic.png")
+    plt.savefig(out_umap_al, dpi=120)
+    plt.close()
+
+    # Plot 3: colored by category (UMAP)
+    plt.figure(figsize=(7, 6))
+    for cat, color in color_map.items():
+        mask = df_tsne["category"] == cat
+        plt.scatter(X_umap[mask, 0], X_umap[mask, 1], label=cat, c=color, alpha=0.7, edgecolor='k', linewidths=0.2)
+    plt.title("UMAP of Enzyme Embeddings (colored by Category)")
+    plt.xlabel("UMAP 1")
+    plt.ylabel("UMAP 2")
+    plt.legend(title="Category")
+    plt.tight_layout()
+    out_umap_cat = os.path.join(results_dir, "umap_category.png")
+    plt.savefig(out_umap_cat, dpi=120)
+    plt.close()
+
+    print(f"[INFO] Saved UMAP plots to:\n  {out_umap_ar}\n  {out_umap_al}\n  {out_umap_cat}")
+    """
 
 
 ####### 11) Main() #######
@@ -680,30 +805,145 @@ def main():
     print(f"[INFO] Using device: {device}")
 
     # -------- Build or load feature tensors + labels --------
-    X_mean, X_lc, y_arom, y_alip, fasta_list = build_feature_and_labels(
+    X_mean_all, X_lc_all, y_arom_all, y_alip_all, fasta_list_all = build_feature_and_labels(
         db_path=args.db,
         structures_dir=args.structures_dir,
         cache_file=args.cache_file
     )
-    print(f"[INFO] Loaded embeddings for {len(fasta_list)} enzymes; "
-          f"Mean-pooled dim = {X_mean.size(1)}, Layer-concat dim = {X_lc.size(1)}")
+    N = X_mean_all.size(0)
+    print(f"[INFO] Loaded embeddings for {N} enzymes; "
+          f"Mean-pooled dim = {X_mean_all.size(1)}, Layer-concat dim = {X_lc_all.size(1)}")
     print("[INFO] Example labels (first 5):")
-    for i in range(min(5, len(fasta_list))):
-        print(f"  {fasta_list[i]} → aromatic={int(y_arom[i].item())}, aliphatic={int(y_alip[i].item())}")
+    for i in range(min(5, N)):
+        print(f"  {fasta_list_all[i]} → aromatic={int(y_arom_all[i].item())}, aliphatic={int(y_alip_all[i].item())}")
 
-    # -------- Run 5-fold cross-validation across four models --------
+    # -------- Split out 15% hold-out test set --------
+    from sklearn.model_selection import train_test_split
+    # Build 4-way class for stratification
+    y_class = (y_arom_all.long() * 2 + y_alip_all.long()).numpy()
+    all_indices = np.arange(N)
+    train_idx, test_idx = train_test_split(
+        all_indices, test_size=0.15, stratify=y_class, random_state=42
+    )
+    # Create train and test subsets
+    X_mean_train = X_mean_all[train_idx]
+    X_lc_train   = X_lc_all[train_idx]
+    y_ar_train   = y_arom_all[train_idx]
+    y_al_train   = y_alip_all[train_idx]
+    fasta_train  = [fasta_list_all[i] for i in train_idx]
+
+    X_mean_test = X_mean_all[test_idx]
+    X_lc_test   = X_lc_all[test_idx]
+    y_ar_test   = y_arom_all[test_idx]
+    y_al_test   = y_alip_all[test_idx]
+    fasta_test  = [fasta_list_all[i] for i in test_idx]
+    print(f"[INFO] Split into {len(train_idx)} train and {len(test_idx)} test enzymes.")
+
+    # -------- Run 5-fold cross-validation on TRAIN set --------
     cross_validate(
-        X_mean=X_mean,
-        X_lc=X_lc,
-        y_arom=y_arom,
-        y_alip=y_alip,
-        fasta_list=fasta_list,
+        X_mean=X_mean_train,
+        X_lc=X_lc_train,
+        y_arom=y_ar_train,
+        y_alip=y_al_train,
+        fasta_list=fasta_train,
         device=device,
         epochs=args.epochs,
         batch_size=args.batch_size,
         lr=args.lr,
         results_dir=args.results_dir
     )
+
+    # -------- Evaluate final performance on TEST set --------
+    print("[INFO] Evaluating final models on hold-out TEST set...")
+    # Convert to numpy for logistic evaluation
+    X_tr_mean_np = X_mean_train.cpu().numpy()
+    X_tr_lc_np   = X_lc_train.cpu().numpy()
+    y_ar_tr_np   = y_ar_train.cpu().numpy()
+    y_al_tr_np   = y_al_train.cpu().numpy()
+    X_te_mean_np = X_mean_test.cpu().numpy()
+    X_te_lc_np   = X_lc_test.cpu().numpy()
+    y_ar_te_np   = y_ar_test.cpu().numpy()
+    y_al_te_np   = y_al_test.cpu().numpy()
+
+    test_results = {}
+    # Layer-Concatenated Logistic
+    (auc_ar_lc, prec_ar_lc, rec_ar_lc, f1_ar_lc,
+     auc_al_lc, prec_al_lc, rec_al_lc, f1_al_lc) = evaluate_logistic_pair(
+        X_tr_lc_np, y_ar_tr_np, y_al_tr_np,
+        X_te_lc_np, y_ar_te_np, y_al_te_np
+    )
+    test_results['lc_logistic'] = {
+        'arom_auc':   auc_ar_lc,  'arom_prec': prec_ar_lc,  'arom_rec': rec_ar_lc,  'arom_f1': f1_ar_lc,
+        'alip_auc':   auc_al_lc,  'alip_prec': prec_al_lc,  'alip_rec': rec_al_lc,  'alip_f1': f1_al_lc
+    }
+
+    # Layer-Concatenated Logistic L1
+    def train_eval_l1(X_tr_np, y_tr_np, X_te_np, y_te_np):
+        lr = LogisticRegressionCV(
+            Cs=[0.01, 0.1, 1, 10], cv=3, penalty='l1', solver='saga', scoring='roc_auc', max_iter=10000, n_jobs=-1
+        )
+        lr.fit(X_tr_np, y_tr_np)
+        probs = lr.predict_proba(X_te_np)[:, 1]
+        auc = roc_auc_score(y_te_np, probs)
+        preds = (probs >= 0.5).astype(int)
+        prec = precision_score(y_te_np, preds, zero_division=0)
+        rec  = recall_score(y_te_np, preds, zero_division=0)
+        f1   = f1_score(y_te_np, preds, zero_division=0)
+        return auc, prec, rec, f1
+
+    auc_ar_l1, prec_ar_l1, rec_ar_l1, f1_ar_l1 = train_eval_l1(
+        X_tr_lc_np, y_ar_tr_np, X_te_lc_np, y_ar_te_np
+    )
+    auc_al_l1, prec_al_l1, rec_al_l1, f1_al_l1 = train_eval_l1(
+        X_tr_lc_np, y_al_tr_np, X_te_lc_np, y_al_te_np
+    )
+    test_results['lc_logistic_l1'] = {
+        'arom_auc':   auc_ar_l1,  'arom_prec': prec_ar_l1,  'arom_rec': rec_ar_l1,  'arom_f1': f1_ar_l1,
+        'alip_auc':   auc_al_l1,  'alip_prec': prec_al_l1,  'alip_rec': rec_al_l1,  'alip_f1': f1_al_l1
+    }
+
+    # Layer-Concatenated MLP
+    (auc_ar_lc_mlp, prec_ar_lc_mlp, rec_ar_lc_mlp, f1_ar_lc_mlp,
+     auc_al_lc_mlp, prec_al_lc_mlp, rec_al_lc_mlp, f1_al_lc_mlp) = train_and_eval_mlp(
+        X_lc_train, y_ar_train, y_al_train,
+        X_lc_test, y_ar_test, y_al_test,
+        input_dim=2080, hidden_dim=128, dropout_p=0.2,
+        device=device, epochs=args.epochs, batch_size=args.batch_size, lr=args.lr
+    )
+    test_results['lc_mlp'] = {
+        'arom_auc':   auc_ar_lc_mlp,  'arom_prec': prec_ar_lc_mlp,  'arom_rec': rec_ar_lc_mlp,  'arom_f1': f1_ar_lc_mlp,
+        'alip_auc':   auc_al_lc_mlp,  'alip_prec': prec_al_lc_mlp,  'alip_rec': rec_al_lc_mlp,  'alip_f1': f1_al_lc_mlp
+    }
+
+    # Mean-Pooled Logistic
+    (auc_ar_mp, prec_ar_mp, rec_ar_mp, f1_ar_mp,
+     auc_al_mp, prec_al_mp, rec_al_mp, f1_al_mp) = evaluate_logistic_pair(
+        X_tr_mean_np, y_ar_tr_np, y_al_tr_np,
+        X_te_mean_np, y_ar_te_np, y_al_te_np
+    )
+    test_results['mp_logistic'] = {
+        'arom_auc':   auc_ar_mp,  'arom_prec': prec_ar_mp,  'arom_rec': rec_ar_mp,  'arom_f1': f1_ar_mp,
+        'alip_auc':   auc_al_mp,  'alip_prec': prec_al_mp,  'alip_rec': rec_al_mp,  'alip_f1': f1_al_mp
+    }
+
+    # Mean-Pooled MLP
+    (auc_ar_mp_mlp, prec_ar_mp_mlp, rec_ar_mp_mlp, f1_ar_mp_mlp,
+     auc_al_mp_mlp, prec_al_mp_mlp, rec_al_mp_mlp, f1_al_mp_mlp) = train_and_eval_mlp(
+        X_mean_train, y_ar_train, y_al_train,
+        X_mean_test, y_ar_test, y_al_test,
+        input_dim=260, hidden_dim=128, dropout_p=0.2,
+        device=device, epochs=args.epochs, batch_size=args.batch_size, lr=args.lr
+    )
+    test_results['mp_mlp'] = {
+        'arom_auc':   auc_ar_mp_mlp,  'arom_prec': prec_ar_mp_mlp,  'arom_rec': rec_ar_mp_mlp,  'arom_f1': f1_ar_mp_mlp,
+        'alip_auc':   auc_al_mp_mlp,  'alip_prec': prec_al_mp_mlp,  'alip_rec': rec_al_mp_mlp,  'alip_f1': f1_al_mp_mlp
+    }
+
+    # Save test-set summary
+    out_test_json = os.path.join(args.results_dir, "test_summary.json")
+    with open(out_test_json, "w") as f:
+        json.dump(test_results, f, indent=2)
+    print(f"[INFO] Saved TEST set summary to {out_test_json}")
 
 
 if __name__ == "__main__":
