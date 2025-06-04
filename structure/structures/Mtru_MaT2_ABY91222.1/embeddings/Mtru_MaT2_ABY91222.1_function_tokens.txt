@@ -1,0 +1,156 @@
+a protein	11	11
+a protein	13	13
+a protein	15	15
+a protein	17	19
+a protein	21	214
+a protein	216	216
+a protein	225	225
+a protein	231	231
+a protein	238	238
+a protein	250	250
+a protein	255	255
+a protein	257	273
+a protein	275	277
+a protein	279	459
+a protein	461	467
+acetyltransferase	11	11
+acetyltransferase	13	13
+acetyltransferase	15	15
+acetyltransferase	17	19
+acetyltransferase	21	214
+acetyltransferase	216	216
+acetyltransferase	225	225
+acetyltransferase	231	231
+acetyltransferase	238	238
+acetyltransferase	250	250
+acetyltransferase	255	255
+acetyltransferase	257	273
+acetyltransferase	275	277
+acetyltransferase	279	459
+acetyltransferase	461	467
+acetyltransferase like	11	11
+acetyltransferase like	13	13
+acetyltransferase like	15	15
+acetyltransferase like	17	19
+acetyltransferase like	21	214
+acetyltransferase like	216	216
+acetyltransferase like	225	225
+acetyltransferase like	231	231
+acetyltransferase like	238	238
+acetyltransferase like	250	250
+acetyltransferase like	255	255
+acetyltransferase like	257	273
+acetyltransferase like	275	277
+acetyltransferase like	279	459
+acetyltransferase like	461	467
+atp binding	11	11
+atp binding	13	13
+atp binding	15	15
+atp binding	17	19
+atp binding	21	214
+atp binding	216	216
+atp binding	225	225
+atp binding	231	231
+atp binding	238	238
+atp binding	250	250
+atp binding	255	255
+atp binding	257	273
+atp binding	275	277
+atp binding	279	459
+atp binding	461	467
+chloramphenicol	11	11
+chloramphenicol	13	13
+chloramphenicol	15	15
+chloramphenicol	17	19
+chloramphenicol	21	214
+chloramphenicol	216	216
+chloramphenicol	225	225
+chloramphenicol	231	231
+chloramphenicol	238	238
+chloramphenicol	250	250
+chloramphenicol	255	255
+chloramphenicol	257	273
+chloramphenicol	275	277
+chloramphenicol	279	459
+chloramphenicol	461	467
+chloramphenicol acetyltransferase	11	11
+chloramphenicol acetyltransferase	13	13
+chloramphenicol acetyltransferase	15	15
+chloramphenicol acetyltransferase	17	19
+chloramphenicol acetyltransferase	21	214
+chloramphenicol acetyltransferase	216	216
+chloramphenicol acetyltransferase	225	225
+chloramphenicol acetyltransferase	231	231
+chloramphenicol acetyltransferase	238	238
+chloramphenicol acetyltransferase	250	250
+chloramphenicol acetyltransferase	255	255
+chloramphenicol acetyltransferase	257	273
+chloramphenicol acetyltransferase	275	277
+chloramphenicol acetyltransferase	279	459
+chloramphenicol acetyltransferase	461	467
+endopeptidase	11	11
+endopeptidase	13	13
+endopeptidase	15	15
+endopeptidase	17	19
+endopeptidase	21	214
+endopeptidase	216	216
+endopeptidase	225	225
+endopeptidase	231	231
+endopeptidase	238	238
+endopeptidase	250	250
+endopeptidase	255	255
+endopeptidase	257	273
+endopeptidase	275	277
+endopeptidase	279	459
+endopeptidase	461	467
+peptidase	11	11
+peptidase	13	13
+peptidase	15	15
+peptidase	17	19
+peptidase	21	214
+peptidase	216	216
+peptidase	225	225
+peptidase	231	231
+peptidase	238	238
+peptidase	250	250
+peptidase	255	255
+peptidase	257	273
+peptidase	275	277
+peptidase	279	459
+peptidase	461	467
+peptidase activity	11	11
+peptidase activity	13	13
+peptidase activity	15	15
+peptidase activity	17	19
+peptidase activity	21	214
+peptidase activity	216	216
+peptidase activity	225	225
+peptidase activity	231	231
+peptidase activity	238	238
+peptidase activity	250	250
+peptidase activity	255	255
+peptidase activity	257	273
+peptidase activity	275	277
+peptidase activity	279	459
+peptidase activity	461	467
+ribonucleoside	11	11
+ribonucleoside	13	13
+ribonucleoside	15	15
+ribonucleoside	17	19
+ribonucleoside	21	214
+ribonucleoside	216	216
+ribonucleoside	225	225
+ribonucleoside	231	231
+ribonucleoside	238	238
+ribonucleoside	250	250
+ribonucleoside	255	255
+ribonucleoside	257	273
+ribonucleoside	275	277
+ribonucleoside	279	459
+ribonucleoside	461	467
+Glycoside hydrolase family 1 (IPR001360)	11	216
+Glycoside hydrolase family 1 (IPR001360)	255	467
+ATP-grasp fold (IPR011761)	11	216
+ATP-grasp fold (IPR011761)	255	467
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	11	216
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	255	467

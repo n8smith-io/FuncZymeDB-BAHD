@@ -1,0 +1,106 @@
+a protein	10	10
+a protein	12	205
+a protein	208	208
+a protein	210	210
+a protein	212	213
+a protein	219	219
+a protein	223	223
+a protein	225	418
+a protein	420	420
+a protein	422	427
+acetyltransferase	10	10
+acetyltransferase	12	205
+acetyltransferase	208	208
+acetyltransferase	210	210
+acetyltransferase	212	213
+acetyltransferase	219	219
+acetyltransferase	223	223
+acetyltransferase	225	418
+acetyltransferase	420	420
+acetyltransferase	422	427
+acetyltransferase like	10	10
+acetyltransferase like	12	205
+acetyltransferase like	208	208
+acetyltransferase like	210	210
+acetyltransferase like	212	213
+acetyltransferase like	219	219
+acetyltransferase like	223	223
+acetyltransferase like	225	418
+acetyltransferase like	420	420
+acetyltransferase like	422	427
+atp binding	10	10
+atp binding	12	205
+atp binding	208	208
+atp binding	210	210
+atp binding	212	213
+atp binding	219	219
+atp binding	223	223
+atp binding	225	418
+atp binding	420	420
+atp binding	422	427
+chloramphenicol	10	10
+chloramphenicol	12	205
+chloramphenicol	208	208
+chloramphenicol	210	210
+chloramphenicol	212	213
+chloramphenicol	219	219
+chloramphenicol	223	223
+chloramphenicol	225	418
+chloramphenicol	420	420
+chloramphenicol	422	427
+chloramphenicol acetyltransferase	10	10
+chloramphenicol acetyltransferase	12	205
+chloramphenicol acetyltransferase	208	208
+chloramphenicol acetyltransferase	210	210
+chloramphenicol acetyltransferase	212	213
+chloramphenicol acetyltransferase	219	219
+chloramphenicol acetyltransferase	223	223
+chloramphenicol acetyltransferase	225	418
+chloramphenicol acetyltransferase	420	420
+chloramphenicol acetyltransferase	422	427
+endopeptidase	10	10
+endopeptidase	12	205
+endopeptidase	208	208
+endopeptidase	210	210
+endopeptidase	212	213
+endopeptidase	219	219
+endopeptidase	223	223
+endopeptidase	225	418
+endopeptidase	420	420
+endopeptidase	422	427
+peptidase	10	10
+peptidase	12	205
+peptidase	208	208
+peptidase	210	210
+peptidase	212	213
+peptidase	219	219
+peptidase	223	223
+peptidase	225	418
+peptidase	420	420
+peptidase	422	427
+peptidase activity	10	10
+peptidase activity	12	205
+peptidase activity	208	208
+peptidase activity	210	210
+peptidase activity	212	213
+peptidase activity	219	219
+peptidase activity	223	223
+peptidase activity	225	418
+peptidase activity	420	420
+peptidase activity	422	427
+ribonucleoside	10	10
+ribonucleoside	12	205
+ribonucleoside	208	208
+ribonucleoside	210	210
+ribonucleoside	212	213
+ribonucleoside	219	219
+ribonucleoside	223	223
+ribonucleoside	225	418
+ribonucleoside	420	420
+ribonucleoside	422	427
+Glycoside hydrolase family 1 (IPR001360)	10	213
+Glycoside hydrolase family 1 (IPR001360)	219	427
+ATP-grasp fold (IPR011761)	10	213
+ATP-grasp fold (IPR011761)	219	427
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	10	213
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	219	427

@@ -83,10 +83,11 @@ def main():
 
     # 2) Walk through each subfolder under structures_dir/
 
-    #for fasta_id in sorted(os.listdir(args.structures_dir)):
-    # Only process the first 5 subfolders
-    all_ids = sorted([d for d in os.listdir(args.structures_dir) if os.path.isdir(os.path.join(args.structures_dir, d))])
-    for fasta_id in all_ids[:7]:
+    for fasta_id in sorted(os.listdir(args.structures_dir)):
+        # Only process the first 5 subfolders
+        #all_ids = sorted([d for d in os.listdir(args.structures_dir) if os.path.isdir(os.path.join(args.structures_dir, d))])
+        #for fasta_id in all_ids[:7]:
+
         subfolder = os.path.join(args.structures_dir, fasta_id)
         if not os.path.isdir(subfolder):
             continue

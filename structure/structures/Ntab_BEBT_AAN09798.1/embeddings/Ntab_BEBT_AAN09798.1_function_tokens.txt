@@ -1,0 +1,76 @@
+a protein	13	212
+a protein	214	218
+a protein	220	220
+a protein	222	223
+a protein	230	230
+a protein	232	437
+a protein	440	440
+acetyltransferase	13	212
+acetyltransferase	214	218
+acetyltransferase	220	220
+acetyltransferase	222	223
+acetyltransferase	230	230
+acetyltransferase	232	437
+acetyltransferase	440	440
+acetyltransferase like	13	212
+acetyltransferase like	214	218
+acetyltransferase like	220	220
+acetyltransferase like	222	223
+acetyltransferase like	230	230
+acetyltransferase like	232	437
+acetyltransferase like	440	440
+atp binding	13	212
+atp binding	214	218
+atp binding	220	220
+atp binding	222	223
+atp binding	230	230
+atp binding	232	437
+atp binding	440	440
+chloramphenicol	13	212
+chloramphenicol	214	218
+chloramphenicol	220	220
+chloramphenicol	222	223
+chloramphenicol	230	230
+chloramphenicol	232	437
+chloramphenicol	440	440
+chloramphenicol acetyltransferase	13	212
+chloramphenicol acetyltransferase	214	218
+chloramphenicol acetyltransferase	220	220
+chloramphenicol acetyltransferase	222	223
+chloramphenicol acetyltransferase	230	230
+chloramphenicol acetyltransferase	232	437
+chloramphenicol acetyltransferase	440	440
+endopeptidase	13	212
+endopeptidase	214	218
+endopeptidase	220	220
+endopeptidase	222	223
+endopeptidase	230	230
+endopeptidase	232	437
+endopeptidase	440	440
+peptidase	13	212
+peptidase	214	218
+peptidase	220	220
+peptidase	222	223
+peptidase	230	230
+peptidase	232	437
+peptidase	440	440
+peptidase activity	13	212
+peptidase activity	214	218
+peptidase activity	220	220
+peptidase activity	222	223
+peptidase activity	230	230
+peptidase activity	232	437
+peptidase activity	440	440
+ribonucleoside	13	212
+ribonucleoside	214	218
+ribonucleoside	220	220
+ribonucleoside	222	223
+ribonucleoside	230	230
+ribonucleoside	232	437
+ribonucleoside	440	440
+Glycoside hydrolase family 1 (IPR001360)	13	223
+Glycoside hydrolase family 1 (IPR001360)	230	440
+ATP-grasp fold (IPR011761)	13	223
+ATP-grasp fold (IPR011761)	230	440
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	13	223
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	230	440

@@ -1,0 +1,63 @@
+a protein	11	12
+a protein	14	206
+a protein	208	210
+a protein	212	216
+a protein	218	415
+a protein	417	429
+acetyltransferase	11	12
+acetyltransferase	14	206
+acetyltransferase	208	210
+acetyltransferase	212	216
+acetyltransferase	218	415
+acetyltransferase	417	429
+acetyltransferase like	11	12
+acetyltransferase like	14	206
+acetyltransferase like	208	210
+acetyltransferase like	212	216
+acetyltransferase like	218	415
+acetyltransferase like	417	429
+atp binding	11	12
+atp binding	14	206
+atp binding	208	210
+atp binding	212	216
+atp binding	218	415
+atp binding	417	429
+chloramphenicol	11	12
+chloramphenicol	14	206
+chloramphenicol	208	210
+chloramphenicol	212	216
+chloramphenicol	218	415
+chloramphenicol	417	429
+chloramphenicol acetyltransferase	11	12
+chloramphenicol acetyltransferase	14	206
+chloramphenicol acetyltransferase	208	210
+chloramphenicol acetyltransferase	212	216
+chloramphenicol acetyltransferase	218	415
+chloramphenicol acetyltransferase	417	429
+endopeptidase	11	12
+endopeptidase	14	206
+endopeptidase	208	210
+endopeptidase	212	216
+endopeptidase	218	415
+endopeptidase	417	429
+peptidase	11	12
+peptidase	14	206
+peptidase	208	210
+peptidase	212	216
+peptidase	218	415
+peptidase	417	429
+peptidase activity	11	12
+peptidase activity	14	206
+peptidase activity	208	210
+peptidase activity	212	216
+peptidase activity	218	415
+peptidase activity	417	429
+ribonucleoside	11	12
+ribonucleoside	14	206
+ribonucleoside	208	210
+ribonucleoside	212	216
+ribonucleoside	218	415
+ribonucleoside	417	429
+Glycoside hydrolase family 1 (IPR001360)	11	429
+ATP-grasp fold (IPR011761)	11	429
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	11	429
