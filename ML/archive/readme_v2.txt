@@ -29,7 +29,6 @@ Because the L1-penalized layer-concat logistic can zero out unimportant dimensio
 1. **How to extract and interpret the L1 coefficients** from our cross-validation runs.  
 2. **What those layer×feature indices represent** (and why we can’t directly “decode” them to a vocabulary token).  
 3. **What the t-SNE clustering means** and how to present it.  
-4. A brief summary of our findings in my “voice and style.”
 
 ---
 
