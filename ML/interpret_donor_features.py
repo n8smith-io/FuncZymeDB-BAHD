@@ -277,37 +277,23 @@ def main():
     print("[INFO] Computing permutation importance for 'aliphatic' model …")
     perm_al = compute_permutation_importance(lr_al_l2, X_std, y_al, args.results_dir, label_name="aliphatic")
 
-    # 6) Extract L1 coefficients if available (we can also load the mp_logistic_l1 model)
-    #    (Assumes you have an L1‐trained model saved at mp_logistic_l1_model_aromatic.pkl, etc.)
-    import pickle
-    l1_ar_path = os.path.join(args.model_dir, "mp_logistic_l1_model_aromatic.pkl")
-    l1_al_path = os.path.join(args.model_dir, "mp_logistic_l1_model_aliphatic.pkl")
-    l1_coef_ar = None
-    l1_coef_al = None
-    if os.path.isfile(l1_ar_path):
-        with open(l1_ar_path, "rb") as f:
-            l1_ar = pickle.load(f)
-        l1_coef_ar = l1_ar.coef_.flatten()  # shape [260]
-        print("[INFO] Loaded L1‐penalized coefficient vector for 'aromatic' (length 260).")
-    if os.path.isfile(l1_al_path):
-        with open(l1_al_path, "rb") as f:
-            l1_al = pickle.load(f)
-        l1_coef_al = l1_al.coef_.flatten()
-        print("[INFO] Loaded L1‐penalized coefficient vector for 'aliphatic' (length 260).")
+    # 6) Extract L2 coefficients (already loaded earlier)
+    l2_coef_ar = lr_ar_l2.coef_.flatten()  # shape [260]
+    l2_coef_al = lr_al_l2.coef_.flatten()
+    print("[INFO] Extracted L2 coefficient vector for 'aromatic' (length 260).")
+    print("[INFO] Extracted L2 coefficient vector for 'aliphatic' (length 260).")
 
     # 7) Create a JSON summary of all three rankings:
     #      - PCA(PC1) loadings      → absolute value
     #      - Permutation importance → perm_ar, perm_al
-    #      - L1 coefficients (if present)
+    #      - L2 coefficients
     summary = {
         "pca_pc1_loadings":    {f"{i}": float(pca.components_[0][i]) for i in range(260)},
         "perm_importance_ar":  {f"{i}": float(perm_ar[i]) for i in range(260)},
         "perm_importance_al":  {f"{i}": float(perm_al[i]) for i in range(260)},
+        "l2_coef_aromatic":    {f"{i}": float(l2_coef_ar[i]) for i in range(260)},
+        "l2_coef_aliphatic":   {f"{i}": float(l2_coef_al[i]) for i in range(260)},
     }
-    if l1_coef_ar is not None:
-        summary["l1_coef_aromatic"] = {f"{i}": float(l1_coef_ar[i]) for i in range(260)}
-    if l1_coef_al is not None:
-        summary["l1_coef_aliphatic"] = {f"{i}": float(l1_coef_al[i]) for i in range(260)}
 
     out_json = os.path.join(args.results_dir, "feature_importance_summary.json")
     with open(out_json, "w") as f:
