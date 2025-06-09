@@ -1,0 +1,845 @@
+#!/usr/bin/env python3
+"""
+train_donor_classifier.py
+
+v3 - mean-pooled logistic regression only.
+
+Fetch embeddings for each enzyme (by fasta_id), build binary labels for "aromatic donor" and "aliphatic donor",
+and perform 5-fold stratified cross-validation using mean-pooled ESM function embeddings and logistic regression (L2 and L1).
+
+We compute AUC, precision, recall, and F1 for both “aromatic” and “aliphatic” heads in each fold.
+
+Usage:
+    python ML/train_donor_classifier_v3.py \
+        --db BAHDv5.pfam.og.structure.json \
+        --structures_dir structure/structures/ \
+        --cache_file ML/cache.pt \
+        --results_dir ML/results \
+        --device mps
+
+If --cache_file exists, the script will load cached tensors (X_mean, X_layerconcat, y_arom, y_alip, fasta_list).
+Otherwise it will build them from scratch (loading each `_function_logits.pt`), then save to cache_file.
+All t-SNE and UMAP plots and JSON summaries go under `--results_dir`.
+"""
+
+import os
+import json
+import argparse
+import torch
+import numpy as np
+from sklearn.linear_model import LogisticRegressionCV
+from sklearn.metrics import roc_auc_score, precision_score, recall_score, f1_score
+from sklearn.manifold import TSNE
+from sklearn.model_selection import StratifiedKFold
+import matplotlib.pyplot as plt
+from collections import defaultdict
+import pandas as pd
+import umap
+import pickle
+import subprocess
+import random, time, gzip
+from Bio import SeqIO
+from rdkit import Chem, DataStructs
+from rdkit.Chem import AllChem
+from os.path import join, exists
+# -----------------------------------------------------------------------------
+
+####### 1) Argument parsing #######
+
+def parse_args():
+    p = argparse.ArgumentParser(
+        description="5-fold CV for aromatic & aliphatic donor classifier on ESM function embeddings using mean-pooled logistic regression."
+    )
+    p.add_argument(
+        "--db",
+        required=True,
+        help="Path to combined JSON containing both 'enzymes' and 'compounds' sections."
+    )
+    p.add_argument(
+        "--structures_dir",
+        required=True,
+        help="Top-level 'structure/structures' folder (each fasta_id has subfolder)."
+    )
+    p.add_argument(
+        "--cache_file",
+        default=None,
+        help="(Optional) Path to save/load cached tensors (X_mean, X_lc, y_arom, y_alip, fasta_list)."
+    )
+    p.add_argument(
+        "--results_dir",
+        required=True,
+        help="Directory where t-SNE and UMAP plots and JSON summary will be saved."
+    )
+    p.add_argument(
+        "--device",
+        default="cpu",
+        help="Torch device to use (e.g. 'cpu', 'cuda', or 'mps')."
+    )
+    p.add_argument(
+        "--fasta_file",
+        required=True,
+        help="Path to the FASTA file listing all enzyme sequences (IDs must match structure subfolders)."
+    )
+    return p.parse_args()
+
+
+####### 2) Loading the combined DB (enzymes + compounds) #######
+
+def load_combined_db(db_path):
+    """
+    Load the JSON file with both 'enzymes' and 'compounds'.
+    Returns:
+      - fasta_to_compounds: dict[fasta_id] -> set of associated_compound names
+      - compound_flags: dict[compound_name] -> {"donor": bool, "aromatic": bool, "aliphatic": bool}
+    """
+    with open(db_path, "r") as f:
+        data = json.load(f)
+
+    fasta_to_compounds = defaultdict(set)
+    for enz_obj in data.get("enzymes", {}).values():
+        fasta_id = enz_obj.get("fasta_id")
+        if not fasta_id:
+            continue
+        for c in enz_obj.get("associated_compounds", []):
+            fasta_to_compounds[fasta_id].add(c)
+
+    compound_flags = {}
+    for cname, cobj in data.get("compounds", {}).items():
+        compound_flags[cname] = {
+            "donor": cobj.get("is_donor", False),
+            "aromatic": cobj.get("aromatic", False),
+            "aliphatic": cobj.get("aliphatic", False),
+        }
+
+    return fasta_to_compounds, compound_flags
+
+
+####### 3) Finding which fasta_ids have function_logits #######
+
+def find_fasta_with_function_logits(structures_dir):
+    """
+    Scan subfolders under structures_dir for those that contain a file ending in
+    '_function_logits.pt' under its 'embeddings/' subfolder.
+    Return a sorted list of all such fasta_ids.
+    """
+    fasta_ids = []
+    for entry in os.listdir(structures_dir):
+        subpath = os.path.join(structures_dir, entry)
+        if not os.path.isdir(subpath):
+            continue
+        emb_folder = os.path.join(subpath, "embeddings")
+        if not os.path.isdir(emb_folder):
+            continue
+        logits_file = f"{entry}_function_logits.pt"
+        if logits_file in os.listdir(emb_folder):
+            fasta_ids.append(entry)
+    return sorted(fasta_ids)
+
+
+####### 4) Loading embeddings: both mean-pooled (260-dim) and layer-concatenated (2080-dim) #######
+
+def load_embedding_for_fasta(structures_dir, fasta_id):
+    """
+    Given structures_dir and a fasta_id, load '{fasta_id}_function_logits.pt' from 'embeddings/'.
+    The loaded tensor has shape [1, seq_len, depth, hidden_size] (depth=8, hidden_size=260).
+    We produce two feature vectors:
+      (a) mean-pooled over sequence & depth → shape [260]
+      (b) mean-pooled only over sequence (depth×hidden) → shape [8, 260], then flatten → [8*260 = 2080]
+    Returns: (feat_mean, feat_lc), each a 1D torch.Tensor.
+    """
+    emb_folder = os.path.join(structures_dir, fasta_id, "embeddings")
+    logits_name = f"{fasta_id}_function_logits.pt"
+    logits_path = os.path.join(emb_folder, logits_name)
+
+    if not os.path.isfile(logits_path):
+        raise FileNotFoundError(f"No function_logits found for {fasta_id} in {emb_folder}")
+
+    # Load raw logits: shape [1, seq_len, depth=8, hidden_size=260]
+    raw = torch.load(logits_path)
+
+    # 1) mean over sequence & depth → [1, hidden_size] → squeeze → [hidden_size]
+    mean_over_seq_depth = raw.mean(dim=(1, 2)).squeeze(0)  # [260]
+
+    # 2) mean over sequence only → [1, depth, hidden_size] → squeeze → [8, 260] → flatten → [2080]
+    mean_over_seq = raw.mean(dim=1).squeeze(0)             # [8, 260]
+    layer_concat = mean_over_seq.view(-1)                  # [8 * 260 = 2080]
+
+    return mean_over_seq_depth, layer_concat
+
+
+####### 5) Building feature tensors & labels, with caching #######
+
+def build_feature_and_labels(db_path, structures_dir, cache_file=None):
+    """
+    Builds:
+      - X_mean: [N, 260]  (mean-pooled over sequence&depth)
+      - X_lc:   [N, 2080] (mean-pooled over sequence, then concat depth×hidden)
+      - y_arom: [N] (0/1)
+      - y_alip: [N] (0/1)
+      - fasta_list: length-N list of fasta_ids in the same order as rows of X_*
+    If cache_file exists, load and return from it. Otherwise compute from scratch and save.
+    """
+    if cache_file and os.path.isfile(cache_file):
+        try:
+            print(f"[INFO] Loading cached tensors from {cache_file}")
+            cached = torch.load(cache_file)
+            # Ensure all required keys are present
+            required_keys = {"X_mean", "X_lc", "y_arom", "y_alip", "fasta_list"}
+            if not required_keys.issubset(cached.keys()):
+                raise KeyError(f"Cache missing keys: {required_keys - set(cached.keys())}")
+            return (
+                cached["X_mean"],
+                cached["X_lc"],
+                cached["y_arom"],
+                cached["y_alip"],
+                cached["fasta_list"]
+            )
+        except Exception as e:
+            print(f"[WARNING] Failed to load complete cache ({e}). Recomputing features.")
+
+    # 1) Load combined DB
+    fasta_to_compounds, compound_flags = load_combined_db(db_path)
+
+    # 2) Find fasta_ids with embeddings
+    fasta_list = find_fasta_with_function_logits(structures_dir)
+    if not fasta_list:
+        raise RuntimeError(f"No function_logits found under {structures_dir}")
+
+    # 3) Build labels for each fasta_id
+    y_arom_list = []
+    y_alip_list = []
+    for fasta_id in fasta_list:
+        comp_set = fasta_to_compounds.get(fasta_id, set())
+        n_arom = 0
+        n_alip = 0
+        for cname in comp_set:
+            cinfo = compound_flags.get(cname)
+            if cinfo is None:
+                continue
+            if not cinfo.get("donor", False):
+                continue
+            if cinfo.get("aromatic", False):
+                n_arom += 1
+            if cinfo.get("aliphatic", False):
+                n_alip += 1
+        y_arom_list.append(1 if n_arom > 0 else 0)
+        y_alip_list.append(1 if n_alip > 0 else 0)
+
+    # 4) Load embeddings for each fasta_id
+    emb_mean_list = []
+    emb_lc_list   = []
+    for fasta_id in fasta_list:
+        m, l = load_embedding_for_fasta(structures_dir, fasta_id)
+        emb_mean_list.append(m.unsqueeze(0))  # [1, 260]
+        emb_lc_list.append(l.unsqueeze(0))    # [1, 2080]
+
+    X_mean = torch.cat(emb_mean_list, dim=0).float()  # [N, 260]
+    X_lc   = torch.cat(emb_lc_list,   dim=0).float()  # [N, 2080]
+    y_arom = torch.tensor(y_arom_list, dtype=torch.float32)  # [N]
+    y_alip = torch.tensor(y_alip_list, dtype=torch.float32)  # [N]
+
+    if cache_file:
+        print(f"[INFO] Saving cached tensors to {cache_file}")
+        torch.save({
+            "X_mean": X_mean,
+            "X_lc": X_lc,
+            "y_arom": y_arom,
+            "y_alip": y_alip,
+            "fasta_list": fasta_list
+        }, cache_file)
+
+    return X_mean, X_lc, y_arom, y_alip, fasta_list
+
+
+####### 6) Logistic Regression Helper Functions #######
+
+def train_and_eval_logistic(
+    X_train_np, y_train_np, X_val_np, y_val_np,
+    pos_label=1
+):
+    """
+    Train a regularized logistic regression (with C tuned via 3-fold CV) for a single head.
+    Returns (auc, prec, rec, f1).
+    """
+    lr = LogisticRegressionCV(
+        Cs=[0.01, 0.1, 1, 10],
+        cv=3,
+        penalty='l2',
+        solver='lbfgs',
+        scoring='roc_auc',
+        max_iter=10000,
+        n_jobs=-1
+    )
+    lr.fit(X_train_np, y_train_np)
+    probs = lr.predict_proba(X_val_np)[:, 1]
+    auc = roc_auc_score(y_val_np, probs)
+    preds = (probs >= 0.5).astype(int)
+    prec = precision_score(y_val_np, preds, zero_division=0)
+    rec  = recall_score(y_val_np, preds, zero_division=0)
+    f1   = f1_score(y_val_np, preds, zero_division=0)
+    return (auc, prec, rec, f1)
+
+
+def train_and_eval_logistic_l1(
+    X_train_np, y_train_np, X_val_np, y_val_np,
+    pos_label=1
+):
+    """
+    Train a logistic regression with L1 penalty.
+    """
+    lr = LogisticRegressionCV(
+        Cs=[0.01, 0.1, 1, 10],
+        cv=3,
+        penalty='l1',
+        solver='saga',
+        scoring='roc_auc',
+        max_iter=10000,
+        n_jobs=-1
+    )
+    lr.fit(X_train_np, y_train_np)
+    probs = lr.predict_proba(X_val_np)[:, 1]
+    auc = roc_auc_score(y_val_np, probs)
+    preds = (probs >= 0.5).astype(int)
+    prec = precision_score(y_val_np, preds, zero_division=0)
+    rec  = recall_score(y_val_np, preds, zero_division=0)
+    f1   = f1_score(y_val_np, preds, zero_division=0)
+    return (auc, prec, rec, f1)
+
+
+def evaluate_logistic_pair(
+    X_train_np, y_ar_train_np, y_al_train_np,
+    X_val_np, y_ar_val_np, y_al_val_np
+):
+    """
+    Wrapper that runs train_and_eval_logistic for both heads, returning:
+        (auc_ar, prec_ar, rec_ar, f1_ar, auc_al, prec_al, rec_al, f1_al)
+    """
+    # Head A: aromatic
+    auc_ar, prec_ar, rec_ar, f1_ar = train_and_eval_logistic(
+        X_train_np, y_ar_train_np, X_val_np, y_ar_val_np
+    )
+    # Head B: aliphatic
+    auc_al, prec_al, rec_al, f1_al = train_and_eval_logistic(
+        X_train_np, y_al_train_np, X_val_np, y_al_val_np
+    )
+
+    return (auc_ar, prec_ar, rec_ar, f1_ar,
+            auc_al, prec_al, rec_al, f1_al)
+
+
+def evaluate_logistic_pair_l1(
+    X_train_np, y_ar_train_np, y_al_train_np,
+    X_val_np, y_ar_val_np, y_al_val_np
+):
+    """
+    Wrapper that runs train_and_eval_logistic_l1 for both heads, returning:
+        (auc_ar, prec_ar, rec_ar, f1_ar, auc_al, prec_al, rec_al, f1_al)
+    """
+    auc_ar, prec_ar, rec_ar, f1_ar = train_and_eval_logistic_l1(
+        X_train_np, y_ar_train_np, X_val_np, y_ar_val_np
+    )
+    auc_al, prec_al, rec_al, f1_al = train_and_eval_logistic_l1(
+        X_train_np, y_al_train_np, X_val_np, y_al_val_np
+    )
+    return (auc_ar, prec_ar, rec_ar, f1_ar,
+            auc_al, prec_al, rec_al, f1_al)
+
+
+####### 9) Main cross-validation loop #######
+
+def cross_validate_meanpooled(
+    X_mean, y_arom, y_alip, fasta_list, results_dir
+):
+    """
+    Perform 5-fold stratified CV on mean-pooled logistic regression (L2 and L1).
+    Save t-SNE and UMAP plots and a JSON summary in results_dir.
+    """
+    os.makedirs(results_dir, exist_ok=True)
+
+    N = X_mean.size(0)
+    y_class = (y_arom.long() * 2 + y_alip.long()).numpy()  # shape [N]
+    skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+
+    results = {
+        "mp_logistic":  {"arom_auc": [], "arom_prec": [], "arom_rec": [], "arom_f1": [],
+                         "alip_auc": [], "alip_prec": [], "alip_rec": [], "alip_f1": []},
+        "mp_logistic_l1":  {"arom_auc": [], "arom_prec": [], "arom_rec": [], "arom_f1": [],
+                            "alip_auc": [], "alip_prec": [], "alip_rec": [], "alip_f1": []},
+    }
+    fold_idx = 0
+    for train_idx, val_idx in skf.split(np.zeros(N), y_class):
+        fold_idx += 1
+        print(f"\n[INFO] Starting fold {fold_idx}/5 ...")
+        X_tr_mean = X_mean[train_idx]
+        X_va_mean = X_mean[val_idx]
+        y_ar_tr = y_arom[train_idx]
+        y_ar_va = y_arom[val_idx]
+        y_al_tr = y_alip[train_idx]
+        y_al_va = y_alip[val_idx]
+        X_tr_mean_np = X_tr_mean.cpu().numpy()
+        X_va_mean_np = X_va_mean.cpu().numpy()
+        y_ar_tr_np = y_ar_tr.cpu().numpy()
+        y_ar_va_np = y_ar_va.cpu().numpy()
+        y_al_tr_np = y_al_tr.cpu().numpy()
+        y_al_va_np = y_al_va.cpu().numpy()
+
+        # L2 Logistic
+        auc_ar_mp, prec_ar_mp, rec_ar_mp, f1_ar_mp, \
+        auc_al_mp, prec_al_mp, rec_al_mp, f1_al_mp = evaluate_logistic_pair(
+            X_tr_mean_np, y_ar_tr_np, y_al_tr_np,
+            X_va_mean_np, y_ar_va_np, y_al_va_np
+        )
+        results["mp_logistic"]["arom_auc"].append(auc_ar_mp)
+        results["mp_logistic"]["arom_prec"].append(prec_ar_mp)
+        results["mp_logistic"]["arom_rec"].append(rec_ar_mp)
+        results["mp_logistic"]["arom_f1"].append(f1_ar_mp)
+        results["mp_logistic"]["alip_auc"].append(auc_al_mp)
+        results["mp_logistic"]["alip_prec"].append(prec_al_mp)
+        results["mp_logistic"]["alip_rec"].append(rec_al_mp)
+        results["mp_logistic"]["alip_f1"].append(f1_al_mp)
+        print(f"  [Fold {fold_idx}] MP-Logistic L2 → Arom: AUC={auc_ar_mp:.3f}, Prec={prec_ar_mp:.3f}, "
+              f"Rec={rec_ar_mp:.3f}, F1={f1_ar_mp:.3f} | "
+              f"Alip: AUC={auc_al_mp:.3f}, Prec={prec_al_mp:.3f}, "
+              f"Rec={rec_al_mp:.3f}, F1={f1_al_mp:.3f}")
+
+        # L1 Logistic
+        auc_ar_l1, prec_ar_l1, rec_ar_l1, f1_ar_l1, \
+        auc_al_l1, prec_al_l1, rec_al_l1, f1_al_l1 = evaluate_logistic_pair_l1(
+            X_tr_mean_np, y_ar_tr_np, y_al_tr_np,
+            X_va_mean_np, y_ar_va_np, y_al_va_np
+        )
+        results["mp_logistic_l1"]["arom_auc"].append(auc_ar_l1)
+        results["mp_logistic_l1"]["arom_prec"].append(prec_ar_l1)
+        results["mp_logistic_l1"]["arom_rec"].append(rec_ar_l1)
+        results["mp_logistic_l1"]["arom_f1"].append(f1_ar_l1)
+        results["mp_logistic_l1"]["alip_auc"].append(auc_al_l1)
+        results["mp_logistic_l1"]["alip_prec"].append(prec_al_l1)
+        results["mp_logistic_l1"]["alip_rec"].append(rec_al_l1)
+        results["mp_logistic_l1"]["alip_f1"].append(f1_al_l1)
+        print(f"  [Fold {fold_idx}] MP-Logistic L1 → Arom: AUC={auc_ar_l1:.3f}, Prec={prec_ar_l1:.3f}, "
+              f"Rec={rec_ar_l1:.3f}, F1={f1_ar_l1:.3f} | "
+              f"Alip: AUC={auc_al_l1:.3f}, Prec={prec_al_l1:.3f}, "
+              f"Rec={rec_al_l1:.3f}, F1={f1_al_l1:.3f}")
+
+    # After CV: average and save JSON summary
+    summary = {}
+    for model_name, metrics in results.items():
+        summary[model_name] = {}
+        for key, values in metrics.items():
+            arr = np.array(values)
+            summary[model_name][key] = {
+                "mean": float(np.mean(arr)),
+                "std":  float(np.std(arr))
+            }
+    # Save JSON summary
+    out_json = os.path.join(results_dir, "cv_summary.json")
+    with open(out_json, "w") as f:
+        json.dump(summary, f, indent=2)
+    print(f"\n[INFO] Saved cross-validation summary to {out_json}")
+
+    # t-SNE on all embeddings (both mean-pooled and layer-concat) colored by category
+    print("[INFO] Running t-SNE on all embeddings (260-dim and 2080-dim) for visualization...")
+    X_mean_np = X_mean.cpu().numpy()
+    # For layer-concat, use all available data (assume X_lc_all is accessible here; if not, pass as arg)
+    # We want to visualize the same data as in X_mean, i.e., the current train set.
+    # Here, we assume X_lc is available in this scope as X_lc_all (the full set); if not, adjust to pass as arg.
+    # For compatibility, let's assume X_lc is available as X_lc in the same order.
+    # Since this function takes X_mean, y_arom, y_alip, fasta_list, but not X_lc, let's get X_lc from the cache file if needed.
+    # Instead, for this patch, keep the block as if X_lc is available as X_lc in the same order as X_mean.
+    # If needed, user can adjust to pass X_lc as an argument.
+    import inspect
+    frame = inspect.currentframe()
+    outer = frame.f_back
+    X_lc = None
+    if "X_lc_all" in outer.f_locals:
+        # Select only rows corresponding to fasta_list from X_lc_all
+        X_lc_all = outer.f_locals["X_lc_all"]
+        fasta_list_all = outer.f_locals["fasta_list_all"]
+        if fasta_list_all == fasta_list:
+            X_lc = X_lc_all
+        else:
+            # Map fasta_list indices
+            idx_map = [fasta_list_all.index(f) for f in fasta_list]
+            X_lc = X_lc_all[idx_map]
+    if X_lc is None:
+        print("[WARNING] X_lc not found for t-SNE/UMAP visualization, skipping 2080-dim plots.")
+    else:
+        X_lc_np = X_lc.cpu().numpy()
+    y_ar_all = y_arom.cpu().numpy()
+    y_al_all = y_alip.cpu().numpy()
+
+    # Create category labels
+    categories = []
+    for a, b in zip(y_ar_all, y_al_all):
+        if a == 1 and b == 1:
+            categories.append("both")
+        elif a == 1:
+            categories.append("aromatic")
+        elif b == 1:
+            categories.append("aliphatic")
+        else:
+            categories.append("none")
+    df_info = pd.DataFrame({"category": categories})
+
+    # t-SNE on 260-dim mean-pooled
+    tsne_mean = TSNE(n_components=2, perplexity=10, random_state=42)
+    X_tsne_mean = tsne_mean.fit_transform(X_mean_np)
+    df_info["tsne_mean_1"] = X_tsne_mean[:, 0]
+    df_info["tsne_mean_2"] = X_tsne_mean[:, 1]
+
+    plt.figure(figsize=(7, 6))
+    color_map = {"aromatic": "red", "aliphatic": "blue", "both": "green", "none": "gray"}
+    for cat, color in color_map.items():
+        mask = df_info["category"] == cat
+        plt.scatter(df_info.loc[mask, "tsne_mean_1"], df_info.loc[mask, "tsne_mean_2"],
+                    label=cat, c=color, alpha=0.7, edgecolor='k', linewidths=0.2)
+    plt.title("t-SNE (260-dim) of Enzyme Embeddings (colored by Category)")
+    plt.xlabel("t-SNE 1"); plt.ylabel("t-SNE 2")
+    plt.legend(title="Category")
+    plt.tight_layout()
+    out_tsne_mean_cat = os.path.join(results_dir, "tsne_mean_category.png")
+    plt.savefig(out_tsne_mean_cat, dpi=120)
+    plt.close()
+
+    # t-SNE on 2080-dim layer-concat
+    if X_lc is not None:
+        tsne_lc = TSNE(n_components=2, perplexity=30, random_state=42)
+        X_tsne_lc = tsne_lc.fit_transform(X_lc_np)
+        df_info["tsne_lc_1"] = X_tsne_lc[:, 0]
+        df_info["tsne_lc_2"] = X_tsne_lc[:, 1]
+
+        plt.figure(figsize=(7, 6))
+        for cat, color in color_map.items():
+            mask = df_info["category"] == cat
+            plt.scatter(df_info.loc[mask, "tsne_lc_1"], df_info.loc[mask, "tsne_lc_2"],
+                        label=cat, c=color, alpha=0.7, edgecolor='k', linewidths=0.2)
+        plt.title("t-SNE (2080-dim) of Enzyme Embeddings (colored by Category)")
+        plt.xlabel("t-SNE 1"); plt.ylabel("t-SNE 2")
+        plt.legend(title="Category")
+        plt.tight_layout()
+        out_tsne_lc_cat = os.path.join(results_dir, "tsne_lc_category.png")
+        plt.savefig(out_tsne_lc_cat, dpi=120)
+        plt.close()
+        print(f"[INFO] Saved t-SNE category plots to:\n  {out_tsne_mean_cat}\n  {out_tsne_lc_cat}")
+    else:
+        out_tsne_lc_cat = None
+        print(f"[INFO] Saved t-SNE category plot to:\n  {out_tsne_mean_cat}")
+
+    # UMAP on 260-dim mean-pooled
+    print("[INFO] Running UMAP on all embeddings (260-dim and 2080-dim) for visualization...")
+    umap_model_mean = umap.UMAP(n_components=2, n_neighbors=5, min_dist=0.3, random_state=42)
+    X_umap_mean = umap_model_mean.fit_transform(X_mean_np)
+    df_info["umap_mean_1"] = X_umap_mean[:, 0]
+    df_info["umap_mean_2"] = X_umap_mean[:, 1]
+
+    plt.figure(figsize=(7, 6))
+    for cat, color in color_map.items():
+        mask = df_info["category"] == cat
+        plt.scatter(df_info.loc[mask, "umap_mean_1"], df_info.loc[mask, "umap_mean_2"],
+                    label=cat, c=color, alpha=0.7, edgecolor='k', linewidths=0.2)
+    plt.title("UMAP (260-dim) of Enzyme Embeddings (colored by Category)")
+    plt.xlabel("UMAP 1"); plt.ylabel("UMAP 2")
+    plt.legend(title="Category")
+    plt.tight_layout()
+    out_umap_mean_cat = os.path.join(results_dir, "umap_mean_category.png")
+    plt.savefig(out_umap_mean_cat, dpi=120)
+    plt.close()
+
+    # UMAP on 2080-dim layer-concat
+    if X_lc is not None:
+        umap_model_lc = umap.UMAP(n_components=2, n_neighbors=15, min_dist=0.1, random_state=42)
+        X_umap_lc = umap_model_lc.fit_transform(X_lc_np)
+        df_info["umap_lc_1"] = X_umap_lc[:, 0]
+        df_info["umap_lc_2"] = X_umap_lc[:, 1]
+
+        plt.figure(figsize=(7, 6))
+        for cat, color in color_map.items():
+            mask = df_info["category"] == cat
+            plt.scatter(df_info.loc[mask, "umap_lc_1"], df_info.loc[mask, "umap_lc_2"],
+                        label=cat, c=color, alpha=0.7, edgecolor='k', linewidths=0.2)
+        plt.title("UMAP (2080-dim) of Enzyme Embeddings (colored by Category)")
+        plt.xlabel("UMAP 1"); plt.ylabel("UMAP 2")
+        plt.legend(title="Category")
+        plt.tight_layout()
+        out_umap_lc_cat = os.path.join(results_dir, "umap_lc_category.png")
+        plt.savefig(out_umap_lc_cat, dpi=120)
+        plt.close()
+        print(f"[INFO] Saved UMAP category plots to:\n  {out_umap_mean_cat}\n  {out_umap_lc_cat}")
+    else:
+        out_umap_lc_cat = None
+        print(f"[INFO] Saved UMAP category plot to:\n  {out_umap_mean_cat}")
+
+
+####### 11) Sequence Clustering Helper Functions #######
+# ----- 80% ID CLUSTER‐BASED SPLIT (Kroll et al. 2023) -----
+# All code from data_preprocessing.py from Kroll et al. 2023 (10.1038/s41467-023-38347-2)
+
+def cluster_all_levels_80(start_folder, cluster_folder, filename):
+    '''
+    Run cd-hit on fasta file to cluster on all levels
+    '''
+    mem = 2000  # memory in mb
+
+    cutoff = 1.0
+    outfile = join(cluster_folder, '%s_clustered_sequences_%s.fasta' % (filename, str(int(cutoff * 100))))
+    if not exists(outfile):
+        run_cd_hit(infile=join(start_folder, '%s.fasta' % filename), outfile=outfile, cutoff=cutoff, memory=mem)
+
+    cutoff = 0.9
+    outfile = join(cluster_folder, '%s_clustered_sequences_%s.fasta' % (filename, str(int(cutoff * 100))))
+    if not exists(outfile):
+        run_cd_hit(infile=join(cluster_folder, '%s_clustered_sequences_100.fasta' % filename), outfile=outfile,
+                   cutoff=cutoff, memory=mem)
+        
+    cutoff = 0.8
+    outfile = join(cluster_folder, '%s_clustered_sequences_%s.fasta' % (filename, str(int(cutoff * 100))))
+    if not exists(outfile):
+        run_cd_hit(infile=join(cluster_folder, '%s_clustered_sequences_90.fasta' % filename), outfile=outfile,
+                   cutoff=cutoff, memory=mem)
+
+def find_cluster_members_80(folder, filename):
+    '''
+    Go through the cluster files and collect
+    all the cluster members, while indicating
+    which belongs where.
+    '''
+    # get a list of filenames
+    CLUSTER_FILES = [
+        join(folder, filename + f"_clustered_sequences_{sim}.fasta.clstr")
+        for sim in [100, 90, 80]
+    ]
+
+    # collect all cluster members
+    clusters = scale_up_cd_hit(CLUSTER_FILES)
+    ind_clusters = {}
+    i = 0
+    for clus in clusters:
+        ind_clusters[i] = [clus] + clusters[clus]
+        i += 1
+
+    # convert to format that is suitable for data frames
+    clusters_for_df = {'cluster': [], 'member': []}
+    for ind in ind_clusters:
+        for member in ind_clusters[ind]:
+            clusters_for_df['cluster'].append(ind)
+            clusters_for_df['member'].append(member)
+
+    df = pd.DataFrame.from_dict(clusters_for_df, orient='columns')
+
+    return df
+
+def run_cd_hit(infile, outfile, cutoff, memory):
+    '''
+    Run a specific cd-hit command
+    '''
+    # get the right word size for the cutoff
+    if cutoff < 0.5:
+        word = 2
+    elif cutoff < 0.6:
+        word = 3
+    elif cutoff < 0.7:
+        word = 4
+    else:
+        word = 5
+
+    mycmd = '%s -i %s -o %s -c %s -n %s -T 1 -M %s -d 0' % ('cd-hit', infile, outfile, cutoff, word, memory)
+    print(mycmd)
+    process = subprocess.Popen(mycmd, shell=True, stdout=subprocess.PIPE)
+    process.wait()
+
+def scale_up_cd_hit(paths_to_clstr):
+    '''
+    Hierarchically expand CD-hit clusters.
+
+    Parameters
+    ----------
+    paths_to_clstr: list[str]
+        paths to rest of the cd-hit output files, sorted by
+        decreasing similarity (first is 100).
+
+    Output
+    ------
+    clust_now: dict
+        id: ids
+
+    '''
+    clust_above = parse_cd_hit(paths_to_clstr[0])
+
+    for path in paths_to_clstr[1:]:
+        clust_now = parse_cd_hit(path)
+        for center in clust_now:
+            clust_now[center] += [
+                seq
+                for a_center in clust_now[center] + [center]
+                for seq in clust_above[a_center]
+            ]
+        clust_above = clust_now
+
+    return clust_above
+
+####### 12) Main() #######
+
+def main():
+    args = parse_args()
+    # -------- Device setup (allowing 'mps', 'cuda', or fallback) --------
+    device_str = args.device.lower()
+    if device_str == "mps":
+        if torch.backends.mps.is_available():
+            device = torch.device("mps")
+        else:
+            print("[WARNING] MPS not available, falling back to CPU")
+            device = torch.device("cpu")
+    elif device_str == "cuda":
+        if torch.cuda.is_available():
+            device = torch.device("cuda")
+        else:
+            print("[WARNING] CUDA not available, falling back to CPU")
+            device = torch.device("cpu")
+    else:
+        device = torch.device("cpu")
+    print(f"[INFO] Using device: {device}")
+    # -------- Build or load feature tensors + labels --------
+    X_mean_all, X_lc_all, y_arom_all, y_alip_all, fasta_list_all = build_feature_and_labels(
+        db_path=args.db,
+        structures_dir=args.structures_dir,
+        cache_file=args.cache_file
+    )
+    N = X_mean_all.size(0)
+    print(f"[INFO] Loaded embeddings for {N} enzymes; "
+          f"Mean-pooled dim = {X_mean_all.size(1)}")
+    print("[INFO] Example labels (first 5):")
+    for i in range(min(5, N)):
+        print(f"  {fasta_list_all[i]} → aromatic={int(y_arom_all[i].item())}, aliphatic={int(y_alip_all[i].item())}")
+    
+    
+    # ----- START 80% ID CLUSTER‐BASED SPLIT (Kroll et al. 2023) -----
+    # code adapted from Kroll et al. 2023 (10.1038/s41467-023-38347-2)
+    
+    
+    fasta_dir = os.path.dirname(args.fasta_file)
+    fasta_base = os.path.splitext(os.path.basename(args.fasta_file))[0]
+    cluster_folder = os.path.join(args.results_dir, "clusters_80")
+    os.makedirs(cluster_folder, exist_ok=True)
+    # Perform clustering at 80% identity
+    cluster_all_levels_80(fasta_dir, cluster_folder, filename=fasta_base)
+    df_80 = find_cluster_members_80(folder=cluster_folder, filename=fasta_base)
+    # Map each sequence index to its cluster
+    UNIPROT_df = pd.DataFrame({"Uniprot ID": fasta_list_all})
+    UNIPROT_df["cluster"] = np.nan
+    for _, row in df_80.iterrows():
+        UNIPROT_df.loc[int(row["member"]), "cluster"] = row["cluster"]
+    # Shuffle clusters and split 80/20
+    clusters = UNIPROT_df["cluster"].dropna().unique().tolist()
+    random.seed(42)
+    random.shuffle(clusters)
+    n_train = int(0.8 * len(clusters))
+    train_clusters = set(clusters[:n_train])
+    UNIPROT_df["split"] = UNIPROT_df["cluster"].apply(lambda c: "train" if c in train_clusters else "test")
+    train_idx = UNIPROT_df.index[UNIPROT_df["split"] == "train"].tolist()
+    test_idx  = UNIPROT_df.index[UNIPROT_df["split"] == "test"].tolist()
+
+
+    # ----- END 80% ID CLUSTER‐BASED SPLIT (Kroll et al. 2023) -----
+    # code adapted from Kroll et al. 2023 (10.1038/s41467-023-38347-2)
+
+
+    X_mean_train = X_mean_all[train_idx]
+    y_ar_train   = y_arom_all[train_idx]
+    y_al_train   = y_alip_all[train_idx]
+    fasta_train  = [fasta_list_all[i] for i in train_idx]
+    X_mean_test  = X_mean_all[test_idx]
+    y_ar_test    = y_arom_all[test_idx]
+    y_al_test    = y_alip_all[test_idx]
+    fasta_test   = [fasta_list_all[i] for i in test_idx]
+    print(f"[INFO] Cluster-based split: {len(train_idx)} train, {len(test_idx)} test enzymes.")
+    # -------- Run 5-fold cross-validation on TRAIN set --------
+    cross_validate_meanpooled(
+        X_mean=X_mean_train,
+        y_arom=y_ar_train,
+        y_alip=y_al_train,
+        fasta_list=fasta_train,
+        results_dir=args.results_dir
+    )
+    # -------- Evaluate final performance on TEST set --------
+    print("[INFO] Evaluating final models on hold-out TEST set...")
+    X_tr_mean_np = X_mean_train.cpu().numpy()
+    y_ar_tr_np   = y_ar_train.cpu().numpy()
+    y_al_tr_np   = y_al_train.cpu().numpy()
+    X_te_mean_np = X_mean_test.cpu().numpy()
+    y_ar_te_np   = y_ar_test.cpu().numpy()
+    y_al_te_np   = y_al_test.cpu().numpy()
+    test_results = {}
+    # L2 Logistic
+    lr_ar_l2 = LogisticRegressionCV(
+        Cs=[0.01, 0.1, 1, 10],
+        cv=3, penalty='l2', solver='lbfgs', scoring='roc_auc', max_iter=10000, n_jobs=-1
+    )
+    lr_ar_l2.fit(X_tr_mean_np, y_ar_tr_np)
+    probs_ar_l2 = lr_ar_l2.predict_proba(X_te_mean_np)[:, 1]
+    auc_ar_l2 = roc_auc_score(y_ar_te_np, probs_ar_l2)
+    preds_ar_l2 = (probs_ar_l2 >= 0.5).astype(int)
+    prec_ar_l2 = precision_score(y_ar_te_np, preds_ar_l2, zero_division=0)
+    rec_ar_l2  = recall_score(y_ar_te_np, preds_ar_l2, zero_division=0)
+    f1_ar_l2   = f1_score(y_ar_te_np, preds_ar_l2, zero_division=0)
+    lr_al_l2 = LogisticRegressionCV(
+        Cs=[0.01, 0.1, 1, 10],
+        cv=3, penalty='l2', solver='lbfgs', scoring='roc_auc', max_iter=10000, n_jobs=-1
+    )
+    lr_al_l2.fit(X_tr_mean_np, y_al_tr_np)
+    probs_al_l2 = lr_al_l2.predict_proba(X_te_mean_np)[:, 1]
+    auc_al_l2 = roc_auc_score(y_al_te_np, probs_al_l2)
+    preds_al_l2 = (probs_al_l2 >= 0.5).astype(int)
+    prec_al_l2 = precision_score(y_al_te_np, preds_al_l2, zero_division=0)
+    rec_al_l2  = recall_score(y_al_te_np, preds_al_l2, zero_division=0)
+    f1_al_l2   = f1_score(y_al_te_np, preds_al_l2, zero_division=0)
+    test_results['mp_logistic'] = {
+        'arom_auc':   auc_ar_l2,  'arom_prec': prec_ar_l2,  'arom_rec': rec_ar_l2,  'arom_f1': f1_ar_l2,
+        'alip_auc':   auc_al_l2,  'alip_prec': prec_al_l2,  'alip_rec': rec_al_l2,  'alip_f1': f1_al_l2
+    }
+    # L1 Logistic
+    lr_ar_l1 = LogisticRegressionCV(
+        Cs=[0.01, 0.1, 1, 10],
+        cv=3, penalty='l1', solver='saga', scoring='roc_auc', max_iter=10000, n_jobs=-1
+    )
+    lr_ar_l1.fit(X_tr_mean_np, y_ar_tr_np)
+    probs_ar_l1 = lr_ar_l1.predict_proba(X_te_mean_np)[:, 1]
+    auc_ar_l1 = roc_auc_score(y_ar_te_np, probs_ar_l1)
+    preds_ar_l1 = (probs_ar_l1 >= 0.5).astype(int)
+    prec_ar_l1 = precision_score(y_ar_te_np, preds_ar_l1, zero_division=0)
+    rec_ar_l1  = recall_score(y_ar_te_np, preds_ar_l1, zero_division=0)
+    f1_ar_l1   = f1_score(y_ar_te_np, preds_ar_l1, zero_division=0)
+    lr_al_l1 = LogisticRegressionCV(
+        Cs=[0.01, 0.1, 1, 10],
+        cv=3, penalty='l1', solver='saga', scoring='roc_auc', max_iter=10000, n_jobs=-1
+    )
+    lr_al_l1.fit(X_tr_mean_np, y_al_tr_np)
+    probs_al_l1 = lr_al_l1.predict_proba(X_te_mean_np)[:, 1]
+    auc_al_l1 = roc_auc_score(y_al_te_np, probs_al_l1)
+    preds_al_l1 = (probs_al_l1 >= 0.5).astype(int)
+    prec_al_l1 = precision_score(y_al_te_np, preds_al_l1, zero_division=0)
+    rec_al_l1  = recall_score(y_al_te_np, preds_al_l1, zero_division=0)
+    f1_al_l1   = f1_score(y_al_te_np, preds_al_l1, zero_division=0)
+    test_results['mp_logistic_l1'] = {
+        'arom_auc':   auc_ar_l1,  'arom_prec': prec_ar_l1,  'arom_rec': rec_ar_l1,  'arom_f1': f1_ar_l1,
+        'alip_auc':   auc_al_l1,  'alip_prec': prec_al_l1,  'alip_rec': rec_al_l1,  'alip_f1': f1_al_l1
+    }
+    # Save test-set summary
+    out_test_json = os.path.join(args.results_dir, "test_summary.json")
+    with open(out_test_json, "w") as f:
+        json.dump(test_results, f, indent=2)
+    print(f"[INFO] Saved TEST set summary to {out_test_json}")
+    # Save trained models
+    os.makedirs(args.results_dir, exist_ok=True)
+    with open(os.path.join(args.results_dir, "mp_logistic_model_aromatic.pkl"), "wb") as f:
+        pickle.dump(lr_ar_l2, f)
+    with open(os.path.join(args.results_dir, "mp_logistic_model_aliphatic.pkl"), "wb") as f:
+        pickle.dump(lr_al_l2, f)
+    with open(os.path.join(args.results_dir, "mp_logistic_l1_model_aromatic.pkl"), "wb") as f:
+        pickle.dump(lr_ar_l1, f)
+    with open(os.path.join(args.results_dir, "mp_logistic_l1_model_aliphatic.pkl"), "wb") as f:
+        pickle.dump(lr_al_l1, f)
+    print(f"[INFO] Saved trained logistic regression models to {args.results_dir}")
+
+
+if __name__ == "__main__":
+    main()
