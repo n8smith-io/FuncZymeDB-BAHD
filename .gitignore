@@ -2,7 +2,13 @@
 .env
 
 # ignore large structure files
-*.pdb
+/structure/structures/**/structure_file/*.pdb
+
+# ignore the substrate classification spreadsheet
+/archive/substrate_classification.xlsx
+
+# ignore all embedding .pt files under structure/structures/*/embeddings/
+/structure/structures/**/embeddings/*.pt
 
 # ignore Python bytecode
 __pycache__/
