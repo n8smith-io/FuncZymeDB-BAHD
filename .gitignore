@@ -1,6 +1,9 @@
 # ignore environment files
 .env
 
+# ignore large structure files
+*.pdb
+
 # ignore Python bytecode
 __pycache__/
 *.pyc
