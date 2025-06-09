@@ -31,11 +31,12 @@ Usage:
     python ML/decode_residue_level.py \
         --structures_dir   structure/structures \
         --feature_importance_json  ML/interpret_results/feature_importance_summary.json \
-        --results_dir      ML/results \
-        --top_k            5 \
-        --device           mps \
-        --num_workers      4 \
-        --top_dims         10
+        --results_dir      ML/interpret_results \
+        --device           cpu \
+        --num_workers      8 \
+        --top_dims         260 \
+        (--top_k) \
+        (--decode)
 
 The output JSON is written to:
     <results_dir>/decode_summary.json
@@ -106,6 +107,7 @@ def decode_one_enzyme(
     structures_dir: Path,
     device: torch.device,
     top_k: int,
+    decode: bool,
     decoder,
     tokenizer: InterProQuantizedTokenizer,
     out_dict: dict,
@@ -142,6 +144,9 @@ def decode_one_enzyme(
         f"Unexpected shape for logits of {enzyme_id}: {func_logits.shape}"
     )
 
+    # Clamp top_k to sequence length
+    top_k = min(top_k, L)
+
     # 2) INFER FUNCTION TOKENS VIA ARGMAX (no need to read token txt)
     func_tokens: torch.Tensor = func_logits.argmax(dim=-1).long()  # [L, 8]
 
@@ -171,16 +176,19 @@ def decode_one_enzyme(
             single_tokens = func_tokens[residue_idx:residue_idx+1, :]  # [1, 8]
 
             # 4.e) Decode to keywords via FunctionTokenDecoder :
-            with torch.no_grad():
-                decoded = decoder.decode(
-                    single_tokens,           # [1, 8]
-                    tokenizer,
-                    decode_annotations=False,
-                    decode_keywords=True,
-                    keywords_threshold=0.5,
-                )
-            # “decoded” is a dict, and “decoded['function_keywords']” is a list of objects with .label
-            kw_labels = [entry.label for entry in decoded["function_keywords"]]
+            if decode:
+                with torch.no_grad():
+                    decoded = decoder.decode(
+                        single_tokens,           # [1, 8]
+                        tokenizer,
+                        decode_annotations=False,
+                        decode_keywords=True,
+                        keywords_threshold=0.5,
+                    )
+                # “decoded” is a dict, and “decoded['function_keywords']” is a list of objects with .label
+                kw_labels = [entry.label for entry in decoded["function_keywords"]]
+            else:
+                kw_labels = []
 
             decoded_list.append({
                 "residue_index": int(residue_idx),
@@ -223,8 +231,8 @@ def main():
     parser.add_argument(
         "--top_k",
         type=int,
-        default=5,
-        help="Number of top residues per channel to decode (default: 5)",
+        default=10000,
+        help="Number of top residues per channel to decode (default: 10000)",
     )
     parser.add_argument(
         "--device",
@@ -244,6 +252,11 @@ def main():
         default=10,
         help="Number of top dimensions (by |coef|) to decode per head (default: 10)"
     )
+    parser.add_argument(
+        "--decode",
+        action="store_true",
+        help="If set, runs the decoding process; otherwise skips decoding."
+    )
 
     args = parser.parse_args()
 
@@ -261,7 +274,7 @@ def main():
     if not fi_json.is_file():
         parser.error(f"--feature_importance_json must be a file; got {fi_json!r}")
 
-    # 2) Load the feature‐importance JSON
+    # 2) Load the feature‐importance JSON and compute top_dims (always, not just if decode)
     fi_data = json.loads(fi_json.read_text())
     if "l2_coef_aromatic" not in fi_data or "l2_coef_aliphatic" not in fi_data:
         parser.error(
@@ -272,14 +285,6 @@ def main():
     # Load L2 coefficients
     l2_ar = fi_data["l2_coef_aromatic"]       # dict[str, float]
     l2_al = fi_data["l2_coef_aliphatic"]
-
-    # Find dims where signs invert between the two heads
-    # dims_inverted = []
-    # for k_str, coef_ar in l2_ar.items():
-    #     coef_al = float(l2_al.get(k_str, 0.0))
-    #     if coef_ar * coef_al < 0:
-    #         dims_inverted.append(int(k_str))
-    # dims_inverted = sorted(dims_inverted)
 
     # Helper to pick top N dims by absolute coefficient
     def top_n_dims(l1_dict: dict[str, float], n: int) -> list[int]:
@@ -298,24 +303,6 @@ def main():
     print(f"→ Final dims for aromatic decoding: {top_dims_aromatic}")
     print(f"→ Final dims for aliphatic decoding: {top_dims_aliphatic}")
 
-    # 3) Instantiate tokenizer
-    tokenizer = InterProQuantizedTokenizer()
-    
-    # 4) Load pretrained ESM3 FunctionTokenDecoder
-    if HF_TOKEN is None:
-        raise RuntimeError("HF_TOKEN not found; ensure .env has your Hugging Face token")
-
-    try:
-        model: ESM3InferenceClient = ESM3.from_pretrained("esm3-open").to(device)
-    except FileNotFoundError:
-        print("Model not found locally; logging in and downloading...")
-        login(token=HF_TOKEN, add_to_git_credential=False)
-        model = ESM3.from_pretrained("esm3-open").to(device)
-    print("Loaded ESM3InferenceClient and function decoder.")
-
-    # Load function token decoder on CPU, then move to target device to avoid bfloat16 issues on MPS
-    decoder = ESM3_function_decoder_v0("cpu").to(device).eval()
-
     # Prepare list of enzyme decoding jobs
     jobs = []
     for category, dims in [("aromatic", top_dims_aromatic), ("aliphatic", top_dims_aliphatic)]:
@@ -332,6 +319,23 @@ def main():
     summary = {}  # value is a dict mapping category (e.g. "aromatic", "aliphatic") to sub-blocks
     summary_lock = Lock()
 
+    # Instantiate model/tokenizer/decoder only if decoding
+    if args.decode:
+        tokenizer = InterProQuantizedTokenizer()
+        if HF_TOKEN is None:
+            raise RuntimeError("HF_TOKEN not found; ensure .env has your Hugging Face token")
+        try:
+            model: ESM3InferenceClient = ESM3.from_pretrained("esm3-open").to(device)
+        except FileNotFoundError:
+            print("Model not found locally; logging in and downloading...")
+            login(token=HF_TOKEN, add_to_git_credential=False)
+            model = ESM3.from_pretrained("esm3-open").to(device)
+        print("Loaded ESM3InferenceClient and function decoder.")
+        decoder = ESM3_function_decoder_v0("cpu").to(device).eval()
+    else:
+        tokenizer = None
+        decoder = None
+
     # Helper function to process a single job
     def process_job(job):
         enzyme_id, category, dims = job
@@ -344,6 +348,7 @@ def main():
             structures_dir=structures_dir,
             device=device,
             top_k=top_k,
+            decode=args.decode,
             decoder=decoder,
             tokenizer=tokenizer,
             out_dict=out,
@@ -366,14 +371,22 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=num_workers) as executor:
         executor.map(process_job, jobs)
 
-    # 5) Write out the combined JSON
-    output_path = results_dir / "decode_summary.json"
-    with open(output_path, "w") as fp:
-        json.dump(summary, fp, indent=2)
+    # 5) Write out one JSON per dimension to help memory efficiency
+    dims_set = set(top_dims_aromatic) | set(top_dims_aliphatic)
+    for dim in sorted(dims_set):
+        dim_summary = {"aromatic": {}, "aliphatic": {}}
+        for enzyme_id, cat_info in summary.items():
+            for category in ("aromatic", "aliphatic"):
+                if category in cat_info:
+                    per_dim = cat_info[category]["per_dim"]
+                    if str(dim) in per_dim:
+                        dim_summary[category][enzyme_id] = per_dim[str(dim)]
+        out_path = results_dir / f"dim_{dim:03d}.json"
+        with open(out_path, "w") as f:
+            json.dump(dim_summary, f, indent=2)
 
-    print(f"✅ Completed decoding {len(summary)} enzymes.")
-    print(f"   Saved JSON → {output_path}")
-
+    print(f"✅ Completed decoding {len(summary)} enzymes into {len(dims_set)} files (one per dimension).")
+    print(f"   Saved under directory → {results_dir}")
 
 if __name__ == "__main__":
     main()

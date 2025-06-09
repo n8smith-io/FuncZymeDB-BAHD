@@ -29,13 +29,20 @@ import torch
 import numpy as np
 from sklearn.linear_model import LogisticRegressionCV
 from sklearn.metrics import roc_auc_score, precision_score, recall_score, f1_score
-from sklearn.model_selection import StratifiedKFold
 from sklearn.manifold import TSNE
+from sklearn.model_selection import StratifiedKFold
 import matplotlib.pyplot as plt
 from collections import defaultdict
 import pandas as pd
 import umap
 import pickle
+import subprocess
+import random, time, gzip
+from Bio import SeqIO
+from rdkit import Chem, DataStructs
+from rdkit.Chem import AllChem
+from os.path import join, exists
+# -----------------------------------------------------------------------------
 
 ####### 1) Argument parsing #######
 
@@ -67,6 +74,11 @@ def parse_args():
         "--device",
         default="cpu",
         help="Torch device to use (e.g. 'cpu', 'cuda', or 'mps')."
+    )
+    p.add_argument(
+        "--fasta_file",
+        required=True,
+        help="Path to the FASTA file listing all enzyme sequences (IDs must match structure subfolders)."
     )
     return p.parse_args()
 
@@ -558,7 +570,114 @@ def cross_validate_meanpooled(
         print(f"[INFO] Saved UMAP category plot to:\n  {out_umap_mean_cat}")
 
 
-####### 11) Main() #######
+####### 11) Sequence Clustering Helper Functions #######
+# ----- 80% ID CLUSTER‐BASED SPLIT (Kroll et al. 2023) -----
+# All code from data_preprocessing.py from Kroll et al. 2023 (10.1038/s41467-023-38347-2)
+
+def cluster_all_levels_80(start_folder, cluster_folder, filename):
+    '''
+    Run cd-hit on fasta file to cluster on all levels
+    '''
+    mem = 2000  # memory in mb
+
+    cutoff = 1.0
+    outfile = join(cluster_folder, '%s_clustered_sequences_%s.fasta' % (filename, str(int(cutoff * 100))))
+    if not exists(outfile):
+        run_cd_hit(infile=join(start_folder, '%s.fasta' % filename), outfile=outfile, cutoff=cutoff, memory=mem)
+
+    cutoff = 0.9
+    outfile = join(cluster_folder, '%s_clustered_sequences_%s.fasta' % (filename, str(int(cutoff * 100))))
+    if not exists(outfile):
+        run_cd_hit(infile=join(cluster_folder, '%s_clustered_sequences_100.fasta' % filename), outfile=outfile,
+                   cutoff=cutoff, memory=mem)
+        
+    cutoff = 0.8
+    outfile = join(cluster_folder, '%s_clustered_sequences_%s.fasta' % (filename, str(int(cutoff * 100))))
+    if not exists(outfile):
+        run_cd_hit(infile=join(cluster_folder, '%s_clustered_sequences_90.fasta' % filename), outfile=outfile,
+                   cutoff=cutoff, memory=mem)
+
+def find_cluster_members_80(folder, filename):
+    '''
+    Go through the cluster files and collect
+    all the cluster members, while indicating
+    which belongs where.
+    '''
+    # get a list of filenames
+    CLUSTER_FILES = [
+        join(folder, filename + f"_clustered_sequences_{sim}.fasta.clstr")
+        for sim in [100, 90, 80]
+    ]
+
+    # collect all cluster members
+    clusters = scale_up_cd_hit(CLUSTER_FILES)
+    ind_clusters = {}
+    i = 0
+    for clus in clusters:
+        ind_clusters[i] = [clus] + clusters[clus]
+        i += 1
+
+    # convert to format that is suitable for data frames
+    clusters_for_df = {'cluster': [], 'member': []}
+    for ind in ind_clusters:
+        for member in ind_clusters[ind]:
+            clusters_for_df['cluster'].append(ind)
+            clusters_for_df['member'].append(member)
+
+    df = pd.DataFrame.from_dict(clusters_for_df, orient='columns')
+
+    return df
+
+def run_cd_hit(infile, outfile, cutoff, memory):
+    '''
+    Run a specific cd-hit command
+    '''
+    # get the right word size for the cutoff
+    if cutoff < 0.5:
+        word = 2
+    elif cutoff < 0.6:
+        word = 3
+    elif cutoff < 0.7:
+        word = 4
+    else:
+        word = 5
+
+    mycmd = '%s -i %s -o %s -c %s -n %s -T 1 -M %s -d 0' % ('cd-hit', infile, outfile, cutoff, word, memory)
+    print(mycmd)
+    process = subprocess.Popen(mycmd, shell=True, stdout=subprocess.PIPE)
+    process.wait()
+
+def scale_up_cd_hit(paths_to_clstr):
+    '''
+    Hierarchically expand CD-hit clusters.
+
+    Parameters
+    ----------
+    paths_to_clstr: list[str]
+        paths to rest of the cd-hit output files, sorted by
+        decreasing similarity (first is 100).
+
+    Output
+    ------
+    clust_now: dict
+        id: ids
+
+    '''
+    clust_above = parse_cd_hit(paths_to_clstr[0])
+
+    for path in paths_to_clstr[1:]:
+        clust_now = parse_cd_hit(path)
+        for center in clust_now:
+            clust_now[center] += [
+                seq
+                for a_center in clust_now[center] + [center]
+                for seq in clust_above[a_center]
+            ]
+        clust_above = clust_now
+
+    return clust_above
+
+####### 12) Main() #######
 
 def main():
     args = parse_args()
@@ -591,22 +710,48 @@ def main():
     print("[INFO] Example labels (first 5):")
     for i in range(min(5, N)):
         print(f"  {fasta_list_all[i]} → aromatic={int(y_arom_all[i].item())}, aliphatic={int(y_alip_all[i].item())}")
-    # -------- Split out 15% hold-out test set --------
-    from sklearn.model_selection import train_test_split
-    y_class = (y_arom_all.long() * 2 + y_alip_all.long()).numpy()
-    all_indices = np.arange(N)
-    train_idx, test_idx = train_test_split(
-        all_indices, test_size=0.15, stratify=y_class, random_state=42
-    )
+    
+    
+    # ----- START 80% ID CLUSTER‐BASED SPLIT (Kroll et al. 2023) -----
+    # code adapted from Kroll et al. 2023 (10.1038/s41467-023-38347-2)
+    
+    
+    fasta_dir = os.path.dirname(args.fasta_file)
+    fasta_base = os.path.splitext(os.path.basename(args.fasta_file))[0]
+    cluster_folder = os.path.join(args.results_dir, "clusters_80")
+    os.makedirs(cluster_folder, exist_ok=True)
+    # Perform clustering at 80% identity
+    cluster_all_levels_80(fasta_dir, cluster_folder, filename=fasta_base)
+    df_80 = find_cluster_members_80(folder=cluster_folder, filename=fasta_base)
+    # Map each sequence index to its cluster
+    UNIPROT_df = pd.DataFrame({"Uniprot ID": fasta_list_all})
+    UNIPROT_df["cluster"] = np.nan
+    for _, row in df_80.iterrows():
+        UNIPROT_df.loc[int(row["member"]), "cluster"] = row["cluster"]
+    # Shuffle clusters and split 80/20
+    clusters = UNIPROT_df["cluster"].dropna().unique().tolist()
+    random.seed(42)
+    random.shuffle(clusters)
+    n_train = int(0.8 * len(clusters))
+    train_clusters = set(clusters[:n_train])
+    UNIPROT_df["split"] = UNIPROT_df["cluster"].apply(lambda c: "train" if c in train_clusters else "test")
+    train_idx = UNIPROT_df.index[UNIPROT_df["split"] == "train"].tolist()
+    test_idx  = UNIPROT_df.index[UNIPROT_df["split"] == "test"].tolist()
+
+
+    # ----- END 80% ID CLUSTER‐BASED SPLIT (Kroll et al. 2023) -----
+    # code adapted from Kroll et al. 2023 (10.1038/s41467-023-38347-2)
+
+
     X_mean_train = X_mean_all[train_idx]
     y_ar_train   = y_arom_all[train_idx]
     y_al_train   = y_alip_all[train_idx]
     fasta_train  = [fasta_list_all[i] for i in train_idx]
-    X_mean_test = X_mean_all[test_idx]
-    y_ar_test   = y_arom_all[test_idx]
-    y_al_test   = y_alip_all[test_idx]
-    fasta_test  = [fasta_list_all[i] for i in test_idx]
-    print(f"[INFO] Split into {len(train_idx)} train and {len(test_idx)} test enzymes.")
+    X_mean_test  = X_mean_all[test_idx]
+    y_ar_test    = y_arom_all[test_idx]
+    y_al_test    = y_alip_all[test_idx]
+    fasta_test   = [fasta_list_all[i] for i in test_idx]
+    print(f"[INFO] Cluster-based split: {len(train_idx)} train, {len(test_idx)} test enzymes.")
     # -------- Run 5-fold cross-validation on TRAIN set --------
     cross_validate_meanpooled(
         X_mean=X_mean_train,
