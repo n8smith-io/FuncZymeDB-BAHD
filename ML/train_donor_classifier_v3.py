@@ -14,8 +14,9 @@ Usage:
         --db BAHDv5.pfam.og.structure.json \
         --structures_dir structure/structures/ \
         --cache_file ML/cache.pt \
+        --fasta_file BAHDv5.pfam.fasta \
         --results_dir ML/results \
-        --device mps
+        --device cpu
 
 If --cache_file exists, the script will load cached tensors (X_mean, X_layerconcat, y_arom, y_alip, fasta_list).
 Otherwise it will build them from scratch (loading each `_function_logits.pt`), then save to cache_file.
@@ -23,6 +24,7 @@ All t-SNE and UMAP plots and JSON summaries go under `--results_dir`.
 """
 
 import os
+import re
 import json
 import argparse
 import torch
@@ -39,8 +41,8 @@ import pickle
 import subprocess
 import random, time, gzip
 from Bio import SeqIO
-from rdkit import Chem, DataStructs
-from rdkit.Chem import AllChem
+#from rdkit import Chem, DataStructs
+#from rdkit.Chem import AllChem
 from os.path import join, exists
 # -----------------------------------------------------------------------------
 
@@ -677,6 +679,34 @@ def scale_up_cd_hit(paths_to_clstr):
 
     return clust_above
 
+def parse_cd_hit(path_to_clstr):
+    '''
+    Gather the clusters of CD-hit output `path_to_clust` into a dict.
+    '''
+    # setup regular expressions for parsing
+    pat_id = re.compile(r">(.+?)\.\.\.")
+    is_center = re.compile(r">(.+?)\.\.\. \*")
+
+    with open(path_to_clstr) as f:
+        clusters = {}
+        cluster = []
+        id_clust = None
+        next(f)  # advance first cluster header
+        for line in f:
+            if line.startswith(">"):
+                # if cluster ended, flush seq ids to it
+                clusters[id_clust] = cluster
+                cluster = []
+                continue
+            match = pat_id.search(line)
+            if match:
+                if is_center.search(line):
+                    id_clust = match[1]
+                else:
+                    cluster.append(match[1])
+        clusters[id_clust] = cluster
+    return clusters
+
 ####### 12) Main() #######
 
 def main():
@@ -727,12 +757,18 @@ def main():
     UNIPROT_df = pd.DataFrame({"Uniprot ID": fasta_list_all})
     UNIPROT_df["cluster"] = np.nan
     for _, row in df_80.iterrows():
-        UNIPROT_df.loc[int(row["member"]), "cluster"] = row["cluster"]
+        member_id = row["member"]
+        # Map sequence ID to its index in fasta_list_all
+        try:
+            idx = fasta_list_all.index(member_id)
+            UNIPROT_df.loc[idx, "cluster"] = row["cluster"]
+        except ValueError:
+            print(f"[WARN] Sequence {member_id} not found in fasta_list_all; skipping cluster assignment.")
     # Shuffle clusters and split 80/20
     clusters = UNIPROT_df["cluster"].dropna().unique().tolist()
     random.seed(42)
     random.shuffle(clusters)
-    n_train = int(0.8 * len(clusters))
+    n_train = int(0.85 * len(clusters))
     train_clusters = set(clusters[:n_train])
     UNIPROT_df["split"] = UNIPROT_df["cluster"].apply(lambda c: "train" if c in train_clusters else "test")
     train_idx = UNIPROT_df.index[UNIPROT_df["split"] == "train"].tolist()
