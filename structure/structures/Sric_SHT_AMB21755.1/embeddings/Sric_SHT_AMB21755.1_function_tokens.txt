@@ -1,0 +1,76 @@
+a protein	7	8
+a protein	10	184
+a protein	187	193
+a protein	196	197
+a protein	222	223
+a protein	225	244
+a protein	247	437
+acetyltransferase	7	8
+acetyltransferase	10	184
+acetyltransferase	187	193
+acetyltransferase	196	197
+acetyltransferase	222	223
+acetyltransferase	225	244
+acetyltransferase	247	437
+acetyltransferase like	7	8
+acetyltransferase like	10	184
+acetyltransferase like	187	193
+acetyltransferase like	196	197
+acetyltransferase like	222	223
+acetyltransferase like	225	244
+acetyltransferase like	247	437
+atp binding	7	8
+atp binding	10	184
+atp binding	187	193
+atp binding	196	197
+atp binding	222	223
+atp binding	225	244
+atp binding	247	437
+chloramphenicol	7	8
+chloramphenicol	10	184
+chloramphenicol	187	193
+chloramphenicol	196	197
+chloramphenicol	222	223
+chloramphenicol	225	244
+chloramphenicol	247	437
+chloramphenicol acetyltransferase	7	8
+chloramphenicol acetyltransferase	10	184
+chloramphenicol acetyltransferase	187	193
+chloramphenicol acetyltransferase	196	197
+chloramphenicol acetyltransferase	222	223
+chloramphenicol acetyltransferase	225	244
+chloramphenicol acetyltransferase	247	437
+endopeptidase	7	8
+endopeptidase	10	184
+endopeptidase	187	193
+endopeptidase	196	197
+endopeptidase	222	223
+endopeptidase	225	244
+endopeptidase	247	437
+peptidase	7	8
+peptidase	10	184
+peptidase	187	193
+peptidase	196	197
+peptidase	222	223
+peptidase	225	244
+peptidase	247	437
+peptidase activity	7	8
+peptidase activity	10	184
+peptidase activity	187	193
+peptidase activity	196	197
+peptidase activity	222	223
+peptidase activity	225	244
+peptidase activity	247	437
+ribonucleoside	7	8
+ribonucleoside	10	184
+ribonucleoside	187	193
+ribonucleoside	196	197
+ribonucleoside	222	223
+ribonucleoside	225	244
+ribonucleoside	247	437
+Glycoside hydrolase family 1 (IPR001360)	7	197
+Glycoside hydrolase family 1 (IPR001360)	222	437
+ATP-grasp fold (IPR011761)	7	197
+ATP-grasp fold (IPR011761)	222	437
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	7	197
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	222	437

@@ -1,0 +1,159 @@
+a protein	15	15
+a protein	17	215
+a protein	218	218
+a protein	223	223
+a protein	226	227
+a protein	230	421
+a protein	423	428
+a protein	437	635
+a protein	637	637
+a protein	639	639
+a protein	642	643
+a protein	647	647
+a protein	649	652
+a protein	654	852
+a protein	854	854
+acetyltransferase	15	15
+acetyltransferase	17	215
+acetyltransferase	218	218
+acetyltransferase	223	223
+acetyltransferase	226	227
+acetyltransferase	230	421
+acetyltransferase	423	428
+acetyltransferase	437	635
+acetyltransferase	637	637
+acetyltransferase	639	639
+acetyltransferase	642	643
+acetyltransferase	647	647
+acetyltransferase	649	652
+acetyltransferase	654	852
+acetyltransferase	854	854
+acetyltransferase like	15	15
+acetyltransferase like	17	215
+acetyltransferase like	218	218
+acetyltransferase like	223	223
+acetyltransferase like	226	227
+acetyltransferase like	230	421
+acetyltransferase like	423	428
+acetyltransferase like	437	635
+acetyltransferase like	637	637
+acetyltransferase like	639	639
+acetyltransferase like	642	643
+acetyltransferase like	647	647
+acetyltransferase like	649	652
+acetyltransferase like	654	852
+acetyltransferase like	854	854
+atp binding	15	15
+atp binding	17	215
+atp binding	218	218
+atp binding	223	223
+atp binding	226	227
+atp binding	230	421
+atp binding	423	428
+atp binding	437	635
+atp binding	637	637
+atp binding	639	639
+atp binding	642	643
+atp binding	647	647
+atp binding	649	652
+atp binding	654	852
+atp binding	854	854
+chloramphenicol	15	15
+chloramphenicol	17	215
+chloramphenicol	218	218
+chloramphenicol	223	223
+chloramphenicol	226	227
+chloramphenicol	230	421
+chloramphenicol	423	428
+chloramphenicol	437	635
+chloramphenicol	637	637
+chloramphenicol	639	639
+chloramphenicol	642	643
+chloramphenicol	647	647
+chloramphenicol	649	652
+chloramphenicol	654	852
+chloramphenicol	854	854
+chloramphenicol acetyltransferase	15	15
+chloramphenicol acetyltransferase	17	215
+chloramphenicol acetyltransferase	218	218
+chloramphenicol acetyltransferase	223	223
+chloramphenicol acetyltransferase	226	227
+chloramphenicol acetyltransferase	230	421
+chloramphenicol acetyltransferase	423	428
+chloramphenicol acetyltransferase	437	635
+chloramphenicol acetyltransferase	637	637
+chloramphenicol acetyltransferase	639	639
+chloramphenicol acetyltransferase	642	643
+chloramphenicol acetyltransferase	647	647
+chloramphenicol acetyltransferase	649	652
+chloramphenicol acetyltransferase	654	852
+chloramphenicol acetyltransferase	854	854
+endopeptidase	15	15
+endopeptidase	17	215
+endopeptidase	218	218
+endopeptidase	223	223
+endopeptidase	226	227
+endopeptidase	230	421
+endopeptidase	423	428
+endopeptidase	437	635
+endopeptidase	637	637
+endopeptidase	639	639
+endopeptidase	642	643
+endopeptidase	647	647
+endopeptidase	649	652
+endopeptidase	654	852
+endopeptidase	854	854
+peptidase	15	15
+peptidase	17	215
+peptidase	218	218
+peptidase	223	223
+peptidase	226	227
+peptidase	230	421
+peptidase	423	428
+peptidase	437	635
+peptidase	637	637
+peptidase	639	639
+peptidase	642	643
+peptidase	647	647
+peptidase	649	652
+peptidase	654	852
+peptidase	854	854
+peptidase activity	15	15
+peptidase activity	17	215
+peptidase activity	218	218
+peptidase activity	223	223
+peptidase activity	226	227
+peptidase activity	230	421
+peptidase activity	423	428
+peptidase activity	437	635
+peptidase activity	637	637
+peptidase activity	639	639
+peptidase activity	642	643
+peptidase activity	647	647
+peptidase activity	649	652
+peptidase activity	654	852
+peptidase activity	854	854
+ribonucleoside	15	15
+ribonucleoside	17	215
+ribonucleoside	218	218
+ribonucleoside	223	223
+ribonucleoside	226	227
+ribonucleoside	230	421
+ribonucleoside	423	428
+ribonucleoside	437	635
+ribonucleoside	637	637
+ribonucleoside	639	639
+ribonucleoside	642	643
+ribonucleoside	647	647
+ribonucleoside	649	652
+ribonucleoside	654	852
+ribonucleoside	854	854
+Glycoside hydrolase family 1 (IPR001360)	15	218
+Glycoside hydrolase family 1 (IPR001360)	223	428
+Glycoside hydrolase family 1 (IPR001360)	437	854
+ATP-grasp fold (IPR011761)	15	218
+ATP-grasp fold (IPR011761)	223	428
+ATP-grasp fold (IPR011761)	437	854
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	15	218
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	223	428
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	437	854

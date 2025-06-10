@@ -1,0 +1,11 @@
+This directory contains:
+ - Smoe_HCT1a_XP_002979061.1_function_tokens.txt: raw function annotation tokens per residue.
+ - Smoe_HCT1a_XP_002979061.1_function_logits.pt: raw function logits tensor (pooled if 2D).
+
+Generation details:
+1. Generated function tokens by running `model.generate(...)` with a function track.
+2. Converted the generated ESMProtein to a tensor via `model.encode(...)`.
+3. Extracted raw logits using `model.logits(..., EMBEDDING_CONFIG)`.
+4. If logits were 2D, averaged over residues to get a 1D vector.
+5. Saved raw logits as a .pt file.
+6. Recorded summary metrics (shape, mean, std, min, max, NaNs) in embeddings_summary.log.

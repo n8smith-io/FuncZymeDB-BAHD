@@ -1,0 +1,46 @@
+a protein	14	225
+a protein	227	227
+a protein	230	230
+a protein	236	438
+acetyltransferase	14	225
+acetyltransferase	227	227
+acetyltransferase	230	230
+acetyltransferase	236	438
+acetyltransferase like	14	225
+acetyltransferase like	227	227
+acetyltransferase like	230	230
+acetyltransferase like	236	438
+atp binding	14	225
+atp binding	227	227
+atp binding	230	230
+atp binding	236	438
+chloramphenicol	14	225
+chloramphenicol	227	227
+chloramphenicol	230	230
+chloramphenicol	236	438
+chloramphenicol acetyltransferase	14	225
+chloramphenicol acetyltransferase	227	227
+chloramphenicol acetyltransferase	230	230
+chloramphenicol acetyltransferase	236	438
+endopeptidase	14	225
+endopeptidase	227	227
+endopeptidase	230	230
+endopeptidase	236	438
+peptidase	14	225
+peptidase	227	227
+peptidase	230	230
+peptidase	236	438
+peptidase activity	14	225
+peptidase activity	227	227
+peptidase activity	230	230
+peptidase activity	236	438
+ribonucleoside	14	225
+ribonucleoside	227	227
+ribonucleoside	230	230
+ribonucleoside	236	438
+Glycoside hydrolase family 1 (IPR001360)	14	230
+Glycoside hydrolase family 1 (IPR001360)	236	438
+ATP-grasp fold (IPR011761)	14	230
+ATP-grasp fold (IPR011761)	236	438
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	14	230
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	236	438
