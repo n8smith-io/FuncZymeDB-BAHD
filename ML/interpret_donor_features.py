@@ -5,10 +5,10 @@ interpret_donor_features.py
 Given cached mean‐pooled embeddings (260‐dim) and labels,
 this script performs PCA, computes feature‐importance, and outputs:
 
-  1) PCA PC1 vs PC2 scatter (colored by category).
+  1) PCA PC1 vs PC2 scatter colored by donor category and orthologous group.
   2) Top‐10 hidden‐feature indices from PC1 loadings.
-  3) Permutation feature importance on the final L2 logistic model.
-  4) JSON summary of ranking (PCA, permutation, L1 coefficients).
+  3) Permutation feature importance on the L1 and L2 logistic models.
+  4) JSON summary of ranking (PCA, L1 and L2 permutation, L1 and L2 coefficients).
   5) (Optionally) per‐residue salience for selected features & enzymes.
 
 Usage:
@@ -18,6 +18,18 @@ Usage:
         --results_dir ML/interpret_results \
         --db BAHDv5.pfam.og.structure.json \
         --structures_dir structure/structures/
+
+    Note: model_dir must contain the following models:
+        mp_logistic_l2_model_aromatic.pkl
+        mp_logistic_l2_model_aliphatic.pkl
+        mp_logistic_l1_model_aromatic.pkl
+        mp_logistic_l1_model_aliphatic.pkl
+
+Models should be named:
+  mp_logistic_l2_model_aromatic.pkl
+  mp_logistic_l2_model_aliphatic.pkl
+  mp_logistic_l1_model_aromatic.pkl
+  mp_logistic_l1_model_aliphatic.pkl
 """
 
 import os
@@ -72,11 +84,11 @@ def parse_args():
 
 def load_cached_tensors(cache_file):
     """
-    Expecting torch.save with keys: 'X_mean', 'X_lc', 'y_arom', 'y_alip', 'fasta_list'.
-    Returns X_mean_np [N×260], y_ar_np [N], y_al_np [N], fasta_list.
+    Expecting torch.save with keys: 'X_mean', 'X_lc', 'y_arom', 'y_alip', 'fasta_list', 'og_labels'.
+    Returns X_mean_np [N×260], y_ar_np [N], y_al_np [N], fasta_list, og_labels.
     """
     cached = torch.load(cache_file)
-    required = {"X_mean", "y_arom", "y_alip", "fasta_list"}
+    required = {"X_mean", "y_arom", "y_alip", "fasta_list", "og_labels"}
     if not required.issubset(cached.keys()):
         missing = required - set(cached.keys())
         raise KeyError(f"Cache missing keys: {missing}")
@@ -84,25 +96,33 @@ def load_cached_tensors(cache_file):
     y_ar = cached["y_arom"].cpu().numpy().astype(int)   # [N]
     y_al = cached["y_alip"].cpu().numpy().astype(int)   # [N]
     fasta_list = cached["fasta_list"]
-    return X_mean, y_ar, y_al, fasta_list
+    og_labels = cached["og_labels"]
+    return X_mean, y_ar, y_al, fasta_list, og_labels
 
 
 def load_trained_models(model_dir):
     """
-    Load the final MP‐Logistic (L2) models for aromatic & aliphatic tasks.
-    Returns two sklearn logistic objects: lr_ar_l2, lr_al_l2.
+    Load the final MP‐Logistic (L2) and L1 models for aromatic & aliphatic tasks.
+    Returns four sklearn logistic objects: lr_ar_l2, lr_al_l2, lr_ar_l1, lr_al_l1.
     """
     import pickle
 
-    path_ar = os.path.join(model_dir, "mp_logistic_model_aromatic.pkl")
-    path_al = os.path.join(model_dir, "mp_logistic_model_aliphatic.pkl")
-    if not os.path.isfile(path_ar) or not os.path.isfile(path_al):
-        raise FileNotFoundError("Expected mp_logistic_model_aromatic.pkl & mp_logistic_model_aliphatic.pkl in model_dir")
-    with open(path_ar, "rb") as f:
-        lr_ar = pickle.load(f)
-    with open(path_al, "rb") as f:
-        lr_al = pickle.load(f)
-    return lr_ar, lr_al
+    path_ar_l2 = os.path.join(model_dir, "mp_logistic_l2_model_aromatic.pkl")
+    path_al_l2 = os.path.join(model_dir, "mp_logistic_l2_model_aliphatic.pkl")
+    path_ar_l1 = os.path.join(model_dir, "mp_logistic_l1_model_aromatic.pkl")
+    path_al_l1 = os.path.join(model_dir, "mp_logistic_l1_model_aliphatic.pkl")
+    for path in [path_ar_l2, path_al_l2, path_ar_l1, path_al_l1]:
+        if not os.path.isfile(path):
+            raise FileNotFoundError(f"Expected model file {path} in model_dir")
+    with open(path_ar_l2, "rb") as f:
+        lr_ar_l2 = pickle.load(f)
+    with open(path_al_l2, "rb") as f:
+        lr_al_l2 = pickle.load(f)
+    with open(path_ar_l1, "rb") as f:
+        lr_ar_l1 = pickle.load(f)
+    with open(path_al_l1, "rb") as f:
+        lr_al_l1 = pickle.load(f)
+    return lr_ar_l2, lr_al_l2, lr_ar_l1, lr_al_l1
 
 
 ####### 2) PCA on mean‐pooled embeddings #######
@@ -137,6 +157,8 @@ def run_pca_and_plot(X_mean, y_ar, y_al, results_dir):
         "pc2": X_pca[:, 1],
         "category": categories
     })
+
+    # TODO: Add scatter colored by orthologous group (OG) using og_labels mapping.
 
     # Scatter plot PC1 vs PC2
     color_map = {"aromatic": "red", "aliphatic": "blue", "both": "green", "none": "gray"}
@@ -238,7 +260,7 @@ def main():
 
     # 1) Load cached embeddings + labels
     print(f"[INFO] Loading cached embeddings from {args.cache_file} …")
-    X_mean, y_ar, y_al, fasta_list = load_cached_tensors(args.cache_file)
+    X_mean, y_ar, y_al, fasta_list, og_labels = load_cached_tensors(args.cache_file)
     N = X_mean.shape[0]
     print(f"[INFO] Loaded {N} enzymes; embedding‐dim = {X_mean.shape[1]}")
 
@@ -254,10 +276,45 @@ def main():
         else:
             categories[i] = "none"
 
+    # TODO: Incorporate orthologous group (OG) labels.
+    # Pseudocode:
+    # og_labels = load_og_labels_from_cache(args.cache_file)
+    # This will allow PCA scatter colored by OG group.
+
     os.makedirs(args.results_dir, exist_ok=True)
 
     # 2) Run PCA + plot
     pca, scaler = run_pca_and_plot(X_mean, y_ar, y_al, args.results_dir)
+
+    # 2b) PCA plot colored by orthologous group
+    print("[INFO] Plotting PCA colored by orthologous group …")
+    # Recompute standardized & PCA projection
+    X_std2 = scaler.transform(X_mean)
+    X_pca2 = pca.transform(X_std2)
+    df_og = pd.DataFrame({"pc1": X_pca2[:, 0], "pc2": X_pca2[:, 1], "og": og_labels})
+    unique_ogs = sorted(set(og_labels))
+    cmap = plt.get_cmap("tab20")
+    plt.figure(figsize=(7, 6))
+    for i, og in enumerate(unique_ogs):
+        mask = df_og["og"] == og
+        plt.scatter(
+            df_og.loc[mask, "pc1"],
+            df_og.loc[mask, "pc2"],
+            label=og,
+            color=cmap(i % 20),
+            alpha=0.75,
+            edgecolor="k",
+            linewidths=0.3,
+        )
+    plt.title("PCA of Enzyme Embeddings (colored by OG)")
+    plt.xlabel("PC 1")
+    plt.ylabel("PC 2")
+    plt.legend(title="OG", bbox_to_anchor=(1.05, 1), loc="upper left", fontsize="small", ncol=1)
+    plt.tight_layout()
+    out_png_og = os.path.join(args.results_dir, "pca_og.png")
+    plt.savefig(out_png_og, dpi=120)
+    plt.close()
+    print(f"[INFO] Saved PCA OG plot to {out_png_og}")
 
     # 3) Extract top‐10 PCA features from PC1
     top10_idx, top10_loadings = extract_top_pca_features(pca, top_k=10)
@@ -265,17 +322,23 @@ def main():
     for idx, loadval in zip(top10_idx, top10_loadings):
         print(f"  Feature {idx:3d}: loading = {loadval:.3f}")
 
-    # 4) Load trained logistic models (L2)
-    lr_ar_l2, lr_al_l2 = load_trained_models(args.model_dir)
+    # 4) Load trained logistic models (L2 and L1)
+    lr_ar_l2, lr_al_l2, lr_ar_l1, lr_al_l1 = load_trained_models(args.model_dir)
 
     # 5) Compute permutation importance on training set (we’ll need to standardize X_mean first!)
     X_std = scaler.transform(X_mean)  # same scaling used for PCA
 
-    print("[INFO] Computing permutation importance for 'aromatic' model …")
-    perm_ar = compute_permutation_importance(lr_ar_l2, X_std, y_ar, args.results_dir, label_name="aromatic")
+    print("[INFO] Computing permutation importance for L2 'aromatic' model …")
+    perm_ar_l2 = compute_permutation_importance(lr_ar_l2, X_std, y_ar, args.results_dir, label_name="aromatic_l2")
 
-    print("[INFO] Computing permutation importance for 'aliphatic' model …")
-    perm_al = compute_permutation_importance(lr_al_l2, X_std, y_al, args.results_dir, label_name="aliphatic")
+    print("[INFO] Computing permutation importance for L2 'aliphatic' model …")
+    perm_al_l2 = compute_permutation_importance(lr_al_l2, X_std, y_al, args.results_dir, label_name="aliphatic_l2")
+
+    print("[INFO] Computing permutation importance for L1 'aromatic' model …")
+    perm_ar_l1 = compute_permutation_importance(lr_ar_l1, X_std, y_ar, args.results_dir, label_name="aromatic_l1")
+
+    print("[INFO] Computing permutation importance for L1 'aliphatic' model …")
+    perm_al_l1 = compute_permutation_importance(lr_al_l1, X_std, y_al, args.results_dir, label_name="aliphatic_l1")
 
     # 6) Extract L2 coefficients (already loaded earlier)
     l2_coef_ar = lr_ar_l2.coef_.flatten()  # shape [260]
@@ -283,16 +346,27 @@ def main():
     print("[INFO] Extracted L2 coefficient vector for 'aromatic' (length 260).")
     print("[INFO] Extracted L2 coefficient vector for 'aliphatic' (length 260).")
 
-    # 7) Create a JSON summary of all three rankings:
+    # Extract L1 coefficients
+    l1_coef_ar = lr_ar_l1.coef_.flatten()
+    l1_coef_al = lr_al_l1.coef_.flatten()
+    print("[INFO] Extracted L1 coefficient vector for 'aromatic' (length 260).")
+    print("[INFO] Extracted L1 coefficient vector for 'aliphatic' (length 260).")
+
+    # 7) Create a JSON summary of all rankings:
     #      - PCA(PC1) loadings      → absolute value
-    #      - Permutation importance → perm_ar, perm_al
+    #      - Permutation importance → perm_ar, perm_al, perm_ar_l1, perm_al_l1
     #      - L2 coefficients
+    #      - L1 coefficients
     summary = {
-        "pca_pc1_loadings":    {f"{i}": float(pca.components_[0][i]) for i in range(260)},
-        "perm_importance_ar":  {f"{i}": float(perm_ar[i]) for i in range(260)},
-        "perm_importance_al":  {f"{i}": float(perm_al[i]) for i in range(260)},
-        "l2_coef_aromatic":    {f"{i}": float(l2_coef_ar[i]) for i in range(260)},
-        "l2_coef_aliphatic":   {f"{i}": float(l2_coef_al[i]) for i in range(260)},
+        "pca_pc1_loadings":          {f"{i}": float(pca.components_[0][i]) for i in range(260)},
+        "perm_importance_l2_aromatic":  {f"{i}": float(perm_ar_l2[i]) for i in range(260)},
+        "perm_importance_l2_aliphatic": {f"{i}": float(perm_al_l2[i]) for i in range(260)},
+        "perm_importance_l1_aromatic":  {f"{i}": float(perm_ar_l1[i]) for i in range(260)},
+        "perm_importance_l1_aliphatic": {f"{i}": float(perm_al_l1[i]) for i in range(260)},
+        "l2_coef_aromatic":          {f"{i}": float(l2_coef_ar[i]) for i in range(260)},
+        "l2_coef_aliphatic":         {f"{i}": float(l2_coef_al[i]) for i in range(260)},
+        "l1_coef_aromatic":          {f"{i}": float(l1_coef_ar[i]) for i in range(260)},
+        "l1_coef_aliphatic":         {f"{i}": float(l1_coef_al[i]) for i in range(260)},
     }
 
     out_json = os.path.join(args.results_dir, "feature_importance_summary.json")

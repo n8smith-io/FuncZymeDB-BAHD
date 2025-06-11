@@ -199,6 +199,11 @@ def build_feature_and_labels(db_path, structures_dir, cache_file=None):
         except Exception as e:
             print(f"[WARNING] Failed to load complete cache ({e}). Recomputing features.")
 
+    # Load full DB JSON to extract orthologous group labels
+    with open(db_path, "r") as _f:
+        _db_data = json.load(_f)
+    enzymes_meta = _db_data.get("enzymes", {})
+
     # 1) Load combined DB
     fasta_to_compounds, compound_flags = load_combined_db(db_path)
 
@@ -206,6 +211,13 @@ def build_feature_and_labels(db_path, structures_dir, cache_file=None):
     fasta_list = find_fasta_with_function_logits(structures_dir)
     if not fasta_list:
         raise RuntimeError(f"No function_logits found under {structures_dir}")
+
+    # Extract orthologous group labels parallel to fasta_list
+    og_list = []
+    for fasta_id in fasta_list:
+        meta = enzymes_meta.get(fasta_id, {})
+        og = meta.get("orthology_data", {}).get("orthologous_group", "NA")
+        og_list.append(og)
 
     # 3) Build labels for each fasta_id
     y_arom_list = []
@@ -247,7 +259,8 @@ def build_feature_and_labels(db_path, structures_dir, cache_file=None):
             "X_lc": X_lc,
             "y_arom": y_arom,
             "y_alip": y_alip,
-            "fasta_list": fasta_list
+            "fasta_list": fasta_list,
+            "og_labels": og_list
         }, cache_file)
 
     return X_mean, X_lc, y_arom, y_alip, fasta_list
@@ -866,9 +879,9 @@ def main():
     print(f"[INFO] Saved TEST set summary to {out_test_json}")
     # Save trained models
     os.makedirs(args.results_dir, exist_ok=True)
-    with open(os.path.join(args.results_dir, "mp_logistic_model_aromatic.pkl"), "wb") as f:
+    with open(os.path.join(args.results_dir, "mp_logistic_l2_model_aromatic.pkl"), "wb") as f:
         pickle.dump(lr_ar_l2, f)
-    with open(os.path.join(args.results_dir, "mp_logistic_model_aliphatic.pkl"), "wb") as f:
+    with open(os.path.join(args.results_dir, "mp_logistic_l2_model_aliphatic.pkl"), "wb") as f:
         pickle.dump(lr_al_l2, f)
     with open(os.path.join(args.results_dir, "mp_logistic_l1_model_aromatic.pkl"), "wb") as f:
         pickle.dump(lr_ar_l1, f)
