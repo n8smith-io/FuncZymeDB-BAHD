@@ -40,6 +40,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.lines import Line2D
+# Additional analysis imports
+from scipy.stats import pearsonr
+from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+from sklearn.metrics import roc_curve, auc, precision_recall_curve
 
 # ===== Plot styling configuration =====
 PCA_FIGSIZE = (7, 6)
@@ -54,6 +58,7 @@ from sklearn.linear_model import LogisticRegressionCV, LogisticRegression
 from sklearn.metrics import roc_auc_score
 from sklearn.inspection import permutation_importance
 from sklearn.preprocessing import StandardScaler
+
 
 ####### Argument parsing #######
 
@@ -136,7 +141,7 @@ def load_trained_models(model_dir):
 
 ####### 2) PCA on mean‐pooled embeddings #######
 
-def run_pca_and_plot(X_mean, y_ar, y_al, results_dir):
+def run_pca_and_plot(X_mean, y_ar, y_al, results_dir, model_dir):
     """
     - Standardize X_mean
     - Fit PCA (keep first 10 components)
@@ -170,8 +175,6 @@ def run_pca_and_plot(X_mean, y_ar, y_al, results_dir):
     # Exclude 'none' in the original PCA plot
     df = df[df["category"] != "none"]
 
-    # TODO: Add scatter colored by orthologous group (OG) using og_labels mapping.
-
     # Scatter plot PC1 vs PC2
     color_map = {"aromatic": "magenta", "aliphatic": "cyan", "both": "yellow", "none": "gray"}
     plt.figure(figsize=PCA_FIGSIZE)
@@ -182,6 +185,37 @@ def run_pca_and_plot(X_mean, y_ar, y_al, results_dir):
             df.loc[mask, "pc2"],
             label=cat, c=color, alpha=PCA_ALPHA, edgecolor=PCA_EDGECOLOR, linewidths=PCA_LINEWIDTHS
         )
+
+    # Draw decision boundaries for L2 models (corrected for standardization)
+    lr_ar_l2, lr_al_l2, *_ = load_trained_models(model_dir)
+    # Get raw weights and intercepts
+    w_ar_raw = lr_ar_l2.coef_.flatten()
+    w_al_raw = lr_al_l2.coef_.flatten()
+    b_ar_raw = lr_ar_l2.intercept_[0]
+    b_al_raw = lr_al_l2.intercept_[0]
+    # Adjust weights and intercept for standardized space: X_std = (X - mean)/scale
+    scale = scaler.scale_
+    mean = scaler.mean_
+    w_ar = w_ar_raw * scale
+    w_al = w_al_raw * scale
+    b_ar = b_ar_raw + np.dot(w_ar_raw, mean)
+    b_al = b_al_raw + np.dot(w_al_raw, mean)
+    # Project corrected weights into PC1/PC2 space
+    w2d_ar = pca.components_[:2].dot(w_ar)
+    w2d_al = pca.components_[:2].dot(w_al)
+    # Get axis limits and plot lines
+    x_min, x_max = plt.xlim()
+    xs = np.linspace(x_min, x_max, 100)
+    ys_ar = (-b_ar - w2d_ar[0]*xs) / w2d_ar[1]
+    ys_al = (-b_al - w2d_al[0]*xs) / w2d_al[1]
+    plt.plot(xs, ys_ar, '--', color='magenta')
+    plt.plot(xs, ys_al, '--', color='cyan')
+
+    # Rescale y-axis to tightly fit the data's PC2 range with padding
+    ymin, ymax = df["pc2"].min(), df["pc2"].max()
+    pad = (ymax - ymin) * 0.05
+    plt.ylim(ymin - pad, ymax + pad)
+
     plt.title("Donor Type PCA of BAHD Function Embeddings")
     plt.xlabel("PC 1 (%.1f%% var)" % (100 * pca.explained_variance_ratio_[0]))
     plt.ylabel("PC 2 (%.1f%% var)" % (100 * pca.explained_variance_ratio_[1]))
@@ -244,6 +278,80 @@ def compute_permutation_importance(lr_model, X_train, y_train, results_dir, labe
     return importances
 
 
+# ---- Additional analysis functions ----
+
+def correlation_analysis(pc1_loadings, weights, perm_imp, results_dir, label):
+    """
+    Compute and print Pearson correlations between |PC1 loadings| and
+    |weights| and between |PC1 loadings| and permutation importance.
+    """
+    abs_pc1 = np.abs(pc1_loadings)
+    abs_w   = np.abs(weights)
+    r_w, p_w = pearsonr(abs_pc1, abs_w)
+    r_p, p_p = pearsonr(abs_pc1, perm_imp)
+    print(f"[INFO] Corr(|PC1|, |{label} weights|): r={r_w:.2f}, p={p_w:.1e}")
+    print(f"[INFO] Corr(|PC1|, perm importance {label}): r={r_p:.2f}, p={p_p:.1e}")
+
+
+def plot_lda(X_std, y, results_dir, fname="lda_aromatic.png"):
+    """
+    Plot LDA projection (1 component) and 1D decision boundary for y.
+    """
+    lda = LinearDiscriminantAnalysis(n_components=1)
+    X_lda = lda.fit_transform(X_std, y)
+    X_lda1 = X_lda.flatten()
+    plt.figure(figsize=PCA_FIGSIZE)
+    for cls, color in zip([0,1], ["gray","magenta"]):
+        mask = (y==cls)
+        plt.scatter(X_lda1[mask], np.full(mask.sum(), cls), c=color,
+                    alpha=PCA_ALPHA, label=f"{fname.split('_')[0]}={cls}")
+    # 1D boundary on LD1
+    coef = lda.coef_[0,0]
+    intercept = lda.intercept_[0]
+    x0 = -intercept/coef
+    plt.axvline(x0, color="black", linestyle="--", label="Boundary")
+    plt.xlabel("LD1")
+    plt.ylabel("Class")
+    plt.yticks([0,1])
+    plt.title(f"LDA of embeddings ({fname.split('_')[0]})")
+    plt.legend()
+    plt.tight_layout()
+    out = os.path.join(results_dir, fname)
+    plt.savefig(out, dpi=120)
+    plt.close()
+    print(f"[INFO] Saved LDA plot to {out}")
+
+
+def plot_roc_pr(X_std, y, model, results_dir, prefix="aromatic"):
+    """
+    Plot ROC and PR curves for model on X_std→y.
+    """
+    probs = model.predict_proba(X_std)[:,1]
+    fpr, tpr, _ = roc_curve(y, probs)
+    roc_auc = auc(fpr, tpr)
+    plt.figure(figsize=(5,4))
+    plt.plot(fpr, tpr, label=f"AUC={roc_auc:.2f}")
+    plt.plot([0,1],[0,1],"k--")
+    plt.xlabel("FPR"); plt.ylabel("TPR"); plt.title(f"ROC ({prefix})")
+    plt.legend()
+    plt.tight_layout()
+    out_roc = os.path.join(results_dir, f"roc_{prefix}.png")
+    plt.savefig(out_roc, dpi=120)
+    plt.close()
+    print(f"[INFO] Saved ROC plot to {out_roc}")
+    precision, recall, _ = precision_recall_curve(y, probs)
+    pr_auc = auc(recall, precision)
+    plt.figure(figsize=(5,4))
+    plt.plot(recall, precision, label=f"AP={pr_auc:.2f}")
+    plt.xlabel("Recall"); plt.ylabel("Precision"); plt.title(f"PR ({prefix})")
+    plt.legend()
+    plt.tight_layout()
+    out_pr = os.path.join(results_dir, f"pr_{prefix}.png")
+    plt.savefig(out_pr, dpi=120)
+    plt.close()
+    print(f"[INFO] Saved PR plot to {out_pr}")
+
+
 ####### 4) (Optional) Per-Residue Salience for a Given Feature Index #######
 def compute_per_residue_salience(structures_dir, fasta_ids, feature_idx):
     """
@@ -296,7 +404,7 @@ def main():
     os.makedirs(args.results_dir, exist_ok=True)
 
     # 2a) Run PCA + plot
-    pca, scaler = run_pca_and_plot(X_mean, y_ar, y_al, args.results_dir)
+    pca, scaler = run_pca_and_plot(X_mean, y_ar, y_al, args.results_dir, args.model_dir)
 
     # 2b) PCA plot colored by orthologous group
     print("[INFO] Plotting PCA colored by orthologous group …")
@@ -432,7 +540,16 @@ def main():
         json.dump(summary, f, indent=2)
     print(f"[INFO] Saved feature‐importance summary to {out_json}")
 
-    # 8) (Optional) Per-residue salience for top PCA features
+    # 8) Additional diagnostics
+    pc1_loadings = pca.components_[0]
+    correlation_analysis(pc1_loadings, l2_coef_ar, perm_ar_l2, args.results_dir, "aromatic_l2")
+    correlation_analysis(pc1_loadings, l2_coef_al, perm_al_l2, args.results_dir, "aliphatic_l2")
+    # LDA (aromatic)
+    plot_lda(scaler.transform(X_mean), y_ar, args.results_dir, fname="lda_aromatic.png")
+    # ROC/PR (aromatic)
+    plot_roc_pr(scaler.transform(X_mean), y_ar, lr_ar_l2, args.results_dir, prefix="aromatic_l2")
+
+    # 9) (Optional) Per-residue salience for top PCA features
     # Suppose we want to see residue‐level activation of the single most important feature (PC1 top)
     top_feature = int(top10_idx[0])
     print(f"[INFO] Computing per-residue salience for feature #{top_feature} …")
