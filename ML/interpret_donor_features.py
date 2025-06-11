@@ -39,6 +39,15 @@ import torch
 import numpy as np
 import matplotlib.pyplot as plt
 import pandas as pd
+from matplotlib.lines import Line2D
+
+# ===== Plot styling configuration =====
+PCA_FIGSIZE = (7, 6)
+PCA_ALPHA = 0.75
+PCA_EDGECOLOR = "k"
+PCA_LINEWIDTHS = 0.3
+PCA_LEGEND_KWARGS = dict(title="Donor Type", bbox_to_anchor=(1.05, 1), loc="upper left", fontsize="small", ncol=1)
+OG_LEGEND_KWARGS = dict(title="OG",       bbox_to_anchor=(1.05, 1), loc="upper left", fontsize="small", ncol=1)
 
 from sklearn.decomposition import PCA
 from sklearn.linear_model import LogisticRegressionCV, LogisticRegression
@@ -158,24 +167,27 @@ def run_pca_and_plot(X_mean, y_ar, y_al, results_dir):
         "category": categories
     })
 
+    # Exclude 'none' in the original PCA plot
+    df = df[df["category"] != "none"]
+
     # TODO: Add scatter colored by orthologous group (OG) using og_labels mapping.
 
     # Scatter plot PC1 vs PC2
-    color_map = {"aromatic": "red", "aliphatic": "blue", "both": "green", "none": "gray"}
-    plt.figure(figsize=(7, 6))
+    color_map = {"aromatic": "magenta", "aliphatic": "cyan", "both": "yellow", "none": "gray"}
+    plt.figure(figsize=PCA_FIGSIZE)
     for cat, color in color_map.items():
         mask = df["category"] == cat
         plt.scatter(
             df.loc[mask, "pc1"],
             df.loc[mask, "pc2"],
-            label=cat, c=color, alpha=0.75, edgecolor="k", linewidths=0.3
+            label=cat, c=color, alpha=PCA_ALPHA, edgecolor=PCA_EDGECOLOR, linewidths=PCA_LINEWIDTHS
         )
-    plt.title("PCA (260-dim) of Enzyme Embeddings (colored by Category)")
+    plt.title("Donor Type PCA of BAHD Function Embeddings")
     plt.xlabel("PC 1 (%.1f%% var)" % (100 * pca.explained_variance_ratio_[0]))
     plt.ylabel("PC 2 (%.1f%% var)" % (100 * pca.explained_variance_ratio_[1]))
-    plt.legend(title="Category")
+    plt.legend(**PCA_LEGEND_KWARGS)
     plt.tight_layout()
-    out_png = os.path.join(results_dir, "pca_category.png")
+    out_png = os.path.join(results_dir, "pca_donor_type.png")
     plt.savefig(out_png, dpi=120)
     plt.close()
     print(f"[INFO] Saved PCA plot to {out_png}")
@@ -283,7 +295,7 @@ def main():
 
     os.makedirs(args.results_dir, exist_ok=True)
 
-    # 2) Run PCA + plot
+    # 2a) Run PCA + plot
     pca, scaler = run_pca_and_plot(X_mean, y_ar, y_al, args.results_dir)
 
     # 2b) PCA plot colored by orthologous group
@@ -294,27 +306,73 @@ def main():
     df_og = pd.DataFrame({"pc1": X_pca2[:, 0], "pc2": X_pca2[:, 1], "og": og_labels})
     unique_ogs = sorted(set(og_labels))
     cmap = plt.get_cmap("tab20")
-    plt.figure(figsize=(7, 6))
+    plt.figure(figsize=PCA_FIGSIZE)
     for i, og in enumerate(unique_ogs):
         mask = df_og["og"] == og
         plt.scatter(
             df_og.loc[mask, "pc1"],
             df_og.loc[mask, "pc2"],
-            label=og,
+            # label=og,  # No legend label needed since legend will not be shown
             color=cmap(i % 20),
-            alpha=0.75,
-            edgecolor="k",
-            linewidths=0.3,
+            alpha=PCA_ALPHA,
+            edgecolor=PCA_EDGECOLOR,
+            linewidths=PCA_LINEWIDTHS,
         )
-    plt.title("PCA of Enzyme Embeddings (colored by OG)")
+    plt.title("Donor Type PCA of BAHD Function Embeddings (color by OG)")
     plt.xlabel("PC 1")
     plt.ylabel("PC 2")
-    plt.legend(title="OG", bbox_to_anchor=(1.05, 1), loc="upper left", fontsize="small", ncol=1)
+    # Add empty legend box to reserve space
+    plt.legend([], **OG_LEGEND_KWARGS)
     plt.tight_layout()
     out_png_og = os.path.join(args.results_dir, "pca_og.png")
     plt.savefig(out_png_og, dpi=120)
     plt.close()
     print(f"[INFO] Saved PCA OG plot to {out_png_og}")
+
+    # 2c) PCA: donor type by shape, OG by color (no 'none' category)
+    print("[INFO] Plotting PCA with donor-type shapes and OG colors …")
+    X_std3 = scaler.transform(X_mean)
+    X_pca3 = pca.transform(X_std3)
+    df_plot = pd.DataFrame({
+        "pc1": X_pca3[:, 0],
+        "pc2": X_pca3[:, 1],
+        "category": categories,
+        "og": og_labels
+    })
+    # Exclude 'none'
+    df_plot = df_plot[df_plot["category"] != "none"]
+    unique_ogs = sorted(set(df_plot["og"]))
+    cmap = plt.get_cmap("tab20")
+    og_to_color = {og: cmap(i % 20) for i, og in enumerate(unique_ogs)}
+    shape_map = {"aromatic": "o", "aliphatic": "^", "both": "s"}
+    plt.figure(figsize=PCA_FIGSIZE)
+    for cat, marker in shape_map.items():
+        sub_cat = df_plot[df_plot["category"] == cat]
+        for og in unique_ogs:
+            sub = sub_cat[sub_cat["og"] == og]
+            plt.scatter(
+                sub["pc1"], sub["pc2"],
+                marker=marker,
+                c=[og_to_color[og]],
+                alpha=PCA_ALPHA,
+                edgecolor=PCA_EDGECOLOR,
+                linewidths=PCA_LINEWIDTHS,
+            )
+    # Create legend for donor-type shapes only
+    handles = [
+        Line2D([0], [0], marker=shape_map[cat], color="w", label=cat,
+               markerfacecolor="gray", markersize=8)
+        for cat in shape_map
+    ]
+    plt.legend(handles=handles, **PCA_LEGEND_KWARGS)
+    plt.title("Donor Type PCA of BAHD Function Embeddings (color by OG)")
+    plt.xlabel("PC 1")
+    plt.ylabel("PC 2")
+    plt.tight_layout()
+    out_png_shape = os.path.join(args.results_dir, "pca_donor_type_og.png")
+    plt.savefig(out_png_shape, dpi=120)
+    plt.close()
+    print(f"[INFO] Saved PCA donor-shape OG-color plot to {out_png_shape}")
 
     # 3) Extract top‐10 PCA features from PC1
     top10_idx, top10_loadings = extract_top_pca_features(pca, top_k=10)
