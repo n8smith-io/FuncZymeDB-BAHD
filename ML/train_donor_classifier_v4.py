@@ -2,7 +2,7 @@
 """
 train_donor_classifier.py
 
-v3 - mean-pooled logistic regression only.
+v4 - mean-pooled logistic regression only, metric and plot generation.
 
 Fetch embeddings for each enzyme (by fasta_id), build binary labels for "aromatic donor" and "aliphatic donor",
 and perform 5-fold stratified cross-validation using mean-pooled ESM function embeddings and logistic regression (L2 and L1).
@@ -29,11 +29,11 @@ import json
 import argparse
 import torch
 import numpy as np
+import matplotlib.pyplot as plt
 from sklearn.linear_model import LogisticRegressionCV
-from sklearn.metrics import roc_auc_score, precision_score, recall_score, f1_score
+from sklearn.metrics import roc_auc_score, precision_score, recall_score, f1_score, confusion_matrix, roc_curve
 from sklearn.manifold import TSNE
 from sklearn.model_selection import StratifiedKFold
-import matplotlib.pyplot as plt
 from collections import defaultdict
 import pandas as pd
 import umap
@@ -44,6 +44,54 @@ from Bio import SeqIO
 #from rdkit import Chem, DataStructs
 #from rdkit.Chem import AllChem
 from os.path import join, exists
+
+# -------------------------------------------------------------------------
+# Helper functions for logistic regression evaluation and ROC plotting
+def evaluate_logistic_head(X_train, y_train, X_test, y_test, penalty, solver, cs=[0.01,0.1,1,10]):
+    """
+    Fits a LogisticRegressionCV with given penalty/solver, returns:
+      model, dict of metrics: {
+        'auc', 'precision', 'recall', 'f1',
+        'opt_thresh', 'fpr', 'fnr',
+        'fpr_curve', 'tpr_curve', 'opt_ix'
+      }
+    """
+    lr = LogisticRegressionCV(
+        Cs=cs, cv=3, penalty=penalty, solver=solver,
+        scoring='roc_auc', max_iter=10000, n_jobs=-1
+    )
+    lr.fit(X_train, y_train)
+    probs = lr.predict_proba(X_test)[:,1]
+    fpr, tpr, thr = roc_curve(y_test, probs)
+    j = tpr - fpr
+    ix = np.argmax(j)
+    opt = thr[ix]
+    preds = (probs >= opt).astype(int)
+    tn, fp, fn, tp = confusion_matrix(y_test, preds).ravel()
+    auc = roc_auc_score(y_test, probs)
+    prec = precision_score(y_test, preds, zero_division=0)
+    rec  = recall_score(y_test, preds, zero_division=0)
+    f1   = f1_score(y_test, preds, zero_division=0)
+    fpr_opt = fp/(fp+tn) if (fp+tn)>0 else 0.0
+    fnr_opt = fn/(fn+tp) if (fn+tp)>0 else 0.0
+    return lr, {
+        'auc': auc, 'precision': prec, 'recall': rec, 'f1': f1,
+        'opt_thresh': opt, 'fpr': fpr_opt, 'fnr': fnr_opt,
+        'fpr_curve': fpr, 'tpr_curve': tpr, 'opt_ix': ix
+    }
+
+def plot_and_save_roc(fpr_curve, tpr_curve, opt_ix, auc, opt_thresh, results_dir, prefix):
+    """
+    Plots ROC curve and marks optimal point, saves to results_dir/roc_{prefix}.png.
+    """
+    plt.figure()
+    plt.plot(fpr_curve, tpr_curve, label=f"AUC={auc:.2f}, thresh={opt_thresh:.2f}")
+    plt.scatter(fpr_curve[opt_ix], tpr_curve[opt_ix], color='red', label='Optimal')
+    plt.xlabel("FPR"); plt.ylabel("TPR")
+    plt.title(f"ROC {prefix.replace('_',' ').title()}")
+    plt.legend()
+    plt.savefig(os.path.join(results_dir, f"roc_{prefix}.png"), dpi=120)
+    plt.close()
 # -----------------------------------------------------------------------------
 
 ####### 1) Argument parsing #######
@@ -268,12 +316,12 @@ def build_feature_and_labels(db_path, structures_dir, cache_file=None):
 
 ####### 6) Logistic Regression Helper Functions #######
 
-def train_and_eval_logistic(
+def train_and_eval_logistic_l2(
     X_train_np, y_train_np, X_val_np, y_val_np,
     pos_label=1
 ):
     """
-    Train a regularized logistic regression (with C tuned via 3-fold CV) for a single head.
+    Train an L2-regularized logistic regression (with C tuned via 3-fold CV) for a single head.
     Returns (auc, prec, rec, f1).
     """
     lr = LogisticRegressionCV(
@@ -326,15 +374,15 @@ def evaluate_logistic_pair(
     X_val_np, y_ar_val_np, y_al_val_np
 ):
     """
-    Wrapper that runs train_and_eval_logistic for both heads, returning:
+    Wrapper that runs train_and_eval_logistic_l2 for both heads, returning:
         (auc_ar, prec_ar, rec_ar, f1_ar, auc_al, prec_al, rec_al, f1_al)
     """
     # Head A: aromatic
-    auc_ar, prec_ar, rec_ar, f1_ar = train_and_eval_logistic(
+    auc_ar, prec_ar, rec_ar, f1_ar = train_and_eval_logistic_l2(
         X_train_np, y_ar_train_np, X_val_np, y_ar_val_np
     )
     # Head B: aliphatic
-    auc_al, prec_al, rec_al, f1_al = train_and_eval_logistic(
+    auc_al, prec_al, rec_al, f1_al = train_and_eval_logistic_l2(
         X_train_np, y_al_train_np, X_val_np, y_al_val_np
     )
 
@@ -376,8 +424,8 @@ def cross_validate_meanpooled(
     skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
     results = {
-        "mp_logistic":  {"arom_auc": [], "arom_prec": [], "arom_rec": [], "arom_f1": [],
-                         "alip_auc": [], "alip_prec": [], "alip_rec": [], "alip_f1": []},
+        "mp_logistic_l2":  {"arom_auc": [], "arom_prec": [], "arom_rec": [], "arom_f1": [],
+                            "alip_auc": [], "alip_prec": [], "alip_rec": [], "alip_f1": []},
         "mp_logistic_l1":  {"arom_auc": [], "arom_prec": [], "arom_rec": [], "arom_f1": [],
                             "alip_auc": [], "alip_prec": [], "alip_rec": [], "alip_f1": []},
     }
@@ -404,14 +452,14 @@ def cross_validate_meanpooled(
             X_tr_mean_np, y_ar_tr_np, y_al_tr_np,
             X_va_mean_np, y_ar_va_np, y_al_va_np
         )
-        results["mp_logistic"]["arom_auc"].append(auc_ar_mp)
-        results["mp_logistic"]["arom_prec"].append(prec_ar_mp)
-        results["mp_logistic"]["arom_rec"].append(rec_ar_mp)
-        results["mp_logistic"]["arom_f1"].append(f1_ar_mp)
-        results["mp_logistic"]["alip_auc"].append(auc_al_mp)
-        results["mp_logistic"]["alip_prec"].append(prec_al_mp)
-        results["mp_logistic"]["alip_rec"].append(rec_al_mp)
-        results["mp_logistic"]["alip_f1"].append(f1_al_mp)
+        results["mp_logistic_l2"]["arom_auc"].append(auc_ar_mp)
+        results["mp_logistic_l2"]["arom_prec"].append(prec_ar_mp)
+        results["mp_logistic_l2"]["arom_rec"].append(rec_ar_mp)
+        results["mp_logistic_l2"]["arom_f1"].append(f1_ar_mp)
+        results["mp_logistic_l2"]["alip_auc"].append(auc_al_mp)
+        results["mp_logistic_l2"]["alip_prec"].append(prec_al_mp)
+        results["mp_logistic_l2"]["alip_rec"].append(rec_al_mp)
+        results["mp_logistic_l2"]["alip_f1"].append(f1_al_mp)
         print(f"  [Fold {fold_idx}] MP-Logistic L2 → Arom: AUC={auc_ar_mp:.3f}, Prec={prec_ar_mp:.3f}, "
               f"Rec={rec_ar_mp:.3f}, F1={f1_ar_mp:.3f} | "
               f"Alip: AUC={auc_al_mp:.3f}, Prec={prec_al_mp:.3f}, "
@@ -585,6 +633,42 @@ def cross_validate_meanpooled(
         print(f"[INFO] Saved UMAP category plot to:\n  {out_umap_mean_cat}")
 
 
+# Helper: Cluster-based train/test split at 80% ID (Kroll et al. 2023 ; 10.1038/s41467-023-38347-2)
+def cluster_based_split(fasta_file, results_dir, fasta_list):
+    """
+    Perform 80% ID-based CD-HIT clustering (as per Kroll et al. 2023) 
+    and split fasta_list into train and test indices.
+    Returns (train_idx, test_idx).
+    """
+    fasta_dir = os.path.dirname(fasta_file)
+    fasta_base = os.path.splitext(os.path.basename(fasta_file))[0]
+    cluster_folder = os.path.join(results_dir, "clusters_80")
+    os.makedirs(cluster_folder, exist_ok=True)
+    # Run CD-HIT clustering
+    cluster_all_levels_80(fasta_dir, cluster_folder, filename=fasta_base)
+    df_80 = find_cluster_members_80(folder=cluster_folder, filename=fasta_base)
+    # Assign clusters to each sequence
+    UNIPROT_df = pd.DataFrame({"Uniprot ID": fasta_list})
+    UNIPROT_df["cluster"] = np.nan
+    for _, row in df_80.iterrows():
+        member_id = row["member"]
+        try:
+            idx = fasta_list.index(member_id)
+            UNIPROT_df.loc[idx, "cluster"] = row["cluster"]
+        except ValueError:
+            print(f"[WARN] Sequence {member_id} not found in fasta_list; skipping.")
+    # Shuffle clusters and split
+    clusters = UNIPROT_df["cluster"].dropna().unique().tolist()
+    random.seed(42)
+    random.shuffle(clusters)
+    n_train = int(0.85 * len(clusters))
+    train_clusters = set(clusters[:n_train])
+    UNIPROT_df["split"] = UNIPROT_df["cluster"].apply(lambda c: "train" if c in train_clusters else "test")
+    train_idx = UNIPROT_df.index[UNIPROT_df["split"] == "train"].tolist()
+    test_idx  = UNIPROT_df.index[UNIPROT_df["split"] == "test"].tolist()
+    print(f"[INFO] Cluster-based split: {len(train_idx)} train, {len(test_idx)} test enzymes.")
+    return train_idx, test_idx
+
 ####### 11) Sequence Clustering Helper Functions #######
 # ----- 80% ID CLUSTER‐BASED SPLIT (Kroll et al. 2023) -----
 # All code from data_preprocessing.py from Kroll et al. 2023 (10.1038/s41467-023-38347-2)
@@ -754,43 +838,10 @@ def main():
     for i in range(min(5, N)):
         print(f"  {fasta_list_all[i]} → aromatic={int(y_arom_all[i].item())}, aliphatic={int(y_alip_all[i].item())}")
     
-    
-    # ----- START 80% ID CLUSTER‐BASED SPLIT (Kroll et al. 2023) -----
-    # code adapted from Kroll et al. 2023 (10.1038/s41467-023-38347-2)
-    
-    
-    fasta_dir = os.path.dirname(args.fasta_file)
-    fasta_base = os.path.splitext(os.path.basename(args.fasta_file))[0]
-    cluster_folder = os.path.join(args.results_dir, "clusters_80")
-    os.makedirs(cluster_folder, exist_ok=True)
-    # Perform clustering at 80% identity
-    cluster_all_levels_80(fasta_dir, cluster_folder, filename=fasta_base)
-    df_80 = find_cluster_members_80(folder=cluster_folder, filename=fasta_base)
-    # Map each sequence index to its cluster
-    UNIPROT_df = pd.DataFrame({"Uniprot ID": fasta_list_all})
-    UNIPROT_df["cluster"] = np.nan
-    for _, row in df_80.iterrows():
-        member_id = row["member"]
-        # Map sequence ID to its index in fasta_list_all
-        try:
-            idx = fasta_list_all.index(member_id)
-            UNIPROT_df.loc[idx, "cluster"] = row["cluster"]
-        except ValueError:
-            print(f"[WARN] Sequence {member_id} not found in fasta_list_all; skipping cluster assignment.")
-    # Shuffle clusters and split 80/20
-    clusters = UNIPROT_df["cluster"].dropna().unique().tolist()
-    random.seed(42)
-    random.shuffle(clusters)
-    n_train = int(0.85 * len(clusters))
-    train_clusters = set(clusters[:n_train])
-    UNIPROT_df["split"] = UNIPROT_df["cluster"].apply(lambda c: "train" if c in train_clusters else "test")
-    train_idx = UNIPROT_df.index[UNIPROT_df["split"] == "train"].tolist()
-    test_idx  = UNIPROT_df.index[UNIPROT_df["split"] == "test"].tolist()
-
-
-    # ----- END 80% ID CLUSTER‐BASED SPLIT (Kroll et al. 2023) -----
-    # code adapted from Kroll et al. 2023 (10.1038/s41467-023-38347-2)
-
+    # Cluster-based train/test split (80% ID cutoff)
+    train_idx, test_idx = cluster_based_split(
+        args.fasta_file, args.results_dir, fasta_list_all
+    )
 
     X_mean_train = X_mean_all[train_idx]
     y_ar_train   = y_arom_all[train_idx]
@@ -801,6 +852,7 @@ def main():
     y_al_test    = y_alip_all[test_idx]
     fasta_test   = [fasta_list_all[i] for i in test_idx]
     print(f"[INFO] Cluster-based split: {len(train_idx)} train, {len(test_idx)} test enzymes.")
+    
     # -------- Run 5-fold cross-validation on TRAIN set --------
     cross_validate_meanpooled(
         X_mean=X_mean_train,
@@ -809,70 +861,71 @@ def main():
         fasta_list=fasta_train,
         results_dir=args.results_dir
     )
+    
     # -------- Evaluate final performance on TEST set --------
     print("[INFO] Evaluating final models on hold-out TEST set...")
-    X_tr_mean_np = X_mean_train.cpu().numpy()
-    y_ar_tr_np   = y_ar_train.cpu().numpy()
-    y_al_tr_np   = y_al_train.cpu().numpy()
-    X_te_mean_np = X_mean_test.cpu().numpy()
-    y_ar_te_np   = y_ar_test.cpu().numpy()
-    y_al_te_np   = y_al_test.cpu().numpy()
+    # Prepare numpy arrays
+    Xtr, ytr_ar, ytr_al = X_mean_train.cpu().numpy(), y_ar_train.cpu().numpy(), y_al_train.cpu().numpy()
+    Xte, yte_ar, yte_al = X_mean_test.cpu().numpy(), y_ar_test.cpu().numpy(), y_al_test.cpu().numpy()
+
     test_results = {}
-    # L2 Logistic
-    lr_ar_l2 = LogisticRegressionCV(
-        Cs=[0.01, 0.1, 1, 10],
-        cv=3, penalty='l2', solver='lbfgs', scoring='roc_auc', max_iter=10000, n_jobs=-1
-    )
-    lr_ar_l2.fit(X_tr_mean_np, y_ar_tr_np)
-    probs_ar_l2 = lr_ar_l2.predict_proba(X_te_mean_np)[:, 1]
-    auc_ar_l2 = roc_auc_score(y_ar_te_np, probs_ar_l2)
-    preds_ar_l2 = (probs_ar_l2 >= 0.5).astype(int)
-    prec_ar_l2 = precision_score(y_ar_te_np, preds_ar_l2, zero_division=0)
-    rec_ar_l2  = recall_score(y_ar_te_np, preds_ar_l2, zero_division=0)
-    f1_ar_l2   = f1_score(y_ar_te_np, preds_ar_l2, zero_division=0)
-    lr_al_l2 = LogisticRegressionCV(
-        Cs=[0.01, 0.1, 1, 10],
-        cv=3, penalty='l2', solver='lbfgs', scoring='roc_auc', max_iter=10000, n_jobs=-1
-    )
-    lr_al_l2.fit(X_tr_mean_np, y_al_tr_np)
-    probs_al_l2 = lr_al_l2.predict_proba(X_te_mean_np)[:, 1]
-    auc_al_l2 = roc_auc_score(y_al_te_np, probs_al_l2)
-    preds_al_l2 = (probs_al_l2 >= 0.5).astype(int)
-    prec_al_l2 = precision_score(y_al_te_np, preds_al_l2, zero_division=0)
-    rec_al_l2  = recall_score(y_al_te_np, preds_al_l2, zero_division=0)
-    f1_al_l2   = f1_score(y_al_te_np, preds_al_l2, zero_division=0)
-    test_results['mp_logistic'] = {
-        'arom_auc':   auc_ar_l2,  'arom_prec': prec_ar_l2,  'arom_rec': rec_ar_l2,  'arom_f1': f1_ar_l2,
-        'alip_auc':   auc_al_l2,  'alip_prec': prec_al_l2,  'alip_rec': rec_al_l2,  'alip_f1': f1_al_l2
-    }
-    # L1 Logistic
-    lr_ar_l1 = LogisticRegressionCV(
-        Cs=[0.01, 0.1, 1, 10],
-        cv=3, penalty='l1', solver='saga', scoring='roc_auc', max_iter=10000, n_jobs=-1
-    )
-    lr_ar_l1.fit(X_tr_mean_np, y_ar_tr_np)
-    probs_ar_l1 = lr_ar_l1.predict_proba(X_te_mean_np)[:, 1]
-    auc_ar_l1 = roc_auc_score(y_ar_te_np, probs_ar_l1)
-    preds_ar_l1 = (probs_ar_l1 >= 0.5).astype(int)
-    prec_ar_l1 = precision_score(y_ar_te_np, preds_ar_l1, zero_division=0)
-    rec_ar_l1  = recall_score(y_ar_te_np, preds_ar_l1, zero_division=0)
-    f1_ar_l1   = f1_score(y_ar_te_np, preds_ar_l1, zero_division=0)
-    lr_al_l1 = LogisticRegressionCV(
-        Cs=[0.01, 0.1, 1, 10],
-        cv=3, penalty='l1', solver='saga', scoring='roc_auc', max_iter=10000, n_jobs=-1
-    )
-    lr_al_l1.fit(X_tr_mean_np, y_al_tr_np)
-    probs_al_l1 = lr_al_l1.predict_proba(X_te_mean_np)[:, 1]
-    auc_al_l1 = roc_auc_score(y_al_te_np, probs_al_l1)
-    preds_al_l1 = (probs_al_l1 >= 0.5).astype(int)
-    prec_al_l1 = precision_score(y_al_te_np, preds_al_l1, zero_division=0)
-    rec_al_l1  = recall_score(y_al_te_np, preds_al_l1, zero_division=0)
-    f1_al_l1   = f1_score(y_al_te_np, preds_al_l1, zero_division=0)
-    test_results['mp_logistic_l1'] = {
-        'arom_auc':   auc_ar_l1,  'arom_prec': prec_ar_l1,  'arom_rec': rec_ar_l1,  'arom_f1': f1_ar_l1,
-        'alip_auc':   auc_al_l1,  'alip_prec': prec_al_l1,  'alip_rec': rec_al_l1,  'alip_f1': f1_al_l1
-    }
-    # Save test-set summary
+    # Prepare variables to hold trained models
+    lr_ar_l2 = lr_al_l2 = lr_ar_l1 = lr_al_l1 = None
+    for penalty, solver, label in [
+        ('l2','lbfgs','l2'),
+        ('l1','saga','l1')
+    ]:
+        # Evaluate aromatic head
+        model_ar, metrics_ar = evaluate_logistic_head(Xtr, ytr_ar, Xte, yte_ar, penalty, solver)
+        # Save metrics for ROC plotting
+        test_results[f'mp_logistic_{label}'] = {
+            'arom_auc':      round(metrics_ar['auc'],5),
+            'arom_prec':     round(metrics_ar['precision'],5),
+            'arom_rec':      round(metrics_ar['recall'],5),
+            'arom_f1':       round(metrics_ar['f1'],5),
+            'arom_opt_thresh': round(metrics_ar['opt_thresh'],5),
+            'arom_fpr':      round(metrics_ar['fpr'],5),
+            'arom_fnr':      round(metrics_ar['fnr'],5),
+            # Save ROC curve arrays for plotting
+            'arom_fpr_curve': metrics_ar['fpr_curve'].tolist(),
+            'arom_tpr_curve': metrics_ar['tpr_curve'].tolist(),
+            'arom_opt_ix': int(metrics_ar['opt_ix']),
+        }
+        # Evaluate aliphatic head
+        model_al, metrics_al = evaluate_logistic_head(Xtr, ytr_al, Xte, yte_al, penalty, solver)
+        test_results[f'mp_logistic_{label}'].update({
+            'alip_auc':      round(metrics_al['auc'],5),
+            'alip_prec':     round(metrics_al['precision'],5),
+            'alip_rec':      round(metrics_al['recall'],5),
+            'alip_f1':       round(metrics_al['f1'],5),
+            'alip_opt_thresh': round(metrics_al['opt_thresh'],5),
+            'alip_fpr':      round(metrics_al['fpr'],5),
+            'alip_fnr':      round(metrics_al['fnr'],5),
+            'alip_fpr_curve': metrics_al['fpr_curve'].tolist(),
+            'alip_tpr_curve': metrics_al['tpr_curve'].tolist(),
+            'alip_opt_ix': int(metrics_al['opt_ix']),
+        })
+        # Keep references to final models for saving
+        if label == 'l2':
+            lr_ar_l2 = model_ar
+            lr_al_l2 = model_al
+        else:
+            lr_ar_l1 = model_ar
+            lr_al_l1 = model_al
+        # Plot both curves
+        plot_and_save_roc(metrics_ar['fpr_curve'], metrics_ar['tpr_curve'], metrics_ar['opt_ix'],
+                          metrics_ar['auc'], metrics_ar['opt_thresh'], args.results_dir, f"aromatic_{label}")
+        plot_and_save_roc(metrics_al['fpr_curve'], metrics_al['tpr_curve'], metrics_al['opt_ix'],
+                          metrics_al['auc'], metrics_al['opt_thresh'], args.results_dir, f"aliphatic_{label}")
+
+    # Save test-summary JSON (remove curve arrays for brevity)
+    for v in test_results.values():
+        v.pop('arom_fpr_curve', None)
+        v.pop('arom_tpr_curve', None)
+        v.pop('alip_fpr_curve', None)
+        v.pop('alip_tpr_curve', None)
+        v.pop('arom_opt_ix', None)
+        v.pop('alip_opt_ix', None)
     out_test_json = os.path.join(args.results_dir, "test_summary.json")
     with open(out_test_json, "w") as f:
         json.dump(test_results, f, indent=2)

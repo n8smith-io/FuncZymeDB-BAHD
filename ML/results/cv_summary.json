@@ -1,5 +1,5 @@
 {
-  "mp_logistic": {
+  "mp_logistic_l2": {
     "arom_auc": {
       "mean": 0.9017776341305753,
       "std": 0.05268943650934856
