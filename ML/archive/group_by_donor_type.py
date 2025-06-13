@@ -48,7 +48,16 @@ def load_combined_db(db_path):
             "aromatic": cobj.get("aromatic", False),
             "aliphatic": cobj.get("aliphatic", False),
         }
-    return fasta_to_compounds, compound_flags
+
+    # Build fasta_to_og mapping: fasta_id -> orthologous_group
+    fasta_to_og = {}
+    for enz_obj in data.get("enzymes", {}).values():
+        fasta_id = enz_obj.get("fasta_id")
+        og = enz_obj.get("orthology_data", {}).get("orthologous_group", "NA")
+        if fasta_id:
+            fasta_to_og[fasta_id] = og
+
+    return fasta_to_compounds, compound_flags, fasta_to_og
 
 def parse_args():
     p = argparse.ArgumentParser(
@@ -98,7 +107,7 @@ def main():
         return
 
     # 2) load combined DB, mapping each fasta_id -> set(associated_compounds) and compounds -> flags
-    fasta_to_compounds, compound_flags = load_combined_db(args.db)
+    fasta_to_compounds, compound_flags, fasta_to_og = load_combined_db(args.db)
 
     # 4) For each fasta_id that has embeddings, collect all "donor" compounds:
     #    count how many are aromatic vs. aliphatic.
@@ -159,6 +168,20 @@ def main():
     print_bucket("Aliphatic-only donors", buckets["aliphatic_only"])
     print_bucket("Mixed donors (both aromatic & aliphatic)", buckets["mixed"])
     print_bucket("No donor-type compounds found", buckets["no_donors"])
+
+    # 7) Aggregate donor counts by orthologous group
+    from collections import defaultdict
+    og_counts = defaultdict(lambda: [0, 0])
+    for fasta_id, (narom, nalip) in results.items():
+        og = fasta_to_og.get(fasta_id, "NA")
+        og_counts[og][0] += narom
+        og_counts[og][1] += nalip
+
+    # 8) Print summary by orthologous group
+    print("\n=== Donor counts by Orthologous Group ===")
+    for og in sorted(og_counts):
+        narom, nalip = og_counts[og]
+        print(f"{og}: aromatic_donors={narom}, aliphatic_donors={nalip}")
 
 
 if __name__ == "__main__":
