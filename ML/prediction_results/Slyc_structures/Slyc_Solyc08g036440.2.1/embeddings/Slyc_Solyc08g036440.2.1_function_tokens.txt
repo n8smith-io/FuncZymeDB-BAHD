@@ -1,0 +1,54 @@
+amide	65	103
+amide metabolic	65	103
+peptide metabolic	65	103
+transcription regulator	97	103
+translation	65	103
+amide biosynthetic	65	103
+biogenesis	76	82
+complex organization	98	102
+component organization	76	82
+component organization	93	102
+or biogenesis	76	82
+or biogenesis	93	102
+organization	76	84
+organization	93	102
+organization or	76	82
+organization or	93	102
+peptide	65	103
+peptide biosynthetic	65	103
+regulator activity	84	103
+ribosome	65	103
+beta	66	71
+elongation	98	103
+elongation factor	94	103
+factor activity	93	103
+rna binding	85	102
+ribosomal	69	103
+trna	82	88
+trna	96	103
+constituent	71	103
+constituent of	71	103
+intracellular non	71	103
+molecule activity	71	103
+non	71	101
+non membrane	71	103
+ribosomal subunit	71	103
+structural	71	103
+structural constituent	71	103
+structural molecule	71	103
+subunit protein	71	103
+chain	72	82
+conserved	99	103
+conserved site	84	88
+conserved site	93	103
+of ribosome	75	103
+site	83	88
+site	93	103
+translational	98	102
+termination	98	102
+CbxX/CfxQ (IPR000641)	94	98
+DNA mismatch repair protein MutS, C-terminal (IPR000432)	93	98
+Valine-tRNA ligase (IPR002303)	98	103
+Transcription regulator IclR, N-terminal (IPR005471)	94	98
+Helicase/UvrB, N-terminal (IPR006935)	94	98
+ATPase, AAA-3 (IPR011703)	94	98

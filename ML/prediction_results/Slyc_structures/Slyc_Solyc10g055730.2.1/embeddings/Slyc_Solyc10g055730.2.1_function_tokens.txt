@@ -1,0 +1,105 @@
+acetyltransferase	23	112
+acetyltransferase	125	137
+acetyltransferase	153	161
+acetyltransferase	220	273
+acetyltransferase like	23	112
+acetyltransferase like	125	137
+acetyltransferase like	153	161
+acetyltransferase like	220	273
+adenyl	52	62
+adenyl	78	95
+adenyl nucleotide	52	62
+adenyl nucleotide	78	95
+anion binding	52	95
+atp binding	52	67
+atp binding	75	95
+atp binding	125	137
+atp binding	153	161
+atp binding	220	273
+chloramphenicol	23	112
+chloramphenicol	125	137
+chloramphenicol	153	161
+chloramphenicol	220	273
+chloramphenicol acetyltransferase	23	112
+chloramphenicol acetyltransferase	125	137
+chloramphenicol acetyltransferase	153	161
+chloramphenicol acetyltransferase	220	273
+derivative binding	52	95
+heterocyclic	52	95
+heterocyclic compound	52	95
+molecule binding	52	95
+nucleotide binding	52	103
+nucleotide binding	108	112
+on rna	52	62
+on rna	88	95
+phosphate binding	52	95
+purine	52	62
+purine	67	95
+purine nucleotide	52	62
+purine nucleotide	67	95
+purine ribonucleoside	52	62
+purine ribonucleoside	67	95
+purine ribonucleotide	52	62
+purine ribonucleotide	67	95
+ribonucleoside	52	95
+ribonucleoside	125	137
+ribonucleoside	153	161
+ribonucleoside	220	273
+ribonucleoside triphosphate	52	62
+ribonucleoside triphosphate	67	95
+ribonucleotide	52	95
+ribonucleotide binding	52	95
+triphosphate binding	52	95
+a protein	125	137
+a protein	153	161
+a protein	220	273
+endopeptidase	125	137
+endopeptidase	153	161
+endopeptidase	220	273
+peptidase	58	64
+peptidase	75	85
+peptidase	125	137
+peptidase	153	161
+peptidase	220	273
+peptidase activity	58	64
+peptidase activity	125	137
+peptidase activity	153	161
+peptidase activity	220	273
+adenyl ribonucleotide	78	85
+beta	78	85
+triphosphate	78	85
+DNA topoisomerase, type IIA, subunit B (IPR000565)	48	67
+DNA topoisomerase, type IIA, subunit B (IPR000565)	83	95
+DNA topoisomerase, type IIA (IPR001241)	48	62
+DNA topoisomerase, type IIA (IPR001241)	83	95
+Glycoside hydrolase family 1 (IPR001360)	29	33
+Glycoside hydrolase family 1 (IPR001360)	48	67
+Glycoside hydrolase family 1 (IPR001360)	75	95
+Glycoside hydrolase family 1 (IPR001360)	125	137
+Glycoside hydrolase family 1 (IPR001360)	153	161
+Glycoside hydrolase family 1 (IPR001360)	220	273
+Aminotransferase, class I/classII (IPR004839)	52	95
+ATP-grasp fold (IPR011761)	52	67
+ATP-grasp fold (IPR011761)	75	95
+ATP-grasp fold (IPR011761)	125	137
+ATP-grasp fold (IPR011761)	153	161
+ATP-grasp fold (IPR011761)	220	273
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	23	112
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	125	137
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	153	161
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	220	273
+Glutamyl/glutaminyl-tRNA synthetase (IPR000924)	78	85
+Aminoacyl-tRNA synthetase, class I, conserved site (IPR001412)	78	85
+Arginine repressor (IPR001669)	78	85
+Small GTPase (IPR001806)	78	85
+Ferric-uptake regulator (IPR002481)	78	85
+RNA-binding S4 domain (IPR002942)	78	85
+Carbamoyl-phosphate synthetase large subunit-like, ATP-binding domain (IPR005479)	78	85
+DALR anticodon binding (IPR008909)	78	90
+Major facilitator superfamily (IPR011701)	78	85
+DNA mismatch repair protein, S5 domain 2-like (IPR013507)	78	85
+DNA polymerase 1 (IPR018320)	78	85
+Glutamyl/glutaminyl-tRNA synthetase, class Ib, catalytic domain (IPR020058)	78	85
+DNA polymerase III, beta sliding clamp, C-terminal (IPR022635)	78	85
+Mur-like, catalytic domain superfamily (IPR036565)	78	85
+MutS, connector domain superfamily (IPR036678)	78	85

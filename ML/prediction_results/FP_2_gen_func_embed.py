@@ -14,20 +14,24 @@ Generate function embeddings for each structure in a directory tree:
   8. Record both a prediction log and a run‐level JSON log.
 
 Usage:
-    python FP_2_gen_func_embed.py \
-      --structures_dir /structures \
+    python ML/prediction_results/FP_2_gen_func_embed.py \
+      --structures_dir ML/prediction_results/structures \
       --person NS \
-      --prediction_log Slyc_don_pred.log \
-      --device cpu
+      --prediction_log ML/prediction_results/Slyc_don_pred.log \
+      --device cuda
 
 """
 
 import os
+import Bio
 import json
 import argparse
 import torch
 import huggingface_hub
 import numpy as np
+
+from dotenv import load_dotenv
+load_dotenv()
 
 from esm.models.esm3 import ESM3
 from esm.sdk.api import ESMProtein, GenerationConfig, LogitsConfig, ESM3InferenceClient

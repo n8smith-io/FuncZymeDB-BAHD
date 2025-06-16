@@ -1,0 +1,187 @@
+a protein	147	153
+a protein	181	185
+a protein	208	214
+a protein	220	227
+a protein	240	247
+acetyltransferase	137	162
+acetyltransferase	169	185
+acetyltransferase	196	248
+acetyltransferase like	137	162
+acetyltransferase like	169	185
+acetyltransferase like	196	248
+atp binding	137	162
+atp binding	169	185
+atp binding	201	249
+chloramphenicol	137	162
+chloramphenicol	169	185
+chloramphenicol	196	248
+chloramphenicol acetyltransferase	137	162
+chloramphenicol acetyltransferase	169	185
+chloramphenicol acetyltransferase	196	248
+endopeptidase	147	153
+endopeptidase	181	185
+endopeptidase	208	214
+endopeptidase	220	227
+endopeptidase	240	247
+peptidase	138	162
+peptidase	178	185
+peptidase	207	248
+peptidase activity	147	153
+peptidase activity	181	185
+peptidase activity	208	214
+peptidase activity	220	227
+peptidase activity	240	247
+ribonucleoside	137	162
+ribonucleoside	169	185
+ribonucleoside	196	248
+derivative binding	137	150
+derivative binding	155	161
+derivative binding	169	183
+derivative binding	203	243
+heterocyclic	137	150
+heterocyclic	155	161
+heterocyclic	169	183
+heterocyclic	203	243
+heterocyclic compound	137	150
+heterocyclic compound	155	161
+heterocyclic compound	169	183
+heterocyclic compound	203	243
+molecule binding	137	150
+molecule binding	155	161
+molecule binding	169	183
+molecule binding	203	243
+phosphate binding	137	150
+phosphate binding	155	161
+phosphate binding	169	183
+phosphate binding	203	243
+polymerase	197	205
+polymerase	210	219
+polymerase	235	239
+rna polymerase	210	219
+rna polymerase	235	239
+adenyl	138	150
+adenyl	155	161
+adenyl	169	179
+adenyl	213	243
+adenyl nucleotide	138	150
+adenyl nucleotide	155	161
+adenyl nucleotide	169	179
+adenyl nucleotide	213	243
+adenyl ribonucleotide	138	150
+adenyl ribonucleotide	155	161
+adenyl ribonucleotide	169	179
+adenyl ribonucleotide	213	243
+anion binding	138	150
+anion binding	155	161
+anion binding	169	179
+anion binding	213	243
+beta	138	150
+beta	155	160
+beta	218	243
+nucleotide binding	138	150
+nucleotide binding	155	161
+nucleotide binding	169	179
+nucleotide binding	213	243
+purine	138	150
+purine	155	161
+purine	169	179
+purine	213	243
+purine nucleotide	138	150
+purine nucleotide	155	161
+purine nucleotide	169	179
+purine nucleotide	213	243
+purine ribonucleoside	138	150
+purine ribonucleoside	155	161
+purine ribonucleoside	169	179
+purine ribonucleoside	213	243
+purine ribonucleotide	138	150
+purine ribonucleotide	155	161
+purine ribonucleotide	169	179
+purine ribonucleotide	213	243
+ribonucleoside triphosphate	138	161
+ribonucleoside triphosphate	169	179
+ribonucleoside triphosphate	196	207
+ribonucleoside triphosphate	213	243
+ribonucleotide	138	150
+ribonucleotide	155	161
+ribonucleotide	169	179
+ribonucleotide	213	243
+ribonucleotide binding	138	150
+ribonucleotide binding	155	161
+ribonucleotide binding	169	179
+ribonucleotide binding	213	243
+triphosphate	138	150
+triphosphate	155	160
+triphosphate	213	243
+triphosphate binding	138	150
+triphosphate binding	155	161
+triphosphate binding	169	179
+triphosphate binding	213	243
+isomerase	141	146
+isomerase	156	161
+cytoplasm	197	205
+associated domain	215	219
+protein like	215	219
+cation binding	215	219
+ch	215	219
+dehydrogenase	215	219
+Glycoside hydrolase family 1 (IPR001360)	138	162
+Glycoside hydrolase family 1 (IPR001360)	178	185
+Glycoside hydrolase family 1 (IPR001360)	207	248
+ATP-grasp fold (IPR011761)	138	162
+ATP-grasp fold (IPR011761)	178	185
+ATP-grasp fold (IPR011761)	207	248
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	137	162
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	169	185
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	196	248
+Aminotransferase, class I/classII (IPR004839)	137	150
+Aminotransferase, class I/classII (IPR004839)	155	160
+Aminotransferase, class I/classII (IPR004839)	178	183
+Aminotransferase, class I/classII (IPR004839)	203	211
+Aminotransferase, class I/classII (IPR004839)	217	243
+Glutamyl/glutaminyl-tRNA synthetase (IPR000924)	138	150
+Glutamyl/glutaminyl-tRNA synthetase (IPR000924)	155	160
+Glutamyl/glutaminyl-tRNA synthetase (IPR000924)	218	243
+Aminoacyl-tRNA synthetase, class I, conserved site (IPR001412)	138	150
+Aminoacyl-tRNA synthetase, class I, conserved site (IPR001412)	155	160
+Aminoacyl-tRNA synthetase, class I, conserved site (IPR001412)	169	173
+Aminoacyl-tRNA synthetase, class I, conserved site (IPR001412)	218	243
+Arginine repressor (IPR001669)	138	150
+Arginine repressor (IPR001669)	155	160
+Arginine repressor (IPR001669)	218	243
+Small GTPase (IPR001806)	138	150
+Small GTPase (IPR001806)	155	160
+Small GTPase (IPR001806)	218	243
+Ferric-uptake regulator (IPR002481)	138	150
+Ferric-uptake regulator (IPR002481)	155	160
+Ferric-uptake regulator (IPR002481)	218	243
+RNA-binding S4 domain (IPR002942)	138	150
+RNA-binding S4 domain (IPR002942)	155	160
+RNA-binding S4 domain (IPR002942)	218	243
+Carbamoyl-phosphate synthetase large subunit-like, ATP-binding domain (IPR005479)	138	150
+Carbamoyl-phosphate synthetase large subunit-like, ATP-binding domain (IPR005479)	155	160
+Carbamoyl-phosphate synthetase large subunit-like, ATP-binding domain (IPR005479)	218	243
+DALR anticodon binding (IPR008909)	138	150
+DALR anticodon binding (IPR008909)	155	160
+DALR anticodon binding (IPR008909)	218	243
+Major facilitator superfamily (IPR011701)	138	150
+Major facilitator superfamily (IPR011701)	155	160
+Major facilitator superfamily (IPR011701)	218	243
+DNA mismatch repair protein, S5 domain 2-like (IPR013507)	138	150
+DNA mismatch repair protein, S5 domain 2-like (IPR013507)	155	160
+DNA mismatch repair protein, S5 domain 2-like (IPR013507)	218	243
+DNA polymerase 1 (IPR018320)	138	150
+DNA polymerase 1 (IPR018320)	155	160
+DNA polymerase 1 (IPR018320)	218	243
+Glutamyl/glutaminyl-tRNA synthetase, class Ib, catalytic domain (IPR020058)	138	150
+Glutamyl/glutaminyl-tRNA synthetase, class Ib, catalytic domain (IPR020058)	155	160
+Glutamyl/glutaminyl-tRNA synthetase, class Ib, catalytic domain (IPR020058)	218	243
+DNA polymerase III, beta sliding clamp, C-terminal (IPR022635)	138	150
+DNA polymerase III, beta sliding clamp, C-terminal (IPR022635)	155	160
+DNA polymerase III, beta sliding clamp, C-terminal (IPR022635)	218	243
+Mur-like, catalytic domain superfamily (IPR036565)	138	150
+Mur-like, catalytic domain superfamily (IPR036565)	155	160
+Mur-like, catalytic domain superfamily (IPR036565)	218	243
+MutS, connector domain superfamily (IPR036678)	138	150
+MutS, connector domain superfamily (IPR036678)	155	160
+MutS, connector domain superfamily (IPR036678)	218	243

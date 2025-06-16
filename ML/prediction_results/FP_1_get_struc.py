@@ -11,11 +11,11 @@ Workflow to:
      d. Download each structure into a folder named for the original fasta_id.
 
 Usage:
-    python FP_1_get_struc.py \
-      --fasta Slyc_BAHD.fasta \
-      --out_dir structures/ \
+    python ML/prediction_results/FP_1_get_struc.py \
+      --fasta ML/prediction_results/Slyc_BAHD.fasta \
+      --out_dir ML/prediction_results/Slyc_structures/ \
       --person NS \
-      --prediction_log Slyc_BAHD_don_pred.log \
+      --prediction_log ML/prediction_results/Slyc_BAHD_don_pred.log \
       [--rules rules.yaml] \
       [--email you@domain.com]
 """
@@ -193,8 +193,12 @@ def main():
         # parse fasta_id into UniProt query ID
         search_id = parse_fasta_id(fasta_id, args.rules)
         print(f"   using search ID: {search_id}")
-        work_dir = os.path.join(args.out_dir, fasta_id)
-        ensure_dir(work_dir)
+
+        # Create per-sequence directories
+        subfolder = os.path.join(args.out_dir, fasta_id)
+        ensure_dir(subfolder)
+        struct_folder = os.path.join(subfolder, "structure_file")
+        ensure_dir(struct_folder)
 
         # 1) Use UniProt search endpoint to find entries for search_id
         up_candidates = []
@@ -227,7 +231,7 @@ def main():
             pdb_ids = get_pdb_ids_from_uniprot(confirmed_uniprot)
             for pdb_id in pdb_ids:
                 pdb_url = f"https://files.rcsb.org/download/{pdb_id}.pdb"
-                out_path = os.path.join(work_dir, f"{pdb_id}.pdb")
+                out_path = os.path.join(struct_folder, f"{pdb_id}.pdb")
                 try:
                     with urlrequest.urlopen(pdb_url, timeout=10) as resp_pdb:
                         data = resp_pdb.read()
@@ -255,7 +259,7 @@ def main():
                         with urlrequest.urlopen(pdb_url, timeout=10) as resp_pdb:
                             pdb_data = resp_pdb.read()
                         pdb_filename = os.path.basename(pdb_url)
-                        af_path = os.path.join(work_dir, pdb_filename)
+                        af_path = os.path.join(struct_folder, pdb_filename)
                         with open(af_path, "wb") as fh2:
                             fh2.write(pdb_data)
                         structure_files.append(af_path)

@@ -11,10 +11,10 @@ import numpy as np
 from esm.models.esm3 import ESM3
 from esm.sdk.api import ESMProtein, GenerationConfig, LogitsConfig, ESM3InferenceClient
 from esm.utils.structure.protein_chain import ProteinChain
-#from dotenv import load_dotenv
+from dotenv import load_dotenv
 from datetime import datetime
 
-#load_dotenv()
+load_dotenv()
 HF_TOKEN = os.getenv("HF_TOKEN")
 if HF_TOKEN is None:
     raise RuntimeError("HF_TOKEN not found; make sure .env exists")

@@ -1,0 +1,39 @@
+a protein	45	119
+a protein	124	171
+acetyltransferase	45	171
+acetyltransferase like	45	171
+atp binding	45	119
+atp binding	124	171
+chloramphenicol	45	171
+chloramphenicol acetyltransferase	45	171
+endopeptidase	45	119
+endopeptidase	124	171
+peptidase	45	119
+peptidase	124	171
+peptidase activity	45	119
+peptidase activity	124	171
+ribonucleoside	45	171
+cytoplasm	87	91
+cytoplasm	103	109
+cytoplasm	118	125
+cytoplasm	162	169
+polymerase	87	91
+polymerase	103	109
+polymerase	118	125
+polymerase	162	169
+ribonucleoside triphosphate	87	91
+ribonucleoside triphosphate	103	109
+ribonucleoside triphosphate	118	125
+ribonucleoside triphosphate	162	169
+ii	87	91
+ii	103	109
+ii	118	125
+Glycoside hydrolase family 1 (IPR001360)	45	119
+Glycoside hydrolase family 1 (IPR001360)	124	171
+ATP-grasp fold (IPR011761)	45	119
+ATP-grasp fold (IPR011761)	124	171
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	45	171
+Aldolase-type TIM barrel (IPR013785)	87	91
+Aldolase-type TIM barrel (IPR013785)	103	109
+Aldolase-type TIM barrel (IPR013785)	118	125
+Aldolase-type TIM barrel (IPR013785)	162	169

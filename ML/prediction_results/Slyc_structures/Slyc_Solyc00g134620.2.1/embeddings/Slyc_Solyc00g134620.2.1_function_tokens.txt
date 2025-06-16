@@ -1,0 +1,47 @@
+beta	161	165
+beta	191	204
+beta	216	221
+cation binding	161	165
+cation binding	175	182
+cation binding	191	228
+dehydrogenase	161	165
+dehydrogenase	171	182
+dehydrogenase	191	228
+polymerase	161	165
+polymerase	175	237
+rna polymerase	161	165
+rna polymerase	175	182
+rna polymerase	191	228
+a protein	220	238
+acetyltransferase	171	175
+acetyltransferase	180	187
+acetyltransferase	194	240
+acetyltransferase like	183	187
+acetyltransferase like	211	238
+chloramphenicol	183	187
+chloramphenicol	211	238
+chloramphenicol acetyltransferase	183	187
+chloramphenicol acetyltransferase	211	238
+cytoplasm	183	187
+cytoplasm	211	219
+cytoplasm	232	237
+ii	183	187
+ii	211	219
+ribonucleoside	183	187
+ribonucleoside	211	219
+ribonucleoside	225	238
+ribonucleoside triphosphate	183	187
+ribonucleoside triphosphate	211	219
+ribonucleoside triphosphate	232	237
+atp binding	227	238
+peptidase	220	238
+peptidase activity	220	238
+endopeptidase	223	238
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	171	175
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	180	187
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	194	240
+Aldolase-type TIM barrel (IPR013785)	183	187
+Aldolase-type TIM barrel (IPR013785)	211	219
+Aldolase-type TIM barrel (IPR013785)	232	237
+Glycoside hydrolase family 1 (IPR001360)	227	238
+ATP-grasp fold (IPR011761)	227	238

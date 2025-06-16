@@ -1,11 +1,11 @@
 {
   "log": {
     "FP_1_get_structures": {
-      "time": "2025-06-16T19:55:31.152457",
+      "time": "2025-06-16T20:45:53.652062",
       "person": "NS",
       "args": {
-        "fasta": "Slyc_BAHD.fasta",
-        "out_dir": "structures/",
+        "fasta": "ML/prediction_results/Slyc_BAHD.fasta",
+        "out_dir": "ML/prediction_results/Slyc_structures/",
         "rules": null,
         "email": null
       },
