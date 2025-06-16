@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-FuncPred_ESM.py
+FP_1_get_struc.py
 
 Workflow to:
   1. Read sequences from a FASTA file.
@@ -11,9 +11,11 @@ Workflow to:
      d. Download each structure into a folder named for the original fasta_id.
 
 Usage:
-    python FuncPred_ESM.py \
-      --fasta input_sequences.fasta \
+    python FP_1_get_struc.py \
+      --fasta Slyc_BAHD.fasta \
       --out_dir structures/ \
+      --person NS \
+      --prediction_log Slyc_BAHD_don_pred.log \
       [--rules rules.yaml] \
       [--email you@domain.com]
 """
@@ -23,6 +25,8 @@ import argparse
 from Bio import SeqIO
 import requests
 from urllib import request as urlrequest, error as urlerror
+import json
+from datetime import datetime
 
 # -----------------------------------------------------------------------------
 # Constants & defaults
@@ -48,11 +52,19 @@ def parse_args():
     )
     parser.add_argument(
         "-r", "--rules", default=None,
-        help="(Optional) Path to a YAML/JSON file defining selection rules."
+        help="(Optional) Path to a YAML/JSON file defining FASTA header parsing."
     )
     parser.add_argument(
         "-e", "--email", default=None,
         help="(Optional) Email address for API identification."
+    )
+    parser.add_argument(
+        "-p", "--person", required=True,
+        help="Initials or name of the person running the script."
+    )
+    parser.add_argument(
+        "--prediction_log", default=None,
+        help="Path to write a prediction log (one line per entry). Defaults to 'prediction.log' in the current working directory."
     )
     return parser.parse_args()
 
@@ -108,6 +120,23 @@ def apply_selection_rules(entries, rules_path=None):
     # TODO: load & apply rules from rules_path
     return entries
 
+def search_uniprot(query_str, email=None, size=5, fields=None):
+    """
+    Search UniProtKB with a query string.
+    Returns a list of result entries (JSON).
+    """
+    url = f"{API_BASE}/uniprotkb/search"
+    headers = {"Accept": "application/json"}
+    if email:
+        headers["User-Agent"] = email
+    params = {"query": query_str, "size": size}
+    if fields:
+        params["fields"] = fields
+    resp = requests.get(url, headers=headers, params=params, timeout=10)
+    resp.raise_for_status()
+    data = resp.json()
+    return data.get("results", [])
+
 # -----------------------------------------------------------------------------
 # Structure fetching
 # -----------------------------------------------------------------------------
@@ -147,6 +176,18 @@ def main():
     args = parse_args()
     seqs = load_fasta(args.fasta)
 
+    # Determine prediction log file
+    if args.prediction_log:
+        pred_log = args.prediction_log
+    else:
+        pred_log = os.path.join(os.getcwd(), "prediction.log")
+    # Write header if new file
+    # (Removed per instructions)
+
+    # Track successes and failures
+    successes = []
+    failures = []
+
     for fasta_id, seq in seqs.items():
         print(f"→ Processing {fasta_id}")
         # parse fasta_id into UniProt query ID
@@ -155,41 +196,104 @@ def main():
         work_dir = os.path.join(args.out_dir, fasta_id)
         ensure_dir(work_dir)
 
-        # 1) Attempt to treat search_id as a UniProt accession
+        # 1) Use UniProt search endpoint to find entries for search_id
         up_candidates = []
+        results = search_uniprot(search_id, args.email, size=5, fields="accession")
+        if not results:
+            print(f"  [INFO] No UniProt matches for {fasta_id} (query='{search_id}')")
+            continue
+        if len(results) != 1:
+            print(f"  [WARN] expected 1 UniProt match for {fasta_id}, but got {len(results)}; skipping")
+            continue
+        acc = results[0].get("primaryAccession") or results[0].get("uniProtkbId")
         try:
-            entry = query_uniprot_by_id(search_id, args.email)
+            entry = query_uniprot_by_id(acc, args.email)
             up_candidates.append(entry)
-        except Exception:
-            # 2) Fallback: search by sequence
-            accs = search_uniprot_by_sequence(seq, args.email)
-            if len(accs) != 1:
-                print(f"  [WARN] expected 1 UniProt match for sequence of {fasta_id}, but got {len(accs)}; skipping")
-                continue
-            for acc in accs:
-                try:
-                    up_candidates.append(query_uniprot_by_id(acc, args.email))
-                except Exception:
-                    continue
+        except Exception as e:
+            print(f"  [WARN] failed to fetch UniProt entry for {acc}: {e}")
+            continue
 
         if not up_candidates:
             print(f"  [INFO] No UniProt matches for {fasta_id}")
             continue
 
-        # 3) Apply your custom selection rules
-        selected = apply_selection_rules(up_candidates, args.rules)
-        # if multiple remain, you could pick the first, or iterate them all
-        for up_entry in selected:
-            up_acc = up_entry.get("primaryAccession")
-            pdb_ids = get_pdb_ids_from_uniprot(up_acc)
-            if not pdb_ids:
-                print(f"  [INFO] No PDB IDs for {up_acc}")
-                continue
-            # 4) Download each PDB
+        # confirmed UniProt accession
+        confirmed_uniprot = up_candidates[0].get("primaryAccession")
+        structure_files = []
+        failed_downloads = []
+
+        if confirmed_uniprot:
+            # Download PDB files
+            pdb_ids = get_pdb_ids_from_uniprot(confirmed_uniprot)
             for pdb_id in pdb_ids:
-                download_pdb(pdb_id, work_dir)
+                pdb_url = f"https://files.rcsb.org/download/{pdb_id}.pdb"
+                out_path = os.path.join(work_dir, f"{pdb_id}.pdb")
+                try:
+                    with urlrequest.urlopen(pdb_url, timeout=10) as resp_pdb:
+                        data = resp_pdb.read()
+                    with open(out_path, "wb") as fh:
+                        fh.write(data)
+                    structure_files.append(out_path)
+                except urlerror.HTTPError:
+                    failed_downloads.append({
+                        "fasta_id": fasta_id,
+                        "method": "DownloadPDB",
+                        "error": f"Could not fetch {pdb_id}.pdb"
+                    })
+
+            # Attempt to download AlphaFold model
+            try:
+                af_api_url = f"https://alphafold.ebi.ac.uk/api/prediction/{confirmed_uniprot}"
+                print(f"[DEBUG] Querying AlphaFold API: {af_api_url}")
+                with urlrequest.urlopen(af_api_url, timeout=10) as resp_json:
+                    af_json = json.loads(resp_json.read().decode())
+                if isinstance(af_json, list) and af_json:
+                    entry = af_json[0]
+                    pdb_url = entry.get("pdbUrl")
+                    if pdb_url:
+                        print(f"[DEBUG] Downloading PDB from: {pdb_url}")
+                        with urlrequest.urlopen(pdb_url, timeout=10) as resp_pdb:
+                            pdb_data = resp_pdb.read()
+                        pdb_filename = os.path.basename(pdb_url)
+                        af_path = os.path.join(work_dir, pdb_filename)
+                        with open(af_path, "wb") as fh2:
+                            fh2.write(pdb_data)
+                        structure_files.append(af_path)
+                    else:
+                        print(f"[DEBUG]   → No 'pdbUrl' found in API response for {confirmed_uniprot}")
+                else:
+                    print(f"[DEBUG]   → Empty or invalid API response for {confirmed_uniprot}: {af_json}")
+            except urlerror.HTTPError as e:
+                print(f"[DEBUG]   → HTTPError when querying AF API for {confirmed_uniprot}: {e.code} {e.reason}")
+        else:
+            failed_downloads.append({
+                "fasta_id": fasta_id,
+                "method": "No_confirmed_UniProt",
+                "error": "No matching UniProt ID found"
+            })
 
     print("Done.")
+
+    db = {}
+    db.setdefault('log', {})['FP_1_get_structures'] = {
+        'time': datetime.utcnow().isoformat(),
+        'person': args.person,
+        'args': {
+            'fasta': args.fasta,
+            'out_dir': args.out_dir,
+            'rules': args.rules,
+            'email': args.email
+        },
+        'successes': successes,
+        'failures': failures
+    }
+    try:
+        with open(pred_log, 'w') as jf:
+            json.dump(db, jf, indent=2)
+    except Exception as e:
+        print(f"Warning: failed to write process metadata: {e}")
+    else:
+        print(f"[INFO] Updated prediction log → {pred_log}")
 
 if __name__ == "__main__":
     main()
