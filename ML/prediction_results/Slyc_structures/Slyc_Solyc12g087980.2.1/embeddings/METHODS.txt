@@ -1,0 +1,11 @@
+This directory contains:
+ - Slyc_Solyc12g087980.2.1_function_tokens.txt: raw function annotation tokens per residue.
+ - Slyc_Solyc12g087980.2.1_function_logits.pt: pooled function logits tensor.
+
+Generation details:
+1. Generated function tokens via `model.generate(...)` with track="function".
+2. Encoded the resulting ESMProtein via `model.encode(...)`.
+3. Extracted logits with `model.logits(..., EMBEDDING_CONFIG)`.
+4. If logits were per-residue (2D), pooled by mean across residues to produce a single vector.
+5. Saved pooled logits as a .pt file.
+6. Recorded summary metrics (shape, mean, std, min, max, NaNs) in embeddings_summary.log.
