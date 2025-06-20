@@ -14,7 +14,7 @@ this script performs PCA, computes feature‐importance, and outputs:
 Usage:
     python ML/interpret_donor_features.py \
         --cache_file ML/cache.pt \
-        --model_dir ML/results \
+        --model_dir ML/training_results \
         --results_dir ML/interpret_results \
         --db BAHDv5.pfam.og.structure.json \
         --structures_dir structure/structures/
@@ -481,6 +481,86 @@ def main():
     plt.savefig(out_png_shape, dpi=120)
     plt.close()
     print(f"[INFO] Saved PCA donor-shape OG-color plot to {out_png_shape}")
+
+    # 2d) Combined PCA OG-color and donor-type plots (SVG, no legends)
+    print("[INFO] Saving combined PCA figure as SVG...")
+    # Reuse X_pca2 (OG) and df_plot (donor-type) from above
+    # If not in scope, recompute:
+    X_std = scaler.transform(X_mean)
+    X_pca = pca.transform(X_std)
+    df_og_all = pd.DataFrame({"pc1": X_pca[:, 0], "pc2": X_pca[:, 1], "og": og_labels})
+    df_dt = pd.DataFrame({
+        "pc1": X_pca[:, 0], "pc2": X_pca[:, 1],
+        "category": categories, "og": og_labels
+    })
+    df_dt = df_dt[df_dt["category"] != "none"]
+
+    # Determine common axis limits
+    pc1_min, pc1_max = df_og_all["pc1"].min(), df_og_all["pc1"].max()
+    pc2_min, pc2_max = df_og_all["pc2"].min(), df_og_all["pc2"].max()
+    pad1 = (pc1_max - pc1_min) * 0.05
+    pad2 = (pc2_max - pc2_min) * 0.05
+    xlim = (pc1_min - pad1, pc1_max + pad1)
+    ylim = (pc2_min - pad2, pc2_max + pad2)
+
+    fig, axes = plt.subplots(1, 2, figsize=(12, 6), sharex=True, sharey=True)
+    # Left: colored by OG
+    cmap = plt.get_cmap("tab20")
+    unique_ogs = sorted(set(og_labels))
+    for i, og in enumerate(unique_ogs):
+        mask = df_og_all["og"] == og
+        axes[0].scatter(
+            df_og_all.loc[mask, "pc1"], df_og_all.loc[mask, "pc2"],
+            c=[cmap(i % 20)], alpha=PCA_ALPHA, edgecolor=PCA_EDGECOLOR, linewidths=PCA_LINEWIDTHS
+        )
+    axes[0].set_title("PCA colored by OG")
+    # Right: colored by donor type
+    color_map = {"aromatic": "magenta", "aliphatic": "cyan", "both": "yellow"}
+    for cat, color in color_map.items():
+        mask = df_dt["category"] == cat
+        axes[1].scatter(
+            df_dt.loc[mask, "pc1"], df_dt.loc[mask, "pc2"],
+            c=color, alpha=PCA_ALPHA, edgecolor=PCA_EDGECOLOR, linewidths=PCA_LINEWIDTHS
+        )
+    # --- Overlay L2 model decision boundaries on donor-type panel ---
+    # Load L2 models (if not already in scope)
+    lr_ar_l2, lr_al_l2, *_ = load_trained_models(args.model_dir)
+    # Compute adjusted weights for standardized space
+    w_ar_raw = lr_ar_l2.coef_.flatten()
+    w_al_raw = lr_al_l2.coef_.flatten()
+    b_ar_raw = lr_ar_l2.intercept_[0]
+    b_al_raw = lr_al_l2.intercept_[0]
+    mean = scaler.mean_
+    scale = scaler.scale_
+    w_ar = w_ar_raw * scale
+    w_al = w_al_raw * scale
+    b_ar = b_ar_raw + np.dot(w_ar_raw, mean)
+    b_al = b_al_raw + np.dot(w_al_raw, mean)
+    # Project into PC1/PC2
+    w2d_ar = pca.components_[:2].dot(w_ar)
+    w2d_al = pca.components_[:2].dot(w_al)
+    # Plot lines over the donor-type axes[1]
+    xs_line = np.linspace(xlim[0], xlim[1], 200)
+    ys_ar_line = (-b_ar - w2d_ar[0]*xs_line) / w2d_ar[1]
+    ys_al_line = (-b_al - w2d_al[0]*xs_line) / w2d_al[1]
+    axes[1].plot(xs_line, ys_ar_line, linestyle='--', color='magenta', linewidth=1)
+    axes[1].plot(xs_line, ys_al_line, linestyle='--', color='cyan', linewidth=1)
+    axes[1].set_title("PCA colored by Donor Type")
+
+    # Set common labels and limits
+    xlabel = f"PC1 ({100*pca.explained_variance_ratio_[0]:.1f}% var)"
+    ylabel = f"PC2 ({100*pca.explained_variance_ratio_[1]:.1f}% var)"
+    for ax in axes:
+        ax.set_xlabel(xlabel)
+        ax.set_ylabel(ylabel)
+        ax.set_xlim(xlim)
+        ax.set_ylim(ylim)
+
+    plt.tight_layout()
+    out_svg = os.path.join(args.results_dir, "pca_combined.svg")
+    plt.savefig(out_svg, format="svg", dpi=120)
+    plt.close()
+    print(f"[INFO] Saved combined PCA SVG to {out_svg}")
 
     # 3) Extract top‐10 PCA features from PC1
     top10_idx, top10_loadings = extract_top_pca_features(pca, top_k=10)
