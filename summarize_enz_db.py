@@ -52,6 +52,48 @@ def main():
     num_donors = sum(1 for c in compounds.values() if c.get("is_donor") is True)
     num_acceptors = sum(1 for c in compounds.values() if c.get("is_acceptor") is True)
 
+    # build compound lookup by name
+    cmp_by_name = {
+        c.get("canonical_name"): c
+        for c in compounds.values()
+        if "canonical_name" in c
+    }
+
+    # count enzymes with valid fasta_id sequences (where fasta_id matches the enzyme key)
+    enzymes_with_sequences = sum(
+        1 for enz_id, e in enzymes.items()
+        if e.get("fasta_id") == enz_id
+    )
+
+    # categorize enzymes by associated donor types
+    enzymes_with_donors = 0
+    enzymes_aliphatic_only = 0
+    enzymes_with_aromatic = 0
+    enzymes_with_both = 0
+
+    for enz_id, e in enzymes.items():
+        fasta = e.get("fasta_id")
+        # only keep enzymes where the fasta_id exactly matches the enzyme key
+        if fasta != enz_id:
+            continue
+        # collect donor compounds for this enzyme
+        donors = [
+            cmp_by_name[name]
+            for name in e.get("associated_compounds", [])
+            if name in cmp_by_name and cmp_by_name[name].get("is_donor")
+        ]
+        if not donors:
+            continue
+        enzymes_with_donors += 1
+        has_aliph = any(d.get("aliphatic") for d in donors)
+        has_arom  = any(d.get("aromatic") for d in donors)
+        if has_aliph and not has_arom:
+            enzymes_aliphatic_only += 1
+        if has_arom:
+            enzymes_with_aromatic += 1
+        if has_aliph and has_arom:
+            enzymes_with_both += 1
+
     # write out
     stats = [
         ("number of enzymes",              num_enzymes),
@@ -60,6 +102,11 @@ def main():
         ("number of papers (PMID)",        num_pmid),
         ("number of donors",               num_donors),
         ("number of acceptors",            num_acceptors),
+        ("enzymes with valid sequences",   enzymes_with_sequences),
+        ("enzymes with any donors",        enzymes_with_donors),
+        ("enzymes with aliphatic-only donors", enzymes_aliphatic_only),
+        ("enzymes with aromatic donors",   enzymes_with_aromatic),
+        ("enzymes with both donor types",  enzymes_with_both),
     ]
 
     with open(out_path, 'w') as out:

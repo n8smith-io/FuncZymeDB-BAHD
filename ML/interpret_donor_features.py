@@ -216,6 +216,10 @@ def run_pca_and_plot(X_mean, y_ar, y_al, results_dir, model_dir):
     pad = (ymax - ymin) * 0.05
     plt.ylim(ymin - pad, ymax + pad)
 
+    # Force PC1 axis from -30 to +40 with specific ticks
+    plt.xlim(-30, 40)
+    plt.xticks([-20, 0, 20, 40])
+
     plt.title("Donor Type PCA of BAHD Function Embeddings")
     plt.xlabel("PC 1 (%.1f%% var)" % (100 * pca.explained_variance_ratio_[0]))
     plt.ylabel("PC 2 (%.1f%% var)" % (100 * pca.explained_variance_ratio_[1]))
@@ -406,6 +410,16 @@ def main():
     # 2a) Run PCA + plot
     pca, scaler = run_pca_and_plot(X_mean, y_ar, y_al, args.results_dir, args.model_dir)
 
+    # Identify PC1 outliers > 60
+    X_std_all = scaler.transform(X_mean)
+    X_pca_all = pca.transform(X_std_all)
+    threshold = 60.0
+    out_idxs = np.where(X_pca_all[:, 0] > threshold)[0]
+    if out_idxs.size:
+        print(f"[INFO] PC1 outliers (PC1 > {threshold}):")
+        for idx in out_idxs:
+            print(f"  {fasta_list[idx]}: PC1 = {X_pca_all[idx,0]:.2f}")
+
     # 2b) PCA plot colored by orthologous group
     print("[INFO] Plotting PCA colored by orthologous group …")
     # Recompute standardized & PCA projection
@@ -555,6 +569,11 @@ def main():
         ax.set_ylabel(ylabel)
         ax.set_xlim(xlim)
         ax.set_ylim(ylim)
+
+    # Force PC1 axis from -30 to +40 with specific ticks for combined plot
+    for ax in axes:
+        ax.set_xlim(-30, 40)
+        ax.set_xticks([-20, 0, 20, 40])
 
     plt.tight_layout()
     out_svg = os.path.join(args.results_dir, "pca_combined.svg")

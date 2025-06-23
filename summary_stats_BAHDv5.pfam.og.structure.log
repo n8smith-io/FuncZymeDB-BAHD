@@ -4,3 +4,8 @@ number of papers (DOI): 229
 number of papers (PMID): 172
 number of donors: 90
 number of acceptors: 413
+enzymes with valid sequences: 285
+enzymes with any donors: 282
+enzymes with aliphatic-only donors: 102
+enzymes with aromatic donors: 178
+enzymes with both donor types: 14
