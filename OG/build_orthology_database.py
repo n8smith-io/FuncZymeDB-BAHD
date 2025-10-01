@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """
+build_orthology_database.py
+
 Script to build an orthology database from BLAST results and orthogroups,
 enrich it with species and lineage information, then annotate and update
 an enzyme JSON database with orthologous group assignments.
@@ -7,11 +9,11 @@ an enzyme JSON database with orthologous group assignments.
 Usage example:
 python OG/build_orthology_database.py \
   --blast OG/BAHDv5_blast_against_all_unchar_BAHD.out \
-  --orthogroups OG/orthogroups.tsv \
+  --orthogroups OG/Orthogroups.tsv \
   --lineages OG/species_lineages.tsv \
-  --enz_db BAHDv5.pfam.json \
-  --output_orthology_db OG/BAHDv5_orthology_db.json \
-  --output_enz_db BAHDv5.pfam.og.json \
+  --enz_db BAHDv6.pfam.json \
+  --output_orthology_db OG/BAHDv6_orthology_db.json \
+  --output_enz_db BAHDv6.pfam.og.json \
   --person NS
 
 """

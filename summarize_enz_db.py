@@ -105,7 +105,7 @@ def main():
         ("enzymes with valid sequences",   enzymes_with_sequences),
         ("enzymes with any donors",        enzymes_with_donors),
         ("enzymes with aliphatic-only donors", enzymes_aliphatic_only),
-        ("enzymes with aromatic donors",   enzymes_with_aromatic),
+        ("enzymes with aromatic-only donors",   enzymes_with_aromatic),
         ("enzymes with both donor types",  enzymes_with_both),
     ]
 

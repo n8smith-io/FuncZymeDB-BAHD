@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """
+build_enz_cpd_seq_database.py
+
 Builds an enzyme, compound, and sequence database with optional sequence handling.
 
 This script performs the following steps:
@@ -13,10 +15,10 @@ This script performs the following steps:
 
 Usage example:
 python build_enz_cpd_seq_database.py \
-  --compound_file BAHDv5_compound_data.tsv \
+  --compound_file BAHDv6_compound_data.tsv \
   --activity_file BAHDv5_activity_data.tsv \
-  --output_db BAHDv5.json \
-  --output_fasta BAHDv5.fasta \
+  --output_db BAHDv6.json \
+  --output_fasta BAHDv6.fasta \
   --person NS \
   --fetch_seqs --ncbi_email nss97@cornell.edu --seq_db protein \
   --manual_fasta BAHDv5_manual_sequences.fasta \
@@ -30,8 +32,12 @@ import sys
 import subprocess
 import re
 import os
+import time
 from collections import defaultdict
-from typing import Dict, Set, Optional, List, Tuple
+from typing import Any, Dict, Set, Optional, List, Tuple
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote_plus
+from urllib.request import Request, urlopen
 from Bio import Entrez
 from datetime import datetime
 
@@ -49,21 +55,21 @@ class Compound:
     """
     def __init__(self, canonical_name: str, inchi_key: str = NA,
                  pubchem_id: str = NA, chebi_id: str = NA,
-                 smiles: str = NA, verified_smiles: str = NA,
+                 smiles: str = NA, smiles_verified: bool = False,
                  aromatic: bool = False, aliphatic: bool = False,
                  compound_type: str = NA,
                  compound_notes: str = NA, verified_by: str = NA,
                  row_index: Optional[Set[str]] = None,
                  alternative_names: Optional[Set[str]] = None,
-                 classification: Optional[Dict[str, str]] = None):
+                 npclassifier: Optional[Dict[str, Any]] = None):
         self.canonical_name = canonical_name
         # Store alternative names as a set (canonical name is always included)
         self.alternative_names = alternative_names if alternative_names else {canonical_name}
         self.inchi_key = inchi_key
         self.pubchem_id = pubchem_id
         self.chebi_id = chebi_id
-        self.smiles = smiles
-        self.verified_smiles = verified_smiles
+        self.smiles = normalize_smiles(smiles)
+        self._smiles_verified = bool(smiles_verified and self.smiles != NA)
         self.aromatic = aromatic
         self.aliphatic = aliphatic
         # Set role flags based on compound_type (case-insensitive)
@@ -73,7 +79,8 @@ class Compound:
         self.compound_notes = compound_notes
         self.verified_by = verified_by
         self.row_index = row_index if row_index else set()
-        self.classification = classification if classification else {}
+        self.npclassifier = sanitize_npclassifier(npclassifier)
+        self._npclassifier_attempted = bool(self.npclassifier)
 
     def add_alternative_names(self, names: Set[str]):
         """Add new alternative names."""
@@ -92,6 +99,36 @@ class Compound:
         elif stype == "acceptor":
             self.is_acceptor = True
 
+    def update_smiles(self, smiles: str, is_verified: bool = False):
+        """Update the stored SMILES, preferring verified values when available."""
+        normalized = normalize_smiles(smiles)
+        if normalized == NA:
+            return
+        if self.smiles == NA or not self.smiles.strip():
+            self.smiles = normalized
+            self._smiles_verified = bool(is_verified)
+            return
+        if is_verified and (not self._smiles_verified or self.smiles != normalized):
+            self.smiles = normalized
+            self._smiles_verified = True
+
+    def set_npclassifier(self, data: Optional[Dict[str, Any]]):
+        """Store NPClassifier annotations for this compound."""
+        self.npclassifier = sanitize_npclassifier(data)
+        self._npclassifier_attempted = True
+
+    def mark_npclassifier_attempted(self):
+        """Record that an NPClassifier lookup was attempted even if it failed."""
+        self._npclassifier_attempted = True
+
+    @property
+    def npclassifier_attempted(self) -> bool:
+        return self._npclassifier_attempted
+
+    def has_smiles(self) -> bool:
+        """Return True if a usable SMILES string is available."""
+        return self.smiles not in (NA, "")
+
     def to_dict(self) -> Dict:
         """Return a dictionary representation for JSON export."""
         return {
@@ -101,7 +138,6 @@ class Compound:
             "pubchem_id": self.pubchem_id,
             "chebi_id": self.chebi_id,
             "smiles": self.smiles,
-            "verified_smiles": self.verified_smiles,
             "aromatic": self.aromatic,
             "aliphatic": self.aliphatic,
             "is_donor": self.is_donor,
@@ -110,7 +146,7 @@ class Compound:
             "compound_notes": self.compound_notes,
             "verified_by": self.verified_by,
             "row_index": list(self.row_index),
-            "classification": self.classification
+            "npclassifier": self.npclassifier
         }
     
     def __hash__(self):
@@ -121,7 +157,136 @@ class Compound:
         if not isinstance(other, Compound):
             return False
         return self.canonical_name.lower() == other.canonical_name.lower()
-    
+
+
+def normalize_smiles(smiles: Optional[str]) -> str:
+    """Return a cleaned SMILES string or NA if unavailable."""
+    if smiles is None:
+        return NA
+    value = str(smiles).strip()
+    if not value or value.upper() == NA:
+        return NA
+    return value
+
+
+def select_smiles(smiles: Optional[str], verified_smiles: Optional[str]) -> Tuple[str, bool]:
+    """Choose between verified and original SMILES, preferring verified values."""
+    for candidate, is_verified in ((verified_smiles, True), (smiles, False)):
+        normalized = normalize_smiles(candidate)
+        if normalized != NA:
+            return normalized, is_verified
+    return NA, False
+
+
+def sanitize_npclassifier(data: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Normalize NPClassifier payloads for consistent storage."""
+    if not data:
+        return {}
+    sanitized: Dict[str, Any] = {}
+    for key in ("class_results", "superclass_results", "pathway_results"):
+        values = data.get(key)
+        if values is None:
+            continue
+        if not isinstance(values, list):
+            values = [values]
+        sanitized[key] = [str(v) for v in values if v is not None]
+    if "isglycoside" in data:
+        sanitized["isglycoside"] = bool(data.get("isglycoside"))
+    return sanitized
+
+
+
+class NPClassifierClient:
+    """Minimal client for the NPClassifier API with throttling and caching."""
+    BASE_URL = "https://npclassifier.gnps2.org/classify"
+
+    def __init__(self, min_interval: float = 0.5, timeout: int = 15, max_retries: int = 3):
+        self.min_interval = max(min_interval, 0.0)
+        self.timeout = timeout
+        self.max_retries = max(1, max_retries)
+        self._last_request = 0.0
+        self._cache: Dict[str, Optional[Dict[str, Any]]] = {}
+
+    def _respect_throttle(self, attempt: int = 0) -> None:
+        """Sleep if necessary to respect the configured throttle."""
+        elapsed = time.time() - self._last_request
+        wait = max(self.min_interval - elapsed, 0.0) + (self.min_interval * attempt if attempt else 0.0)
+        if wait > 0:
+            time.sleep(wait)
+
+    def classify(self, smiles: str) -> Optional[Dict[str, Any]]:
+        """Query NPClassifier for a SMILES string and return parsed annotations."""
+        normalized = normalize_smiles(smiles)
+        if normalized == NA:
+            return None
+
+        if normalized in self._cache:
+            return self._cache[normalized]
+
+        last_error: Optional[Exception] = None
+        for attempt in range(self.max_retries):
+            self._respect_throttle(attempt)
+            try:
+                request = Request(
+                    f"{self.BASE_URL}?smiles={quote_plus(normalized)}",
+                    headers={"Accept": "application/json"}
+                )
+                with urlopen(request, timeout=self.timeout) as response:
+                    payload = json.loads(response.read().decode("utf-8"))
+            except HTTPError as exc:
+                last_error = exc
+                self._last_request = time.time()
+                if (exc.code == 429 or 500 <= exc.code < 600) and attempt < self.max_retries - 1:
+                    continue
+                break
+            except (URLError, TimeoutError, json.JSONDecodeError, ValueError) as exc:
+                last_error = exc
+                self._last_request = time.time()
+                if attempt < self.max_retries - 1:
+                    continue
+                break
+            except Exception as exc:
+                last_error = exc
+                self._last_request = time.time()
+                if attempt < self.max_retries - 1:
+                    continue
+                break
+            else:
+                self._last_request = time.time()
+                sanitized = sanitize_npclassifier(payload)
+                self._cache[normalized] = sanitized
+                return sanitized
+
+        if last_error:
+            print(f"Warning: NPClassifier request failed for {normalized}: {last_error}")
+        self._cache[normalized] = None
+        return None
+
+
+def annotate_compounds_with_npclassifier(compound_registry: Dict[str, Compound],
+                                         client: Optional[NPClassifierClient] = None) -> None:
+    """Annotate compounds that have SMILES strings using NPClassifier."""
+    if client is None:
+        client = NPClassifierClient()
+
+    attempted = 0
+    successes = 0
+    for compound in compound_registry.values():
+        if not compound.has_smiles() or compound.npclassifier_attempted:
+            continue
+        attempted += 1
+        result = client.classify(compound.smiles)
+        if result is not None:
+            compound.set_npclassifier(result)
+            if result:
+                successes += 1
+        else:
+            compound.mark_npclassifier_attempted()
+
+    if attempted:
+        print(f"NPClassifier annotations attempted: {attempted}, successful: {successes}")
+
+
 class Enzyme:
     """
     Represents an enzyme with its identifying information. The unique enzyme id is computed as
@@ -255,23 +420,30 @@ def parse_compound_str(compound_str: str, role: Optional[str] = None,
     Returns a set of Compound objects.
     """
     compounds = set()
-    if compound_str.strip() == "" or compound_str.strip().upper() == NA:
+    cleaned_str = sanitize_string(compound_str, default="")
+    if cleaned_str == "" or cleaned_str.upper() == NA:
         compounds.add(Compound(NA))
         return compounds
 
-    for comp_part in compound_str.split(";"):
-        parts = [p.strip() for p in comp_part.split("|")]
-        if len(parts) != 4:
+    for comp_part in cleaned_str.split(";"):
+        raw_parts = comp_part.split("|")
+        if len(raw_parts) != 4:
             continue
-        name = parts[0] if parts[0] else NA
-        pubchem = parts[1].replace("CID:", "").strip() if "CID:" in parts[1] else NA
-        inchi_key = parts[2] if parts[2] else NA
-        chebi = parts[3].replace("CHEBI:", "").strip() if "CHEBI:" in parts[3] else NA
+        name = sanitize_string(raw_parts[0], default=NA)
+        pubchem_field = sanitize_string(raw_parts[1], default=NA)
+        if pubchem_field != NA and pubchem_field.upper().startswith("CID:"):
+            pubchem_field = pubchem_field.split("CID:", 1)[1]
+        pubchem = sanitize_string(pubchem_field, default=NA)
+        inchi_key = sanitize_string(raw_parts[2], default=NA)
+        chebi_field = sanitize_string(raw_parts[3], default=NA)
+        if chebi_field != NA and chebi_field.upper().startswith("CHEBI:"):
+            chebi_field = chebi_field.split("CHEBI:", 1)[1]
+        chebi = sanitize_string(chebi_field, default=NA)
         compound = Compound(canonical_name=name,
                             inchi_key=inchi_key,
                             pubchem_id=pubchem,
                             chebi_id=chebi)
-        compound.add_row_index(index)
+        compound.add_row_index(sanitize_string(index))
         if role:
             compound.update_role(role)
         compounds.add(compound)
@@ -290,34 +462,56 @@ def import_substrate_file(filename: str) -> Tuple[Dict[str, Compound], Dict[str,
         with open(filename, newline="", encoding="utf-8-sig", errors="replace") as tsvfile:
             reader = csv.DictReader(tsvfile, delimiter="\t")
             for row in reader:
-                names_list = [name.strip() for name in row["COMPOUND_NAME"].split(";") if name.strip()]
+                raw_name_field = sanitize_string(row.get("COMPOUND_NAME", ""), default="")
+                names_list = []
+                for name in raw_name_field.split(";"):
+                    cleaned_name = sanitize_string(name, default="")
+                    if cleaned_name:
+                        names_list.append(cleaned_name)
                 if not names_list:
                     continue
                 canonical = names_list[0]
                 alternative_names = set(names_list)
-                aromatic = row.get("AROMATIC", "0").strip() == "1"
-                aliphatic = row.get("ALIPHATIC", "0").strip() == "1"
-                compound_type = row.get("COMPOUND_TYPE", NA)
+                aromatic = get_sanitized_value(row, "AROMATIC", default="0") == "1"
+                aliphatic = get_sanitized_value(row, "ALIPHATIC", default="0") == "1"
+                compound_type = get_sanitized_value(row, "COMPOUND_TYPE")
+                smiles_value, smiles_verified = select_smiles(
+                    row.get("SMILES", NA),
+                    row.get("VERIFIED_SMILES", NA)
+                )
+                cid_field = get_sanitized_value(row, "CID")
+                if cid_field != NA and cid_field.upper().startswith("CID:"):
+                    cid_field = cid_field.split("CID:", 1)[1]
+                pubchem_id = sanitize_string(cid_field, default=NA)
+                chebi_field = get_sanitized_value(row, "CHEBI")
+                if chebi_field != NA and chebi_field.upper().startswith("CHEBI:"):
+                    chebi_field = chebi_field.split("CHEBI:", 1)[1]
+                chebi_id = sanitize_string(chebi_field, default=NA)
+                row_id = get_sanitized_value(row, "ROW_ID")
                 comp = Compound(
                     canonical_name=canonical,
                     alternative_names=alternative_names,
-                    inchi_key=row.get("INCHIKEY", NA).strip(),
-                    pubchem_id=row.get("CID", NA).replace("CID:", "").strip(),
-                    chebi_id=row.get("CHEBI", NA).replace("CHEBI:", "").strip(),
-                    smiles=row.get("SMILES", NA).strip(),
-                    verified_smiles=row.get("VERIFIED_SMILES", NA).strip(),
+                    inchi_key=get_sanitized_value(row, "INCHIKEY"),
+                    pubchem_id=pubchem_id,
+                    chebi_id=chebi_id,
+                    smiles=smiles_value,
+                    smiles_verified=smiles_verified,
                     aromatic=aromatic,
                     aliphatic=aliphatic,
                     compound_type=compound_type,
-                    compound_notes=row.get("COMPOUND_NOTES", NA).strip(),
-                    verified_by=row.get("VERIFIED_BY", NA).strip(),
-                    row_index={row.get("ROW_ID", NA)}
+                    compound_notes=get_sanitized_value(row, "COMPOUND_NOTES"),
+                    verified_by=get_sanitized_value(row, "VERIFIED_BY"),
+                    row_index={row_id}
                 )
                 key_lower = canonical.lower()
                 if key_lower in name_lookup:
                     existing_comp = name_lookup[key_lower]
-                    existing_comp.add_row_index(row.get("ROW_ID", NA))
+                    existing_comp.add_row_index(row_id)
                     existing_comp.update_role(compound_type)
+                    existing_comp.update_smiles(smiles_value, smiles_verified)
+                    existing_comp.add_alternative_names(set(names_list))
+                    for n in names_list:
+                        name_lookup[n.lower()] = existing_comp
                     comp = existing_comp
                 else:
                     compound_registry[canonical] = comp
@@ -333,33 +527,34 @@ def ingest_enzyme_record(record: Dict[str, str],
                            compound_registry: Dict[str, Compound],
                            name_lookup: Dict[str, Compound],
                            nonmatch_logs: Dict[str, Set[str]]):
-    row_index = record.get("INDEX", NA)
-    common_name = record.get("ENZYME_COMMON_NAME", NA)
-    full_name = record.get("ENZYME_FULL_NAME", NA)
-    organism = record.get("SPECIES", NA)
+    row_index = get_sanitized_value(record, "INDEX")
+    common_name = get_sanitized_value(record, "ENZYME_COMMON_NAME")
+    full_name = get_sanitized_value(record, "ENZYME_FULL_NAME")
+    organism = get_sanitized_value(record, "SPECIES")
 
     citation = {
-        "DOI": record.get("DOI", NA),
-        "TITLE": record.get("TITLE", NA),
-        "PMID": record.get("PMID", NA)
+        "DOI": get_sanitized_value(record, "DOI"),
+        "TITLE": get_sanitized_value(record, "TITLE"),
+        "PMID": get_sanitized_value(record, "PMID")
     }
 
     sequence_ids = {
-        "GENBANK_PROT": record.get("GENBANK_PROT", NA),
-        "GENBANK_NUC": record.get("GENBANK_NUC", NA),
-        "UNIPROT_ID": record.get("UNIPROT_ID", NA),
-        "SWISSPROT_ID": record.get("SWISSPROT_ID", NA),
-        "ALT_ID": record.get("ALT_ID", NA)
+        "GENBANK_PROT": get_sanitized_value(record, "GENBANK_PROT"),
+        "GENBANK_NUC": get_sanitized_value(record, "GENBANK_NUC"),
+        "UNIPROT_ID": get_sanitized_value(record, "UNIPROT_ID"),
+        "SWISSPROT_ID": get_sanitized_value(record, "SWISSPROT_ID"),
+        "ALT_ID": get_sanitized_value(record, "ALT_ID")
     }
 
     additional_metadata = {
-        "FAMILY": record.get("FAMILY", NA),
-        "KINGDOM": record.get("KINGDOM", NA),
-        "PFAM_DOMAIN": record.get("PFAM_DOMAIN", NA),
-        "EC_NUMBER": record.get("EC_NUMBER", NA)
+        "FAMILY": get_sanitized_value(record, "FAMILY"),
+        "KINGDOM": get_sanitized_value(record, "KINGDOM"),
+        "PFAM_DOMAIN": get_sanitized_value(record, "PFAM_DOMAIN"),
+        "EC_NUMBER": get_sanitized_value(record, "EC_NUMBER")
     }
 
-    manual_seq = record.get("manual_seq?", NA).strip().lower() in {"1", "true", "yes"}
+    manual_seq_val = get_sanitized_value(record, "manual_seq?", default="0").lower()
+    manual_seq = manual_seq_val in {"1", "true", "yes"}
 
     if sequence_ids.get("GENBANK_PROT", NA) != NA:
         unique_id = f"{common_name}_{sequence_ids.get('GENBANK_PROT')}"
@@ -370,7 +565,7 @@ def ingest_enzyme_record(record: Dict[str, str],
     else:
         unique_id = f"{common_name}_NA"
 
-    unique_id = sanitize_id(unique_id)
+    unique_id = sanitize_string(unique_id)
 
     if unique_id in enzyme_registry:
         enzyme = enzyme_registry[unique_id]
@@ -395,7 +590,7 @@ def ingest_enzyme_record(record: Dict[str, str],
                         manual_seq=manual_seq)
         enzyme_registry[unique_id] = enzyme
 
-    rhea_id = record.get("RHEA_ID", NA)
+    rhea_id = get_sanitized_value(record, "RHEA_ID")
 
     def match_and_update(compounds: Set[Compound], col_name: str) -> Set[Compound]:
         matched = set()
@@ -404,10 +599,13 @@ def ingest_enzyme_record(record: Dict[str, str],
             if key in name_lookup:
                 substrate_comp = name_lookup[key]
                 substrate_comp.add_row_index(row_index)
+                if comp.canonical_name not in substrate_comp.alternative_names:
+                    substrate_comp.add_alternative_names({comp.canonical_name})
                 if comp.is_donor:
                     substrate_comp.is_donor = True
                 if comp.is_acceptor:
                     substrate_comp.is_acceptor = True
+                name_lookup[comp.canonical_name.lower()] = substrate_comp
                 matched.add(substrate_comp)
                 # The two lines of code below this comment may result in a compound being identified as both a product and another compound type
                 # This may be appropriate, but I haven't yet made a final determination
@@ -482,12 +680,24 @@ def update_fasta_ids(enzyme_registry: Dict[str, Enzyme], header_mapping: Dict[st
             # Look up the current fasta_id in the mapping; if found, update it.
             enzyme.fasta_id = header_mapping.get(enzyme.fasta_id, enzyme.fasta_id)
 
-def sanitize_id(s: str) -> str:
+def sanitize_string(value: Optional[str], default: str = NA) -> str:
     """
-    Remove non-ASCII characters from the given string.
-    This helps ensure that the unique identifiers used as JSON keys are clean.
+    Strip surrounding whitespace, drop non-ASCII characters, and normalize blank entries.
     """
-    return s.encode("ascii", "ignore").decode("ascii")
+    if value is None:
+        return default
+    cleaned = str(value).strip()
+    if not cleaned:
+        return default
+    cleaned = cleaned.encode("ascii", "ignore").decode("ascii")
+    if not cleaned:
+        return default
+    return cleaned
+
+
+def get_sanitized_value(row: Dict[str, str], key: str, default: str = NA) -> str:
+    """Fetch a value from a TSV row and sanitize whitespace/non-ASCII characters."""
+    return sanitize_string(row.get(key, default), default=default)
 
 # =============================================================================
 # Functions for sequence fetching
@@ -543,7 +753,7 @@ def fetch_sequences_for_enzymes(enzyme_registry: Dict[str, Enzyme], output_fasta
                 refined_accession = candidate
                 enzyme.sequence_ids["GENBANK_PROT"] = refined_accession
                 # Recompute enzyme_id and update fasta_id accordingly.
-                enzyme.enzyme_id = sanitize_id(f"{enzyme.common_name}_{refined_accession}")
+                enzyme.enzyme_id = sanitize_string(f"{enzyme.common_name}_{refined_accession}")
                 enzyme.fasta_id = enzyme.enzyme_id
                 # Update FASTA header to match the new enzyme_id.
                 lines = result.splitlines()
@@ -842,6 +1052,9 @@ def main():
             print(f"Non-matches for {col} column:")
             for nm in sorted(nonmatch_logs[col]):
                 print(f" - {nm}")
+
+    print("Annotating compounds with NPClassifier...")
+    annotate_compounds_with_npclassifier(compound_registry)
 
     # --- Sequence Processing ---
     # Always write to the final FASTA file specified by --output_fasta

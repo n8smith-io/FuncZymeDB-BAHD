@@ -1,0 +1,11 @@
+number of enzymes: 518
+number of enzymes with unique sequences: 298
+number of papers (DOI): 229
+number of papers (PMID): 172
+number of donors: 77
+number of acceptors: 409
+enzymes with valid sequences: 297
+enzymes with any donors: 293
+enzymes with aliphatic-only donors: 105
+enzymes with aromatic-only donors: 186
+enzymes with both donor types: 16

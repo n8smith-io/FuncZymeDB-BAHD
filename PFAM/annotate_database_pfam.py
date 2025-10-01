@@ -10,9 +10,9 @@ filter the FASTA accordingly, and record process metadata.
 Usage example:
 python PFAM/annotate_database_pfam.py \
   --hmm PFAM/BAHDv5_PFAM02458_hits.cut_ga.tbl \
-  --enz_db BAHDv5.json \
-  --output_db BAHDv5.pfam.json \
-  --output_fasta BAHDv5.pfam.fasta \
+  --enz_db BAHDv6.json \
+  --output_db BAHDv6.pfam.json \
+  --output_fasta BAHDv6.pfam.fasta \
   --person NS
 
 """
