@@ -8,21 +8,24 @@ This script performs the following steps:
   1. Read a standardized compound TSV file (with COMPOUND_TYPE for donor, acceptor, product).
   2. Read an enzyme activity TSV file (with SUBSTRATE, DONOR, ACCEPTOR, PRODUCT columns).
   3. Build or update a JSON database of enzymes, reactions, and compounds.
-  4. Optionally fetch sequences from NCBI using GENBANK_PROT accessions (--fetch_seqs).
-  5. Optionally append manually curated FASTA sequences for enzymes marked manual_seq (--manual_fasta).
-  6. Optionally merge duplicate sequences in-place in the final FASTA file using seqkit (--merge_seqs).
-  7. Output a final JSON file (--output_file) and a final FASTA file (--output_fasta).
+  4. Initialize the output FASTA, load any manually curated FASTA sequences, and track them by enzyme.
+  5. Use BLASTP (Entrez API) to identify 100% identity matches for sequences lacking GENBANK_PROT accessions,
+     confirm organism matches, and update enzyme entries while retaining the prior identifier as alt_enzyme_id.
+  6. Fetch sequences from NCBI using updated GENBANK_PROT accessions (--fetch_seqs) and write them to the FASTA.
+  7. Append any remaining manual sequences, ensuring fasta_id fields are populated for unresolved accessions.
+  8. Optionally merge duplicate sequences in-place in the final FASTA file using seqkit (--merge_seqs).
+  9. Output a final JSON file (--output_file) and a final FASTA file (--output_fasta).
 
 Usage example:
 python build_enz_cpd_seq_database.py \
   --compound_file BAHDv6_compound_data.tsv \
-  --activity_file BAHDv5_activity_data.tsv \
+  --activity_file BAHDv6_activity_data.tsv \
   --output_db BAHDv6.json \
   --output_fasta BAHDv6.fasta \
   --person NS \
   --fetch_seqs --ncbi_email nss97@cornell.edu --seq_db protein \
-  --manual_fasta BAHDv5_manual_sequences.fasta \
-  --merge_seqs --merge_log BAHDv5_seq_merge.log
+  --manual_fasta BAHDv6_manual_sequences.fasta \
+  --merge_seqs --merge_log BAHDv6_seq_merge.log
 """
 
 import argparse
@@ -33,12 +36,16 @@ import subprocess
 import re
 import os
 import time
+import hashlib
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict
 from typing import Any, Dict, Set, Optional, List, Tuple
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote_plus
 from urllib.request import Request, urlopen
 from Bio import Entrez
+from Bio.Blast import NCBIWWW, NCBIXML
 from datetime import datetime
 
 NA = "NA"
@@ -330,6 +337,7 @@ class Enzyme:
         self.reactions: Set["Reaction"] = set()
         self.associated_compounds: Set[Compound] = set()
         self.manual_seq = manual_seq
+        self.alt_enzyme_id = NA
         # fasta_id Initially, it is set to NA. If this is not NA, the enzyme has a sequence.
         self.fasta_id = NA
 
@@ -355,6 +363,7 @@ class Enzyme:
             "reactions": [rxn.row_index for rxn in self.reactions],
             "associated_compounds": [comp.canonical_name for comp in self.associated_compounds],
             "manual_seq": self.manual_seq,
+            "alt_enzyme_id": self.alt_enzyme_id,
             "fasta_id": self.fasta_id
         }
 
@@ -719,15 +728,15 @@ def fetch_sequences_for_enzymes(enzyme_registry: Dict[str, Enzyme], output_fasta
     Fetch FASTA sequences for enzymes using only the GENBANK_PROT accession.
     When a sequence is successfully fetched, update the GENBANK_PROT field with the refined accession,
     and recompute enzyme_id and fasta_id accordingly.
-    Skip enzymes with manual_seq True.
+    Manual sequences are eligible once a GENBANK_PROT accession has been assigned.
     """
     Entrez.email = email
     with open(output_fasta, "w") as outfile, open("failed_seq_fetches.log", "w") as logf:
         for enzyme in enzyme_registry.values():
-            # Only fetch if GENBANK_PROT is available and manual_seq is False.
+            # Only fetch if a valid GENBANK_PROT accession is available.
             accession = enzyme.sequence_ids.get("GENBANK_PROT", NA)
-            if enzyme.manual_seq or accession == NA:
-                continue  # Skip manual sequences or those without a valid GENBANK_PROT accession.
+            if accession == NA:
+                continue  # Skip enzymes without a valid GENBANK_PROT accession.
             print(f"Fetching sequence for {enzyme.enzyme_id} (accession: {accession})")
             result = fetch_fasta(accession, db)
             candidate = accession
@@ -769,36 +778,230 @@ def fetch_sequences_for_enzymes(enzyme_registry: Dict[str, Enzyme], output_fasta
     print(f"All sequences have been written to {output_fasta}")
     print("Failed fetches have been logged to failed_seq_fetches.log")
 
-def import_manual_sequences(manual_fasta: str, enzyme_registry: Dict[str, Enzyme]) -> None:
-    """
-    Import manual sequences from a FASTA file and update the fasta_id attribute for enzymes with manual_seq True.
-    The FASTA file should have headers matching the enzyme_id (without the leading '>').
-    """
-    manual_sequences = {}
+def load_manual_sequences(manual_fasta: str) -> Dict[str, str]:
+    """Read a FASTA file of manual sequences into a mapping of header -> sequence."""
+    sequences: Dict[str, str] = {}
     with open(manual_fasta, "r", encoding="utf-8", errors="replace") as f:
         header = None
-        seq_lines = []
-        for line in f:
-            line = line.rstrip("\n")
+        seq_lines: List[str] = []
+        for raw_line in f:
+            line = raw_line.rstrip("\n")
             if line.startswith(">"):
                 if header is not None:
-                    manual_sequences[header] = "".join(seq_lines)
-                header = line[1:].strip()  # Remove ">"
+                    sequences[header] = "".join(seq_lines)
+                header = line[1:].strip()
                 seq_lines = []
             else:
-                seq_lines.append(line)
+                seq_lines.append(line.strip())
         if header is not None:
-            manual_sequences[header] = "".join(seq_lines)
-    
-    # Update enzyme records: for each enzyme with manual_seq True, update fasta_id if a manual sequence is provided.
-    for enzyme in enzyme_registry.values():
-        if enzyme.manual_seq:
-            if enzyme.enzyme_id in manual_sequences:
-                # Update fasta_id to be the manual header (which should match enzyme_id).
-                enzyme.fasta_id = enzyme.enzyme_id
-                print(f"Updated manual sequence for enzyme: {enzyme.enzyme_id}")
-            else:
-                print(f"Warning: No manual sequence found for enzyme: {enzyme.enzyme_id}")
+            sequences[header] = "".join(seq_lines)
+    return sequences
+
+
+def map_manual_sequences_to_enzymes(manual_sequences: Dict[str, str],
+                                    enzyme_registry: Dict[str, Enzyme]) -> Dict[Enzyme, str]:
+    """Map manual FASTA headers to Enzyme objects in the registry."""
+    mapped: Dict[Enzyme, str] = {}
+    id_lookup = {enzyme.enzyme_id: enzyme for enzyme in enzyme_registry.values()}
+    for header, sequence in manual_sequences.items():
+        enzyme = id_lookup.get(header)
+        if not enzyme:
+            print(f"Warning: Manual FASTA header {header} does not match any enzyme_id; skipping.")
+            continue
+        mapped[enzyme] = sequence
+    return mapped
+
+
+def extract_species_from_hit(hit_def: str) -> str:
+    """Extract the species name from a BLAST hit definition, if present."""
+    if not hit_def:
+        return ""
+    match = re.search(r"\[(.+?)\]$", hit_def)
+    if match:
+        return match.group(1)
+    return ""
+
+
+def species_matches(reference_species: str, candidate_species: str) -> bool:
+    """Return True when both genus and species tokens from reference are found in the candidate string."""
+    if not reference_species or reference_species.upper() == NA or not candidate_species:
+        return False
+    reference_parts = reference_species.split()
+    if len(reference_parts) < 2:
+        ref_lower = reference_species.lower()
+        return ref_lower in candidate_species.lower()
+    genus_token = reference_parts[0].lower()
+    species_token = reference_parts[1].lower()
+    candidate_lower = candidate_species.lower()
+    return genus_token in candidate_lower and species_token in candidate_lower
+
+
+def resolve_accessions_via_blast(enzyme_registry: Dict[str, Enzyme],
+                                 manual_enzyme_sequences: Dict[Enzyme, str],
+                                 email: str,
+                                 blast_db: str = "nr",
+                                 hitlist_size: int = 10,
+                                 request_delay: float = 0.34,
+                                 max_workers: int = 10) -> None:
+    """Resolve GenBank accessions for manual sequences using parallel BLASTP queries."""
+    if not manual_enzyme_sequences:
+        return
+
+    Entrez.email = email
+    registry_keys = {id(enzyme): key for key, enzyme in enzyme_registry.items()}
+    resolved_count = 0
+    unresolved: List[str] = []
+
+    result_cache: Dict[str, Dict[str, Any]] = {}
+    tasks: List[Tuple[Enzyme, str, int]] = []
+    sequences_to_schedule: Dict[str, Tuple[str, int]] = {}
+
+    for enzyme, raw_sequence in manual_enzyme_sequences.items():
+        existing_accession = enzyme.sequence_ids.get("GENBANK_PROT", NA)
+        if existing_accession != NA:
+            continue
+
+        sequence = re.sub(r"\s+", "", raw_sequence or "")
+        if not sequence:
+            print(f"Warning: Manual sequence for {enzyme.enzyme_id} is empty; skipping BLAST.")
+            unresolved.append(enzyme.enzyme_id)
+            continue
+
+        seq_key = hashlib.md5(sequence.encode("utf-8")).hexdigest()
+        seq_len = len(sequence)
+        tasks.append((enzyme, seq_key, seq_len))
+        if seq_key not in result_cache and seq_key not in sequences_to_schedule:
+            sequences_to_schedule[seq_key] = (sequence, seq_len)
+
+    if not tasks:
+        return
+
+    rate_lock = threading.Lock()
+    next_allowed = time.monotonic()
+    max_workers = max(1, int(max_workers))
+
+    def run_blast_job(sequence: str, seq_len: int) -> Dict[str, Any]:
+        nonlocal next_allowed
+
+        def acquire_slot():
+            if request_delay <= 0:
+                return
+            while True:
+                with rate_lock:
+                    now = time.monotonic()
+                    wait_time = next_allowed - now
+                    if wait_time <= 0:
+                        next_allowed = now + request_delay
+                        return
+                time.sleep(min(max(wait_time, 0.01), max(request_delay, 0.1)))
+
+        try:
+            acquire_slot()
+            handle = NCBIWWW.qblast(
+                "blastp",
+                blast_db,
+                sequence,
+                hitlist_size=hitlist_size,
+                format_type="XML"
+            )
+            blast_record = NCBIXML.read(handle)
+            handle.close()
+        except Exception as e:
+            return {"error": str(e), "hits": []}
+
+        hits: List[Dict[str, str]] = []
+        for alignment in blast_record.alignments:
+            species = extract_species_from_hit(getattr(alignment, "hit_def", ""))
+            for hsp in alignment.hsps:
+                identities = getattr(hsp, "identities", 0)
+                align_len = getattr(hsp, "align_length", 0)
+                gaps = getattr(hsp, "gaps", 0)
+                if identities == seq_len and align_len == seq_len and gaps == 0:
+                    hits.append({
+                        "accession": alignment.accession,
+                        "species": species
+                    })
+                    break
+        return {"error": None, "hits": hits}
+
+    if sequences_to_schedule:
+        print(f"Submitting {len(sequences_to_schedule)} BLAST job(s) with up to {max_workers} worker(s)...")
+        with ThreadPoolExecutor(max_workers=max_workers) as executor:
+            future_map = {
+                seq_key: executor.submit(run_blast_job, seq, seq_len)
+                for seq_key, (seq, seq_len) in sequences_to_schedule.items()
+            }
+            for seq_key, future in future_map.items():
+                try:
+                    result_cache[seq_key] = future.result()
+                except Exception as e:
+                    result_cache[seq_key] = {"error": str(e), "hits": []}
+
+    for enzyme, seq_key, seq_len in tasks:
+        result = result_cache.get(seq_key, {"error": "Result missing", "hits": []})
+        if result.get("error"):
+            print(f"BLAST failed for {enzyme.enzyme_id}: {result['error']}")
+            unresolved.append(enzyme.enzyme_id)
+            continue
+
+        accession = None
+        for hit in result.get("hits", []):
+            if species_matches(enzyme.organism, hit.get("species", "")):
+                accession = hit.get("accession")
+                if accession:
+                    break
+
+        if accession:
+            old_id = enzyme.enzyme_id
+            if enzyme.alt_enzyme_id == NA:
+                enzyme.alt_enzyme_id = old_id
+            enzyme.sequence_ids["GENBANK_PROT"] = accession
+            enzyme.enzyme_id = sanitize_string(f"{enzyme.common_name}_{accession}")
+            enzyme.fasta_id = NA
+
+            old_key = registry_keys.get(id(enzyme), old_id)
+            if old_key != enzyme.enzyme_id:
+                enzyme_registry[enzyme.enzyme_id] = enzyme
+                if old_key in enzyme_registry:
+                    del enzyme_registry[old_key]
+                registry_keys[id(enzyme)] = enzyme.enzyme_id
+
+            resolved_count += 1
+            print(f"Resolved manual enzyme {old_id} to accession {accession} ({enzyme.enzyme_id}).")
+        else:
+            unresolved.append(enzyme.enzyme_id)
+
+    if resolved_count:
+        print(f"Resolved {resolved_count} manual sequence(s) via BLASTP.")
+    if unresolved:
+        print(f"Manual sequences without matched accessions: {', '.join(sorted(set(unresolved)))}")
+
+
+def append_manual_sequences(manual_enzyme_sequences: Dict[Enzyme, str],
+                            output_fasta: str,
+                            wrap: int = 60) -> None:
+    """Append manual sequences that still lack a fasta_id to the output FASTA file."""
+    if not manual_enzyme_sequences:
+        return
+
+    written = 0
+    with open(output_fasta, "a") as out:
+        for enzyme, raw_sequence in manual_enzyme_sequences.items():
+            if enzyme.fasta_id != NA:
+                continue
+            sequence = re.sub(r"\s+", "", raw_sequence or "")
+            if not sequence:
+                print(f"Warning: Manual sequence for {enzyme.enzyme_id} is empty; skipping FASTA append.")
+                continue
+            header = enzyme.enzyme_id
+            enzyme.fasta_id = header
+            out.write(f">{header}\n")
+            for i in range(0, len(sequence), wrap):
+                out.write(sequence[i:i+wrap] + "\n")
+            written += 1
+
+    if written:
+        print(f"Appended {written} manual sequences to {output_fasta}")
 
 # =============================================================================
 # Functions for duplicate sequence merging
@@ -1007,6 +1210,14 @@ def main():
     # Arguments for integrating manually gathered sequences
     parser.add_argument("--manual_fasta", type=str, default="",
                         help="Path to manually constructed FASTA file for enzymes with manual_seq True.")
+    parser.add_argument("--blast_db", type=str, default="nr",
+                        help="NCBI BLAST database to use when resolving manual sequences (default: nr).")
+    parser.add_argument("--blast_hitlist_size", type=int, default=10,
+                        help="Number of BLAST hits to evaluate when searching for identical proteins (default: 10).")
+    parser.add_argument("--blast_request_delay", type=float, default=0.34,
+                        help="Delay in seconds between BLAST requests to respect NCBI usage guidelines.")
+    parser.add_argument("--blast_workers", type=int, default=3,
+                        help="Maximum number of concurrent BLAST queries when resolving manual sequences (default: 3).")
     # Arguments for merging duplicate sequences and logging naming convention choices
     parser.add_argument("--merge_seqs", action="store_true",
                         help="Merge duplicate sequences in the output FASTA file using seqkit.")
@@ -1057,27 +1268,49 @@ def main():
     annotate_compounds_with_npclassifier(compound_registry)
 
     # --- Sequence Processing ---
-    # Always write to the final FASTA file specified by --output_fasta
     # 1. Initialize/clear the final FASTA
     with open(args.output_fasta, "w") as f:
         pass
 
-    # 2. Fetch sequences (if requested)
+    # 2. Load manual sequences (if provided)
+    manual_enzyme_sequences: Dict[Enzyme, str] = {}
+    if args.manual_fasta:
+        if os.path.exists(args.manual_fasta):
+            manual_sequences = load_manual_sequences(args.manual_fasta)
+            manual_enzyme_sequences = map_manual_sequences_to_enzymes(manual_sequences, enzyme_registry)
+        else:
+            print(f"Warning: manual FASTA file {args.manual_fasta} not found.")
+
+    # 3. Resolve missing GENBANK_PROT accessions for manual sequences via BLASTP
+    if manual_enzyme_sequences:
+        unresolved_needing_blast = [
+            enzyme for enzyme in manual_enzyme_sequences
+            if enzyme.sequence_ids.get("GENBANK_PROT", NA) == NA
+        ]
+        if unresolved_needing_blast and not args.ncbi_email:
+            sys.exit("Error: --ncbi_email is required to resolve manual sequences via BLAST.")
+        if unresolved_needing_blast:
+            resolve_accessions_via_blast(
+                enzyme_registry,
+                manual_enzyme_sequences,
+                args.ncbi_email,
+                blast_db=args.blast_db,
+                hitlist_size=args.blast_hitlist_size,
+                request_delay=args.blast_request_delay,
+                max_workers=args.blast_workers
+            )
+
+    # 4. Fetch sequences via GenBank (if requested)
     if args.fetch_seqs:
         if not args.ncbi_email:
             sys.exit("Error: --ncbi_email is required when using --fetch_seqs")
         fetch_sequences_for_enzymes(enzyme_registry, args.output_fasta, args.ncbi_email, args.seq_db)
 
-    # 3. Append manual sequences (if provided)
-    if args.manual_fasta:
-        try:
-            with open(args.manual_fasta, "r", encoding="utf-8", errors="replace") as mf, \
-                 open(args.output_fasta, "a") as out:
-                out.write(mf.read())
-        except FileNotFoundError:
-            print(f"Warning: manual FASTA file {args.manual_fasta} not found.")
+    # 5. Append any remaining manual sequences to the FASTA and assign fasta_id
+    if manual_enzyme_sequences:
+        append_manual_sequences(manual_enzyme_sequences, args.output_fasta)
 
-    # 4. Merge duplicate sequences in-place (if requested)
+    # 6. Merge duplicate sequences in-place (if requested)
     if args.merge_seqs:
         header_mapping = merge_duplicate_seqs(
             args.output_fasta, args.output_fasta, args.merge_log, manual_merge_dict
