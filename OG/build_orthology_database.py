@@ -8,7 +8,7 @@ an enzyme JSON database with orthologous group assignments.
 
 Usage example:
 python OG/build_orthology_database.py \
-  --blast OG/BAHDv5_blast_against_all_unchar_BAHD.out \
+  --blast OG/BAHDv6_blast_against_all_unchar_BAHD.out \
   --orthogroups OG/Orthogroups.tsv \
   --lineages OG/species_lineages.tsv \
   --enz_db BAHDv6.pfam.json \
@@ -90,14 +90,15 @@ def populate_species_and_lineages(orthogroups, enzyme_db, prefix_map, organism_l
                 if lineage and key in lineage:
                     clade_values.add(lineage[key])
             og_data["lineages"][key] = list(clade_values)
-        # Determine narrowest lineage for this orthogroup, ignoring NA entries
+        # Determine narrowest common lineage for this orthogroup
+        og_data["narrowest_common_lineage"] = NA
         for key in lineage_keys:
-            non_na = [v for v in og_data["lineages"][key] if v != NA]
-            if len(non_na) == 1:
-                og_data["narrowest_lineage"] = non_na[0]
-                break
-        else:
-            og_data["narrowest_lineage"] = NA
+            clade_values = set(og_data["lineages"][key])
+            if len(clade_values) == 1:
+                value = next(iter(clade_values))
+                if value != NA:
+                    og_data["narrowest_common_lineage"] = value
+                    break
 
 def build_og_mapping(orthogroups_file):
     """
@@ -187,7 +188,7 @@ def main():
             "char_enz": [],
             "species": [],
             "lineages": {key: [] for key in lineage_keys},
-            "narrowest_lineage": NA,
+            "narrowest_common_lineage": NA,
         }
 
     # Populate characterized enzymes per orthogroup

@@ -3,12 +3,37 @@ import json
 import os
 import argparse
 
+
+def _is_valid_string(value):
+    if not isinstance(value, str):
+        return bool(value)
+    cleaned = value.strip()
+    return bool(cleaned) and cleaned.upper() not in {"NA", "N/A", "NONE", "NULL"}
+
+
+def _has_uniprot_id(enzyme_entry):
+    seq_ids = enzyme_entry.get("sequence_ids") or {}
+    candidates = (
+        enzyme_entry.get("uniprot_id"),
+        enzyme_entry.get("UniProt_ID"),
+        seq_ids.get("UNIPROT_ID"),
+        seq_ids.get("uniprot_id"),
+    )
+    return any(_is_valid_string(val) for val in candidates)
+
+
+def _has_structure_files(enzyme_entry):
+    structure_files = enzyme_entry.get("structure_files") or []
+    return any(_is_valid_string(path) for path in structure_files)
+
+
 def parse_args():
     p = argparse.ArgumentParser(
         description="Compute summary statistics on an enzyme/compound JSON database"
     )
     p.add_argument("db_file", help="Path to the JSON database file")
     return p.parse_args()
+
 
 def main():
     args = parse_args()
@@ -25,12 +50,15 @@ def main():
 
     # enzymes stats
     enzymes = db.get("enzymes", {})
-    num_enzymes = len(enzymes)
+    num_enzymes = sum(
+        1 for e in enzymes.values()
+        if _is_valid_string(e.get("fasta_id"))
+    )
 
     unique_seqs = {
         e.get("fasta_id")
         for e in enzymes.values()
-        if e.get("fasta_id") not in (None, "")
+        if _is_valid_string(e.get("fasta_id"))
     }
     num_unique_seqs = len(unique_seqs)
 
@@ -59,10 +87,14 @@ def main():
         if "canonical_name" in c
     }
 
-    # count enzymes with valid fasta_id sequences (where fasta_id matches the enzyme key)
-    enzymes_with_sequences = sum(
-        1 for enz_id, e in enzymes.items()
-        if e.get("fasta_id") == enz_id
+    enzymes_with_uniprot = sum(
+        1 for e in enzymes.values()
+        if _has_uniprot_id(e)
+    )
+
+    enzymes_with_structures = sum(
+        1 for e in enzymes.values()
+        if _has_structure_files(e)
     )
 
     # categorize enzymes by associated donor types
@@ -96,13 +128,14 @@ def main():
 
     # write out
     stats = [
-        ("number of enzymes",              num_enzymes),
+        ("number of enzymes with sequences",              num_enzymes),
         ("number of enzymes with unique sequences", num_unique_seqs),
         ("number of papers (DOI)",         num_doi),
         ("number of papers (PMID)",        num_pmid),
         ("number of donors",               num_donors),
         ("number of acceptors",            num_acceptors),
-        ("enzymes with valid sequences",   enzymes_with_sequences),
+        ("enzymes with UniProt ID",        enzymes_with_uniprot),
+        ("enzymes with structure files",   enzymes_with_structures),
         ("enzymes with any donors",        enzymes_with_donors),
         ("enzymes with aliphatic-only donors", enzymes_aliphatic_only),
         ("enzymes with aromatic-only donors",   enzymes_with_aromatic),
@@ -114,6 +147,7 @@ def main():
             out.write(f"{label}: {value}\n")
 
     print(f"Wrote summary to {out_path}")
+
 
 if __name__ == "__main__":
     main()

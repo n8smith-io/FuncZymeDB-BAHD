@@ -37,8 +37,6 @@ import re
 import os
 import time
 import hashlib
-import threading
-from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict
 from typing import Any, Dict, Set, Optional, List, Tuple
 from urllib.error import HTTPError, URLError
@@ -841,9 +839,8 @@ def resolve_accessions_via_blast(enzyme_registry: Dict[str, Enzyme],
                                  email: str,
                                  blast_db: str = "nr",
                                  hitlist_size: int = 10,
-                                 request_delay: float = 0.34,
-                                 max_workers: int = 10) -> None:
-    """Resolve GenBank accessions for manual sequences using parallel BLASTP queries."""
+                                 request_delay: float = 0.34) -> None:
+    """Resolve GenBank accessions for manual sequences using sequential BLASTP queries."""
     if not manual_enzyme_sequences:
         return
 
@@ -852,9 +849,8 @@ def resolve_accessions_via_blast(enzyme_registry: Dict[str, Enzyme],
     resolved_count = 0
     unresolved: List[str] = []
 
-    result_cache: Dict[str, Dict[str, Any]] = {}
-    tasks: List[Tuple[Enzyme, str, int]] = []
-    sequences_to_schedule: Dict[str, Tuple[str, int]] = {}
+    cache: Dict[str, Optional[str]] = {}
+    last_request_time: Optional[float] = None
 
     for enzyme, raw_sequence in manual_enzyme_sequences.items():
         existing_accession = enzyme.sequence_ids.get("GENBANK_PROT", NA)
@@ -868,88 +864,48 @@ def resolve_accessions_via_blast(enzyme_registry: Dict[str, Enzyme],
             continue
 
         seq_key = hashlib.md5(sequence.encode("utf-8")).hexdigest()
-        seq_len = len(sequence)
-        tasks.append((enzyme, seq_key, seq_len))
-        if seq_key not in result_cache and seq_key not in sequences_to_schedule:
-            sequences_to_schedule[seq_key] = (sequence, seq_len)
+        accession = cache.get(seq_key, None)
 
-    if not tasks:
-        return
+        if seq_key not in cache:
+            try:
+                if request_delay and last_request_time is not None:
+                    elapsed = time.monotonic() - last_request_time
+                    if elapsed < request_delay:
+                        time.sleep(request_delay - elapsed)
 
-    rate_lock = threading.Lock()
-    next_allowed = time.monotonic()
-    max_workers = max(1, int(max_workers))
+                print(f"Running BLASTP for manual enzyme {enzyme.enzyme_id}...")
+                handle = NCBIWWW.qblast(
+                    "blastp",
+                    blast_db,
+                    sequence,
+                    hitlist_size=hitlist_size,
+                    format_type="XML"
+                )
+                blast_record = NCBIXML.read(handle)
+                handle.close()
+                last_request_time = time.monotonic()
+            except Exception as e:
+                print(f"BLAST failed for {enzyme.enzyme_id}: {e}")
+                cache[seq_key] = None
+                unresolved.append(enzyme.enzyme_id)
+                continue
 
-    def run_blast_job(sequence: str, seq_len: int) -> Dict[str, Any]:
-        nonlocal next_allowed
-
-        def acquire_slot():
-            if request_delay <= 0:
-                return
-            while True:
-                with rate_lock:
-                    now = time.monotonic()
-                    wait_time = next_allowed - now
-                    if wait_time <= 0:
-                        next_allowed = now + request_delay
-                        return
-                time.sleep(min(max(wait_time, 0.01), max(request_delay, 0.1)))
-
-        try:
-            acquire_slot()
-            handle = NCBIWWW.qblast(
-                "blastp",
-                blast_db,
-                sequence,
-                hitlist_size=hitlist_size,
-                format_type="XML"
-            )
-            blast_record = NCBIXML.read(handle)
-            handle.close()
-        except Exception as e:
-            return {"error": str(e), "hits": []}
-
-        hits: List[Dict[str, str]] = []
-        for alignment in blast_record.alignments:
-            species = extract_species_from_hit(getattr(alignment, "hit_def", ""))
-            for hsp in alignment.hsps:
-                identities = getattr(hsp, "identities", 0)
-                align_len = getattr(hsp, "align_length", 0)
-                gaps = getattr(hsp, "gaps", 0)
-                if identities == seq_len and align_len == seq_len and gaps == 0:
-                    hits.append({
-                        "accession": alignment.accession,
-                        "species": species
-                    })
-                    break
-        return {"error": None, "hits": hits}
-
-    if sequences_to_schedule:
-        print(f"Submitting {len(sequences_to_schedule)} BLAST job(s) with up to {max_workers} worker(s)...")
-        with ThreadPoolExecutor(max_workers=max_workers) as executor:
-            future_map = {
-                seq_key: executor.submit(run_blast_job, seq, seq_len)
-                for seq_key, (seq, seq_len) in sequences_to_schedule.items()
-            }
-            for seq_key, future in future_map.items():
-                try:
-                    result_cache[seq_key] = future.result()
-                except Exception as e:
-                    result_cache[seq_key] = {"error": str(e), "hits": []}
-
-    for enzyme, seq_key, seq_len in tasks:
-        result = result_cache.get(seq_key, {"error": "Result missing", "hits": []})
-        if result.get("error"):
-            print(f"BLAST failed for {enzyme.enzyme_id}: {result['error']}")
-            unresolved.append(enzyme.enzyme_id)
-            continue
-
-        accession = None
-        for hit in result.get("hits", []):
-            if species_matches(enzyme.organism, hit.get("species", "")):
-                accession = hit.get("accession")
+            accession = None
+            for alignment in blast_record.alignments:
+                species = extract_species_from_hit(getattr(alignment, "hit_def", ""))
+                if not species_matches(enzyme.organism, species):
+                    continue
+                for hsp in alignment.hsps:
+                    identities = getattr(hsp, "identities", 0)
+                    align_len = getattr(hsp, "align_length", 0)
+                    gaps = getattr(hsp, "gaps", 0)
+                    if identities == len(sequence) and align_len == len(sequence) and gaps == 0:
+                        accession = alignment.accession
+                        break
                 if accession:
                     break
+
+            cache[seq_key] = accession
 
         if accession:
             old_id = enzyme.enzyme_id
@@ -1296,8 +1252,7 @@ def main():
                 args.ncbi_email,
                 blast_db=args.blast_db,
                 hitlist_size=args.blast_hitlist_size,
-                request_delay=args.blast_request_delay,
-                max_workers=args.blast_workers
+                request_delay=args.blast_request_delay
             )
 
     # 4. Fetch sequences via GenBank (if requested)
