@@ -1,0 +1,17 @@
+    threshold_map, threshold_summary = build_threshold_index_map(
+        fasta_ids, args.identity_thresholds, cluster_paths
+    )
+    threshold_labels = list(threshold_map.keys())
+    print("[INFO] Threshold candidate counts:")
+    for label, info in threshold_summary.items():
+        identity_display = (
+            f"{info['identity_threshold']:.4f}" if info["identity_threshold"] is not None else "all"
+        )
+        dissim_display = (
+            f"{info['min_dissimilarity']:.4f}" if info["min_dissimilarity"] is not None else "0.0"
+        )
+        print(
+            f"  - {label}: candidates={info['candidate_count']}, identity={identity_display}, "
+            f"min_dissimilarity={dissim_display}"
+        )
+

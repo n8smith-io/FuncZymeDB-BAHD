@@ -1,0 +1,52 @@
+        donor_micro_ortho: Dict[str, Dict[str, Optional[float]]] = {}
+        for donor_name in donor_labels:
+            donor_preds = [p for p in donor_ortho_preds if p.get("label") == donor_name]
+            donor_micro_ortho[donor_name] = compute_micro_metrics_from_predictions(donor_preds)
+            embed_results["donor_orthogroup_cv"][donor_name]["summary"]["micro_metrics"] = donor_micro_ortho[donor_name]
+        embed_results["donor_orthogroup_cv"]["micro_metrics"] = donor_micro_ortho
+
+        acceptor_micro_ortho = compute_micro_metrics_from_predictions(acceptor_ortho_preds)
+        embed_results["acceptor_orthogroup_cv"]["micro_metrics"] = acceptor_micro_ortho
+
+        ortho_categories: List[str] = []
+        ortho_metric_values = {"roc_auc": [], "precision": []}
+        ortho_scatter = {"roc_auc": {}, "precision": {}}
+
+        for donor_name in donor_labels:
+            cat = f"donor_{donor_name}"
+            ortho_categories.append(cat)
+            metrics_summary = donor_micro_ortho.get(donor_name, {})
+            roc_val = metrics_summary.get("roc_auc")
+            prec_val = metrics_summary.get("precision")
+            ortho_metric_values["roc_auc"].append(roc_val if roc_val is not None else np.nan)
+            ortho_metric_values["precision"].append(prec_val if prec_val is not None else np.nan)
+            for group_metrics in embed_results["donor_orthogroup_cv"][donor_name]["groups"].values():
+                for key in ("roc_auc", "precision"):
+                    value = group_metrics.get(key)
+                    if value is not None:
+                        ortho_scatter[key].setdefault(cat, []).append(float(value))
+
+        ortho_categories.append("acceptor")
+        roc_val = acceptor_micro_ortho.get("roc_auc")
+        prec_val = acceptor_micro_ortho.get("precision")
+        ortho_metric_values["roc_auc"].append(roc_val if roc_val is not None else np.nan)
+        ortho_metric_values["precision"].append(prec_val if prec_val is not None else np.nan)
+        for cls_key, cls_data in acceptor_ortho_results.items():
+            if not isinstance(cls_data, dict) or "groups" not in cls_data:
+                continue
+            for group_metrics in cls_data["groups"].values():
+                for key in ("roc_auc", "precision"):
+                    value = group_metrics.get(key)
+                    if value is not None:
+                        ortho_scatter[key].setdefault("acceptor", []).append(float(value))
+
+        orth_plot_path = plots_dir / f"orthogroup_{embed_name}.png"
+        plot_two_metric_bars(
+            ortho_categories,
+            ortho_metric_values,
+            ortho_scatter,
+            f"Orthogroup micro metrics ({embed_name})",
+            orth_plot_path,
+        )
+        embed_results["plots"]["orthogroup"] = str(orth_plot_path)
+

@@ -1,53 +1,23 @@
-a protein	7	192
-a protein	194	194
-a protein	196	196
-a protein	205	205
-a protein	207	413
-acetyltransferase	7	192
-acetyltransferase	194	194
-acetyltransferase	196	196
-acetyltransferase	205	205
-acetyltransferase	207	413
-acetyltransferase like	7	192
-acetyltransferase like	194	194
-acetyltransferase like	196	196
-acetyltransferase like	205	205
-acetyltransferase like	207	413
-atp binding	7	192
-atp binding	194	194
-atp binding	196	196
-atp binding	205	205
-atp binding	207	413
-chloramphenicol	7	192
-chloramphenicol	194	194
-chloramphenicol	196	196
-chloramphenicol	205	205
-chloramphenicol	207	413
-chloramphenicol acetyltransferase	7	192
-chloramphenicol acetyltransferase	194	194
-chloramphenicol acetyltransferase	196	196
-chloramphenicol acetyltransferase	205	205
-chloramphenicol acetyltransferase	207	413
-endopeptidase	7	192
-endopeptidase	194	194
-endopeptidase	196	196
-endopeptidase	205	205
-endopeptidase	207	413
-peptidase	7	192
-peptidase	194	194
-peptidase	196	196
-peptidase	205	205
-peptidase	207	413
-peptidase activity	7	192
-peptidase activity	194	194
-peptidase activity	196	196
-peptidase activity	205	205
-peptidase activity	207	413
-ribonucleoside	7	192
-ribonucleoside	194	194
-ribonucleoside	196	196
-ribonucleoside	205	205
-ribonucleoside	207	413
+a protein	7	196
+a protein	205	413
+acetyltransferase	7	196
+acetyltransferase	205	413
+acetyltransferase like	7	196
+acetyltransferase like	205	413
+atp binding	7	196
+atp binding	205	413
+chloramphenicol	7	196
+chloramphenicol	205	413
+chloramphenicol acetyltransferase	7	196
+chloramphenicol acetyltransferase	205	413
+endopeptidase	7	196
+endopeptidase	205	413
+peptidase	7	196
+peptidase	205	413
+peptidase activity	7	196
+peptidase activity	205	413
+ribonucleoside	7	196
+ribonucleoside	205	413
 Glycoside hydrolase family 1 (IPR001360)	7	196
 Glycoside hydrolase family 1 (IPR001360)	205	413
 ATP-grasp fold (IPR011761)	7	196

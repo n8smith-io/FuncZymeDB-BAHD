@@ -1,0 +1,469 @@
+>Cluster 0
+0	591aa, >Ppat_HCT1_AMK38063.1... *
+>Cluster 1
+0	581aa, >Mpol_HCT_PTQ49430.1... *
+>Cluster 2
+0	564aa, >Papp_HCT_AXN55972.1... *
+>Cluster 3
+0	560aa, >Mpal_HCT_AXN55971.1... *
+>Cluster 4
+0	558aa, >Cbra_HQT-like_GBG71902.1... *
+>Cluster 5
+0	527aa, >Ntab_ASAT1_XP_016480914.1... *
+>Cluster 6
+0	512aa, >Sole_SOAP10_KNA12459.1... *
+>Cluster 7
+0	511aa, >Gmax_SSAcT1_KRH01153.1... *
+>Cluster 8
+0	488aa, >Osat_MaT-2_BAG96218.1... *
+>Cluster 9
+0	483aa, >Mtru_MaT3_ABY91221.1... *
+>Cluster 10
+0	483aa, >Zmay_Aat1_NP_001148286.2... *
+>Cluster 11
+0	479aa, >Cmel_AAT4_AAW51126.1... *
+1	479aa, >Cros_DAT_AAW51126.1... at 100.00%
+>Cluster 12
+0	479aa, >Gtri_GAT_BAA93452.1... *
+>Cluster 13
+0	476aa, >Gmax_IMaT1_AQY54373.1... *
+>Cluster 14
+0	474aa, >Psom_SALAT_AAK73661.1... *
+>Cluster 15
+0	472aa, >Mtru_MaT1_ABY91220.1... *
+>Cluster 16
+0	472aa, >Obas_CAAT2_QKK36037.1... *
+>Cluster 17
+0	469aa, >Atha_3AT1_AEE27636.1... *
+1	465aa, >Atha_3AT2_AAF86513.1... at 97.20%
+2	346aa, >Atha_3AT2_NP_171849.3... at 95.95%
+>Cluster 18
+0	469aa, >Atha_PMAT1_AED94391.1... *
+>Cluster 19
+0	469aa, >Gtri_53AAT_BAA74428.1... *
+>Cluster 20
+0	469aa, >Ptri_HBMT1_PNT60021.1... *
+>Cluster 21
+0	469aa, >Rcan_SHT_QNO39111.1... *
+>Cluster 22
+0	468aa, >Atha_SDT_NP_190301.2... *
+>Cluster 23
+0	467aa, >Gmax_IMaT3_AQY54374.1... *
+1	467aa, >Gmax_MT7_ABY59019.1... at 99.14%
+>Cluster 24
+0	465aa, >Egra_5AT_BAF49288.1... *
+>Cluster 25
+0	464aa, >Snux_AT_UQZ09626.1... *
+>Cluster 26
+0	463aa, >Ltri_CAAT1_AHA90802.1... *
+>Cluster 27
+0	462aa, >Sspl_5MAT1_AAL50566.1... *
+>Cluster 28
+0	461aa, >Atha_SCT_AAP81804.1... *
+>Cluster 29
+0	461aa, >Lpur_3MAT1_AAS77404.1... *
+>Cluster 30
+0	461aa, >Paxi_ASAT4_AOR06334.1... *
+>Cluster 31
+0	461aa, >Pcru_3MAT_AAO38058.1... *
+1	461aa, >Scru_3MaT_AAO38058... at 100.00%
+>Cluster 32
+0	461aa, >Pnig_PAS_QUS53100.1... *
+>Cluster 33
+0	461aa, >Spot_AT_UQZ09635.1... *
+>Cluster 34
+0	461aa, >Vhyb_3MaT1_AAS77402.1... *
+>Cluster 35
+0	460aa, >Dmor_3MAT2_AAQ63616.1... *
+>Cluster 36
+0	460aa, >Dpin_3MAT_AAO12206.1... *
+1	460aa, >Dvar_3MaT_AAO12206.1... at 100.00%
+>Cluster 37
+0	460aa, >Lang_RAS_ABI48360.1... *
+1	460aa, >Lang_RAS_AEA36976.1... at 95.65%
+>Cluster 38
+0	460aa, >Ntab_BEBT_AAN09798.1... *
+>Cluster 39
+0	460aa, >Phyb_BPBT_AAT68601.1... *
+>Cluster 40
+0	460aa, >Pnig_PS_QUS53101.1... *
+>Cluster 41
+0	460aa, >Ptri_BEBT_AJD25145.1... *
+>Cluster 42
+0	459aa, >Cmel_AAT3_AAW51125.1... *
+>Cluster 43
+0	459aa, >Dmor_3MAT1_AAQ63615.1... *
+>Cluster 44
+0	459aa, >Ptri_SABT_AJD25144.1... *
+>Cluster 45
+0	459aa, >Vvin_AAT2_XP_002264599.1... *
+>Cluster 46
+0	457aa, >Atha_HHT1_AAL34170.1... *
+>Cluster 47
+0	457aa, >Phyb_AAT_AAW31948.1... *
+1	457aa, >Rhyb_AAT1_AAW31948.1... at 100.00%
+>Cluster 48
+0	456aa, >Cang_AT20_QLI57449.1... *
+>Cluster 49
+0	456aa, >Cbre_BEBT_AAN09796.1... *
+>Cluster 50
+0	456aa, >Sbic_COSY_OQU75851.1... *
+>Cluster 51
+0	456aa, >Vvin_SHT_QNO39112.1... *
+>Cluster 52
+0	455aa, >Cmel_AAT1_CAA94432.1... *
+>Cluster 53
+0	455aa, >Fves_VAAT_CAC09062.1... *
+>Cluster 54
+0	455aa, >Mdom_AAT1_AAU14879.2... *
+>Cluster 55
+0	455aa, >Mdom_SHT_ALF00095.1... *
+>Cluster 56
+0	454aa, >Atha_CHAT_AAN09797.1... *
+>Cluster 57
+0	454aa, >Dmor_3MAT3_BAF50706.1... *
+>Cluster 58
+0	454aa, >Paxi_CFAT_ABG75942.1... *
+1	454aa, >Phyb_CFAT_ABG75942.1... at 100.00%
+>Cluster 59
+0	454aa, >Tpra_HMT_ACI16631.1... *
+>Cluster 60
+0	453aa, >Lalb_HMT_BAD89275.1... *
+>Cluster 61
+0	453aa, >Ntab_MAT1_BAD93691.1... *
+>Cluster 62
+0	453aa, >Sind_AT2_BEE35703.1... *
+>Cluster 63
+0	452aa, >Atha_ACT1_NP_200924.1... *
+>Cluster 64
+0	452aa, >Cint_SHT2_AXY93626.1... *
+>Cluster 65
+0	452aa, >Fana_SAAT_AAG13130.1... *
+>Cluster 66
+0	452aa, >Gmax_COSY_KRH21316.1... *
+>Cluster 67
+0	452aa, >Osat_PHT4_EAZ09944.1... *
+>Cluster 68
+0	452aa, >Tpra_HDT1_AXB87812.1... *
+>Cluster 69
+0	451aa, >Atha_COSY_AEE31013.1... *
+>Cluster 70
+0	451aa, >Atha_PMaT2_BAB02518.1... *
+>Cluster 71
+0	451aa, >Atha_SDT_NP_179932.1... *
+>Cluster 72
+0	451aa, >Atha_SHT_AAD12025.1... *
+>Cluster 73
+0	451aa, >Cint_SHT1_AXY93625.1... *
+>Cluster 74
+0	451aa, >Slyc_ASAT4_AFM77971.1... *
+>Cluster 75
+0	451aa, >Slyc_SHT_QNO39109.1... *
+>Cluster 76
+0	451aa, >Smoe_HCT1a_XP_002979061.1... *
+1	451aa, >Some_HCT_XP_002979061.1... at 100.00%
+>Cluster 77
+0	450aa, >Atha_SHT_OAO95042.1... *
+>Cluster 78
+0	450aa, >Mtru_MaT2_ABY91222.1... *
+>Cluster 79
+0	450aa, >Pper_AAT1_QEZ90730.1... *
+>Cluster 80
+0	449aa, >Atha_5MAT_AEE77592.1... *
+>Cluster 81
+0	449aa, >Bdis_PMT_CDG41682.1... *
+>Cluster 82
+0	449aa, >Ccar_HQT1_CAM84302.2... *
+1	449aa, >Csco_HQT1_CAM84302.2... at 100.00%
+>Cluster 83
+0	449aa, >Natt_DH29_AET80686.1... *
+>Cluster 84
+0	449aa, >Osat_AHT1_CAE03579.1... *
+>Cluster 85
+0	449aa, >Pvul_HHHT_AOX15526.1... *
+>Cluster 86
+0	449aa, >Rcom_SHT_QNO39108.1... *
+>Cluster 87
+0	449aa, >Vlab_AMAT_AAW22989.1... *
+>Cluster 88
+0	448aa, >Arac_HPT1_QAA12830.1... *
+>Cluster 89
+0	448aa, >Ntab_SHT_QNO39110.1... *
+>Cluster 90
+0	448aa, >Osat_TBT2_ANQ47376.1... *
+>Cluster 91
+0	448aa, >Sbic_HCT_XP_002452435.1... *
+>Cluster 92
+0	447aa, >Lint_AAT-3_AIW81431.1... *
+>Cluster 93
+0	447aa, >Pfru_3AT_AAL50565.1... *
+>Cluster 94
+0	447aa, >Sind_AT1_BEE35702.1... *
+>Cluster 95
+0	447aa, >Slyc_AAT1_XP_004244681.1... *
+>Cluster 96
+0	447aa, >Smel_SHT_AKP24035.1... *
+1	447aa, >Sric_SHT_AMB21755.1... at 99.55%
+>Cluster 97
+0	446aa, >Dcar_HCBT1_CAB06430.1... *
+1	442aa, >Dcar_HCBT2_CAB06428.1... at 97.29%
+2	445aa, >Dcar_HCBT3_CAB06429.1... at 97.08%
+>Cluster 98
+0	446aa, >Osat_AHT1_ANQ47369.1... *
+>Cluster 99
+0	446aa, >Pfru_3AT_BAA93475.1... *
+>Cluster 100
+0	445aa, >Shab_ASAT2_ALU64009.1... at 95.28%
+1	446aa, >Slyc_ASAT2_ALU64015.1... *
+>Cluster 101
+0	445aa, >Asat_HHT4_QDC27803.1... *
+>Cluster 102
+0	445aa, >Osat_TBT1_ANQ47375.1... *
+>Cluster 103
+0	445aa, >Tcus_BAPT_AAL92459.1... *
+>Cluster 104
+0	444aa, >Stub_COSY_M0ZYT4... *
+>Cluster 105
+0	443aa, >Atha_THAA1_BAB11062.1... *
+>Cluster 106
+0	443aa, >Ccar_HQT2_ACJ23164.1... *
+1	443aa, >Csco_HQT2_ACJ23164.1... at 100.00%
+>Cluster 107
+0	443aa, >Cros_TAT_AAO13736.1... *
+>Cluster 108
+0	443aa, >Obas_CAAT1_QKK36036.1... *
+>Cluster 109
+0	443aa, >Osat_AT10_BAD33123.1... *
+>Cluster 110
+0	443aa, >Slyc_PHT1_UTQ10234.1... *
+>Cluster 111
+0	443aa, >Slyc_PHT2_UTQ10235.1... *
+>Cluster 112
+0	442aa, >Bser_AT1_QXN66176.1... *
+>Cluster 113
+0	442aa, >Sche_AAT10422_BCJ78482.1... *
+1	442aa, >Schm_AAT11306_BCJ78485.1... at 95.93%
+2	442aa, >Sgal_AAT10483_BCJ78483.1... at 100.00%
+3	442aa, >Shab_AAT11777_BCJ78486.1... at 95.70%
+4	442aa, >Sneo_AAT10247_BCJ78484.1... at 96.61%
+5	442aa, >Spim_AAT11589_BCJ78481.1... at 99.10%
+>Cluster 114
+0	442aa, >Spen_AAT12560_BCJ78487.1... *
+1	442aa, >Spen_AAT1_AIW04708.1... at 99.55%
+>Cluster 115
+0	442aa, >Tcus_TAX19_AAU89980.1... *
+>Cluster 116
+0	440aa, >Asat_HCBT_BAC78635.1... at 98.41%
+1	441aa, >Asat_HHT1_BAC78633.1... *
+>Cluster 117
+0	441aa, >Asin_FMT_AHL24755.1... *
+>Cluster 118
+0	441aa, >Cint_HQT3_ANN12612.1... *
+>Cluster 119
+0	441aa, >Hann_HQT3_QBM78940.1... *
+>Cluster 120
+0	441aa, >Hmur_ACT_BCN87077.1... *
+1	438aa, >Hvul_ACT2_BAK00935... at 96.35%
+>Cluster 121
+0	441aa, >Taes_ACT1-1_BCN87078.1... *
+1	441aa, >Taes_ACT1-2_BCN87079.1... at 95.46%
+>Cluster 122
+0	441aa, >Taes_ACT2_AMY96376.1... *
+>Cluster 123
+0	441aa, >Tcan_TAX10_AAM75818.1... *
+1	441aa, >Tcus_DBNTBT_AAM75818.1... at 100.00%
+>Cluster 124
+0	440aa, >Cchi_AT3_AAV66309.1... *
+1	440aa, >Cchi_AT3_AAV66310.1... at 98.41%
+2	440aa, >Cchi_AT3_NP_001311698.1... at 98.41%
+>Cluster 125
+0	440aa, >Hann_HQT2_QBM78939.1... *
+>Cluster 126
+0	440aa, >Sbic_FMT_XP_002441966.1... *
+>Cluster 127
+0	440aa, >Ssin_ASAT1_ART34011.1... *
+>Cluster 128
+0	440aa, >Tcus_DBAT_AAF27621.1... *
+1	440aa, >Twal_DBAT_AFD32413.1... at 98.41%
+>Cluster 129
+0	440aa, >Tcus_DBBT_AAG38049.1... *
+>Cluster 130
+0	439aa, >Cint_HQT2_ANN12611.1... *
+>Cluster 131
+0	439aa, >Cros_DAT_AAC99311.1... *
+>Cluster 132
+0	439aa, >Hvul_ACT1-1_AAO73071.1... *
+1	439aa, >Hvul_ACT1-1_BAF97626... at 99.32%
+2	439aa, >Hvul_ACT1-2_BAF97627.1... at 97.04%
+>Cluster 133
+0	439aa, >Ljap_HQT_ACZ52698.1... *
+>Cluster 134
+0	439aa, >Lsat_BOS_QYL33117.1... *
+>Cluster 135
+0	439aa, >Osat_PMT1_BAG87540.1... *
+>Cluster 136
+0	439aa, >Tant_HQT1_QBQ52948.1... *
+>Cluster 137
+0	439aa, >Tcus_TAT_AAF34254.1... *
+>Cluster 138
+0	438aa, >Cint_HQT1_ANN12610.1... *
+>Cluster 139
+0	438aa, >Lery_SAT1_BBV14785.1... *
+>Cluster 140
+0	438aa, >Natt_AT1_AET80688.1... *
+>Cluster 141
+0	438aa, >Pvir_HCT1a_BAO20883.1... *
+>Cluster 142
+0	437aa, >EcocBAHD7_AGT56097.1... *
+>Cluster 143
+0	437aa, >Osat_PHT3_BAC79154.1... *
+1	437aa, >Osat_PHT3_EAZ09943.1... at 99.77%
+>Cluster 144
+0	436aa, >Ccar_HCT_AAZ80046.1... *
+>Cluster 145
+0	436aa, >Cros_TAT_AQP25667.1... *
+>Cluster 146
+0	436aa, >Csin_HCT2_THG02040.1... *
+>Cluster 147
+0	436aa, >Ntab_HQT_CAE46932.1... *
+>Cluster 148
+0	436aa, >Osat_PMT2_BAG91648.1... *
+>Cluster 149
+0	436aa, >Osat_THT1_ANQ47373.1... *
+>Cluster 150
+0	436aa, >Sbic_PMT_XP_002439238.1... *
+>Cluster 151
+0	435aa, >Atha_BIA1_CAB10319.1... *
+>Cluster 152
+0	435aa, >Epur_HQT_QRI59127.1... *
+>Cluster 153
+0	435aa, >Ntab_HQT_CAD47830.1... *
+>Cluster 154
+0	435aa, >Slyc_HCT_XP_004235891.1... *
+>Cluster 155
+0	435aa, >Zmay_CAT_ACF87722.1... *
+>Cluster 156
+0	434aa, >Aagr_HCT6_QPI70575.1... *
+>Cluster 157
+0	434aa, >Atha_EPS1_NP_201517.1... *
+>Cluster 158
+0	434aa, >Ccan_HCT_ABO47805.1... *
+>Cluster 159
+0	434aa, >Ccar_HQT_ABK79689.1... *
+1	434aa, >Ccar_HQT_ABK79690.1... at 99.31%
+>Cluster 160
+0	434aa, >Cint_HCT1_ANN12608.1... *
+>Cluster 161
+0	434aa, >Epur_HTT_QRI59128.1... *
+>Cluster 162
+0	434aa, >Hann_HCT1_QBM78941.1... *
+>Cluster 163
+0	434aa, >Hann_HQT1_QBM78938.1... *
+>Cluster 164
+0	434aa, >Lery_AAT1_BBV14786.1... *
+>Cluster 165
+0	434aa, >Osat_THT2_NP_001410871.1... *
+>Cluster 166
+0	434aa, >Tpra_HST_ACI16630.1... *
+>Cluster 167
+0	433aa, >Atha_HCT_BAB10316.1... *
+>Cluster 168
+0	433aa, >Cbre_BEAT_AAC18062.1... *
+>Cluster 169
+0	433aa, >Ccro_AT1_AXB26761.1... *
+1	433aa, >Ccro_AT2_AXB26762.1... at 96.30%
+>Cluster 170
+0	433aa, >Ecoc_HQT_AFF19203.1... *
+>Cluster 171
+0	433aa, >Osat_HCT4_BAS96510.1... *
+>Cluster 172
+0	433aa, >Prad_HCT_ABO52899.1... *
+>Cluster 173
+0	433aa, >Ssin_ASAT3_ART34013.1... *
+>Cluster 174
+0	433aa, >Stub_FHT_NP_001275190.1... *
+>Cluster 175
+0	433aa, >Zmay_FMT_AQK78565.1... *
+>Cluster 176
+0	432aa, >Achi_FHT_PSR89440.1... *
+>Cluster 177
+0	432aa, >Aeri_AT9_AIC83789.1... *
+>Cluster 178
+0	432aa, >Osat_FMT_NP_001407227.1... *
+1	432aa, >Sbic_FMT_NP_001407227.1... at 100.00%
+>Cluster 179
+0	432aa, >Ptri_FHT1_AGJ03151.1... *
+>Cluster 180
+0	431aa, >Ibat_HQT_BAA87043.1... *
+>Cluster 181
+0	431aa, >Ptri_HCT6_XP_006368492.1... *
+>Cluster 182
+0	431aa, >Ssin_ASAT5_ART34014.1... *
+>Cluster 183
+0	430aa, >Atha_DCF_AAQ62868.1... *
+>Cluster 184
+0	430aa, >Cblu_RAS_CAK55166.1... *
+1	430aa, >Pscu_RAS_CAK55166.1... at 100.00%
+>Cluster 185
+0	430aa, >Ccan_HQT_ABO77957.1... *
+>Cluster 186
+0	430aa, >Cint_HCT2_ANN12609.1... *
+>Cluster 187
+0	430aa, >Csat_HCT_AEJ88365.1... *
+>Cluster 188
+0	430aa, >Hann_HCT2_QBM78942.1... *
+>Cluster 189
+0	430aa, >Lesc_HQT_CAE46933.1... *
+1	430aa, >Slyc_HQT_CAE46933.1... at 100.00%
+>Cluster 190
+0	430aa, >Paxi_ASAT3_AOR06333.1... *
+>Cluster 191
+0	430aa, >Pcam_RAS_QDF44405.1... *
+>Cluster 192
+0	430aa, >Slyc_ASAT3_AJF98582.1... *
+>Cluster 193
+0	430aa, >Squi_TAIAT_QNR60311.1... *
+>Cluster 194
+0	429aa, >Ihol_3AT1_BAE72676.1... *
+1	429aa, >Ihol_3AT2_BAE94328.1... at 95.80%
+>Cluster 195
+0	429aa, >Paxi_ASAT1_AOR06331.1... *
+>Cluster 196
+0	429aa, >Shab_ASAT3-F_AJF98584.1... *
+>Cluster 197
+0	429aa, >Snig_ASAT1_ART34015.1... *
+>Cluster 198
+0	428aa, >Shab_ASAT3-P_AJF98591.1... *
+>Cluster 199
+0	428aa, >Spen_ASAT2_AJF98583.1... *
+>Cluster 200
+0	427aa, >Cblu_HST_CBI83579.1... *
+1	427aa, >Pscu_HCT2_CBI83579.1... at 100.00%
+>Cluster 201
+0	427aa, >Moff_RAS_CBW35684.1... *
+>Cluster 202
+0	427aa, >Vvin_3AT_AKF15588.1... *
+>Cluster 203
+0	426aa, >Atha_FACT_AAN13119.1... *
+>Cluster 204
+0	426aa, >Atha_THAA2_AAO63428.1... *
+>Cluster 205
+0	426aa, >Slyc_ASAT1_NP_001316332.1... *
+>Cluster 206
+0	425aa, >Squi_ASAT4H_QNR60312.1... *
+>Cluster 207
+0	424aa, >Epur_HTT_QRI59126.1... *
+>Cluster 208
+0	424aa, >Slyc_GAME36_XP_004246214.1... *
+>Cluster 209
+0	423aa, >Ssin_ASAT2_ART34012.1... *
+>Cluster 210
+0	421aa, >Rser_VS_CAD89104.2... *
+>Cluster 211
+0	420aa, >Ntab_ASAT2_XP_016451255.1... *
+>Cluster 212
+0	419aa, >Asch_AKS1_URS65387.1... *
+>Cluster 213
+0	417aa, >Sspl_5MaT2_AAR26385.1... *
+>Cluster 214
+0	297aa, >Pnig_HCT1_AEN02914.1... *

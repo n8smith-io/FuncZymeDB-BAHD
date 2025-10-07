@@ -1,0 +1,42 @@
+Sequence Statistics
+  number of enzymes with sequences: 295
+  number of enzymes with unique sequences: 295
+  unique sequences with structure files: 254
+  unique sequences without structure files: 41
+  enzymes with UniProt ID: 262
+  enzymes with structure files: 254
+
+Citation Statistics
+  number of papers (DOI): 195
+  number of papers (PMID): 130
+
+Compound Statistics
+  number of donors: 77
+  number of acceptors: 409
+  enzymes with any donors: 293
+  enzymes with aliphatic-only donors: 105
+  enzymes with aromatic-only donors: 188
+  enzymes with both donor types: 20
+
+NPClassifier Summary
+  unique class_results (all compounds): 66
+  unique superclass_results (all compounds): 28
+  unique pathway_results (all compounds): 7
+  unique class_results (donors): 1
+  unique superclass_results (donors): 1
+  unique pathway_results (donors): 1
+  unique class_results (acceptors): 65
+  unique superclass_results (acceptors): 27
+  unique pathway_results (acceptors): 7
+  mean enzymes per donor class_results: 293.00
+  mean enzymes per donor superclass_results: 293.00
+  mean enzymes per donor pathway_results: 293.00
+  mean enzymes per acceptor class_results: 7.74
+  mean enzymes per acceptor superclass_results: 14.50
+  mean enzymes per acceptor pathway_results: 48.71
+
+Generated Figures
+  acceptor class_results histogram: figures/summary_stats_BAHDv6.pfam.og.struct_acceptor_class_results.png
+  acceptor superclass_results histogram: figures/summary_stats_BAHDv6.pfam.og.struct_acceptor_superclass_results.png
+  acceptor pathway_results histogram: figures/summary_stats_BAHDv6.pfam.og.struct_acceptor_pathway_results.png
+

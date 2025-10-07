@@ -1,0 +1,13 @@
+a protein	16	435
+acetyltransferase	16	435
+acetyltransferase like	16	435
+atp binding	16	435
+chloramphenicol	16	435
+chloramphenicol acetyltransferase	16	435
+endopeptidase	16	435
+peptidase	16	435
+peptidase activity	16	435
+ribonucleoside	16	435
+Glycoside hydrolase family 1 (IPR001360)	16	435
+ATP-grasp fold (IPR011761)	16	435
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	16	435

@@ -1,23 +1,13 @@
-a protein	3	206
-a protein	208	428
-acetyltransferase	3	206
-acetyltransferase	208	428
-acetyltransferase like	3	206
-acetyltransferase like	208	428
-atp binding	3	206
-atp binding	208	428
-chloramphenicol	3	206
-chloramphenicol	208	428
-chloramphenicol acetyltransferase	3	206
-chloramphenicol acetyltransferase	208	428
-endopeptidase	3	206
-endopeptidase	208	428
-peptidase	3	206
-peptidase	208	428
-peptidase activity	3	206
-peptidase activity	208	428
-ribonucleoside	3	206
-ribonucleoside	208	428
+a protein	3	428
+acetyltransferase	3	428
+acetyltransferase like	3	428
+atp binding	3	428
+chloramphenicol	3	428
+chloramphenicol acetyltransferase	3	428
+endopeptidase	3	428
+peptidase	3	428
+peptidase activity	3	428
+ribonucleoside	3	428
 Glycoside hydrolase family 1 (IPR001360)	3	428
 ATP-grasp fold (IPR011761)	3	428
 Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	3	428

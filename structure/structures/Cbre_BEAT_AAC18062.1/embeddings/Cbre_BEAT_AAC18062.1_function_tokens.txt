@@ -1,72 +1,22 @@
-a protein	4	5
-a protein	7	187
-a protein	190	191
-a protein	193	194
-a protein	196	196
-a protein	200	200
+a protein	4	200
 a protein	205	426
-acetyltransferase	4	5
-acetyltransferase	7	187
-acetyltransferase	190	191
-acetyltransferase	193	194
-acetyltransferase	196	196
-acetyltransferase	200	200
+acetyltransferase	4	200
 acetyltransferase	205	426
-acetyltransferase like	4	5
-acetyltransferase like	7	187
-acetyltransferase like	190	191
-acetyltransferase like	193	194
-acetyltransferase like	196	196
-acetyltransferase like	200	200
+acetyltransferase like	4	200
 acetyltransferase like	205	426
-atp binding	4	5
-atp binding	7	187
-atp binding	190	191
-atp binding	193	194
-atp binding	196	196
-atp binding	200	200
+atp binding	4	200
 atp binding	205	426
-chloramphenicol	4	5
-chloramphenicol	7	187
-chloramphenicol	190	191
-chloramphenicol	193	194
-chloramphenicol	196	196
-chloramphenicol	200	200
+chloramphenicol	4	200
 chloramphenicol	205	426
-chloramphenicol acetyltransferase	4	5
-chloramphenicol acetyltransferase	7	187
-chloramphenicol acetyltransferase	190	191
-chloramphenicol acetyltransferase	193	194
-chloramphenicol acetyltransferase	196	196
-chloramphenicol acetyltransferase	200	200
+chloramphenicol acetyltransferase	4	200
 chloramphenicol acetyltransferase	205	426
-endopeptidase	4	5
-endopeptidase	7	187
-endopeptidase	190	191
-endopeptidase	193	194
-endopeptidase	196	196
-endopeptidase	200	200
+endopeptidase	4	200
 endopeptidase	205	426
-peptidase	4	5
-peptidase	7	187
-peptidase	190	191
-peptidase	193	194
-peptidase	196	196
-peptidase	200	200
+peptidase	4	200
 peptidase	205	426
-peptidase activity	4	5
-peptidase activity	7	187
-peptidase activity	190	191
-peptidase activity	193	194
-peptidase activity	196	196
-peptidase activity	200	200
+peptidase activity	4	200
 peptidase activity	205	426
-ribonucleoside	4	5
-ribonucleoside	7	187
-ribonucleoside	190	191
-ribonucleoside	193	194
-ribonucleoside	196	196
-ribonucleoside	200	200
+ribonucleoside	4	200
 ribonucleoside	205	426
 Glycoside hydrolase family 1 (IPR001360)	4	200
 Glycoside hydrolase family 1 (IPR001360)	205	426

@@ -1,53 +1,23 @@
-a protein	7	7
-a protein	9	196
-a protein	220	239
-a protein	241	262
-a protein	264	417
-acetyltransferase	7	7
-acetyltransferase	9	196
-acetyltransferase	220	239
-acetyltransferase	241	262
-acetyltransferase	264	417
-acetyltransferase like	7	7
-acetyltransferase like	9	196
-acetyltransferase like	220	239
-acetyltransferase like	241	262
-acetyltransferase like	264	417
-atp binding	7	7
-atp binding	9	196
-atp binding	220	239
-atp binding	241	262
-atp binding	264	417
-chloramphenicol	7	7
-chloramphenicol	9	196
-chloramphenicol	220	239
-chloramphenicol	241	262
-chloramphenicol	264	417
-chloramphenicol acetyltransferase	7	7
-chloramphenicol acetyltransferase	9	196
-chloramphenicol acetyltransferase	220	239
-chloramphenicol acetyltransferase	241	262
-chloramphenicol acetyltransferase	264	417
-endopeptidase	7	7
-endopeptidase	9	196
-endopeptidase	220	239
-endopeptidase	241	262
-endopeptidase	264	417
-peptidase	7	7
-peptidase	9	196
-peptidase	220	239
-peptidase	241	262
-peptidase	264	417
-peptidase activity	7	7
-peptidase activity	9	196
-peptidase activity	220	239
-peptidase activity	241	262
-peptidase activity	264	417
-ribonucleoside	7	7
-ribonucleoside	9	196
-ribonucleoside	220	239
-ribonucleoside	241	262
-ribonucleoside	264	417
+a protein	7	196
+a protein	220	417
+acetyltransferase	7	196
+acetyltransferase	220	417
+acetyltransferase like	7	196
+acetyltransferase like	220	417
+atp binding	7	196
+atp binding	220	417
+chloramphenicol	7	196
+chloramphenicol	220	417
+chloramphenicol acetyltransferase	7	196
+chloramphenicol acetyltransferase	220	417
+endopeptidase	7	196
+endopeptidase	220	417
+peptidase	7	196
+peptidase	220	417
+peptidase activity	7	196
+peptidase activity	220	417
+ribonucleoside	7	196
+ribonucleoside	220	417
 Glycoside hydrolase family 1 (IPR001360)	7	196
 Glycoside hydrolase family 1 (IPR001360)	220	417
 ATP-grasp fold (IPR011761)	7	196

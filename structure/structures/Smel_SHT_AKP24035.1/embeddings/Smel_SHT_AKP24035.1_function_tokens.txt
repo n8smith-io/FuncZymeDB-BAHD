@@ -1,113 +1,23 @@
-a protein	7	8
-a protein	10	11
-a protein	13	190
-a protein	192	193
-a protein	195	197
-a protein	201	201
-a protein	215	215
-a protein	223	223
-a protein	225	241
-a protein	243	244
-a protein	247	437
-acetyltransferase	7	8
-acetyltransferase	10	11
-acetyltransferase	13	190
-acetyltransferase	192	193
-acetyltransferase	195	197
-acetyltransferase	201	201
-acetyltransferase	215	215
-acetyltransferase	223	223
-acetyltransferase	225	241
-acetyltransferase	243	244
-acetyltransferase	247	437
-acetyltransferase like	7	8
-acetyltransferase like	10	11
-acetyltransferase like	13	190
-acetyltransferase like	192	193
-acetyltransferase like	195	197
-acetyltransferase like	201	201
-acetyltransferase like	215	215
-acetyltransferase like	223	223
-acetyltransferase like	225	241
-acetyltransferase like	243	244
-acetyltransferase like	247	437
-atp binding	7	8
-atp binding	10	11
-atp binding	13	190
-atp binding	192	193
-atp binding	195	197
-atp binding	201	201
-atp binding	215	215
-atp binding	223	223
-atp binding	225	241
-atp binding	243	244
-atp binding	247	437
-chloramphenicol	7	8
-chloramphenicol	10	11
-chloramphenicol	13	190
-chloramphenicol	192	193
-chloramphenicol	195	197
-chloramphenicol	201	201
-chloramphenicol	215	215
-chloramphenicol	223	223
-chloramphenicol	225	241
-chloramphenicol	243	244
-chloramphenicol	247	437
-chloramphenicol acetyltransferase	7	8
-chloramphenicol acetyltransferase	10	11
-chloramphenicol acetyltransferase	13	190
-chloramphenicol acetyltransferase	192	193
-chloramphenicol acetyltransferase	195	197
-chloramphenicol acetyltransferase	201	201
-chloramphenicol acetyltransferase	215	215
-chloramphenicol acetyltransferase	223	223
-chloramphenicol acetyltransferase	225	241
-chloramphenicol acetyltransferase	243	244
-chloramphenicol acetyltransferase	247	437
-endopeptidase	7	8
-endopeptidase	10	11
-endopeptidase	13	190
-endopeptidase	192	193
-endopeptidase	195	197
-endopeptidase	201	201
-endopeptidase	215	215
-endopeptidase	223	223
-endopeptidase	225	241
-endopeptidase	243	244
-endopeptidase	247	437
-peptidase	7	8
-peptidase	10	11
-peptidase	13	190
-peptidase	192	193
-peptidase	195	197
-peptidase	201	201
-peptidase	215	215
-peptidase	223	223
-peptidase	225	241
-peptidase	243	244
-peptidase	247	437
-peptidase activity	7	8
-peptidase activity	10	11
-peptidase activity	13	190
-peptidase activity	192	193
-peptidase activity	195	197
-peptidase activity	201	201
-peptidase activity	215	215
-peptidase activity	223	223
-peptidase activity	225	241
-peptidase activity	243	244
-peptidase activity	247	437
-ribonucleoside	7	8
-ribonucleoside	10	11
-ribonucleoside	13	190
-ribonucleoside	192	193
-ribonucleoside	195	197
-ribonucleoside	201	201
-ribonucleoside	215	215
-ribonucleoside	223	223
-ribonucleoside	225	241
-ribonucleoside	243	244
-ribonucleoside	247	437
+a protein	7	201
+a protein	223	437
+acetyltransferase	7	201
+acetyltransferase	223	437
+acetyltransferase like	7	201
+acetyltransferase like	223	437
+atp binding	7	201
+atp binding	223	437
+chloramphenicol	7	201
+chloramphenicol	223	437
+chloramphenicol acetyltransferase	7	201
+chloramphenicol acetyltransferase	223	437
+endopeptidase	7	201
+endopeptidase	223	437
+peptidase	7	201
+peptidase	223	437
+peptidase activity	7	201
+peptidase activity	223	437
+ribonucleoside	7	201
+ribonucleoside	223	437
 Glycoside hydrolase family 1 (IPR001360)	7	201
 Glycoside hydrolase family 1 (IPR001360)	223	437
 ATP-grasp fold (IPR011761)	7	201

@@ -1,0 +1,13 @@
+a protein	4	442
+acetyltransferase	4	442
+acetyltransferase like	4	442
+atp binding	4	442
+chloramphenicol	4	442
+chloramphenicol acetyltransferase	4	442
+endopeptidase	4	442
+peptidase	4	442
+peptidase activity	4	442
+ribonucleoside	4	442
+Glycoside hydrolase family 1 (IPR001360)	4	442
+ATP-grasp fold (IPR011761)	4	442
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	4	442

@@ -1,0 +1,52 @@
+a protein	24	204
+a protein	241	345
+a protein	368	378
+a protein	384	433
+acetyltransferase	24	204
+acetyltransferase	241	345
+acetyltransferase	368	378
+acetyltransferase	384	433
+acetyltransferase like	24	204
+acetyltransferase like	241	345
+acetyltransferase like	368	378
+acetyltransferase like	384	433
+atp binding	24	204
+atp binding	241	345
+atp binding	368	378
+atp binding	384	433
+chloramphenicol	24	204
+chloramphenicol	241	345
+chloramphenicol	368	378
+chloramphenicol	384	433
+chloramphenicol acetyltransferase	24	204
+chloramphenicol acetyltransferase	241	345
+chloramphenicol acetyltransferase	368	378
+chloramphenicol acetyltransferase	384	433
+endopeptidase	24	204
+endopeptidase	241	345
+endopeptidase	368	378
+endopeptidase	384	433
+peptidase	24	204
+peptidase	241	345
+peptidase	368	378
+peptidase	384	433
+peptidase activity	24	204
+peptidase activity	241	345
+peptidase activity	368	378
+peptidase activity	384	433
+ribonucleoside	24	204
+ribonucleoside	241	345
+ribonucleoside	368	378
+ribonucleoside	384	433
+Glycoside hydrolase family 1 (IPR001360)	24	204
+Glycoside hydrolase family 1 (IPR001360)	241	345
+Glycoside hydrolase family 1 (IPR001360)	368	378
+Glycoside hydrolase family 1 (IPR001360)	384	433
+ATP-grasp fold (IPR011761)	24	204
+ATP-grasp fold (IPR011761)	241	345
+ATP-grasp fold (IPR011761)	368	378
+ATP-grasp fold (IPR011761)	384	433
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	24	204
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	241	345
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	368	378
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	384	433

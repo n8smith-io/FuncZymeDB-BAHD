@@ -1,0 +1,66 @@
+        embed_results.setdefault("plots", {})
+
+        donor_plot_paths: Dict[str, str] = {}
+        for donor_name, metrics_map in donor_metrics.items():
+            metric_values = {
+                key: [float(metrics_map.get(threshold, {}).get(key)) if metrics_map.get(threshold, {}).get(key) is not None else np.nan for threshold in threshold_labels]
+                for key in ("roc_auc", "precision")
+            }
+            donor_plot_path = plots_dir / f"donor_identity_{embed_name}_{donor_name}.png"
+            plot_two_metric_bars(
+                threshold_labels,
+                metric_values,
+                scatter_values=None,
+                title=f"Donor {donor_name} performance ({embed_name})",
+                out_path=donor_plot_path,
+            )
+            donor_plot_paths[donor_name] = str(donor_plot_path)
+        embed_results["plots"]["donor_identity"] = donor_plot_paths
+
+        acceptor_micro_identity: Dict[str, Dict[str, Optional[float]]] = {}
+        for threshold in threshold_labels:
+            filtered = [p for p in pred_records if p.get("task") == "acceptor" and p.get("threshold") == threshold]
+            if not filtered:
+                continue
+            y_true = np.array([int(p.get("y_true", 0)) for p in filtered])
+            y_scores = np.array([float(p.get("y_score", 0.0)) for p in filtered])
+            entry: Dict[str, Optional[float]] = {"num_instances": int(len(y_true))}
+            try:
+                entry["roc_auc"] = float(roc_auc_score(y_true, y_scores))
+            except ValueError:
+                entry["roc_auc"] = None
+            y_pred = (y_scores >= 0.5).astype(int)
+            entry["precision"] = float(precision_score(y_true, y_pred, zero_division=0)) if y_pred.size else None
+            acceptor_micro_identity[threshold] = entry
+        embed_results["acceptor"]["micro_metrics_identity"] = acceptor_micro_identity
+
+        acceptor_scatter = {"roc_auc": {}, "precision": {}}
+        for cls_name, metrics_map in acceptor_metrics.items():
+            for threshold in threshold_labels:
+                metrics = metrics_map.get(threshold)
+                if not metrics:
+                    continue
+                for key in ("roc_auc", "precision"):
+                    value = metrics.get(key)
+                    if value is not None:
+                        acceptor_scatter[key].setdefault(threshold, []).append(float(value))
+
+        micro_metric_values = {
+            key: [
+                acceptor_micro_identity.get(threshold, {}).get(key)
+                if acceptor_micro_identity.get(threshold, {}).get(key) is not None
+                else np.nan
+                for threshold in threshold_labels
+            ]
+            for key in ("roc_auc", "precision")
+        }
+        acceptor_plot_path = plots_dir / f"acceptor_identity_{embed_name}.png"
+        plot_two_metric_bars(
+            threshold_labels,
+            micro_metric_values,
+            acceptor_scatter,
+            f"Acceptor micro metrics ({embed_name})",
+            acceptor_plot_path,
+        )
+        embed_results["plots"]["acceptor_identity"] = str(acceptor_plot_path)
+

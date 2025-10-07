@@ -1,42 +1,22 @@
-a protein	18	19
-a protein	21	209
-a protein	212	215
+a protein	18	215
 a protein	233	445
-acetyltransferase	18	19
-acetyltransferase	21	209
-acetyltransferase	212	215
+acetyltransferase	18	215
 acetyltransferase	233	445
-acetyltransferase like	18	19
-acetyltransferase like	21	209
-acetyltransferase like	212	215
+acetyltransferase like	18	215
 acetyltransferase like	233	445
-atp binding	18	19
-atp binding	21	209
-atp binding	212	215
+atp binding	18	215
 atp binding	233	445
-chloramphenicol	18	19
-chloramphenicol	21	209
-chloramphenicol	212	215
+chloramphenicol	18	215
 chloramphenicol	233	445
-chloramphenicol acetyltransferase	18	19
-chloramphenicol acetyltransferase	21	209
-chloramphenicol acetyltransferase	212	215
+chloramphenicol acetyltransferase	18	215
 chloramphenicol acetyltransferase	233	445
-endopeptidase	18	19
-endopeptidase	21	209
-endopeptidase	212	215
+endopeptidase	18	215
 endopeptidase	233	445
-peptidase	18	19
-peptidase	21	209
-peptidase	212	215
+peptidase	18	215
 peptidase	233	445
-peptidase activity	18	19
-peptidase activity	21	209
-peptidase activity	212	215
+peptidase activity	18	215
 peptidase activity	233	445
-ribonucleoside	18	19
-ribonucleoside	21	209
-ribonucleoside	212	215
+ribonucleoside	18	215
 ribonucleoside	233	445
 Glycoside hydrolase family 1 (IPR001360)	18	215
 Glycoside hydrolase family 1 (IPR001360)	233	445

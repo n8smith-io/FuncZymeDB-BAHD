@@ -1,0 +1,26 @@
+a protein	9	194
+a protein	222	434
+acetyltransferase	9	194
+acetyltransferase	222	434
+acetyltransferase like	9	194
+acetyltransferase like	222	434
+atp binding	9	194
+atp binding	222	434
+chloramphenicol	9	194
+chloramphenicol	222	434
+chloramphenicol acetyltransferase	9	194
+chloramphenicol acetyltransferase	222	434
+endopeptidase	9	194
+endopeptidase	222	434
+peptidase	9	194
+peptidase	222	434
+peptidase activity	9	194
+peptidase activity	222	434
+ribonucleoside	9	194
+ribonucleoside	222	434
+Glycoside hydrolase family 1 (IPR001360)	9	194
+Glycoside hydrolase family 1 (IPR001360)	222	434
+ATP-grasp fold (IPR011761)	9	194
+ATP-grasp fold (IPR011761)	222	434
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	9	194
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	222	434

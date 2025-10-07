@@ -1,0 +1,141 @@
+a protein	10	175
+a protein	216	227
+a protein	236	253
+a protein	265	297
+a protein	303	337
+a protein	344	407
+acetyltransferase	10	175
+acetyltransferase	216	227
+acetyltransferase	236	253
+acetyltransferase	265	297
+acetyltransferase	303	337
+acetyltransferase	344	407
+acetyltransferase like	10	175
+acetyltransferase like	216	227
+acetyltransferase like	236	253
+acetyltransferase like	265	297
+acetyltransferase like	303	337
+acetyltransferase like	344	407
+atp binding	10	175
+atp binding	216	227
+atp binding	236	253
+atp binding	265	297
+atp binding	303	337
+atp binding	344	407
+chloramphenicol	10	175
+chloramphenicol	216	227
+chloramphenicol	236	253
+chloramphenicol	265	297
+chloramphenicol	303	337
+chloramphenicol	344	407
+chloramphenicol acetyltransferase	10	175
+chloramphenicol acetyltransferase	216	227
+chloramphenicol acetyltransferase	236	253
+chloramphenicol acetyltransferase	265	297
+chloramphenicol acetyltransferase	303	337
+chloramphenicol acetyltransferase	344	407
+endopeptidase	10	175
+endopeptidase	216	227
+endopeptidase	236	253
+endopeptidase	265	297
+endopeptidase	303	337
+endopeptidase	344	407
+peptidase	10	175
+peptidase	216	227
+peptidase	236	253
+peptidase	265	297
+peptidase	303	337
+peptidase	344	407
+peptidase activity	10	175
+peptidase activity	216	227
+peptidase activity	236	253
+peptidase activity	265	297
+peptidase activity	303	337
+peptidase activity	344	407
+ribonucleoside	10	175
+ribonucleoside	216	227
+ribonucleoside	236	253
+ribonucleoside	265	297
+ribonucleoside	303	337
+ribonucleoside	344	407
+adenyl	52	62
+adenyl	67	71
+adenyl nucleotide	52	62
+adenyl nucleotide	67	71
+adenyl ribonucleotide	52	62
+adenyl ribonucleotide	67	71
+anion binding	47	62
+anion binding	67	71
+anion binding	79	83
+derivative binding	47	62
+derivative binding	67	71
+derivative binding	79	83
+endopeptidase activity	52	62
+endopeptidase activity	67	71
+endopeptidase activity	100	104
+heterocyclic	47	62
+heterocyclic	67	71
+heterocyclic	79	83
+heterocyclic compound	47	62
+heterocyclic compound	67	71
+heterocyclic compound	79	83
+molecule binding	47	62
+molecule binding	67	71
+molecule binding	79	83
+nucleotide binding	47	62
+nucleotide binding	67	71
+nucleotide binding	79	83
+phosphate binding	47	62
+phosphate binding	67	71
+phosphate binding	79	83
+proteolysis	52	62
+proteolysis	67	71
+purine	47	62
+purine	67	71
+purine	79	83
+purine nucleotide	47	62
+purine nucleotide	67	71
+purine nucleotide	79	83
+purine ribonucleoside	47	62
+purine ribonucleoside	67	71
+purine ribonucleoside	79	83
+purine ribonucleotide	47	62
+purine ribonucleotide	67	71
+purine ribonucleotide	79	83
+ribonucleoside triphosphate	47	62
+ribonucleoside triphosphate	67	71
+ribonucleoside triphosphate	79	83
+ribonucleotide	47	62
+ribonucleotide	67	71
+ribonucleotide	79	83
+ribonucleotide binding	47	62
+ribonucleotide binding	67	71
+ribonucleotide binding	79	83
+triphosphate	47	62
+triphosphate	67	71
+triphosphate	79	83
+triphosphate binding	47	62
+triphosphate binding	67	71
+triphosphate binding	79	83
+Glycoside hydrolase family 1 (IPR001360)	10	175
+Glycoside hydrolase family 1 (IPR001360)	216	227
+Glycoside hydrolase family 1 (IPR001360)	236	253
+Glycoside hydrolase family 1 (IPR001360)	265	297
+Glycoside hydrolase family 1 (IPR001360)	303	337
+Glycoside hydrolase family 1 (IPR001360)	344	407
+ATP-grasp fold (IPR011761)	10	175
+ATP-grasp fold (IPR011761)	216	227
+ATP-grasp fold (IPR011761)	236	253
+ATP-grasp fold (IPR011761)	265	297
+ATP-grasp fold (IPR011761)	303	337
+ATP-grasp fold (IPR011761)	344	407
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	10	175
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	216	227
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	236	253
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	265	297
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	303	337
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	344	407
+Carbamoyl-phosphate synthetase large subunit-like, ATP-binding domain (IPR005479)	52	62
+Carbamoyl-phosphate synthetase large subunit-like, ATP-binding domain (IPR005479)	67	71
+SprT-like (IPR006640)	52	62
+SprT-like (IPR006640)	67	71

@@ -1,63 +1,13 @@
-a protein	9	216
-a protein	218	219
-a protein	222	222
-a protein	224	224
-a protein	226	432
-a protein	436	436
-acetyltransferase	9	216
-acetyltransferase	218	219
-acetyltransferase	222	222
-acetyltransferase	224	224
-acetyltransferase	226	432
-acetyltransferase	436	436
-acetyltransferase like	9	216
-acetyltransferase like	218	219
-acetyltransferase like	222	222
-acetyltransferase like	224	224
-acetyltransferase like	226	432
-acetyltransferase like	436	436
-atp binding	9	216
-atp binding	218	219
-atp binding	222	222
-atp binding	224	224
-atp binding	226	432
-atp binding	436	436
-chloramphenicol	9	216
-chloramphenicol	218	219
-chloramphenicol	222	222
-chloramphenicol	224	224
-chloramphenicol	226	432
-chloramphenicol	436	436
-chloramphenicol acetyltransferase	9	216
-chloramphenicol acetyltransferase	218	219
-chloramphenicol acetyltransferase	222	222
-chloramphenicol acetyltransferase	224	224
-chloramphenicol acetyltransferase	226	432
-chloramphenicol acetyltransferase	436	436
-endopeptidase	9	216
-endopeptidase	218	219
-endopeptidase	222	222
-endopeptidase	224	224
-endopeptidase	226	432
-endopeptidase	436	436
-peptidase	9	216
-peptidase	218	219
-peptidase	222	222
-peptidase	224	224
-peptidase	226	432
-peptidase	436	436
-peptidase activity	9	216
-peptidase activity	218	219
-peptidase activity	222	222
-peptidase activity	224	224
-peptidase activity	226	432
-peptidase activity	436	436
-ribonucleoside	9	216
-ribonucleoside	218	219
-ribonucleoside	222	222
-ribonucleoside	224	224
-ribonucleoside	226	432
-ribonucleoside	436	436
+a protein	9	436
+acetyltransferase	9	436
+acetyltransferase like	9	436
+atp binding	9	436
+chloramphenicol	9	436
+chloramphenicol acetyltransferase	9	436
+endopeptidase	9	436
+peptidase	9	436
+peptidase activity	9	436
+ribonucleoside	9	436
 Glycoside hydrolase family 1 (IPR001360)	9	436
 ATP-grasp fold (IPR011761)	9	436
 Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	9	436

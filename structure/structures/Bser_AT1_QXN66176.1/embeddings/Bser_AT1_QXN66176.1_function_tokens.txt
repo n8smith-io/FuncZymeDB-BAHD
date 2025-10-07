@@ -1,0 +1,65 @@
+a protein	7	179
+a protein	220	261
+a protein	279	310
+a protein	319	339
+a protein	345	426
+acetyltransferase	7	179
+acetyltransferase	220	261
+acetyltransferase	279	310
+acetyltransferase	319	339
+acetyltransferase	345	426
+acetyltransferase like	7	179
+acetyltransferase like	220	261
+acetyltransferase like	279	310
+acetyltransferase like	319	339
+acetyltransferase like	345	426
+atp binding	7	179
+atp binding	220	261
+atp binding	279	310
+atp binding	319	339
+atp binding	345	426
+chloramphenicol	7	179
+chloramphenicol	220	261
+chloramphenicol	279	310
+chloramphenicol	319	339
+chloramphenicol	345	426
+chloramphenicol acetyltransferase	7	179
+chloramphenicol acetyltransferase	220	261
+chloramphenicol acetyltransferase	279	310
+chloramphenicol acetyltransferase	319	339
+chloramphenicol acetyltransferase	345	426
+endopeptidase	7	179
+endopeptidase	220	261
+endopeptidase	279	310
+endopeptidase	319	339
+endopeptidase	345	426
+peptidase	7	179
+peptidase	220	261
+peptidase	279	310
+peptidase	319	339
+peptidase	345	426
+peptidase activity	7	179
+peptidase activity	220	261
+peptidase activity	279	310
+peptidase activity	319	339
+peptidase activity	345	426
+ribonucleoside	7	179
+ribonucleoside	220	261
+ribonucleoside	279	310
+ribonucleoside	319	339
+ribonucleoside	345	426
+Glycoside hydrolase family 1 (IPR001360)	7	179
+Glycoside hydrolase family 1 (IPR001360)	220	261
+Glycoside hydrolase family 1 (IPR001360)	279	310
+Glycoside hydrolase family 1 (IPR001360)	319	339
+Glycoside hydrolase family 1 (IPR001360)	345	426
+ATP-grasp fold (IPR011761)	7	179
+ATP-grasp fold (IPR011761)	220	261
+ATP-grasp fold (IPR011761)	279	310
+ATP-grasp fold (IPR011761)	319	339
+ATP-grasp fold (IPR011761)	345	426
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	7	179
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	220	261
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	279	310
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	319	339
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	345	426

@@ -1,53 +1,13 @@
-a protein	33	34
-a protein	36	242
-a protein	244	245
-a protein	247	453
-a protein	455	455
-acetyltransferase	33	34
-acetyltransferase	36	242
-acetyltransferase	244	245
-acetyltransferase	247	453
-acetyltransferase	455	455
-acetyltransferase like	33	34
-acetyltransferase like	36	242
-acetyltransferase like	244	245
-acetyltransferase like	247	453
-acetyltransferase like	455	455
-atp binding	33	34
-atp binding	36	242
-atp binding	244	245
-atp binding	247	453
-atp binding	455	455
-chloramphenicol	33	34
-chloramphenicol	36	242
-chloramphenicol	244	245
-chloramphenicol	247	453
-chloramphenicol	455	455
-chloramphenicol acetyltransferase	33	34
-chloramphenicol acetyltransferase	36	242
-chloramphenicol acetyltransferase	244	245
-chloramphenicol acetyltransferase	247	453
-chloramphenicol acetyltransferase	455	455
-endopeptidase	33	34
-endopeptidase	36	242
-endopeptidase	244	245
-endopeptidase	247	453
-endopeptidase	455	455
-peptidase	33	34
-peptidase	36	242
-peptidase	244	245
-peptidase	247	453
-peptidase	455	455
-peptidase activity	33	34
-peptidase activity	36	242
-peptidase activity	244	245
-peptidase activity	247	453
-peptidase activity	455	455
-ribonucleoside	33	34
-ribonucleoside	36	242
-ribonucleoside	244	245
-ribonucleoside	247	453
-ribonucleoside	455	455
+a protein	33	455
+acetyltransferase	33	455
+acetyltransferase like	33	455
+atp binding	33	455
+chloramphenicol	33	455
+chloramphenicol acetyltransferase	33	455
+endopeptidase	33	455
+peptidase	33	455
+peptidase activity	33	455
+ribonucleoside	33	455
 Glycoside hydrolase family 1 (IPR001360)	33	455
 ATP-grasp fold (IPR011761)	33	455
 Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	33	455

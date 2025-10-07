@@ -1,73 +1,23 @@
-a protein	4	4
-a protein	6	186
-a protein	188	188
-a protein	195	195
-a protein	206	206
-a protein	208	208
-a protein	210	415
-acetyltransferase	4	4
-acetyltransferase	6	186
-acetyltransferase	188	188
-acetyltransferase	195	195
-acetyltransferase	206	206
-acetyltransferase	208	208
-acetyltransferase	210	415
-acetyltransferase like	4	4
-acetyltransferase like	6	186
-acetyltransferase like	188	188
-acetyltransferase like	195	195
-acetyltransferase like	206	206
-acetyltransferase like	208	208
-acetyltransferase like	210	415
-atp binding	4	4
-atp binding	6	186
-atp binding	188	188
-atp binding	195	195
-atp binding	206	206
-atp binding	208	208
-atp binding	210	415
-chloramphenicol	4	4
-chloramphenicol	6	186
-chloramphenicol	188	188
-chloramphenicol	195	195
-chloramphenicol	206	206
-chloramphenicol	208	208
-chloramphenicol	210	415
-chloramphenicol acetyltransferase	4	4
-chloramphenicol acetyltransferase	6	186
-chloramphenicol acetyltransferase	188	188
-chloramphenicol acetyltransferase	195	195
-chloramphenicol acetyltransferase	206	206
-chloramphenicol acetyltransferase	208	208
-chloramphenicol acetyltransferase	210	415
-endopeptidase	4	4
-endopeptidase	6	186
-endopeptidase	188	188
-endopeptidase	195	195
-endopeptidase	206	206
-endopeptidase	208	208
-endopeptidase	210	415
-peptidase	4	4
-peptidase	6	186
-peptidase	188	188
-peptidase	195	195
-peptidase	206	206
-peptidase	208	208
-peptidase	210	415
-peptidase activity	4	4
-peptidase activity	6	186
-peptidase activity	188	188
-peptidase activity	195	195
-peptidase activity	206	206
-peptidase activity	208	208
-peptidase activity	210	415
-ribonucleoside	4	4
-ribonucleoside	6	186
-ribonucleoside	188	188
-ribonucleoside	195	195
-ribonucleoside	206	206
-ribonucleoside	208	208
-ribonucleoside	210	415
+a protein	4	188
+a protein	206	415
+acetyltransferase	4	188
+acetyltransferase	206	415
+acetyltransferase like	4	188
+acetyltransferase like	206	415
+atp binding	4	188
+atp binding	206	415
+chloramphenicol	4	188
+chloramphenicol	206	415
+chloramphenicol acetyltransferase	4	188
+chloramphenicol acetyltransferase	206	415
+endopeptidase	4	188
+endopeptidase	206	415
+peptidase	4	188
+peptidase	206	415
+peptidase activity	4	188
+peptidase activity	206	415
+ribonucleoside	4	188
+ribonucleoside	206	415
 Glycoside hydrolase family 1 (IPR001360)	4	188
 Glycoside hydrolase family 1 (IPR001360)	206	415
 ATP-grasp fold (IPR011761)	4	188

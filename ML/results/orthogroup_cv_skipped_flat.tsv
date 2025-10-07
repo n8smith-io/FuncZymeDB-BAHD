@@ -1,0 +1,3 @@
+group	reason	group_size	label	task	embedding
+NA	train_single_class	36	Simple indole alkaloids	acceptor_orthogroup	layer
+OG0000288	train_single_class	7	Tetracyclic diterpenoids	acceptor_orthogroup	layer

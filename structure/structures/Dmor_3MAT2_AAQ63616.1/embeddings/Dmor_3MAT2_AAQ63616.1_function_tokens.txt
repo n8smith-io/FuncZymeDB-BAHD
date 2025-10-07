@@ -1,63 +1,23 @@
-a protein	15	17
-a protein	19	217
-a protein	221	221
-a protein	240	240
-a protein	242	246
-a protein	248	452
-acetyltransferase	15	17
-acetyltransferase	19	217
-acetyltransferase	221	221
-acetyltransferase	240	240
-acetyltransferase	242	246
-acetyltransferase	248	452
-acetyltransferase like	15	17
-acetyltransferase like	19	217
-acetyltransferase like	221	221
-acetyltransferase like	240	240
-acetyltransferase like	242	246
-acetyltransferase like	248	452
-atp binding	15	17
-atp binding	19	217
-atp binding	221	221
-atp binding	240	240
-atp binding	242	246
-atp binding	248	452
-chloramphenicol	15	17
-chloramphenicol	19	217
-chloramphenicol	221	221
-chloramphenicol	240	240
-chloramphenicol	242	246
-chloramphenicol	248	452
-chloramphenicol acetyltransferase	15	17
-chloramphenicol acetyltransferase	19	217
-chloramphenicol acetyltransferase	221	221
-chloramphenicol acetyltransferase	240	240
-chloramphenicol acetyltransferase	242	246
-chloramphenicol acetyltransferase	248	452
-endopeptidase	15	17
-endopeptidase	19	217
-endopeptidase	221	221
-endopeptidase	240	240
-endopeptidase	242	246
-endopeptidase	248	452
-peptidase	15	17
-peptidase	19	217
-peptidase	221	221
-peptidase	240	240
-peptidase	242	246
-peptidase	248	452
-peptidase activity	15	17
-peptidase activity	19	217
-peptidase activity	221	221
-peptidase activity	240	240
-peptidase activity	242	246
-peptidase activity	248	452
-ribonucleoside	15	17
-ribonucleoside	19	217
-ribonucleoside	221	221
-ribonucleoside	240	240
-ribonucleoside	242	246
-ribonucleoside	248	452
+a protein	15	221
+a protein	240	452
+acetyltransferase	15	221
+acetyltransferase	240	452
+acetyltransferase like	15	221
+acetyltransferase like	240	452
+atp binding	15	221
+atp binding	240	452
+chloramphenicol	15	221
+chloramphenicol	240	452
+chloramphenicol acetyltransferase	15	221
+chloramphenicol acetyltransferase	240	452
+endopeptidase	15	221
+endopeptidase	240	452
+peptidase	15	221
+peptidase	240	452
+peptidase activity	15	221
+peptidase activity	240	452
+ribonucleoside	15	221
+ribonucleoside	240	452
 Glycoside hydrolase family 1 (IPR001360)	15	221
 Glycoside hydrolase family 1 (IPR001360)	240	452
 ATP-grasp fold (IPR011761)	15	221

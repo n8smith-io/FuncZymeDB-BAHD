@@ -1,53 +1,23 @@
-a protein	10	10
-a protein	12	212
-a protein	223	223
-a protein	226	227
-a protein	229	422
-acetyltransferase	10	10
-acetyltransferase	12	212
-acetyltransferase	223	223
-acetyltransferase	226	227
-acetyltransferase	229	422
-acetyltransferase like	10	10
-acetyltransferase like	12	212
-acetyltransferase like	223	223
-acetyltransferase like	226	227
-acetyltransferase like	229	422
-atp binding	10	10
-atp binding	12	212
-atp binding	223	223
-atp binding	226	227
-atp binding	229	422
-chloramphenicol	10	10
-chloramphenicol	12	212
-chloramphenicol	223	223
-chloramphenicol	226	227
-chloramphenicol	229	422
-chloramphenicol acetyltransferase	10	10
-chloramphenicol acetyltransferase	12	212
-chloramphenicol acetyltransferase	223	223
-chloramphenicol acetyltransferase	226	227
-chloramphenicol acetyltransferase	229	422
-endopeptidase	10	10
-endopeptidase	12	212
-endopeptidase	223	223
-endopeptidase	226	227
-endopeptidase	229	422
-peptidase	10	10
-peptidase	12	212
-peptidase	223	223
-peptidase	226	227
-peptidase	229	422
-peptidase activity	10	10
-peptidase activity	12	212
-peptidase activity	223	223
-peptidase activity	226	227
-peptidase activity	229	422
-ribonucleoside	10	10
-ribonucleoside	12	212
-ribonucleoside	223	223
-ribonucleoside	226	227
-ribonucleoside	229	422
+a protein	10	212
+a protein	223	422
+acetyltransferase	10	212
+acetyltransferase	223	422
+acetyltransferase like	10	212
+acetyltransferase like	223	422
+atp binding	10	212
+atp binding	223	422
+chloramphenicol	10	212
+chloramphenicol	223	422
+chloramphenicol acetyltransferase	10	212
+chloramphenicol acetyltransferase	223	422
+endopeptidase	10	212
+endopeptidase	223	422
+peptidase	10	212
+peptidase	223	422
+peptidase activity	10	212
+peptidase activity	223	422
+ribonucleoside	10	212
+ribonucleoside	223	422
 Glycoside hydrolase family 1 (IPR001360)	10	212
 Glycoside hydrolase family 1 (IPR001360)	223	422
 ATP-grasp fold (IPR011761)	10	212

@@ -1,0 +1,117 @@
+a protein	10	178
+a protein	203	220
+a protein	229	243
+a protein	259	291
+a protein	296	317
+a protein	322	397
+acetyltransferase	10	178
+acetyltransferase	203	220
+acetyltransferase	229	243
+acetyltransferase	259	291
+acetyltransferase	296	317
+acetyltransferase	322	397
+acetyltransferase like	10	178
+acetyltransferase like	203	220
+acetyltransferase like	229	243
+acetyltransferase like	259	291
+acetyltransferase like	296	317
+acetyltransferase like	322	397
+atp binding	10	178
+atp binding	203	220
+atp binding	229	243
+atp binding	259	291
+atp binding	296	317
+atp binding	322	397
+chloramphenicol	10	178
+chloramphenicol	203	220
+chloramphenicol	229	243
+chloramphenicol	259	291
+chloramphenicol	296	317
+chloramphenicol	322	397
+chloramphenicol acetyltransferase	10	178
+chloramphenicol acetyltransferase	203	220
+chloramphenicol acetyltransferase	229	243
+chloramphenicol acetyltransferase	259	291
+chloramphenicol acetyltransferase	296	317
+chloramphenicol acetyltransferase	322	397
+endopeptidase	10	178
+endopeptidase	203	220
+endopeptidase	229	243
+endopeptidase	259	291
+endopeptidase	296	317
+endopeptidase	322	397
+peptidase	10	178
+peptidase	203	220
+peptidase	229	243
+peptidase	259	291
+peptidase	296	317
+peptidase	322	397
+peptidase activity	10	178
+peptidase activity	203	220
+peptidase activity	229	243
+peptidase activity	259	291
+peptidase activity	296	317
+peptidase activity	322	397
+ribonucleoside	10	178
+ribonucleoside	203	220
+ribonucleoside	229	243
+ribonucleoside	259	291
+ribonucleoside	296	317
+ribonucleoside	322	397
+adenyl	48	59
+adenyl nucleotide	48	59
+adenyl ribonucleotide	48	59
+anion binding	46	59
+anion binding	76	80
+derivative binding	46	59
+derivative binding	76	80
+endopeptidase activity	48	59
+heterocyclic	46	59
+heterocyclic	76	80
+heterocyclic compound	46	59
+heterocyclic compound	76	80
+molecule binding	46	59
+molecule binding	76	80
+nucleotide binding	46	59
+nucleotide binding	76	80
+phosphate binding	46	59
+phosphate binding	76	80
+proteolysis	48	59
+purine	46	59
+purine	76	80
+purine nucleotide	46	59
+purine nucleotide	76	80
+purine ribonucleoside	46	59
+purine ribonucleoside	76	80
+purine ribonucleotide	46	59
+purine ribonucleotide	76	80
+ribonucleoside triphosphate	46	59
+ribonucleoside triphosphate	76	80
+ribonucleotide	46	59
+ribonucleotide	76	80
+ribonucleotide binding	46	59
+ribonucleotide binding	76	80
+triphosphate	46	59
+triphosphate	76	80
+triphosphate binding	46	59
+triphosphate binding	76	80
+Glycoside hydrolase family 1 (IPR001360)	10	178
+Glycoside hydrolase family 1 (IPR001360)	203	220
+Glycoside hydrolase family 1 (IPR001360)	229	243
+Glycoside hydrolase family 1 (IPR001360)	259	291
+Glycoside hydrolase family 1 (IPR001360)	296	317
+Glycoside hydrolase family 1 (IPR001360)	322	397
+ATP-grasp fold (IPR011761)	10	178
+ATP-grasp fold (IPR011761)	203	220
+ATP-grasp fold (IPR011761)	229	243
+ATP-grasp fold (IPR011761)	259	291
+ATP-grasp fold (IPR011761)	296	317
+ATP-grasp fold (IPR011761)	322	397
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	10	178
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	203	220
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	229	243
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	259	291
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	296	317
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	322	397
+Carbamoyl-phosphate synthetase large subunit-like, ATP-binding domain (IPR005479)	48	59
+SprT-like (IPR006640)	48	59

@@ -1,82 +1,22 @@
-a protein	7	7
-a protein	9	11
-a protein	13	208
-a protein	210	210
-a protein	212	212
-a protein	214	215
-a protein	217	217
+a protein	7	217
 a protein	227	429
-acetyltransferase	7	7
-acetyltransferase	9	11
-acetyltransferase	13	208
-acetyltransferase	210	210
-acetyltransferase	212	212
-acetyltransferase	214	215
-acetyltransferase	217	217
+acetyltransferase	7	217
 acetyltransferase	227	429
-acetyltransferase like	7	7
-acetyltransferase like	9	11
-acetyltransferase like	13	208
-acetyltransferase like	210	210
-acetyltransferase like	212	212
-acetyltransferase like	214	215
-acetyltransferase like	217	217
+acetyltransferase like	7	217
 acetyltransferase like	227	429
-atp binding	7	7
-atp binding	9	11
-atp binding	13	208
-atp binding	210	210
-atp binding	212	212
-atp binding	214	215
-atp binding	217	217
+atp binding	7	217
 atp binding	227	429
-chloramphenicol	7	7
-chloramphenicol	9	11
-chloramphenicol	13	208
-chloramphenicol	210	210
-chloramphenicol	212	212
-chloramphenicol	214	215
-chloramphenicol	217	217
+chloramphenicol	7	217
 chloramphenicol	227	429
-chloramphenicol acetyltransferase	7	7
-chloramphenicol acetyltransferase	9	11
-chloramphenicol acetyltransferase	13	208
-chloramphenicol acetyltransferase	210	210
-chloramphenicol acetyltransferase	212	212
-chloramphenicol acetyltransferase	214	215
-chloramphenicol acetyltransferase	217	217
+chloramphenicol acetyltransferase	7	217
 chloramphenicol acetyltransferase	227	429
-endopeptidase	7	7
-endopeptidase	9	11
-endopeptidase	13	208
-endopeptidase	210	210
-endopeptidase	212	212
-endopeptidase	214	215
-endopeptidase	217	217
+endopeptidase	7	217
 endopeptidase	227	429
-peptidase	7	7
-peptidase	9	11
-peptidase	13	208
-peptidase	210	210
-peptidase	212	212
-peptidase	214	215
-peptidase	217	217
+peptidase	7	217
 peptidase	227	429
-peptidase activity	7	7
-peptidase activity	9	11
-peptidase activity	13	208
-peptidase activity	210	210
-peptidase activity	212	212
-peptidase activity	214	215
-peptidase activity	217	217
+peptidase activity	7	217
 peptidase activity	227	429
-ribonucleoside	7	7
-ribonucleoside	9	11
-ribonucleoside	13	208
-ribonucleoside	210	210
-ribonucleoside	212	212
-ribonucleoside	214	215
-ribonucleoside	217	217
+ribonucleoside	7	217
 ribonucleoside	227	429
 Glycoside hydrolase family 1 (IPR001360)	7	217
 Glycoside hydrolase family 1 (IPR001360)	227	429

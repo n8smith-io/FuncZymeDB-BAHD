@@ -1,0 +1,75 @@
+a protein	23	205
+a protein	239	342
+a protein	365	401
+a protein	406	431
+acetyltransferase	23	205
+acetyltransferase	239	342
+acetyltransferase	365	401
+acetyltransferase	406	431
+acetyltransferase like	23	205
+acetyltransferase like	239	342
+acetyltransferase like	365	401
+acetyltransferase like	406	431
+atp binding	23	205
+atp binding	239	342
+atp binding	365	401
+atp binding	406	431
+chloramphenicol	23	205
+chloramphenicol	239	342
+chloramphenicol	365	401
+chloramphenicol	406	431
+chloramphenicol acetyltransferase	23	205
+chloramphenicol acetyltransferase	239	342
+chloramphenicol acetyltransferase	365	401
+chloramphenicol acetyltransferase	406	431
+endopeptidase	23	205
+endopeptidase	239	342
+endopeptidase	365	401
+endopeptidase	406	431
+peptidase	23	205
+peptidase	239	342
+peptidase	365	401
+peptidase	406	431
+peptidase activity	23	205
+peptidase activity	239	342
+peptidase activity	365	401
+peptidase activity	406	431
+ribonucleoside	23	205
+ribonucleoside	239	342
+ribonucleoside	365	401
+ribonucleoside	406	431
+adenyl	54	60
+adenyl nucleotide	54	60
+adenyl ribonucleotide	54	60
+anion binding	54	60
+derivative binding	54	60
+endopeptidase activity	54	60
+heterocyclic	54	60
+heterocyclic compound	54	60
+molecule binding	54	60
+nucleotide binding	54	60
+phosphate binding	54	60
+proteolysis	54	60
+purine	54	60
+purine nucleotide	54	60
+purine ribonucleoside	54	60
+purine ribonucleotide	54	60
+ribonucleoside triphosphate	54	60
+ribonucleotide	54	60
+ribonucleotide binding	54	60
+triphosphate	54	60
+triphosphate binding	54	60
+Glycoside hydrolase family 1 (IPR001360)	23	205
+Glycoside hydrolase family 1 (IPR001360)	239	342
+Glycoside hydrolase family 1 (IPR001360)	365	401
+Glycoside hydrolase family 1 (IPR001360)	406	431
+ATP-grasp fold (IPR011761)	23	205
+ATP-grasp fold (IPR011761)	239	342
+ATP-grasp fold (IPR011761)	365	401
+ATP-grasp fold (IPR011761)	406	431
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	23	205
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	239	342
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	365	401
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	406	431
+Carbamoyl-phosphate synthetase large subunit-like, ATP-binding domain (IPR005479)	54	60
+SprT-like (IPR006640)	54	60

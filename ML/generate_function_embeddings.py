@@ -1,4 +1,18 @@
 #!/usr/bin/env python3
+"""
+generate_function_embeddings.py
+
+Generate function annotations and pooled logits for every structure present in
+a structured dataset directory. Expects each FASTA ID subdirectory to contain a
+`structure_file/` folder with one PDB file and writes function tokens, logits,
+and summary statistics into an `embeddings/` folder alongside a run log.
+
+Usage example:
+    python ML/generate_function_embeddings.py \
+      --structures_dir structure/structures \
+      --person NS \
+      --device cuda
+"""
 import os
 import sys
 import json

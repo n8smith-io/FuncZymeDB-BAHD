@@ -11,8 +11,8 @@ list and writes out a separate JSON.
 Usage example:
     python structure/build_structure_database.py \
       --enz_db BAHDv6.pfam.og.json \
-      --output_enz_db BAHDv6.pfam.og.structure.json \
-      --fasta BAHDv6.fasta \
+      --output_enz_db BAHDv6.pfam.og.struct.json \
+      --fasta BAHDv6.pfam.fasta \
       --structures_dir structure/structures \
       --person NS
 """
