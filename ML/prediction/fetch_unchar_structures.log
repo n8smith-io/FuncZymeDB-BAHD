@@ -1,0 +1,264 @@
+{
+  "log": {
+    "predict_step1_fetch_structures": [
+      {
+        "time": "2026-03-09T18:21:18.539549",
+        "person": "NS",
+        "args": {
+          "char_fasta": "BAHDv7.pfam.fa",
+          "unchar_fasta": "BLAST_DB_all_BAHD/unchar_BAHD.fa",
+          "enzyme_db": "BAHDv7.pfam.og.struct.json",
+          "species_lineages": "OG/BAHDv7_species_lineages.tsv",
+          "focus_species": [
+            "Arabidopsis thaliana",
+            "Glycine max",
+            "Oryza sativa",
+            "Solanum lycopersicum"
+          ],
+          "retrieval_scope": "selected",
+          "processed_species": [
+            "Arabidopsis thaliana",
+            "Glycine max",
+            "Oryza sativa",
+            "Solanum lycopersicum"
+          ],
+          "structures_dir": "structure/BAHDv7_struct",
+          "funcpred_structures_dir": "structure/unchar_structures",
+          "species_summary_only": false,
+          "store_structures": true,
+          "retry_terminal_statuses": false,
+          "resolution_order": "uniprot_first",
+          "ncbi_email": "nss97@cornell.edu",
+          "blast_db": "nr",
+          "blast_hitlist_size": 10,
+          "blast_request_delay": 0.34,
+          "blast_max_wait_seconds": 90.0,
+          "uniprot_map_tsv": "structure/unchar_structures/unchar_BAHD_uniprot_map.tsv"
+        },
+        "results": [
+          {
+            "species": "Arabidopsis thaliana",
+            "total_sequences": 86,
+            "characterized_sequences": 22,
+            "uncharacterized_sequences": 64,
+            "novel_unique_sequences": 64,
+            "novel_matches_characterized": 0,
+            "novel_duplicate_sequences": 0,
+            "structures_copied": 22,
+            "structure_copy_failures": 0,
+            "novel_structures_downloaded": 64,
+            "novel_resolved_without_structure": 0,
+            "novel_uniprot_unresolved": 0,
+            "novel_uniprot_cache_hits": 0,
+            "novel_genbank_blast_hits": 0,
+            "novel_genbank_blast_failures": 0,
+            "novel_terminal_status_skips": 0
+          },
+          {
+            "species": "Glycine max",
+            "total_sequences": 142,
+            "characterized_sequences": 5,
+            "uncharacterized_sequences": 137,
+            "novel_unique_sequences": 136,
+            "novel_matches_characterized": 0,
+            "novel_duplicate_sequences": 1,
+            "structures_copied": 5,
+            "structure_copy_failures": 0,
+            "novel_structures_downloaded": 115,
+            "novel_resolved_without_structure": 0,
+            "novel_uniprot_unresolved": 21,
+            "novel_uniprot_cache_hits": 0,
+            "novel_genbank_blast_hits": 0,
+            "novel_genbank_blast_failures": 21,
+            "novel_terminal_status_skips": 0
+          },
+          {
+            "species": "Oryza sativa",
+            "total_sequences": 121,
+            "characterized_sequences": 15,
+            "uncharacterized_sequences": 106,
+            "novel_unique_sequences": 105,
+            "novel_matches_characterized": 0,
+            "novel_duplicate_sequences": 1,
+            "structures_copied": 15,
+            "structure_copy_failures": 0,
+            "novel_structures_downloaded": 104,
+            "novel_resolved_without_structure": 1,
+            "novel_uniprot_unresolved": 0,
+            "novel_uniprot_cache_hits": 0,
+            "novel_genbank_blast_hits": 0,
+            "novel_genbank_blast_failures": 0,
+            "novel_terminal_status_skips": 0
+          },
+          {
+            "species": "Solanum lycopersicum",
+            "total_sequences": 115,
+            "characterized_sequences": 11,
+            "uncharacterized_sequences": 104,
+            "novel_unique_sequences": 104,
+            "novel_matches_characterized": 0,
+            "novel_duplicate_sequences": 0,
+            "structures_copied": 11,
+            "structure_copy_failures": 0,
+            "novel_structures_downloaded": 100,
+            "novel_resolved_without_structure": 0,
+            "novel_uniprot_unresolved": 4,
+            "novel_uniprot_cache_hits": 0,
+            "novel_genbank_blast_hits": 0,
+            "novel_genbank_blast_failures": 4,
+            "novel_terminal_status_skips": 0
+          }
+        ],
+        "failed_downloads": [
+          {
+            "fasta_id": "Gmax_Glyma.18G113100.2",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Gmax_Glyma.16G148300.1",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Gmax_Glyma.06G167600.1",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Gmax_Glyma.08G306300.1",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Gmax_Glyma.04G040000.2",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Gmax_Glyma.08G101000.1",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Gmax_Glyma.10G061300.3",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Gmax_Glyma.13G072000.1",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Gmax_Glyma.08G071401.1",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Gmax_Glyma.19G030500.2",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Gmax_Glyma.14G034100.1",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Gmax_Glyma.18G103600.2",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Gmax_Glyma.13G302601.1",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Gmax_Glyma.12G199900.1",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Gmax_Glyma.08G003802.1",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Gmax_Glyma.08G071501.1",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Gmax_Glyma.08G311800.3",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Gmax_Glyma.18G268600.2",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Gmax_Glyma.08G247220.1",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Gmax_Glyma.05G144602.1",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Gmax_Glyma.08G247140.1",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Osat_Os10t0380100-01",
+            "method": "StructureUnavailable",
+            "error": "No structure found via PDB, AlphaFold, or SWISS-MODEL"
+          },
+          {
+            "fasta_id": "Slyc_Solyc08g005770.3.1",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Slyc_Solyc08g005890.3.1",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Slyc_Solyc01g005900.2.1",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          },
+          {
+            "fasta_id": "Slyc_Solyc10g008670.3.1",
+            "method": "No_confirmed_UniProt",
+            "error": "No matching UniProt ID found"
+          }
+        ],
+        "redundancy": [
+          {
+            "species": "Glycine max",
+            "sequence_id": "Gmax_Glyma.11G166800.1",
+            "status": "duplicate_uncharacterized_sequence",
+            "reference_ids": "Gmax_Glyma.11G166600.1",
+            "notes": ""
+          },
+          {
+            "species": "Oryza sativa",
+            "sequence_id": "Osat_Os01t0262000-00",
+            "status": "duplicate_uncharacterized_sequence",
+            "reference_ids": "Osat_Os01t0261600-00",
+            "notes": ""
+          }
+        ],
+        "uniprot_map_cache_hits": 0
+      }
+    ]
+  }
+}

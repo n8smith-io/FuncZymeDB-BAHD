@@ -1,0 +1,61 @@
+a protein	19	145
+acetyltransferase	19	145
+acetyltransferase like	19	145
+atp binding	19	145
+chloramphenicol	19	145
+chloramphenicol acetyltransferase	19	145
+endopeptidase	19	145
+peptidase	19	145
+peptidase activity	19	145
+ribonucleoside	19	145
+adenyl	33	41
+adenyl	66	71
+adenyl nucleotide	33	41
+adenyl nucleotide	66	71
+adenyl ribonucleotide	33	41
+adenyl ribonucleotide	66	71
+anion binding	33	41
+anion binding	66	71
+derivative binding	33	41
+derivative binding	66	71
+endopeptidase activity	33	41
+endopeptidase activity	66	71
+heterocyclic	33	41
+heterocyclic	66	71
+heterocyclic compound	33	41
+heterocyclic compound	66	71
+molecule binding	33	41
+molecule binding	66	71
+nucleotide binding	33	41
+nucleotide binding	66	71
+phosphate binding	33	41
+phosphate binding	66	71
+proteolysis	33	41
+proteolysis	66	71
+purine	33	41
+purine	66	71
+purine nucleotide	33	41
+purine nucleotide	66	71
+purine ribonucleoside	33	41
+purine ribonucleoside	66	71
+purine ribonucleotide	33	41
+purine ribonucleotide	66	71
+ribonucleoside triphosphate	33	41
+ribonucleoside triphosphate	66	71
+ribonucleotide	33	41
+ribonucleotide	66	71
+ribonucleotide binding	33	41
+ribonucleotide binding	66	71
+triphosphate	33	41
+triphosphate	66	71
+triphosphate binding	33	41
+triphosphate binding	66	71
+Glycoside hydrolase family 1 (IPR001360)	19	67
+Glycoside hydrolase family 1 (IPR001360)	72	145
+ATP-grasp fold (IPR011761)	19	67
+ATP-grasp fold (IPR011761)	72	145
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	19	145
+Carbamoyl-phosphate synthetase large subunit-like, ATP-binding domain (IPR005479)	33	41
+Carbamoyl-phosphate synthetase large subunit-like, ATP-binding domain (IPR005479)	66	71
+SprT-like (IPR006640)	33	41
+SprT-like (IPR006640)	66	71

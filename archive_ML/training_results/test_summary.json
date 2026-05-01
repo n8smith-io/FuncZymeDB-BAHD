@@ -1,0 +1,34 @@
+{
+  "mp_logistic_l2": {
+    "arom_auc": 0.96552,
+    "arom_prec": 1.0,
+    "arom_rec": 0.82759,
+    "arom_f1": 0.90566,
+    "arom_opt_thresh": 0.6911,
+    "arom_fpr": 0.0,
+    "arom_fnr": 0.17241,
+    "alip_auc": 0.95556,
+    "alip_prec": 0.71429,
+    "alip_rec": 1.0,
+    "alip_f1": 0.83333,
+    "alip_opt_thresh": 0.5597,
+    "alip_fpr": 0.14815,
+    "alip_fnr": 0.0
+  },
+  "mp_logistic_l1": {
+    "arom_auc": 0.92672,
+    "arom_prec": 1.0,
+    "arom_rec": 0.82759,
+    "arom_f1": 0.90566,
+    "arom_opt_thresh": 0.72558,
+    "arom_fpr": 0.0,
+    "arom_fnr": 0.17241,
+    "alip_auc": 0.92963,
+    "alip_prec": 0.66667,
+    "alip_rec": 1.0,
+    "alip_f1": 0.8,
+    "alip_opt_thresh": 0.37599,
+    "alip_fpr": 0.18519,
+    "alip_fnr": 0.0
+  }
+}

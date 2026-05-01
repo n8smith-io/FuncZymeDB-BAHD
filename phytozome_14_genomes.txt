@@ -1,0 +1,436 @@
+Acorus americanus v1.1
+Agave tequilana var. CIEA-1 v1.1
+Agave tequilana var. Weber's Blue HAP1 v2.1
+Agave tequilana var. Weber's Blue HAP1 v3.1
+Agave tequilana var. Weber's Blue HAP2 v2.1
+Agave tequilana var. Weber's Blue HAP2 v3.1
+Alyssum linifolium v1.1
+Amaranthus hypochondriacus v2.1
+Amborella trichopoda v1.0
+Amborella trichopoda var. SantaCruz_75 HAP1 v2.1
+Amborella trichopoda var. SantaCruz_75 HAP2 v2.1
+Anacardium occidentale v0.9
+Ananas comosus v3
+Andropogon gerardi HAP1 v1.1
+Andropogon gerardi HAP2 v1.1
+Aquilegia coerulea v3.1
+Arabidopsis halleri v1.1
+Arabidopsis halleri v2.1.0
+Arabidopsis lyrata v2.1
+Arabidopsis thaliana Araport11
+Arabidopsis thaliana TAIR10
+Arachis hypogaea v1.0
+Arachis hypogaeaLine8 v1.3
+Asparagus officinalis V1.1
+Beta vulgaris EL10_1.0
+Beta vulgaris ssp. vulgaris EL10.2_2
+Betula platyphylla v1.1
+Boechera stricta v1.2
+Botryococcus braunii v2.1
+Brachypodium arbuscula BARB1 v3.1
+Brachypodium distachyon ABR2 v1
+Brachypodium distachyon ABR3 v1
+Brachypodium distachyon ABR4 v1
+Brachypodium distachyon ABR5 v1
+Brachypodium distachyon ABR6 v1
+Brachypodium distachyon ABR7 v1
+Brachypodium distachyon ABR8 v1
+Brachypodium distachyon ABR9 v1
+Brachypodium distachyon Adi-2 v1
+Brachypodium distachyon Adi-10 v1
+Brachypodium distachyon Adi-12 v1
+Brachypodium distachyon Arn1 v1
+Brachypodium distachyon Bd1-1 v1
+Brachypodium distachyon Bd1-1 v1.1
+Brachypodium distachyon Bd2-3 v1
+Brachypodium distachyon Bd3-1 v1
+Brachypodium distachyon Bd18-1 v1
+Brachypodium distachyon Bd21 AnntCtrl v1
+Brachypodium distachyon Bd21 AsmbCtrl v1
+Brachypodium distachyon Bd21-3 v1
+Brachypodium distachyon Bd21-3 v1.1
+Brachypodium distachyon Bd21-3 v1.2
+Brachypodium distachyon Bd29-1 v1
+Brachypodium distachyon Bd30-1 v1
+Brachypodium distachyon Bd30-1 v1.1
+Brachypodium distachyon BdTR1i v1
+Brachypodium distachyon BdTR2b v1
+Brachypodium distachyon BdTR2g v1
+Brachypodium distachyon BdTR3c v1
+Brachypodium distachyon BdTR5i v1
+Brachypodium distachyon BdTR7a v1
+Brachypodium distachyon BdTR8i v1
+Brachypodium distachyon BdTR9k v1
+Brachypodium distachyon BdTR10c v1
+Brachypodium distachyon BdTR11a v1
+Brachypodium distachyon BdTR11g v1
+Brachypodium distachyon BdTR11i v1
+Brachypodium distachyon BdTR12c v1
+Brachypodium distachyon BdTR13a v1
+Brachypodium distachyon BdTR13c v1
+Brachypodium distachyon Bis-1 v1
+Brachypodium distachyon Foz1 v1
+Brachypodium distachyon Gaz-8 v1
+Brachypodium distachyon Jer1 v1
+Brachypodium distachyon Kah-1 v1
+Brachypodium distachyon Kah-5 v1
+Brachypodium distachyon Koz-1 v1
+Brachypodium distachyon Koz-3 v1
+Brachypodium distachyon Luc1 v1
+Brachypodium distachyon Mig3 v1
+Brachypodium distachyon Mon3 v1
+Brachypodium distachyon Mur1 v1
+Brachypodium distachyon Pangenome v1
+Brachypodium distachyon Per1 v1
+Brachypodium distachyon Ron2 v1
+Brachypodium distachyon S8iic v1
+Brachypodium distachyon Sig2 v1
+Brachypodium distachyon Tek-2 v1
+Brachypodium distachyon Tek-4 v1
+Brachypodium distachyon Uni2 v1
+Brachypodium distachyon v2.1
+Brachypodium distachyon v3.1
+Brachypodium distachyon v3.2
+Brachypodium hybridum Bhyb26 v2.1
+Brachypodium hybridum v1.1
+Brachypodium mexicanum v1.1
+Brachypodium mexicanum v2.1
+Brachypodium stacei v1.1
+Brachypodium sylvaticum Ain-1 v2.1
+Brachypodium sylvaticum v1.1
+Brassica juncea ssp. integrifolia MIZ-19 v1.1
+Brassica oleracea capitata v1.0
+Brassica rapa FPsc v1.3
+Brassica rapa O_302V v1.1
+Brassica rapa ssp. chinensis var. communis PCGlu v2.1
+Brassica rapa ssp. chinensis var. parachinensis L58 v1.1
+Brassica rapa ssp. oleifera var. oleifera WO-83 v1.1
+Brassica rapa ssp. pekinensis var. pekinensis A03 v1.1
+Brassica rapa ssp. rapa var. rapa VT123 v1.1
+Brassica rapa ssp. trilocularis R500 v2.1
+Cakile maritima v1.1
+Camelina sativa Acsn-226 v1.1
+Camelina sativa Ames 1043 v1.1
+Camelina sativa Borowska v1.1
+Camelina sativa CAM70 v1.1
+Camelina sativa CAM116 v1.1
+Camelina sativa CN113611 v1.1
+Camelina sativa Giessen4 v1.1
+Camelina sativa Joelle v1.1
+Camelina sativa Licalla v1.1
+Camelina sativa Lindo v1.1
+Camelina sativa Prytzh v1.1
+Camelina sativa Svalof v1.1
+Camelina sativa var. DH55 1.0
+Capsella grandiflora v1.1
+Capsella rubella v1.1
+Carica papaya ASGPBv0.4
+Carya illinoinensis Elliott v1.1
+Carya illinoinensis Lakota v1.1
+Carya illinoinensis Pawnee v1.1
+Carya illinoinensis v1.1
+Castanea dentata v1.1
+Castanea mollissima Mahogany HAP1 v1.1
+Castanea mollissima Mahogany HAP2 v1.1
+Castanea mollissima Nanking HAP1 v1.1
+Castanea mollissima Nanking HAP2 v1.1
+Caulanthus amplexicaulis v1.1
+Ceratodon purpureus GG1 v1.1
+Ceratodon purpureus R40 v1.1
+Ceratopteris richardii v2.1
+Cercis canadensis HAP2 V3.1
+Cercis canadensis V3.1
+Chamaecrista fasciculata var. ISC494698 HAP1 v1.1
+Chamaecrista fasciculata var. ISC494698 HAP2 v1.1
+Chasmanthium laxum v1.1
+Chenopodium quinoa v1.0
+Chlamydomonas reinhardtii CC-4532 v6.1
+Chlamydomonas reinhardtii v5.6
+Chromochloris zofingiensis v5.2.3.2
+Cicer arietinum v1.0
+Cinnamomum kanehirae v3
+Citrus clementina v1.0
+Citrus sinensis v1.1
+Cleome violacea v1.1
+Cleome violacea v2.1
+Coccomyxa subellipsoidea C-169 v2.0
+Coffea arabica geisha 1.0
+Coffea arabica v0.5
+Cornus florida var. Appalachian Spring HAP1 v1.0
+Cornus florida var. Appalachian Spring HAP2 v1.0
+Cornus florida var. Cherokee Brave HAP1 v3.0
+Cornus florida var. Cherokee Brave HAP2 v3.0
+Corylus americana var. rush v1.1
+Corylus americana var. winkler v1.1
+Corylus avellana cv. Jefferson HAP1 v4.0
+Corylus avellana cv. Jefferson HAP2 v4.0
+Corymbia citriodora v2.1
+Crambe hispanica v1.1
+Cucumis sativus v1.0
+Daucus carota subsp. sativus v3.0
+Daucus carota v2.0
+Descurainia sophioides v1.1
+Dioscorea alata v1.1
+Dioscorea alata v2.1
+Diphasiastrum complanatum v3.1
+Diptychocarpus strictus v1.1
+Diptychocarpus strictus v2.1
+Dunaliella salina v1.0
+Ehretia anacua AZ 03848 HAP1 v1.1
+Ehretia anacua AZ 03848 HAP2 v1.1
+Eleusine coracana v1.1
+Eruca vesicaria v1.1
+Eschscholzia californica var. Aurantiaca Orange King Plant1.1 HAP1 v1.1
+Eschscholzia californica var. Aurantiaca Orange King Plant1.1 HAP2 v1.1
+Eucalyptus grandis v2.0
+Eucalyptus grandis var. TAG0014 HAP1 v4.1
+Eucalyptus grandis var. TAG0014 HAP2 v4.1
+Euclidium syriacum v1.1
+Eutrema salsugineum v1.0
+Fragaria vesca v2.0.a2
+Fragaria vesca v4.0.a2
+Fragaria x ananassa Royal Royce v1.0
+Fragaria x ananassa v1.0.a1
+Freycinetia multiflora var. ABG20040013 HAP1 v1.1
+Freycinetia multiflora var. ABG20040013 HAP2 v1.1
+Glycine max Fiskeby v1.1
+Glycine max Lee v1.1
+Glycine max Wm82 ISU-01 v2.1
+Glycine max Wm82.a2.v1
+Glycine max Wm82.a4.v1
+Glycine max Wm82.a6.v1
+Glycine soja v1.1
+Gossypium barbadense v1.1
+Gossypium darwinii v1.1
+Gossypium hirsutum Coker v1.1
+Gossypium hirsutum CSX8308 v1.1
+Gossypium hirsutum DeltaPearl v1.1
+Gossypium hirsutum FM958 v1.1
+Gossypium hirsutum UA48 v1.1
+Gossypium hirsutum UGA230 v1.1
+Gossypium hirsutum v1.1
+Gossypium hirsutum v2.1
+Gossypium hirsutum v3.1
+Gossypium hirsutum var. U1 HAP1 v1.1
+Gossypium hirsutum var. U1 HAP2 v1.1
+Gossypium mustelinum v1.1
+Gossypium raimondii v2.1
+Gossypium tomentosum v1.1
+Helianthus annuus r1.2
+Hordeum vulgare Morex V3
+Hordeum vulgare r1
+Hydrangea quercifolia v1.1
+Hydrocotyle leucocephala HAP1 v2.1
+Hydrocotyle leucocephala HAP2 v2.1
+Iberis amara v1.1
+Isatis tinctoria v1.1
+Joinvillea ascendens v1.1
+Kalanchoe fedtschenkoi v1.1
+Kalanchoe laxiflora FTBG2000359A v3.1
+Kalanchoe laxiflora v1.1
+Lactuca sativa V8
+Lens culinaris v1
+Lens ervoides v1
+Lepidium sativum v1.1
+Lindenbergia philippensis v1.1
+Linum usitatissimum v1.0
+Liriodendron tulipifera YP108A alt v1.1
+Liriodendron tulipifera YP108A v1.1
+Lotus japonicus Lj1.0v1
+Lunaria annua v1.1
+Lupinus albus v1
+Malcolmia maritima v1.1
+Malus domestica v1.1
+Manihot esculenta v6.1
+Manihot esculenta v7.1
+Manihot esculenta v8.1
+Marchantia polymorpha v3.1
+Marchantia quadrata var. MQ v1.1
+Medicago truncatula Mt4.0v1
+Micromonas pusilla CCMP1545 v3.0
+Micromonas sp RCC299 v3.0
+Mimulus guttatus NONTOL v3.1
+Mimulus guttatus NONTOL v4.0
+Mimulus guttatus TOL v3.1
+Mimulus guttatus TOL v5.0
+Mimulus guttatus v2.0
+Mimulus guttatus var. AHQT1 v1.1
+Mimulus guttatus var. IM62 v3.1
+Mimulus guttatus var. IM62 v4.1
+Mimulus guttatus var. IM767 v1.1
+Mimulus guttatus var. IM767 v2.1
+Mimulus nasutus var. SF v2.1
+Mimulus tilingii var. LVR v1.1
+Miscanthus sinensis v7.1
+Musa acuminata v1
+Myagrum perfoliatum v1.1
+Myagrum perfoliatum v2.1
+Myrothamnus flabellifolia var. SSDT_37 HAP1 v1.1
+Myrothamnus flabellifolia var. SSDT_37 HAP2 v1.1
+Nicotiana benthamiana var. NbeHZ1 v1.0
+Nicotiana tabacum var. NtaSR1 v1.0
+Notholithocarpus densiflorus Rogue1 HAP1 v1.1
+Notholithocarpus densiflorus Rogue1 HAP2 v1.1
+Nymphaea colorata v1.2
+Olea europaea v1.0
+Oropetium thomaeum v1.0
+Oryza sativa Kitaake v3.1
+Oryza sativa v7.0
+Ostreococcus lucimarinus v2.0
+Panicum hallii HAL v2.1
+Panicum hallii HAL v2.2
+Panicum hallii v2.0
+Panicum hallii v3.1
+Panicum hallii v3.2
+Panicum miliaceum var. AJ8 v1
+Panicum virgatum v4.1
+Panicum virgatum v5.1
+Panicum virgatum var. AP13 HAP1 v6.1
+Panicum virgatum var. AP13 HAP2 v6.1
+Panicum virgatum var. DAC6 HAP1 v1.1
+Panicum virgatum var. DAC6 HAP2 v1.1
+Panicum virgatum var. VS16 HAP1 v1.1
+Panicum virgatum var. VS16 HAP2 v1.1
+Panicum virgatum var. WBC HAP1 v1.1
+Panicum virgatum var. WBC HAP2 v1.1
+Paspalum vaginatum v3.1
+Pharus latifolius v1.1
+Phaseolus acutifolius v1.0
+Phaseolus acutifolius WLD v2.0
+Phaseolus coccineus v1.1
+Phaseolus lunatus V1
+Phaseolus vulgaris 5-593 v1.1
+Phaseolus vulgaris Labor Ovalle v1.1
+Phaseolus vulgaris UI111 v1.1
+Phaseolus vulgaris v2.1
+Physcomitrium patens v3.3
+Physcomitrium patens v6.1
+Pistacia vera var. kerman 1.0
+Pisum sativum var. ZW6 v1.0
+Poncirus trifoliata v1.3.1
+Populus deltoides WV94 v2.1
+Populus nigra x maximowiczii NM6 v1.1
+Populus tremula x Populus alba HAP1 v5.1
+Populus tremula x Populus alba HAP2 v5.1
+Populus trichocarpa Stettler14 v1.1
+Populus trichocarpa v3.0
+Populus trichocarpa v3.1
+Populus trichocarpa v4.1
+Portulaca amilis v1.0
+Prunus persica v2.1
+Quercus rubra v2.1
+Ricinus communis v0.1
+Rorippa islandica v1.1
+Saccharum officinarum x spontaneum R570 v2.1
+Salix purpurea Fish Creek v3.1
+Salix purpurea v1.0
+Salix purpurea v5.1
+Saponaria officinalis v1.1
+Schrenkiella parvula v2.2
+Selaginella moellendorffii v1.0
+Setaria italica v2.2
+Setaria viridis v1.1
+Setaria viridis v2.1
+Setaria viridis v4.1
+Sinapis alba v1.1
+Sinapis alba v3.1
+Sisymbrium irio vSiYm2s
+Solanum lycopersicum ITAG2.4
+Solanum lycopersicum ITAG3.2
+Solanum lycopersicum ITAG4.0
+Solanum lycopersicum ITAG5.0
+Solanum tuberosum v4.03
+Solanum tuberosum v6.1
+Sorghum bicolor BTx642 v1.1
+Sorghum bicolor PI_154844 v1.1
+Sorghum bicolor PI_154987 v2.1
+Sorghum bicolor PI_156178 v1.1
+Sorghum bicolor PI_180348 v1.1
+Sorghum bicolor PI_276816 v1.1
+Sorghum bicolor PI_276837 v1.1
+Sorghum bicolor PI_329301 v1.1
+Sorghum bicolor PI_329501 v2.1
+Sorghum bicolor PI_513676 v1.1
+Sorghum bicolor PI_533766 v1.1
+Sorghum bicolor PI_533869 v1.1
+Sorghum bicolor PI_534133 v1.1
+Sorghum bicolor PI_565121 v1.1
+Sorghum bicolor PI_569459 v1.1
+Sorghum bicolor PI_570071 v1.1
+Sorghum bicolor PI_576434 v1.1
+Sorghum bicolor PI_585966 v2.1
+Sorghum bicolor PI_597980 v1.1
+Sorghum bicolor PI_655981 v1.1
+Sorghum bicolor PI_655988 v1.1
+Sorghum bicolor PI_656015 v1.1
+Sorghum bicolor PI_656023 v1.1
+Sorghum bicolor PI_656027 v1.1
+Sorghum bicolor PI_656031 v1.1
+Sorghum bicolor PI_656044 v1.1
+Sorghum bicolor PI_656050 v1.1
+Sorghum bicolor PI_656057 v1.1
+Sorghum bicolor PI_656111 v1.1
+Sorghum bicolor PI_660557 v1.1
+Sorghum bicolor PI_660563 v1.1
+Sorghum bicolor PI_660565 v1.1
+Sorghum bicolor Rio v2.1
+Sorghum bicolor RTx430 v2.1
+Sorghum bicolor SC187 v1.1
+Sorghum bicolor v3.1.1
+Sorghum bicolor v5.1
+Sorghum bicolor Wray v1.1
+Sphagnum fallax v0.5
+Sphagnum fallax v1.1
+Sphagnum magellanicum v1.1
+Spinacia oleracea Spov3
+Spirodela polyrhiza v2
+Stanleya pinnata v1.1
+Stenotaphrum secundatum var. Raleigh Hap1 v1
+Theobroma cacao v1.1
+Theobroma cacao v2.1
+Thinopyrum intermedium v2.1
+Thinopyrum intermedium v3.1
+Thlaspi arvense v1.1
+Thlaspi arvense var. AK34W v1.1
+Thlaspi arvense var. Ames 32873 v1.1
+Thlaspi arvense var. LorettoMN v1.1
+Thlaspi arvense var. MN106 v4.1
+Thlaspi arvense var. MN134 v1.1
+Thlaspi arvense var. PI650286 v1.1
+Thlaspi arvense var. Tibet33 v1.1
+Thuja plicata v3.1
+Trifolium pratense v2
+Trifolium repens 1.0
+Triticum aestivum cv. Chinese Spring v2.1
+Triticum aestivum v2.2
+Typha latifolia var. 2019.6 v1.1
+Ulmus americana var. NA87034 HAP1 v1.1
+Ulmus americana var. NA87034 HAP2 v1.1
+Urochloa fusca v1.1
+Vaccinium darrowii v1.2
+Vicia faba v1.1
+Vigna unguiculata CB5-2 v1.1
+Vigna unguiculata Sanzi v1.1
+Vigna unguiculata Suvita2 v1.1
+Vigna unguiculata TZ30 v1.2
+Vigna unguiculata UCR779 v1.1
+Vigna unguiculata v1.1
+Vigna unguiculata v1.2
+Vigna unguiculata ZN016 v1.2
+Vitis vinifera v2.1
+Volvox carteri v2.1
+Yucca aloifolia Ya24Inoko v2.1
+Yucca filamentosa C3 alt v2.1
+Yucca filamentosa C3 pri v2.1
+Zea mays B84 v1.2
+Zea mays LH145 v1.2
+Zea mays NKH8431 v1.2
+Zea mays PH207 v1.1
+Zea mays PHB47 v1.1
+Zea mays PHB47 v1.2
+Zea mays PHJ40 v1.1
+Zea mays PHJ40 v1.2
+Zea mays RefGen_V4
+Zea mays Zm-B73-REFERENCE-NAM-5.0.55
+Zostera marina v2.2
+Zostera marina v3.1

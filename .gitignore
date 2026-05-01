@@ -1,0 +1,111 @@
+# env / OS
+.env
+.DS_Store
+
+# large artifacts
+*.pdb
+*.pkl
+*.npy
+*.pt
+*.png
+*.svg
+*.pdf
+*.json
+
+# root-level regenerated sequence artifacts kept locally, not tracked
+/BAHDv7.fa
+/BAHDv7.pfam.fa
+
+# TSV files not essential for reproducibility
+/**/*.tsv
+!/*.tsv
+!/OG/**/*.tsv
+!/phylogeny/BAHDv7_XYchar/BAHDv7_XYchar.tsv
+
+# ignored directories: archives / data / outputs
+/archive/
+/archive/**
+/archive_ML/
+/archive_ML/**
+/og_sequences/
+/og_sequences/**
+/color/
+/color/**
+/BAHDv6_FP_OG_predictions/
+/BAHDv6_FP_OG_predictions/**
+/BLAST_DB_all_BAHD/
+/BLAST_DB_all_BAHD/**
+/figures/
+/figures/**
+/acc_don_net/
+/acc_don_net/**
+
+# public Pfam HMM files are not tracked
+/PF02458.hmm
+/PF02458.hmm.gz
+/PFAM/PF02458.hmm
+/PFAM/PF02458.hmm.gz
+
+# structure: ignore data-heavy structure directories
+/structure/BAHD_AF_generated_structures_1/
+/structure/BAHD_AF_generated_structures_1/**
+/structure/BAHD_AF_generated_structures_2/
+/structure/BAHD_AF_generated_structures_2/**
+/structure/BAHD_AF_generated_structures_all/
+/structure/BAHD_AF_generated_structures_all/**
+/structure/BAHDv7_structures/
+/structure/BAHDv7_structures/**
+/structure/missing_structures_1/
+/structure/missing_structures_1/**
+/structure/missing_structures_2/
+/structure/missing_structures_2/**
+/structure/old_structures/
+/structure/old_structures/**
+/structure/unchar_structures/
+/structure/unchar_structures/**
+
+# ML: ignore known data/output/reference directories
+/ML/cdhit/
+/ML/cdhit/**
+/ML/figures/
+/ML/figures/**
+/ML/results/
+/ML/results/**
+/ML/reference/
+/ML/reference/**
+/ML/prediction/og_ai_test_set_compare/
+/ML/prediction/og_ai_test_set_compare/**
+
+# phylogeny: ignore all generated phylogeny data/outputs
+/phylogeny/**
+
+# keep helper scripts anywhere under phylogeny
+!/phylogeny/
+!/phylogeny/**/
+!/phylogeny/**/*.py
+!/phylogeny/**/*.sh
+
+# explicitly kept assay data
+!/phylogeny/BAHDv7_XYchar/
+!/phylogeny/BAHDv7_XYchar/assay_sequences.fa
+!/phylogeny/BAHDv7_XYchar/BAHDv7_XYchar.tsv
+
+# FuncPred: generated work/cache/output files kept locally, not tracked
+/BAHDv7_FP_AI/work/
+/BAHDv7_FP_AI/work/**
+/BAHDv7_FP_OG/work/
+/BAHDv7_FP_OG/work/**
+
+# OG: keep scripts + reproducible TSVs
+/OG/*
+!/OG/**/
+!/OG/**/*.tsv
+!/OG/**/*.py
+!/OG/**/*.sh
+
+# generated OG artifact kept locally, not tracked
+/OG/BAHDv7_OG.json
+
+# Python
+__pycache__/
+*.pyc

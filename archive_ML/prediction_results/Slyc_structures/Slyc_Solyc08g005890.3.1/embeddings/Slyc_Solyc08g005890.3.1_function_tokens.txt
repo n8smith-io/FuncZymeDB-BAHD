@@ -1,0 +1,67 @@
+translation	60	64
+translation	69	76
+translation	94	102
+dna repair	56	60
+to stress	56	60
+beta	64	68
+beta	87	94
+heterocyclic	58	71
+heterocyclic	76	114
+heterocyclic compound	58	71
+heterocyclic compound	76	114
+molecule binding	58	71
+molecule binding	76	114
+nucleotide binding	58	71
+nucleotide binding	76	114
+phosphate binding	58	71
+phosphate binding	76	114
+adenyl	77	89
+adenyl	95	99
+adenyl	105	113
+adenyl nucleotide	77	89
+adenyl nucleotide	95	99
+adenyl nucleotide	105	113
+anion binding	95	99
+anion binding	105	109
+ligase activity	78	90
+ligase activity	95	99
+ligase activity	105	111
+purine	59	71
+purine	77	102
+purine	108	114
+purine nucleotide	59	71
+purine nucleotide	77	102
+purine nucleotide	110	114
+derivative binding	95	99
+forming	78	90
+forming	95	99
+forming	105	111
+ribonucleotide	95	99
+ribonucleotide binding	95	99
+adenyl ribonucleotide	95	99
+atp binding	95	99
+atp binding	313	680
+purine ribonucleoside	95	99
+purine ribonucleotide	95	99
+ribonucleoside	313	680
+triphosphate	95	99
+replication	66	71
+triphosphate binding	95	99
+ribonucleoside triphosphate	95	99
+cation binding	105	109
+a protein	313	680
+acetyltransferase	313	680
+acetyltransferase like	313	680
+chloramphenicol	313	680
+chloramphenicol acetyltransferase	313	680
+endopeptidase	313	680
+peptidase	313	680
+peptidase activity	313	680
+Aldolase-type TIM barrel (IPR013785)	76	81
+Aldolase-type TIM barrel (IPR013785)	94	102
+Large ribosomal subunit protein uL22 (IPR001063)	95	99
+Ribosomal protein uL22 superfamily (IPR036394)	95	99
+Armadillo-type fold (IPR016024)	95	99
+Glycoside hydrolase family 1 (IPR001360)	313	680
+ATP-grasp fold (IPR011761)	313	680
+Chloramphenicol acetyltransferase-like domain superfamily (IPR023213)	313	680

@@ -1,0 +1,1077 @@
+IQ-TREE multicore version 2.2.2.6 COVID-edition for Linux 64-bit built May 27 2023
+Developed by Bui Quang Minh, James Barbetti, Nguyen Lam Tung,
+Olga Chernomor, Heiko Schmidt, Dominik Schrempf, Michael Woodhams, Ly Trong Nhan.
+
+Host:    cbsugaurav.biohpc.cornell.edu (AVX512, FMA3, 125 GB RAM)
+Command: /programs/iqtree-2.2.2.6-Linux/bin/iqtree2 -s BAHD_represent_OG_seqs.msa.fasta -B 1000 -T 10
+Seed:    116274 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Mon Jun 16 13:06:32 2025
+Kernel:  AVX+FMA - 10 threads (80 CPU cores detected)
+
+Reading alignment file BAHD_represent_OG_seqs.msa.fasta ... Fasta format detected
+Reading fasta file: done in 0.00573897 secs using 62.66% CPU
+Alignment most likely contains protein sequences
+Constructing alignment: done in 0.00755 secs using 987.5% CPU
+Alignment has 224 sequences with 2042 columns, 1522 distinct patterns
+852 parsimony-informative, 409 singleton sites, 781 constant sites
+                                            Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 0.000128984 secs using 652% CPU
+   1  Atha_SDT_NP_190301.2                         77.08%    passed      8.03%
+   2  Atha_SHT_OAO95042.1                          77.96%    passed     20.31%
+   3  Atha_SCT_AAP81804.1                          77.42%    failed      1.59%
+   4  Atha_SDT_NP_179932.1                         77.91%    failed      3.81%
+   5  Cros_TAT_AAO13736.1                          78.31%    passed      6.18%
+   6  Slyc_ASAT3_AJF98582.1                        78.94%    failed      0.32%
+   7  Rser_VS_CAD89104.2                           79.38%    passed     58.46%
+   8  Sspl_5MaT2_AAR26385.1                        79.58%    passed     16.14%
+   9  Cbre_BEAT_AAC18062.1                         78.80%    passed     72.82%
+  10  Vvin_3AT_AKF15588.1                          79.09%    passed     68.85%
+  11  Pvul_HHHT_AOX15526.1                         78.01%    passed     38.12%
+  12  Tpra_HDT1_AXB87812.1                         77.86%    failed      0.19%
+  13  Tpra_HMT_ACI16631.1                          77.77%    passed      7.44%
+  14  Aoxy_Aqoxy4G01770                            91.28%    passed     56.05%
+  15  Aoxy_Aqoxy4G01771                            93.83%    passed     85.45%
+  16  Aoxy_Aqoxy5G03405                            93.88%    passed     33.78%
+  17  Pabi_PAB00059172                             94.32%    passed     13.06%
+  18  Sbra_Sabra13G0064400.1                       89.81%    passed     18.63%
+  19  Rhyb_AAT1_AAW31948.1                         77.62%    passed     33.99%
+  20  Acom_Aco003392.1                             77.77%    passed     23.68%
+  21  Sgig_SEGI_14732                              91.14%    passed     96.19%
+  22  Pabi_PAB00029549                             92.56%    passed     10.97%
+  23  Smoe_SMO236G0072.1                           75.71%    failed      1.33%
+  24  Sasi_SGA_v2.0_scaffold236T43727              80.51%    passed     10.65%
+  25  Fves_VAAT_CAC09062.1                         77.72%    passed     82.49%
+  26  Natt_DH29_AET80686.1                         78.01%    passed     34.34%
+  27  Smel_SHT_AKP24035.1                          78.11%    passed     75.16%
+  28  Asat_Asa2G06864.1                            92.56%    passed      7.64%
+  29  Atri_ATR0624G006.1                           94.71%    failed      2.94%
+  30  Osat_Os08t0562500-02                         91.92%    passed     34.32%
+  31  Sgig_SEGI_40406                              85.80%    passed     24.88%
+  32  Obas_CAAT1_QKK36036.1                        78.31%    passed     16.77%
+  33  Asin_FMT_AHL24755.1                          78.40%    passed     19.65%
+  34  Cbra_HQT-like_GBG71902.1                     72.67%    failed      0.00%
+  35  Afil_Azfi_s0272.g061289                      75.86%    passed      7.23%
+  36  Mtru_Medtr7g085970.1                         93.78%    passed     17.08%
+  37  Nnuc_Nn1g00833.1                             94.27%    passed     63.01%
+  38  Sgig_SEGI_33784                              87.22%    passed     51.49%
+  39  Ccan_HQT_ABO77957.1                          78.94%    passed     14.38%
+  40  Mlon_AT4_NA                                  78.65%    passed     17.17%
+  41  Sgla_RAS_WYJ75405.1                          78.01%    passed      9.72%
+  42  Dcar_HCBT1_CAB06430.1                        78.16%    passed     81.91%
+  43  Lang_RAS_ABI48360.1                          77.47%    passed      6.27%
+  44  Squi_ASAT1H_UTN00742.1                       78.70%    passed      6.70%
+  45  Apun_Apun_evm.model.utg000288l.7.1           92.95%    failed      1.92%
+  46  Asat_Asa8G00010.1                            94.27%    passed     39.51%
+  47  Hann_HanXRQChr09g0245611.r1.2.494            93.73%    passed     37.11%
+  48  Pvul_Phvul.009G066500.2.p                    94.27%    passed     32.68%
+  49  Dmor_3MAT2_AAQ63616.1                        77.47%    passed     34.32%
+  50  Gtri_53AAT_BAA74428.1                        77.03%    passed     71.10%
+  51  Dmor_3MAT3_BAF50706.1                        77.77%    passed     38.58%
+  52  Egra_5AT_BAF49288.1                          77.23%    passed     77.70%
+  53  Pcru_3MAT_AAO38058.1                         77.42%    failed      3.58%
+  54  Atha_THAA2_AAO63428.1                        79.14%    passed      8.60%
+  55  Hmur_ACT_BCN87077.1                          78.40%    failed      0.03%
+  56  Osat_PHT3_EAZ09943.1                         78.60%    failed      0.00%
+  57  Slyc_PHT1_UTQ10234.1                         78.31%    passed     22.89%
+  58  Osat_AHT1_CAE03579.1                         78.01%    failed      0.00%
+  59  Osat_PHT4_EAZ09944.1                         77.86%    failed      0.00%
+  60  Acom_Aco011410.1                             77.18%    failed      0.00%
+  61  Sgig_SEGI_05897                              85.90%    passed      6.04%
+  62  Pabi_PAB00009701                             89.86%    passed     12.07%
+  63  Psom_PSO541G2343.01                          84.92%    passed     87.80%
+  64  Aoxy_Aqoxy7G00882                            89.91%    passed     67.97%
+  65  Aagr_AagrBONN_evm.model.Sc2ySwM_344.5246.1   79.14%    failed      0.00%
+  66  Atau_AET6Gv20733200.1                        90.99%    passed     15.33%
+  67  Cave_Haze_20359-RA                           92.95%    passed     13.40%
+  68  Taes_TraesCS6D03G0831100.1                   78.45%    failed      0.00%
+  69  Sgig_SEGI_08547                              90.84%    passed      5.25%
+  70  Dcar_DCAR_001387                             94.47%    passed     64.75%
+  71  Mpol_Mapoly0045s0128.1                       76.40%    passed     80.41%
+  72  Vvin_GSVIVT01036907001                       92.56%    passed     29.79%
+  73  Squi_ASAT3H_UTN00743.1                       79.04%    passed      8.50%
+  74  Acom_Aco019387.1                             94.47%    failed      0.01%
+  75  Atri_ATR0198G001.1                           90.79%    passed     96.97%
+  76  Acom_Aco031750.1                             89.81%    failed      0.50%
+  77  Macu_Ma01_t17390.1                           94.07%    passed      9.67%
+  78  Atri_ATR0796G068.1                           93.05%    passed     26.02%
+  79  Osat_TBT2_ANQ47376.1                         78.06%    failed      0.00%
+  80  Osat_THT1_ANQ47373.1                         78.65%    failed      0.00%
+  81  Psom_SALAT_AAK73661.1                        76.79%    failed      0.87%
+  82  Ahyb_Ahybri013984.1                          77.67%    passed     87.45%
+  83  Sgig_SEGI_12650                              69.98%    failed      0.00%
+  84  Cdem_CDE07G0088.1                            83.45%    passed     56.99%
+  85  Brap_BraA10t42467Z                           77.33%    passed     81.18%
+  86  Mdom_MD15G1181300                            82.86%    passed     47.26%
+  87  Atha_EPS1_NP_201517.1                        78.75%    passed     64.41%
+  88  Lsat_BOS_QYL33117.1                          78.50%    passed     15.18%
+  89  Amem_AT7-3_WMQ79387.1                        78.16%    failed      0.24%
+  90  Hpol_BAHD3_NA                                77.52%    passed     30.25%
+  91  Snig_AGAT1_WES72146.1                        77.91%    failed      1.38%
+  92  Acom_Aco020567.1                             78.60%    passed      8.65%
+  93  Psom_PSO675G1491.01                          83.84%    passed     57.72%
+  94  Mtru_Medtr1g046770.1                         89.96%    passed     50.17%
+  95  Sasi_SGA_v2.0_scaffold201T41374              90.94%    passed     19.38%
+  96  Ptae_PTA00075274                             91.09%    passed     15.08%
+  97  Ahyb_Ahybri010520.1                          77.03%    passed     88.68%
+  98  Psat_Psat3g007800.1                          79.87%    failed      3.29%
+  99  Sasi_SGA_v2.0_scaffold329T48858              80.17%    passed     34.05%
+ 100  Brap_BraA02t08821Z                           78.65%    passed     36.20%
+ 101  Sgig_SEGI_28149                              78.40%    passed     49.49%
+ 102  Acom_Aco031490.1                             92.70%    passed      7.15%
+ 103  Aoff_evm.model.AsparagusV1_04.1699.V1.1      93.05%    passed     62.78%
+ 104  Pabi_PAB00031216                             92.56%    passed      8.59%
+ 105  Ptae_PTA00051442                             88.69%    failed      0.17%
+ 106  Csin_GWHPASIV046343.1                        90.01%    passed     61.86%
+ 107  EcocBAHD8_AGT56098.1                         78.06%    passed      8.78%
+ 108  EcocBAHD7_AGT56097.1                         78.60%    passed     35.60%
+ 109  Arac_HPT1_QAA12830.1                         78.06%    passed     28.41%
+ 110  Cint_SHT2_AXY93626.1                         77.86%    passed     47.89%
+ 111  Sind_AT2_BEE35703.1                          77.82%    passed     45.76%
+ 112  Slyc_SHT_QNO39109.1                          77.91%    passed     93.41%
+ 113  Rcan_SHT_QNO39111.1                          77.03%    passed     62.62%
+ 114  Atha_CHAT_AAN09797.1                         77.77%    passed     12.81%
+ 115  Pnig_PAS_QUS53100.1                          77.42%    passed     30.38%
+ 116  Spen_AAT1_AIW04708.1                         78.35%    failed      0.08%
+ 117  Achi_AT16_PSS01274.1                         85.65%    passed     73.54%
+ 118  Mdom_AAT1_AAU14879.2                         77.72%    passed     33.86%
+ 119  Mpol_Mapoly0088s0075.1                       77.47%    passed     16.88%
+ 120  Ptae_PTA00017210                             94.17%    passed     71.08%
+ 121  Osat_HCT4_BAS96510.1                         78.80%    failed      0.00%
+ 122  Osat_MaT-2_BAG96218.1                        76.10%    failed      0.00%
+ 123  Atha_HHT1_AAL34170.1                         77.62%    passed      7.89%
+ 124  Jsam_BEAT2_UJH94664.1                        78.21%    passed     99.74%
+ 125  Sfal_HFT-like_KAH8954438.1                   78.11%    passed     35.14%
+ 126  Atha_DCF_AAQ62868.1                          78.94%    failed      1.99%
+ 127  Osat_DPW2_LOC_Os01g70025                     78.60%    failed      0.00%
+ 128  Obas_CAAT2_QKK36037.1                        76.89%    passed     90.80%
+ 129  Paxi_CFAT_ABG75942.1                         77.77%    passed     70.61%
+ 130  Schi_CFAT_URQ03862.1                         77.72%    failed      1.26%
+ 131  Ltri_CAAT1_AHA90802.1                        77.33%    passed     23.31%
+ 132  Afil_Azfi_s0003.g007971                      77.18%    passed     19.13%
+ 133  Pabi_PAB00019864                             76.44%    passed     59.33%
+ 134  Scuc_Sacu_v1.1_s0002.g001154                 78.06%    passed     80.60%
+ 135  Scuc_Sacu_v1.1_s0041.g012600                 73.41%    passed     38.82%
+ 136  Paxi_ASAT4_AOR06334.1                        77.42%    passed     34.03%
+ 137  Ssin_ASAT2_ART34012.1                        79.29%    passed     19.82%
+ 138  Ntab_ASAT2_XP_016451255.1                    79.43%    passed     19.14%
+ 139  Snig_ASAT1_ART34015.1                        78.99%    passed      7.29%
+ 140  Lpur_3MAT1_AAS77404.1                        77.42%    passed     37.56%
+ 141  Gtri_GAT_BAA93452.1                          76.54%    passed     12.83%
+ 142  Pfru_3AT_BAA93475.1                          78.16%    passed     12.58%
+ 143  Sspl_5MAT1_AAL50566.1                        77.38%    failed      3.46%
+ 144  Dlan_MaT1_QUW17232.1                         77.62%    passed     20.55%
+ 145  Atha_ACT1_NP_200924.1                        77.86%    passed     10.10%
+ 146  Ahyp_arahy.Tifrunner.gnm1.ann1.N2IEHJ.1      92.70%    passed     12.14%
+ 147  Sgig_SEGI_04993                              87.17%    passed     61.76%
+ 148  Pabi_PAB00048814                             91.43%    passed     76.15%
+ 149  Egra_Eucgr.E02702.1                          91.72%    passed     39.70%
+ 150  Atri_ATR0626G040.1                           92.56%    failed      4.12%
+ 151  Atri_ATR1147G020.1                           95.05%    passed      6.63%
+ 152  Atru_Atru.chr12.1649                         94.42%    passed     97.25%
+ 153  Smoe_SMO259G0022.1                           77.52%    failed      1.11%
+ 154  Sgig_SEGI_36725                              87.86%    passed     26.93%
+ 155  Pvul_Phvul.001G097500.1.p                    90.50%    passed      5.57%
+ 156  Asch_AKS1_URS65387.1                         79.48%    passed     12.99%
+ 157  Snux_AT_UQZ09626.1                           77.28%    passed     42.67%
+ 158  Acom_Aco016909.1                             76.49%    passed     14.02%
+ 159  Cdem_CDE05G2468.1                            77.91%    passed      8.11%
+ 160  Atri_ATR1153G025.1                           79.53%    passed     31.09%
+ 161  Ahyb_Ahybri023099.1                          85.26%    passed     90.68%
+ 162  Egut_Mgut_Migut.E01828.1.p                   76.79%    passed     35.91%
+ 163  Paxi_ASAT3_AOR06333.1                        78.94%    failed      2.24%
+ 164  Slyc_ASAT2_ALU64015.1                        78.16%    failed      0.02%
+ 165  Ssin_ASAT3_ART34013.1                        78.80%    failed      1.39%
+ 166  Snig_ASAT2_WES72145.1                        78.35%    failed      0.07%
+ 167  Apun_Apun_evm.model.utg000185l.317.1         79.04%    failed      0.00%
+ 168  Smoe_SMO145G0298.1                           88.34%    passed      6.69%
+ 169  Scuc_Sacu_v1.1_s0002.g001000                 55.44%    failed      0.00%
+ 170  Ppat_Pp3c7_26870V3.2                         78.11%    passed     27.88%
+ 171  Smoe_SMO169G0141.1                           79.77%    passed     84.03%
+ 172  Ssin_ASAT5_ART34014.1                        78.89%    passed     33.41%
+ 173  Zmay_Aat1_NP_001148286.2                     76.35%    failed      0.00%
+ 174  Slyc_ASAT4_AFM77971.1                        77.91%    passed     39.13%
+ 175  Squi_TAIAT_QNR60311.1                        78.94%    passed     46.00%
+ 176  Bser_AT1_QXN66176.1                          78.35%    passed     68.76%
+ 177  Atha_THAA1_BAB11062.1                        78.31%    passed     33.15%
+ 178  Atha_BIA1_CAB10319.1                         78.70%    failed      0.59%
+ 179  Aeri_AT9_AIC83789.1                          78.84%    failed      0.01%
+ 180  Osat_AT10_BAD33123.1                         78.31%    failed      0.00%
+ 181  Lery_AAT1_BBV14786.1                         78.75%    failed      2.77%
+ 182  Spot_AT_UQZ09635.1                           77.42%    passed     35.34%
+ 183  Slyc_GAME36_XP_004246214.1                   79.24%    passed     16.45%
+ 184  Cchi_AT3_AAV66309.1                          78.45%    passed     29.28%
+ 185  Cros_DAT_AAC99311.1                          78.50%    failed      2.82%
+ 186  Pvir_HCT-Like1_AFY17066.1                    78.75%    failed      0.00%
+ 187  Bmul_HQT1_BCY27076.1                         79.14%    failed      0.00%
+ 188  Ccro_AT1_AXB26761.1                          78.80%    passed     91.83%
+ 189  Sbic_FMT_XP_002441966.1                      78.45%    failed      0.65%
+ 190  Ihol_3AT1_BAE72676.1                         78.99%    passed     51.10%
+ 191  Sbic_PMT_XP_002439238.1                      78.65%    failed      0.00%
+ 192  Msap_AAT_CAC09063.1                          79.48%    failed      2.96%
+ 193  Atha_5MAT_AEE77592.1                         78.01%    passed     12.17%
+ 194  Gmax_MT7_ABY59019.1                          77.13%    failed      0.62%
+ 195  Gmax_SSAcT1_KRH01153.1                       74.98%    passed      5.53%
+ 196  Atha_PMaT2_BAB02518.1                        77.91%    passed     45.33%
+ 197  Mtru_MaT1_ABY91220.1                         76.89%    failed      0.00%
+ 198  Abel_TS_WPF47615.1                           78.65%    passed     13.48%
+ 199  Sole_SOAP10_KNA12459.1                       74.93%    failed      0.00%
+ 200  Acom_Aco010653.1                             78.80%    failed      0.60%
+ 201  Atri_ATR0691G065.1                           89.37%    passed     46.57%
+ 202  Bvul_EL10Ac9g21596.1                         86.19%    passed     24.04%
+ 203  Dcar_DCAR_025149                             79.29%    passed     13.98%
+ 204  Asat_Asa6G01122.1                            91.43%    passed     46.93%
+ 205  Pabi_PAB00062549                             93.14%    passed     76.94%
+ 206  Ppat_Pp3c27_3140V3.2                         90.21%    passed     73.72%
+ 207  Ptae_PTA00076076                             85.55%    passed     21.66%
+ 208  Sgig_SEGI_29181                              90.60%    passed     71.34%
+ 209  Atri_ATR0021G021.1                           92.26%    passed     20.93%
+ 210  Dcar_DCAR_022071                             90.06%    passed     38.63%
+ 211  Ptae_PTA00031763                             90.30%    passed     94.65%
+ 212  Pvul_Phvul.L001687.1.p                       94.81%    passed     80.02%
+ 213  Smoe_SMO367G0842.1                           86.43%    failed      4.75%
+ 214  Cmel_AAT4_AAW51126.1                         76.54%    failed      0.05%
+ 215  Atha_COSY_AEE31013.1                         77.91%    passed     91.53%
+ 216  Gmax_COSY_KRH21316.1                         77.86%    passed     32.19%
+ 217  Sbic_COSY_OQU75851.1                         77.67%    failed      0.00%
+ 218  Stub_COSY_M0ZYT4                             78.26%    passed     95.02%
+ 219  Tcus_BAPT_AAL92459.1                         78.21%    passed     11.84%
+ 220  Tcus_TAX19_AAU89980.1                        78.35%    passed     47.68%
+ 221  Tcus_DBBT_AAG38049.1                         78.45%    failed      3.66%
+ 222  Tcus_DBAT_AAF27621.1                         78.45%    passed     60.13%
+ 223  Tcus_DBNTBT_AAM75818.1                       78.40%    passed     47.32%
+ 224  Atha_3AT1_AEE27636.1                         77.03%    passed     11.76%
+WARNING: 224 sequences contain more than 50% gaps/ambiguity
+****  TOTAL                                        81.75%  60 sequences failed composition chi2 test (p-value<5%; df=19)
+Checking for duplicate sequences: done in 0.000890017 secs using 899.8% CPU
+
+
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.148 seconds
+Perform fast likelihood tree search using LG+I+G model...
+Estimate model parameters (epsilon = 5.000)
+Perform nearest neighbor interchange...
+Optimizing NNI: done in 3.22564 secs using 994.9% CPU
+Estimate model parameters (epsilon = 1.000)
+1. Initial log-likelihood: -154101.695
+2. Current log-likelihood: -154100.560
+Optimal log-likelihood: -154099.970
+Proportion of invariable sites: 0.001
+Gamma shape alpha: 1.705
+Parameters optimization took 2 rounds (0.494 sec)
+Time for fast ML tree search: 5.927 seconds
+
+NOTE: ModelFinder requires 540 MB RAM!
+ModelFinder will test up to 1232 protein models (sample size: 2042) ...
+ No. Model         -LnL         df  AIC          AICc         BIC
+  1  LG            157465.167   445 315820.334   316069.044   318321.984
+  2  LG+I          157462.649   446 315817.298   316067.282   318324.570
+  3  LG+G4         154099.329   446 309090.658   309340.641   311597.929
+  4  LG+I+G4       154099.408   447 309092.815   309344.077   311605.708
+  5  LG+R2         154727.962   447 310349.924   310601.186   312862.817
+  6  LG+R3         154121.310   449 309140.620   309394.452   311664.756
+  7  LG+R4         153838.554   451 308579.107   308835.525   311114.487
+  8  LG+R5         153762.838   453 308431.676   308690.696   310978.299
+  9  LG+R6         153725.416   455 308360.831   308622.471   310918.698
+ 10  LG+R7         153722.074   457 308358.148   308622.423   310927.258
+ 14  LG+I+R2       154728.005   448 310352.011   310604.555   312870.525
+ 15  LG+I+R3       154120.851   450 309141.701   309396.824   311671.459
+ 16  LG+I+R4       153844.811   452 308593.622   308851.339   311134.624
+ 17  LG+I+R5       153764.459   454 308436.919   308697.247   310989.164
+ 18  LG+I+R6       153725.421   456 308362.843   308625.798   310926.331
+ 19  LG+I+R7       153722.219   458 308360.438   308626.038   310935.170
+ 31  LG+F+R6       153551.957   474 308051.915   308339.279   310716.593
+ 32  LG+F+R7       153549.588   476 308051.176   308341.339   310727.099
+ 40  LG+F+I+R6     153551.957   475 308053.915   308342.676   310724.215
+ 53  WAG+R6        153988.289   455 308886.578   309148.217   311444.445
+ 54  WAG+R7        153983.069   457 308880.139   309144.414   311449.249
+ 62  WAG+I+R6      154010.948   456 308933.895   309196.850   311497.384
+ 75  WAG+F+R6      153678.292   474 308304.584   308591.948   310969.262
+ 76  WAG+F+R7      153673.832   476 308299.665   308589.827   310975.587
+ 84  WAG+F+I+R6    153703.635   475 308357.270   308646.031   311027.570
+ 97  JTT+R6        154063.300   455 309036.600   309298.240   311594.467
+ 98  JTT+R7        154060.182   457 309034.365   309298.640   311603.475
+106  JTT+I+R6      154063.475   456 309038.949   309301.905   311602.438
+119  JTT+F+R6      153933.145   474 308814.290   309101.654   311478.968
+120  JTT+F+R7      153930.530   476 308813.060   309103.223   311488.983
+128  JTT+F+I+R6    153933.442   475 308816.883   309105.644   311487.183
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+141  Q.pfam+R6     153625.752   455 308161.505   308423.144   310719.371
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+142  Q.pfam+R7     153623.448   457 308160.896   308425.172   310730.006
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+150  Q.pfam+I+R6   153625.780   456 308163.560   308426.515   310727.048
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+163  Q.pfam+F+R6   153495.146   474 307938.293   308225.657   310602.971
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+164  Q.pfam+F+R7   153493.795   476 307939.591   308229.753   310615.513
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+172  Q.pfam+F+I+R6 153495.184   475 307940.368   308229.129   310610.668
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+185  Q.bird+R6     155669.339   455 312248.678   312510.317   314806.545
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+186  Q.bird+R7     155659.406   457 312232.811   312497.087   314801.921
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+194  Q.bird+I+R6   155666.846   456 312245.692   312508.647   314809.180
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+207  Q.bird+F+R6   155852.409   474 312652.819   312940.183   315317.497
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+208  Q.bird+F+R7   155841.649   476 312635.297   312925.460   315311.220
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+216  Q.bird+F+I+R6 155850.535   475 312651.070   312939.832   315321.371
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+229  Q.mammal+R6   155025.641   455 310961.282   311222.921   313519.149
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+230  Q.mammal+R7   155018.639   457 310951.278   311215.553   313520.388
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+238  Q.mammal+I+R6 155023.597   456 310959.194   311222.150   313522.683
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+251  Q.mammal+F+R6 155117.533   474 311183.066   311470.431   313847.745
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+252  Q.mammal+F+R7 155109.454   476 311170.908   311461.071   313846.831
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+260  Q.mammal+F+I+R6 155115.876   475 311181.753   311470.514   313852.053
+273  Q.insect+R6   154076.425   455 309062.849   309324.488   311620.716
+274  Q.insect+R7   154066.132   457 309046.265   309310.540   311615.375
+282  Q.insect+I+R6 154075.406   456 309062.811   309325.767   311626.300
+295  Q.insect+F+R6 154227.761   474 309403.522   309690.887   312068.201
+296  Q.insect+F+R7 154213.769   476 309379.538   309669.700   312055.460
+304  Q.insect+F+I+R6 154226.837   475 309403.674   309692.435   312073.974
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+317  Q.plant+R6    153976.801   455 308863.602   309125.242   311421.469
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+318  Q.plant+R7    153965.273   457 308844.545   309108.821   311413.655
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+326  Q.plant+I+R6  153975.665   456 308863.330   309126.285   311426.818
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+339  Q.plant+F+R6  154135.805   474 309219.609   309506.974   311884.288
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+340  Q.plant+F+R7  154115.731   476 309183.461   309473.624   311859.383
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+348  Q.plant+F+I+R6 154134.981   475 309219.963   309508.724   311890.263
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+361  Q.yeast+R6    154258.979   455 309427.959   309689.598   311985.825
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+362  Q.yeast+R7    154249.809   457 309413.618   309677.893   311982.728
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+370  Q.yeast+I+R6  154257.469   456 309426.938   309689.893   311990.426
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+383  Q.yeast+F+R6  153928.174   474 308804.349   309091.713   311469.027
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+384  Q.yeast+F+R7  153918.534   476 308789.067   309079.230   311464.989
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+392  Q.yeast+F+I+R6 153927.433   475 308804.867   309093.628   311475.167
+405  JTTDCMut+R6   154087.890   455 309085.780   309347.419   311643.647
+406  JTTDCMut+R7   154084.629   457 309083.258   309347.534   311652.368
+414  JTTDCMut+I+R6 154088.053   456 309088.105   309351.061   311651.594
+427  JTTDCMut+F+R6 153955.067   474 308858.135   309145.499   311522.813
+428  JTTDCMut+F+R7 153952.153   476 308856.305   309146.467   311532.227
+436  JTTDCMut+F+I+R6 153955.317   475 308860.635   309149.396   311530.935
+449  DCMut+R6      155919.222   455 312748.443   313010.083   315306.310
+450  DCMut+R7      155915.430   457 312744.860   313009.135   315313.970
+458  DCMut+I+R6    155919.586   456 312751.171   313014.126   315314.660
+471  DCMut+F+R6    155236.481   474 311420.961   311708.326   314085.640
+472  DCMut+F+R7    155235.288   476 311422.576   311712.738   314098.498
+480  DCMut+F+I+R6  155236.509   475 311423.018   311711.779   314093.318
+493  VT+R6         153923.943   455 308757.886   309019.525   311315.752
+494  VT+R7         153919.226   457 308752.452   309016.727   311321.562
+502  VT+I+R6       153924.682   456 308761.364   309024.319   311324.852
+515  VT+F+R6       153820.416   474 308588.833   308876.197   311253.511
+516  VT+F+R7       153816.794   476 308585.587   308875.749   311261.509
+524  VT+F+I+R6     153820.987   475 308591.974   308880.735   311262.274
+537  PMB+R6        154693.809   455 310297.618   310559.257   312855.484
+538  PMB+R7        154690.326   457 310294.652   310558.927   312863.762
+546  PMB+I+R6      154694.280   456 310300.559   310563.514   312864.048
+559  PMB+F+R6      154724.032   474 310396.064   310683.429   313060.743
+560  PMB+F+R7      154720.938   476 310393.875   310684.038   313069.798
+568  PMB+F+I+R6    154724.352   475 310398.704   310687.465   313069.005
+581  Blosum62+R6   154820.117   455 310550.235   310811.874   313108.101
+582  Blosum62+R7   154818.241   457 310550.482   310814.757   313119.592
+590  Blosum62+I+R6 154820.145   456 310552.289   310815.244   313115.778
+603  Blosum62+F+R6 154714.309   474 310376.618   310663.983   313041.297
+604  Blosum62+F+R7 154710.140   476 310372.280   310662.443   313048.203
+612  Blosum62+F+I+R6 154714.633   475 310379.266   310668.027   313049.566
+625  Dayhoff+R6    155922.703   455 312755.406   313017.045   315313.272
+626  Dayhoff+R7    155918.810   457 312751.620   313015.895   315320.730
+634  Dayhoff+I+R6  155923.027   456 312758.054   313021.010   315321.543
+647  Dayhoff+F+R6  155239.690   474 311427.379   311714.744   314092.058
+648  Dayhoff+F+R7  155238.444   476 311428.888   311719.050   314104.810
+656  Dayhoff+F+I+R6 155239.716   475 311429.432   311718.193   314099.732
+669  mtREV+R6      161296.818   455 323503.635   323765.275   326061.502
+670  mtREV+R7      161280.688   457 323475.376   323739.651   326044.486
+678  mtREV+I+R6    161295.383   456 323502.767   323765.722   326066.255
+691  mtREV+F+R6    155743.191   474 312434.382   312721.747   315099.061
+692  mtREV+F+R7    155725.161   476 312402.321   312692.484   315078.243
+700  mtREV+F+I+R6  155742.601   475 312435.201   312723.962   315105.502
+713  mtART+R6      163124.474   455 327158.948   327420.588   329716.815
+714  mtART+R7      163076.641   457 327067.282   327331.557   329636.392
+722  mtART+I+R6    163123.015   456 327158.031   327420.986   329721.519
+735  mtART+F+R6    157816.610   474 316581.220   316868.585   319245.899
+736  mtART+F+R7    157785.670   476 316523.339   316813.501   319199.261
+744  mtART+F+I+R6  157828.409   475 316606.817   316895.578   319277.118
+757  mtZOA+R6      159459.223   455 319828.447   320090.086   322386.313
+758  mtZOA+R7      159433.021   457 319780.042   320044.317   322349.152
+766  mtZOA+I+R6    159457.431   456 319826.862   320089.817   322390.350
+779  mtZOA+F+R6    155923.392   474 312794.784   313082.148   315459.462
+780  mtZOA+F+R7    155908.497   476 312768.994   313059.157   315444.917
+788  mtZOA+F+I+R6  155921.544   475 312793.089   313081.850   315463.389
+801  mtMet+R6      160698.232   455 322306.464   322568.103   324864.330
+802  mtMet+R7      160675.376   457 322264.752   322529.028   324833.862
+810  mtMet+I+R6    160696.906   456 322305.812   322568.767   324869.300
+823  mtMet+F+R6    155439.630   474 311827.261   312114.625   314491.939
+824  mtMet+F+R7    155429.847   476 311811.695   312101.857   314487.617
+832  mtMet+F+I+R6  155438.027   475 311826.055   312114.816   314496.355
+845  mtVer+R6      162193.291   455 325296.583   325558.222   327854.449
+846  mtVer+R7      162158.166   457 325230.331   325494.606   327799.441
+854  mtVer+I+R6    162206.856   456 325325.712   325588.667   327889.200
+867  mtVer+F+R6    157020.886   474 314989.771   315277.136   317654.450
+868  mtVer+F+R7    157004.502   476 314961.004   315251.167   317636.926
+876  mtVer+F+I+R6  157018.766   475 314987.532   315276.293   317657.833
+889  mtInv+R6      161455.733   455 323821.465   324083.105   326379.332
+890  mtInv+R7      161439.223   457 323792.446   324056.722   326361.557
+898  mtInv+I+R6    161455.196   456 323822.392   324085.347   326385.880
+911  mtInv+F+R6    154801.670   474 310551.340   310838.705   313216.019
+912  mtInv+F+R7    154797.566   476 310547.131   310837.293   313223.053
+920  mtInv+F+I+R6  154801.162   475 310552.324   310841.086   313222.625
+933  mtMAM+R6      164239.417   455 329388.834   329650.474   331946.701
+934  mtMAM+R7      164188.260   457 329290.521   329554.796   331859.631
+942  mtMAM+I+R6    164238.212   456 329388.424   329651.379   331951.913
+955  mtMAM+F+R6    158283.773   474 317515.545   317802.910   320180.224
+956  mtMAM+F+R7    158262.756   476 317477.513   317767.675   320153.435
+964  mtMAM+F+I+R6  158282.803   475 317515.606   317804.367   320185.906
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+977  FLAVI+R6      158878.624   455 318667.248   318928.887   321225.114
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+978  FLAVI+R7      158852.012   457 318618.023   318882.299   321187.133
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+986  FLAVI+I+R6    158876.529   456 318665.058   318928.013   321228.546
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+999  FLAVI+F+R6    158161.986   474 317271.973   317559.337   319936.651
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+1000  FLAVI+F+R7    158130.089   476 317212.178   317502.340   319888.100
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+1008  FLAVI+F+I+R6  158159.502   475 317269.004   317557.765   319939.304
+1021  HIVb+R6       156622.882   455 314155.764   314417.404   316713.631
+1022  HIVb+R7       156599.822   457 314113.644   314377.920   316682.754
+1030  HIVb+I+R6     156634.022   456 314180.044   314442.999   316743.532
+1043  HIVb+F+R6     155626.713   474 312201.426   312488.790   314866.104
+1044  HIVb+F+R7     155605.695   476 312163.390   312453.552   314839.312
+1052  HIVb+F+I+R6   155645.406   475 312240.813   312529.574   314911.113
+1065  HIVw+R6       162568.422   455 326046.843   326308.483   328604.710
+1066  HIVw+R7       162561.772   457 326037.544   326301.819   328606.654
+1074  HIVw+I+R6     162566.620   456 326045.241   326308.196   328608.729
+1087  HIVw+F+R6     159395.742   474 319739.485   320026.849   322404.163
+1088  HIVw+F+R7     159364.253   476 319680.507   319970.669   322356.429
+1096  HIVw+F+I+R6   159394.507   475 319739.015   320027.776   322409.315
+1109  FLU+R6        156702.679   455 314315.357   314576.997   316873.224
+1110  FLU+R7        156698.602   457 314311.203   314575.479   316880.313
+1118  FLU+I+R6      156701.565   456 314315.130   314578.085   316878.618
+1131  FLU+F+R6      155469.829   474 311887.659   312175.023   314552.338
+1132  FLU+F+R7      155460.388   476 311872.775   312162.938   314548.697
+1140  FLU+F+I+R6    155468.750   475 311887.501   312176.262   314557.801
+1153  rtREV+R6      155604.505   455 312119.011   312380.650   314676.878
+1154  rtREV+R7      155603.251   457 312120.501   312384.776   314689.611
+1162  rtREV+I+R6    155604.502   456 312121.004   312383.959   314684.492
+1175  rtREV+F+R6    154401.021   474 309750.042   310037.407   312414.721
+1176  rtREV+F+R7    154398.750   476 309749.499   310039.662   312425.421
+1184  rtREV+F+I+R6  154401.040   475 309752.079   310040.841   312422.380
+1197  cpREV+R6      154684.882   455 310279.765   310541.404   312837.631
+1198  cpREV+R7      154678.801   457 310271.601   310535.876   312840.711
+1206  cpREV+I+R6    154696.807   456 310305.615   310568.570   312869.103
+1219  cpREV+F+R6    154225.990   474 309399.980   309687.344   312064.658
+1220  cpREV+F+R7    154217.926   476 309387.852   309678.014   312063.774
+1228  cpREV+F+I+R6  154240.470   475 309430.940   309719.701   312101.240
+Akaike Information Criterion:           Q.pfam+F+R6
+Corrected Akaike Information Criterion: Q.pfam+F+R6
+Bayesian Information Criterion:         Q.pfam+F+R6
+Best-fit model: Q.pfam+F+R6 chosen according to BIC
+
+All model information printed to BAHD_represent_OG_seqs.msa.fasta.model.gz
+CPU time for ModelFinder: 35820.905 seconds (9h:57m:0s)
+Wall-clock time for ModelFinder: 3613.711 seconds (1h:0m:13s)
+Generating 1000 samples for ultrafast bootstrap (seed: 116274)...
+WARNING: Normalizing state frequencies so that sum of them equals to 1
+
+NOTE: 326 MB RAM (0 GB) is required!
+Estimate model parameters (epsilon = 0.100)
+1. Initial log-likelihood: -153495.146
+Optimal log-likelihood: -153495.124
+Site proportion and rates:  (0.032,0.098) (0.054,0.295) (0.122,0.470) (0.205,0.744) (0.291,1.070) (0.297,1.551)
+Parameters optimization took 1 rounds (1.326 sec)
+Wrote distance file to... 
+Computing ML distances based on estimated model parameters...
+Calculating distance matrix: done in 0.801979 secs using 993.9% CPU
+Computing ML distances took 0.804659 sec (of wall-clock time) 7.992964 sec (of CPU time)
+WARNING: Some pairwise ML distances are too long (saturated)
+Setting up auxiliary I and S matrices: done in 0.000711918 secs using 772.7% CPU
+Constructing RapidNJ tree: done in 0.02033 secs using 1054% CPU
+Computing RapidNJ tree took 0.022235 sec (of wall-clock time) 0.232822 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -155296.989
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Generating 98 parsimony trees... 16.900 second
+Computing log-likelihood of 98 initial trees ... 19.608 seconds
+Current best score: -153495.124
+
+Do NNI search on 20 best initial trees
+Optimizing NNI: done in 1.38275 secs using 989.7% CPU
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 1: -153488.918
+Optimizing NNI: done in 5.12957 secs using 994% CPU
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 2: -153476.628
+Optimizing NNI: done in 5.67782 secs using 992.9% CPU
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 3: -153461.413
+Optimizing NNI: done in 4.98014 secs using 993.7% CPU
+Optimizing NNI: done in 4.94752 secs using 993.3% CPU
+Optimizing NNI: done in 4.51841 secs using 993.5% CPU
+Optimizing NNI: done in 5.11409 secs using 992.6% CPU
+Optimizing NNI: done in 6.04894 secs using 992.3% CPU
+Optimizing NNI: done in 5.38973 secs using 992.9% CPU
+Optimizing NNI: done in 6.25292 secs using 993.2% CPU
+Iteration 10 / LogL: -153517.019 / Time: 0h:1m:40s
+Optimizing NNI: done in 5.06967 secs using 992.3% CPU
+Optimizing NNI: done in 4.87396 secs using 994.7% CPU
+Optimizing NNI: done in 5.6128 secs using 993.9% CPU
+Optimizing NNI: done in 5.48518 secs using 994% CPU
+Optimizing NNI: done in 6.35971 secs using 993.6% CPU
+Optimizing NNI: done in 5.49134 secs using 994.1% CPU
+Optimizing NNI: done in 5.53451 secs using 992.4% CPU
+Optimizing NNI: done in 5.05156 secs using 993.8% CPU
+Optimizing NNI: done in 4.94846 secs using 993.3% CPU
+Optimizing NNI: done in 5.75714 secs using 993% CPU
+Iteration 20 / LogL: -153477.699 / Time: 0h:2m:35s
+Finish initializing candidate tree set (20)
+Current best tree score: -153461.413 / CPU time: 147.053
+Number of iterations: 20
+--------------------------------------------------------------------
+|               OPTIMIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Optimizing NNI: done in 3.88771 secs using 996% CPU
+Optimizing NNI: done in 4.6373 secs using 993.4% CPU
+Optimizing NNI: done in 3.94044 secs using 995.4% CPU
+Optimizing NNI: done in 4.77071 secs using 995.9% CPU
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 24: -153459.293
+Optimizing NNI: done in 4.37144 secs using 995.6% CPU
+Optimizing NNI: done in 3.7816 secs using 996.3% CPU
+Optimizing NNI: done in 4.48484 secs using 995.1% CPU
+Optimizing NNI: done in 3.61258 secs using 995.2% CPU
+Optimizing NNI: done in 4.16059 secs using 996.2% CPU
+Optimizing NNI: done in 3.80781 secs using 995.4% CPU
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 30: -153456.881
+Iteration 30 / LogL: -153456.881 / Time: 0h:3m:20s (0h:11m:32s left)
+Optimizing NNI: done in 4.49596 secs using 993.7% CPU
+Optimizing NNI: done in 3.648 secs using 996.3% CPU
+Optimizing NNI: done in 4.0282 secs using 995.7% CPU
+Optimizing NNI: done in 3.25791 secs using 996.2% CPU
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 34: -153455.802
+Optimizing NNI: done in 3.69848 secs using 994.9% CPU
+Optimizing NNI: done in 3.74966 secs using 995.7% CPU
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 36: -153449.389
+Optimizing NNI: done in 4.10158 secs using 996% CPU
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 37: -153448.131
+Optimizing NNI: done in 4.17585 secs using 995.5% CPU
+Optimizing NNI: done in 4.30749 secs using 995.5% CPU
+Optimizing NNI: done in 3.7433 secs using 995.4% CPU
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 40: -153443.237
+Iteration 40 / LogL: -153443.237 / Time: 0h:4m:9s (0h:10m:39s left)
+Optimizing NNI: done in 4.15233 secs using 993.7% CPU
+BETTER TREE FOUND at iteration 41: -153443.235
+Optimizing NNI: done in 3.59851 secs using 996.1% CPU
+Optimizing NNI: done in 3.27626 secs using 995.7% CPU
+Optimizing NNI: done in 4.29762 secs using 995.1% CPU
+Optimizing NNI: done in 3.62979 secs using 996.4% CPU
+Optimizing NNI: done in 3.42479 secs using 995.5% CPU
+Optimizing NNI: done in 4.02054 secs using 995.4% CPU
+Optimizing NNI: done in 3.73178 secs using 995.1% CPU
+Optimizing NNI: done in 4.03551 secs using 995.8% CPU
+Optimizing NNI: done in 4.28148 secs using 995.3% CPU
+Iteration 50 / LogL: -153477.330 / Time: 0h:4m:48s (0h:8m:55s left)
+Log-likelihood cutoff on original alignment: -153543.775
+Optimizing NNI: done in 3.7792 secs using 995% CPU
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 51: -153442.656
+Optimizing NNI: done in 4.34378 secs using 995.6% CPU
+Optimizing NNI: done in 4.16815 secs using 995% CPU
+Optimizing NNI: done in 4.1633 secs using 995.7% CPU
+Optimizing NNI: done in 3.25488 secs using 996.1% CPU
+Optimizing NNI: done in 3.92379 secs using 996.2% CPU
+Optimizing NNI: done in 4.13938 secs using 995.5% CPU
+Optimizing NNI: done in 3.6275 secs using 994.1% CPU
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 58: -153441.851
+Optimizing NNI: done in 3.97979 secs using 995.2% CPU
+Optimizing NNI: done in 4.76589 secs using 994.5% CPU
+Iteration 60 / LogL: -153455.184 / Time: 0h:5m:33s (0h:9m:13s left)
+Optimizing NNI: done in 3.90327 secs using 995.4% CPU
+Optimizing NNI: done in 4.1243 secs using 995.8% CPU
+Optimizing NNI: done in 4.18162 secs using 995.8% CPU
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 63: -153441.026
+Optimizing NNI: done in 3.48238 secs using 995.9% CPU
+Optimizing NNI: done in 3.20285 secs using 995.7% CPU
+Optimizing NNI: done in 3.40393 secs using 996.3% CPU
+Optimizing NNI: done in 3.80399 secs using 995.6% CPU
+Optimizing NNI: done in 4.28029 secs using 995.2% CPU
+Optimizing NNI: done in 3.67258 secs using 995.3% CPU
+Optimizing NNI: done in 5.00896 secs using 995.8% CPU
+Iteration 70 / LogL: -153461.571 / Time: 0h:6m:14s (0h:8m:24s left)
+Optimizing NNI: done in 4.07007 secs using 995.8% CPU
+Optimizing NNI: done in 3.80741 secs using 995.3% CPU
+Optimizing NNI: done in 3.57165 secs using 995.7% CPU
+Optimizing NNI: done in 3.02657 secs using 995.5% CPU
+Optimizing NNI: done in 3.67607 secs using 995.5% CPU
+Optimizing NNI: done in 3.36793 secs using 995.8% CPU
+Optimizing NNI: done in 3.3591 secs using 995.9% CPU
+Optimizing NNI: done in 3.42021 secs using 995.7% CPU
+Optimizing NNI: done in 3.81008 secs using 995.7% CPU
+Optimizing NNI: done in 3.99215 secs using 996% CPU
+Iteration 80 / LogL: -153443.118 / Time: 0h:6m:50s (0h:7m:11s left)
+Optimizing NNI: done in 4.11931 secs using 995.4% CPU
+Optimizing NNI: done in 4.35555 secs using 995.3% CPU
+Optimizing NNI: done in 3.50056 secs using 995.6% CPU
+Optimizing NNI: done in 4.1344 secs using 995.8% CPU
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 84: -153439.076
+Optimizing NNI: done in 3.23026 secs using 995.9% CPU
+Optimizing NNI: done in 3.92061 secs using 996.3% CPU
+Optimizing NNI: done in 4.413 secs using 994% CPU
+Optimizing NNI: done in 4.32187 secs using 995.6% CPU
+Optimizing NNI: done in 4.32375 secs using 995.4% CPU
+Optimizing NNI: done in 3.6108 secs using 995.7% CPU
+Iteration 90 / LogL: -153457.484 / Time: 0h:7m:32s (0h:7m:57s left)
+Optimizing NNI: done in 3.32949 secs using 995.6% CPU
+Optimizing NNI: done in 3.46084 secs using 995.9% CPU
+Optimizing NNI: done in 4.05137 secs using 995% CPU
+Optimizing NNI: done in 4.12334 secs using 995.5% CPU
+Optimizing NNI: done in 4.3837 secs using 995.2% CPU
+Optimizing NNI: done in 3.72283 secs using 995.1% CPU
+Optimizing NNI: done in 4.12061 secs using 995.7% CPU
+Optimizing NNI: done in 4.24714 secs using 995% CPU
+Optimizing NNI: done in 4.10977 secs using 995.9% CPU
+Optimizing NNI: done in 5.00867 secs using 995.6% CPU
+Iteration 100 / LogL: -153441.553 / Time: 0h:8m:13s (0h:6m:58s left)
+Log-likelihood cutoff on original alignment: -153536.234
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.995
+Optimizing NNI: done in 3.675 secs using 995.2% CPU
+Optimizing NNI: done in 3.91163 secs using 995.5% CPU
+Optimizing NNI: done in 3.69083 secs using 996% CPU
+Optimizing NNI: done in 3.54686 secs using 995.6% CPU
+Optimizing NNI: done in 4.59943 secs using 995.5% CPU
+Optimizing NNI: done in 3.87892 secs using 995.8% CPU
+Optimizing NNI: done in 3.60747 secs using 996% CPU
+Optimizing NNI: done in 4.15146 secs using 996% CPU
+Optimizing NNI: done in 4.474 secs using 995.5% CPU
+Optimizing NNI: done in 4.29331 secs using 995.3% CPU
+Iteration 110 / LogL: -153439.680 / Time: 0h:8m:54s (0h:7m:21s left)
+Optimizing NNI: done in 4.2208 secs using 995.3% CPU
+Optimizing NNI: done in 3.87339 secs using 996.1% CPU
+Optimizing NNI: done in 3.72707 secs using 996% CPU
+Optimizing NNI: done in 4.27865 secs using 995% CPU
+Optimizing NNI: done in 4.60045 secs using 995.5% CPU
+Optimizing NNI: done in 3.97818 secs using 995.7% CPU
+Optimizing NNI: done in 4.21659 secs using 995.8% CPU
+Optimizing NNI: done in 3.89795 secs using 996% CPU
+Optimizing NNI: done in 4.80281 secs using 995.3% CPU
+Optimizing NNI: done in 3.90745 secs using 995.3% CPU
+Iteration 120 / LogL: -153443.125 / Time: 0h:9m:36s (0h:6m:27s left)
+Optimizing NNI: done in 4.20751 secs using 995.7% CPU
+Optimizing NNI: done in 3.89716 secs using 995.5% CPU
+Optimizing NNI: done in 3.58179 secs using 995.3% CPU
+Optimizing NNI: done in 3.85846 secs using 995.2% CPU
+Optimizing NNI: done in 4.26489 secs using 995.8% CPU
+Optimizing NNI: done in 3.97233 secs using 994.9% CPU
+Optimizing NNI: done in 4.01195 secs using 995.5% CPU
+Optimizing NNI: done in 3.93202 secs using 995.6% CPU
+Optimizing NNI: done in 4.0629 secs using 994.6% CPU
+Optimizing NNI: done in 3.8313 secs using 995.7% CPU
+Iteration 130 / LogL: -153441.573 / Time: 0h:10m:16s (0h:5m:34s left)
+Optimizing NNI: done in 4.05811 secs using 996.1% CPU
+Optimizing NNI: done in 4.30708 secs using 996.4% CPU
+Optimizing NNI: done in 3.67624 secs using 995.3% CPU
+Optimizing NNI: done in 3.87909 secs using 995.6% CPU
+Optimizing NNI: done in 3.97879 secs using 995.9% CPU
+Optimizing NNI: done in 4.32953 secs using 995.8% CPU
+Optimizing NNI: done in 3.56842 secs using 995.9% CPU
+Optimizing NNI: done in 4.17014 secs using 996% CPU
+Optimizing NNI: done in 3.96885 secs using 994.3% CPU
+Optimizing NNI: done in 3.77613 secs using 995.9% CPU
+Iteration 140 / LogL: -153447.938 / Time: 0h:10m:56s (0h:4m:43s left)
+Optimizing NNI: done in 3.7437 secs using 995.4% CPU
+Optimizing NNI: done in 4.02664 secs using 995.9% CPU
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 142: -153438.922
+Optimizing NNI: done in 4.03414 secs using 995.5% CPU
+Optimizing NNI: done in 3.71656 secs using 996.4% CPU
+Optimizing NNI: done in 4.14158 secs using 995.4% CPU
+Optimizing NNI: done in 4.34772 secs using 994.8% CPU
+Optimizing NNI: done in 4.15899 secs using 994.9% CPU
+Optimizing NNI: done in 3.87478 secs using 994.6% CPU
+Optimizing NNI: done in 3.82472 secs using 995.4% CPU
+Optimizing NNI: done in 3.84751 secs using 995.1% CPU
+Iteration 150 / LogL: -153457.098 / Time: 0h:11m:37s (0h:7m:10s left)
+Log-likelihood cutoff on original alignment: -153536.234
+Optimizing NNI: done in 4.18312 secs using 995.4% CPU
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 151: -153436.020
+Optimizing NNI: done in 4.18974 secs using 995.7% CPU
+Optimizing NNI: done in 4.02517 secs using 995.5% CPU
+Optimizing NNI: done in 4.37715 secs using 995.3% CPU
+Optimizing NNI: done in 4.31945 secs using 995.6% CPU
+Optimizing NNI: done in 3.80162 secs using 995.1% CPU
+Optimizing NNI: done in 3.66717 secs using 995.3% CPU
+Optimizing NNI: done in 3.54954 secs using 995.1% CPU
+Optimizing NNI: done in 3.95976 secs using 995.7% CPU
+Optimizing NNI: done in 4.49318 secs using 995.8% CPU
+Iteration 160 / LogL: -153438.056 / Time: 0h:12m:20s (0h:7m:3s left)
+Optimizing NNI: done in 4.35518 secs using 994.3% CPU
+Optimizing NNI: done in 3.97293 secs using 995.3% CPU
+Optimizing NNI: done in 3.7032 secs using 996.3% CPU
+Optimizing NNI: done in 4.13625 secs using 995.3% CPU
+Optimizing NNI: done in 3.76464 secs using 995.6% CPU
+Optimizing NNI: done in 4.23194 secs using 995% CPU
+Optimizing NNI: done in 3.95025 secs using 995.8% CPU
+Optimizing NNI: done in 3.99131 secs using 995.7% CPU
+Optimizing NNI: done in 4.0872 secs using 996.1% CPU
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 169: -153435.117
+Optimizing NNI: done in 3.90684 secs using 995.9% CPU
+Iteration 170 / LogL: -153436.624 / Time: 0h:13m:2s (0h:7m:38s left)
+Optimizing NNI: done in 4.10372 secs using 995.3% CPU
+Optimizing NNI: done in 5.0049 secs using 995.6% CPU
+Optimizing NNI: done in 3.78877 secs using 995.6% CPU
+Optimizing NNI: done in 4.25448 secs using 996.3% CPU
+Optimizing NNI: done in 4.43037 secs using 995% CPU
+Optimizing NNI: done in 4.86471 secs using 996.1% CPU
+Optimizing NNI: done in 3.89019 secs using 995.5% CPU
+Optimizing NNI: done in 4.02299 secs using 995.3% CPU
+Optimizing NNI: done in 3.47396 secs using 994.6% CPU
+Optimizing NNI: done in 4.10801 secs using 995.6% CPU
+Iteration 180 / LogL: -153436.625 / Time: 0h:13m:44s (0h:6m:50s left)
+Optimizing NNI: done in 3.87721 secs using 996.1% CPU
+Optimizing NNI: done in 3.27333 secs using 995.9% CPU
+Optimizing NNI: done in 4.11994 secs using 995.9% CPU
+Optimizing NNI: done in 4.12914 secs using 995.5% CPU
+Optimizing NNI: done in 4.32756 secs using 994.6% CPU
+Optimizing NNI: done in 3.49241 secs using 995.3% CPU
+Optimizing NNI: done in 3.71646 secs using 995.5% CPU
+Optimizing NNI: done in 3.576 secs using 995.8% CPU
+Optimizing NNI: done in 4.69764 secs using 995.6% CPU
+Optimizing NNI: done in 4.00045 secs using 995.4% CPU
+Iteration 190 / LogL: -153438.410 / Time: 0h:14m:24s (0h:6m:1s left)
+Optimizing NNI: done in 4.23776 secs using 995.4% CPU
+Optimizing NNI: done in 3.71305 secs using 995.7% CPU
+Optimizing NNI: done in 3.92905 secs using 995.3% CPU
+Optimizing NNI: done in 4.33664 secs using 994.8% CPU
+Optimizing NNI: done in 4.35955 secs using 994.9% CPU
+Optimizing NNI: done in 4.22511 secs using 995.8% CPU
+Optimizing NNI: done in 3.87674 secs using 995.3% CPU
+Optimizing NNI: done in 3.20236 secs using 994.9% CPU
+Optimizing NNI: done in 3.53396 secs using 994.4% CPU
+Optimizing NNI: done in 3.73276 secs using 995% CPU
+Iteration 200 / LogL: -153437.141 / Time: 0h:15m:4s (0h:5m:13s left)
+Log-likelihood cutoff on original alignment: -153536.234
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.989
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Optimizing NNI: done in 3.55643 secs using 995.4% CPU
+Optimizing NNI: done in 4.13693 secs using 995.9% CPU
+Optimizing NNI: done in 4.06228 secs using 995.8% CPU
+Optimizing NNI: done in 3.74621 secs using 994.7% CPU
+Optimizing NNI: done in 4.11476 secs using 995.1% CPU
+Optimizing NNI: done in 4.15594 secs using 995.4% CPU
+Optimizing NNI: done in 3.53191 secs using 994.5% CPU
+Optimizing NNI: done in 3.94511 secs using 995.2% CPU
+Optimizing NNI: done in 4.42843 secs using 995.4% CPU
+Optimizing NNI: done in 3.44582 secs using 995.5% CPU
+Iteration 210 / LogL: -153439.629 / Time: 0h:15m:44s (0h:6m:46s left)
+Optimizing NNI: done in 3.22386 secs using 994.7% CPU
+Optimizing NNI: done in 3.09414 secs using 995.7% CPU
+Optimizing NNI: done in 3.11955 secs using 995.3% CPU
+Optimizing NNI: done in 3.8572 secs using 995.6% CPU
+Optimizing NNI: done in 3.42568 secs using 996% CPU
+Optimizing NNI: done in 3.4643 secs using 994.9% CPU
+Optimizing NNI: done in 3.34939 secs using 995.6% CPU
+Optimizing NNI: done in 3.32437 secs using 995.3% CPU
+Optimizing NNI: done in 3.78338 secs using 995.9% CPU
+Optimizing NNI: done in 3.87969 secs using 995.6% CPU
+Iteration 220 / LogL: -153435.326 / Time: 0h:16m:19s (0h:5m:57s left)
+Optimizing NNI: done in 2.95226 secs using 996% CPU
+Optimizing NNI: done in 3.30615 secs using 996% CPU
+Optimizing NNI: done in 3.51822 secs using 995.4% CPU
+Optimizing NNI: done in 4.10661 secs using 995.7% CPU
+Optimizing NNI: done in 3.62059 secs using 995.2% CPU
+Optimizing NNI: done in 3.2436 secs using 995.3% CPU
+Optimizing NNI: done in 3.50517 secs using 996% CPU
+Optimizing NNI: done in 3.80855 secs using 995.6% CPU
+Optimizing NNI: done in 3.26938 secs using 995.7% CPU
+Optimizing NNI: done in 3.62195 secs using 995% CPU
+Iteration 230 / LogL: -153444.852 / Time: 0h:16m:54s (0h:5m:10s left)
+Optimizing NNI: done in 3.89057 secs using 995.3% CPU
+Optimizing NNI: done in 3.66108 secs using 996.2% CPU
+Optimizing NNI: done in 3.49553 secs using 995.3% CPU
+Optimizing NNI: done in 3.37225 secs using 995.8% CPU
+Optimizing NNI: done in 3.85227 secs using 995.7% CPU
+Optimizing NNI: done in 2.96537 secs using 996.6% CPU
+Optimizing NNI: done in 3.4224 secs using 995.4% CPU
+Optimizing NNI: done in 3.4646 secs using 995.9% CPU
+Optimizing NNI: done in 3.93803 secs using 995.8% CPU
+Optimizing NNI: done in 3.89718 secs using 995.2% CPU
+Iteration 240 / LogL: -153441.289 / Time: 0h:17m:31s (0h:4m:23s left)
+Optimizing NNI: done in 4.36924 secs using 995.5% CPU
+Optimizing NNI: done in 3.77472 secs using 995.9% CPU
+Optimizing NNI: done in 3.86293 secs using 995.3% CPU
+Optimizing NNI: done in 3.62491 secs using 995.8% CPU
+Optimizing NNI: done in 3.61592 secs using 996.1% CPU
+Optimizing NNI: done in 3.08464 secs using 996.2% CPU
+Optimizing NNI: done in 3.19601 secs using 995.3% CPU
+Optimizing NNI: done in 3.50904 secs using 995.2% CPU
+Optimizing NNI: done in 3.41516 secs using 995.1% CPU
+Optimizing NNI: done in 3.57321 secs using 992.1% CPU
+Iteration 250 / LogL: -153437.338 / Time: 0h:18m:8s (0h:3m:38s left)
+Log-likelihood cutoff on original alignment: -153536.234
+Optimizing NNI: done in 3.24336 secs using 995.5% CPU
+Optimizing NNI: done in 3.54601 secs using 995.4% CPU
+Optimizing NNI: done in 3.54253 secs using 995.9% CPU
+Optimizing NNI: done in 4.1075 secs using 995.7% CPU
+Optimizing NNI: done in 4.30406 secs using 995.2% CPU
+Optimizing NNI: done in 4.0226 secs using 995.7% CPU
+Optimizing NNI: done in 3.65035 secs using 992.5% CPU
+Optimizing NNI: done in 4.35735 secs using 990.7% CPU
+Optimizing NNI: done in 3.77726 secs using 995.1% CPU
+Optimizing NNI: done in 3.87874 secs using 995.3% CPU
+Iteration 260 / LogL: -153439.120 / Time: 0h:18m:47s (0h:2m:54s left)
+Optimizing NNI: done in 3.55586 secs using 996% CPU
+Optimizing NNI: done in 3.77557 secs using 995.5% CPU
+Optimizing NNI: done in 3.32775 secs using 994.9% CPU
+Optimizing NNI: done in 4.31101 secs using 995.3% CPU
+Optimizing NNI: done in 3.55109 secs using 996% CPU
+Optimizing NNI: done in 3.65493 secs using 995.7% CPU
+Optimizing NNI: done in 3.73181 secs using 995.5% CPU
+Optimizing NNI: done in 3.43617 secs using 995.8% CPU
+Optimizing NNI: done in 3.52265 secs using 994.8% CPU
+Optimizing NNI: done in 3.45795 secs using 995.6% CPU
+Iteration 270 / LogL: -153436.658 / Time: 0h:19m:24s (0h:2m:9s left)
+Optimizing NNI: done in 3.59721 secs using 996.4% CPU
+Optimizing NNI: done in 3.81314 secs using 995.1% CPU
+Optimizing NNI: done in 3.20382 secs using 995.2% CPU
+Optimizing NNI: done in 3.938 secs using 995% CPU
+Optimizing NNI: done in 4.55647 secs using 995.7% CPU
+Optimizing NNI: done in 3.91012 secs using 994.5% CPU
+Optimizing NNI: done in 3.15482 secs using 996% CPU
+Optimizing NNI: done in 3.67375 secs using 995.5% CPU
+Optimizing NNI: done in 3.36479 secs using 996% CPU
+Optimizing NNI: done in 3.64536 secs using 996.1% CPU
+Iteration 280 / LogL: -153437.143 / Time: 0h:20m:1s (0h:1m:26s left)
+Optimizing NNI: done in 3.21708 secs using 995.9% CPU
+Optimizing NNI: done in 3.82826 secs using 995.4% CPU
+Optimizing NNI: done in 3.17991 secs using 995.6% CPU
+Optimizing NNI: done in 3.79472 secs using 994.9% CPU
+Optimizing NNI: done in 3.03832 secs using 996.1% CPU
+Optimizing NNI: done in 4.73458 secs using 993.8% CPU
+Optimizing NNI: done in 4.0059 secs using 995% CPU
+Optimizing NNI: done in 4.07671 secs using 995.9% CPU
+Optimizing NNI: done in 3.44582 secs using 995.8% CPU
+Optimizing NNI: done in 3.77653 secs using 994.4% CPU
+Iteration 290 / LogL: -153436.649 / Time: 0h:20m:39s (0h:0m:42s left)
+Optimizing NNI: done in 3.93791 secs using 996.2% CPU
+Optimizing NNI: done in 4.35858 secs using 996.1% CPU
+Optimizing NNI: done in 3.68103 secs using 995.9% CPU
+Optimizing NNI: done in 4.55143 secs using 995.5% CPU
+Optimizing NNI: done in 3.83115 secs using 995.9% CPU
+Optimizing NNI: done in 4.36339 secs using 996.3% CPU
+Optimizing NNI: done in 3.4079 secs using 995.6% CPU
+Optimizing NNI: done in 3.29107 secs using 995.5% CPU
+Optimizing NNI: done in 4.52499 secs using 995.6% CPU
+Optimizing NNI: done in 3.83685 secs using 995.7% CPU
+Iteration 300 / LogL: -153438.626 / Time: 0h:21m:19s (0h:0m:0s left)
+Log-likelihood cutoff on original alignment: -153536.234
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.987
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Optimizing NNI: done in 3.83568 secs using 995.6% CPU
+Optimizing NNI: done in 4.65988 secs using 996.2% CPU
+Optimizing NNI: done in 3.77414 secs using 996.2% CPU
+Optimizing NNI: done in 3.6973 secs using 996.4% CPU
+Optimizing NNI: done in 3.53142 secs using 995.6% CPU
+Optimizing NNI: done in 3.50781 secs using 996.1% CPU
+Optimizing NNI: done in 3.80121 secs using 996% CPU
+Optimizing NNI: done in 4.96373 secs using 995.6% CPU
+Optimizing NNI: done in 3.83381 secs using 995.6% CPU
+Optimizing NNI: done in 3.13268 secs using 995.5% CPU
+Iteration 310 / LogL: -153435.461 / Time: 0h:21m:59s (0h:6m:24s left)
+Optimizing NNI: done in 3.7521 secs using 995.9% CPU
+Optimizing NNI: done in 3.92517 secs using 996.1% CPU
+Optimizing NNI: done in 4.43733 secs using 995.4% CPU
+Optimizing NNI: done in 4.50258 secs using 995.3% CPU
+Optimizing NNI: done in 4.04752 secs using 995.6% CPU
+Optimizing NNI: done in 3.86363 secs using 996.3% CPU
+Optimizing NNI: done in 4.16312 secs using 995.9% CPU
+Optimizing NNI: done in 4.09628 secs using 996% CPU
+Optimizing NNI: done in 3.81043 secs using 995.4% CPU
+Optimizing NNI: done in 3.66823 secs using 996.3% CPU
+Iteration 320 / LogL: -153437.344 / Time: 0h:22m:40s (0h:5m:41s left)
+Optimizing NNI: done in 3.90318 secs using 995.8% CPU
+Optimizing NNI: done in 3.89296 secs using 995.6% CPU
+Optimizing NNI: done in 4.11013 secs using 996.1% CPU
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 323: -153434.899
+Optimizing NNI: done in 4.47443 secs using 996.2% CPU
+Optimizing NNI: done in 4.33333 secs using 995.7% CPU
+Optimizing NNI: done in 4.20262 secs using 996.3% CPU
+Optimizing NNI: done in 4.12929 secs using 995.3% CPU
+Optimizing NNI: done in 3.39721 secs using 995.7% CPU
+Optimizing NNI: done in 5.45311 secs using 996% CPU
+Optimizing NNI: done in 4.25664 secs using 995.4% CPU
+Iteration 330 / LogL: -153437.860 / Time: 0h:23m:24s (0h:6m:37s left)
+Optimizing NNI: done in 4.70122 secs using 994.8% CPU
+Optimizing NNI: done in 4.45271 secs using 995.3% CPU
+Optimizing NNI: done in 4.3822 secs using 995.6% CPU
+Optimizing NNI: done in 4.27864 secs using 995.9% CPU
+Optimizing NNI: done in 4.07349 secs using 995.7% CPU
+Optimizing NNI: done in 4.26753 secs using 995.2% CPU
+Optimizing NNI: done in 3.54735 secs using 995.8% CPU
+Optimizing NNI: done in 4.18154 secs using 995.3% CPU
+Optimizing NNI: done in 3.53308 secs using 996.2% CPU
+Optimizing NNI: done in 4.60928 secs using 995.4% CPU
+Iteration 340 / LogL: -153438.593 / Time: 0h:24m:7s (0h:5m:54s left)
+Optimizing NNI: done in 3.53913 secs using 996.1% CPU
+Optimizing NNI: done in 4.17295 secs using 995.9% CPU
+Optimizing NNI: done in 4.1201 secs using 995.3% CPU
+Optimizing NNI: done in 4.62952 secs using 995.9% CPU
+Optimizing NNI: done in 4.00396 secs using 995.8% CPU
+Optimizing NNI: done in 3.76429 secs using 995.8% CPU
+Optimizing NNI: done in 4.20941 secs using 996.1% CPU
+Optimizing NNI: done in 4.017 secs using 995.8% CPU
+Optimizing NNI: done in 3.74655 secs using 995.8% CPU
+Optimizing NNI: done in 4.10881 secs using 995.4% CPU
+Iteration 350 / LogL: -153441.125 / Time: 0h:24m:48s (0h:5m:11s left)
+Log-likelihood cutoff on original alignment: -153536.234
+Optimizing NNI: done in 3.992 secs using 995.6% CPU
+Optimizing NNI: done in 4.59446 secs using 995.6% CPU
+Optimizing NNI: done in 4.90598 secs using 996.3% CPU
+Optimizing NNI: done in 3.73263 secs using 995.7% CPU
+Optimizing NNI: done in 4.13344 secs using 995.3% CPU
+Optimizing NNI: done in 3.93183 secs using 995.4% CPU
+Optimizing NNI: done in 3.86906 secs using 995.6% CPU
+Optimizing NNI: done in 4.80766 secs using 996% CPU
+Optimizing NNI: done in 4.2124 secs using 995.3% CPU
+Optimizing NNI: done in 3.94787 secs using 996.2% CPU
+Iteration 360 / LogL: -153448.341 / Time: 0h:25m:31s (0h:4m:28s left)
+Optimizing NNI: done in 3.97706 secs using 995.5% CPU
+Optimizing NNI: done in 4.0215 secs using 996.2% CPU
+Optimizing NNI: done in 3.99265 secs using 995.1% CPU
+Optimizing NNI: done in 4.30427 secs using 995.4% CPU
+Optimizing NNI: done in 4.3538 secs using 995.1% CPU
+Optimizing NNI: done in 4.04571 secs using 995.2% CPU
+Optimizing NNI: done in 4.00291 secs using 995.4% CPU
+Optimizing NNI: done in 4.60851 secs using 995.9% CPU
+Optimizing NNI: done in 4.07933 secs using 995.5% CPU
+Optimizing NNI: done in 4.55281 secs using 995.3% CPU
+Iteration 370 / LogL: -153436.050 / Time: 0h:26m:13s (0h:3m:46s left)
+Optimizing NNI: done in 4.61731 secs using 995.6% CPU
+Optimizing NNI: done in 4.66288 secs using 995.7% CPU
+Optimizing NNI: done in 3.83919 secs using 995.7% CPU
+Optimizing NNI: done in 3.64619 secs using 994.9% CPU
+Optimizing NNI: done in 4.23573 secs using 995.6% CPU
+Optimizing NNI: done in 3.86161 secs using 995.6% CPU
+Optimizing NNI: done in 4.11527 secs using 995.4% CPU
+Optimizing NNI: done in 3.68724 secs using 995.2% CPU
+Optimizing NNI: done in 4.54741 secs using 995.3% CPU
+Optimizing NNI: done in 3.58566 secs using 995.7% CPU
+Iteration 380 / LogL: -153436.402 / Time: 0h:26m:55s (0h:3m:3s left)
+Optimizing NNI: done in 4.2536 secs using 995.2% CPU
+Optimizing NNI: done in 5.53067 secs using 994.9% CPU
+Optimizing NNI: done in 4.20597 secs using 995.9% CPU
+Optimizing NNI: done in 4.31195 secs using 995.9% CPU
+Optimizing NNI: done in 3.5279 secs using 995.7% CPU
+Optimizing NNI: done in 4.17322 secs using 995.9% CPU
+Optimizing NNI: done in 3.86894 secs using 995.6% CPU
+Optimizing NNI: done in 4.44211 secs using 995.8% CPU
+Optimizing NNI: done in 3.62439 secs using 996.1% CPU
+Optimizing NNI: done in 3.84604 secs using 996% CPU
+Iteration 390 / LogL: -153440.209 / Time: 0h:27m:37s (0h:2m:20s left)
+Optimizing NNI: done in 4.35619 secs using 996.1% CPU
+Optimizing NNI: done in 4.11619 secs using 995.7% CPU
+Optimizing NNI: done in 4.14726 secs using 995.7% CPU
+Optimizing NNI: done in 4.16968 secs using 995.1% CPU
+Optimizing NNI: done in 3.68625 secs using 995.5% CPU
+Optimizing NNI: done in 4.06698 secs using 995.8% CPU
+Optimizing NNI: done in 3.95882 secs using 995.1% CPU
+Optimizing NNI: done in 4.18605 secs using 995.9% CPU
+Optimizing NNI: done in 3.75596 secs using 995.8% CPU
+Optimizing NNI: done in 4.0412 secs using 996.2% CPU
+Iteration 400 / LogL: -153450.316 / Time: 0h:28m:18s (0h:1m:37s left)
+Log-likelihood cutoff on original alignment: -153536.234
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.997
+Optimizing NNI: done in 3.81794 secs using 995.4% CPU
+Optimizing NNI: done in 5.04286 secs using 995.9% CPU
+Optimizing NNI: done in 3.99823 secs using 996% CPU
+Optimizing NNI: done in 4.62367 secs using 995.8% CPU
+Optimizing NNI: done in 4.73631 secs using 995.6% CPU
+Optimizing NNI: done in 3.88555 secs using 995.6% CPU
+Optimizing NNI: done in 4.18849 secs using 995.5% CPU
+Optimizing NNI: done in 4.08381 secs using 995.7% CPU
+Optimizing NNI: done in 4.29101 secs using 995.7% CPU
+Optimizing NNI: done in 4.23034 secs using 995.2% CPU
+Iteration 410 / LogL: -153438.920 / Time: 0h:29m:3s (0h:6m:23s left)
+Optimizing NNI: done in 4.3008 secs using 996.2% CPU
+Optimizing NNI: done in 3.61223 secs using 995.9% CPU
+Optimizing NNI: done in 3.92328 secs using 995.8% CPU
+Optimizing NNI: done in 3.84403 secs using 995.5% CPU
+Optimizing NNI: done in 3.94142 secs using 995.5% CPU
+Optimizing NNI: done in 4.14643 secs using 995.7% CPU
+Optimizing NNI: done in 3.64703 secs using 995.7% CPU
+Optimizing NNI: done in 3.75215 secs using 995.3% CPU
+Optimizing NNI: done in 3.18541 secs using 995.8% CPU
+Optimizing NNI: done in 3.72227 secs using 995.8% CPU
+Iteration 420 / LogL: -153441.533 / Time: 0h:29m:41s (0h:5m:40s left)
+Optimizing NNI: done in 4.22915 secs using 995.9% CPU
+Optimizing NNI: done in 3.71801 secs using 995.9% CPU
+Optimizing NNI: done in 4.0826 secs using 995.7% CPU
+Optimizing NNI: done in 4.13759 secs using 996% CPU
+TREE SEARCH COMPLETED AFTER 424 ITERATIONS / Time: 0h:29m:58s
+
+--------------------------------------------------------------------
+|                    FINALIZING TREE SEARCH                        |
+--------------------------------------------------------------------
+Performs final model parameters optimization
+Estimate model parameters (epsilon = 0.010)
+1. Initial log-likelihood: -153434.899
+2. Current log-likelihood: -153434.871
+Optimal log-likelihood: -153434.860
+Site proportion and rates:  (0.032,0.098) (0.047,0.287) (0.124,0.459) (0.209,0.740) (0.287,1.070) (0.302,1.543)
+Parameters optimization took 2 rounds (1.082 sec)
+BEST SCORE FOUND : -153434.860
+Creating bootstrap support values...
+Split supports printed to NEXUS file BAHD_represent_OG_seqs.msa.fasta.splits.nex
+Total tree length: 196.107
+
+Total number of iterations: 424
+CPU time used for tree search: 17632.450 sec (4h:53m:52s)
+Wall-clock time used for tree search: 1790.127 sec (0h:29m:50s)
+Total CPU time used: 17727.740 sec (4h:55m:27s)
+Total wall-clock time used: 1799.985 sec (0h:29m:59s)
+
+Computing bootstrap consensus tree...
+Reading input file BAHD_represent_OG_seqs.msa.fasta.splits.nex...
+224 taxa and 1468 splits.
+Consensus tree written to BAHD_represent_OG_seqs.msa.fasta.contree
+Reading input trees file BAHD_represent_OG_seqs.msa.fasta.contree
+Log-likelihood of consensus tree: -153434.978
+
+Analysis results written to: 
+  IQ-TREE report:                BAHD_represent_OG_seqs.msa.fasta.iqtree
+  Maximum-likelihood tree:       BAHD_represent_OG_seqs.msa.fasta.treefile
+  Likelihood distances:          BAHD_represent_OG_seqs.msa.fasta.mldist
+
+Ultrafast bootstrap approximation results written to:
+  Split support values:          BAHD_represent_OG_seqs.msa.fasta.splits.nex
+  Consensus tree:                BAHD_represent_OG_seqs.msa.fasta.contree
+  Screen log file:               BAHD_represent_OG_seqs.msa.fasta.log
+
+Date and Time: Mon Jun 16 14:36:48 2025

@@ -1,0 +1,4 @@
+Arabidopsis thaliana
+Oryza sativa
+Solanum lycopersicum
+Glycine max
