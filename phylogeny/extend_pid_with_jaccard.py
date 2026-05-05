@@ -8,7 +8,7 @@ Assumptions for iTOL binary files:
 - "0" and "1" both indicate present (different symbol fill states).
 
 Example:
-python phylogeny/iTOL_tree_annotation/extend_pid_with_jaccard.py \
+python phylogeny/extend_pid_with_jaccard.py \
   --og-pid phylogeny/iTOL_tree_annotation/BAHDv7_og_pid.tsv \
   --clade-pid phylogeny/iTOL_tree_annotation/BAHDv7_clade_pid.tsv \
   --acceptor-itol phylogeny/iTOL_tree_annotation/BAHDv7_XYchar_acceptor_categories.itol.txt \

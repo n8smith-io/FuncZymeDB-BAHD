@@ -9,7 +9,7 @@ opposite side of each label set, and colors counts with a yellow-to-magenta
 gradient.
 
 Example usage:
-    python scripts/specific_analysis/acceptor_superclass_donor_network.py \
+    python scripts/acceptor_superclass_donor_network.py \
         BAHDv7.pfam.og.struct.json \
         --output-plot acc_don_net/figures/acc_superclass_don_net.pdf \
         --figure-size 15 9 \

@@ -13,7 +13,7 @@ Inputs:
   - output_fasta: FASTA of representative sequences for all selected OGs
 
 Usage:
-  python OG/cluster_OG_representative_seqs.py \
+  python OG/OG_representative_seqs_approach/cluster_OG_representative_seqs.py \
       --char_fasta BAHDv5.pfam.fasta \
       --unchar_fasta /local/storage/nate/0_BAHD_data/0_BAHD_2025/OG_analysis/BLAST_DB_all_unchar_BAHD/all_unchar_BAHD.fasta \
       --og_json OG/BAHDv5_orthology_db.json \

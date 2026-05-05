@@ -10,7 +10,7 @@ three individual, non-stacked bars to the left of the figure.
 
 Usage:
 
-python scripts/specific_analysis/phytozome_species_seq_coverage.py \
+python scripts/phytozome_species_seq_coverage.py \
     BAHDv7_species_coverage_summary.tsv \
     BAHDv7.pfam.og.struct.json \
     --output figures/phytozome14_species_seq_coverage.pdf

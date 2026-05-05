@@ -8,7 +8,7 @@ SMILES. Acceptors are grouped by NPClassifier superclass (or pathway fallback),
 while donors are grouped by donor type.
 
 Example:
-    python scripts/specific_analysis/substrate_classes_by_seq.py \
+    python scripts/substrate_classes_by_seq.py \
         BAHDv7.pfam.og.struct.json \
         --npclassifier-schema npclassifier_schema.json \
         --color-choices color/color_choices.json \

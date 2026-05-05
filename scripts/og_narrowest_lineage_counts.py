@@ -11,7 +11,7 @@ plots a stacked bar chart split by characterization status:
 - Uncharacterized OGs: white (#FFFFFF)
 
 Example:
-    python scripts/specific_analysis/og_narrowest_lineage_counts.py \
+    python scripts/og_narrowest_lineage_counts.py \
         OG/BAHDv7_OG.json \
         --og-pid-tsv phylogeny/iTOL_tree_annotation/BAHDv7_og_pid.tsv \
         --pid-output figures/og_narrowest_lineage_pid.pdf \

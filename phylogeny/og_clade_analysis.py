@@ -6,7 +6,7 @@ Compute mean pairwise % identity within orthologous groups (OGs) and clades
 using the OG-to-clade sequence map plus OG membership and sequence FASTAs.
 
 Usage:
-python phylogeny/iTOL_tree_annotation/og_clade_analysis.py \
+python phylogeny/og_clade_analysis.py \
   --og-clade-map phylogeny/iTOL_tree_annotation/BAHDv7_og_clade_map.tsv \
   --og-json OG/BAHDv7_OG.json \
   --char-fasta BAHDv7.pfam.fa \

@@ -14,7 +14,7 @@ Behavior:
     appends a '*' to the leaf name.
 
 Usage:
-  python OG/annotate_tree_by_OG.py \
+  python OG/OG_representative_seqs_approach/annotate_tree_by_OG.py \
       --tree OG/BAHD_represOG_rooted.msa.fasta.contree \
       --og_json OG/BAHDv5_orthology_db.json \
       --output OG/BAHD_annotated_represOG_rooted.msa.fasta.contree
