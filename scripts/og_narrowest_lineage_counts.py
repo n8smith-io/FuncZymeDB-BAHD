@@ -40,7 +40,7 @@ import random
 import matplotlib.pyplot as plt
 from matplotlib import cm, colormaps, colors
 
-FONT_FAMILY = ["Arial", "Helvetica", "DejaVu Sans"]
+FONT_FAMILY = ["Arial", "Liberation Sans", "Helvetica", "DejaVu Sans"]
 FONT_FAMILY_PLOTLY = ", ".join(FONT_FAMILY)
 
 plt.rcParams.update(
@@ -712,6 +712,11 @@ def generate_pid_plot(
         {
             "pdf.fonttype": 42,
             "ps.fonttype": 42,
+            "font.size": 8,
+            "axes.labelsize": 8,
+            "xtick.labelsize": 8,
+            "ytick.labelsize": 8,
+            "legend.fontsize": 8,
             "font.family": "sans-serif",
             "font.sans-serif": FONT_FAMILY,
         }
@@ -774,8 +779,8 @@ def generate_pid_plot(
         cumulative += weight
     rng = random.Random(0)
 
-    fig, ax = plt.subplots(figsize=(8, 10))
-    base_area = 28.0
+    fig, ax = plt.subplots(figsize=(4.0, 4.75))
+    base_area = 6.5
     plasma = colormaps.get_cmap("plasma_r")
     norm = colors.Normalize(vmin=0.0, vmax=1.0)
 
@@ -863,7 +868,7 @@ def generate_pid_plot(
             s=s_char,
             c=c_char,
             edgecolors="#000000",
-            linewidths=1.0,
+            linewidths=0.5,
             alpha=0.9,
         )
         legend_handles.append(
@@ -874,6 +879,7 @@ def generate_pid_plot(
                 color="none",
                 markerfacecolor=plasma(norm(1.0)),
                 markeredgecolor="#000000",
+                markeredgewidth=0.5,
                 markersize=8,
                 label="Characterized OG",
             )
@@ -889,7 +895,7 @@ def generate_pid_plot(
     ax.set_yticklabels(
         [
             (
-                f"Taxonomy\nLevel {level.replace('clade', '')}"
+                f"Level {level.replace('clade', '')}"
                 if swap_clade_labels and level.startswith("clade")
                 else LINEAGE_LABELS.get(level, level.title())
             )
@@ -897,22 +903,22 @@ def generate_pid_plot(
         ]
     )
     ax.set_xlabel("Mean Pairwise Identity")
-    ax.set_title("OG Mean Pairwise Identity by Narrowest Lineage Level", pad=20)
     ax.set_xlim(-0.02, 1.02)
     ax.set_xticks([0.0, 0.25, 0.5, 0.75, 1.0])
     ax.set_ylim(0.0, total_height)
     ax.xaxis.set_ticks_position("top")
     ax.xaxis.set_label_position("top")
-    ax.spines["right"].set_visible(False)
-    ax.spines["bottom"].set_visible(False)
-    ax.spines["top"].set_visible(True)
+    for spine in ax.spines.values():
+        spine.set_visible(True)
+        spine.set_linewidth(0.8)
     if legend_handles:
         ax.legend(handles=legend_handles, loc="lower right", frameon=False)
 
     sm = cm.ScalarMappable(norm=norm, cmap=plasma)
     sm.set_array([])
     cbar = fig.colorbar(sm, ax=ax, pad=0.02, fraction=0.045)
-    cbar.set_label("% Characterized")
+    cbar.set_label("% Characterized", fontsize=8)
+    cbar.ax.tick_params(labelsize=8)
     fig.tight_layout()
 
     output_path.parent.mkdir(parents=True, exist_ok=True)

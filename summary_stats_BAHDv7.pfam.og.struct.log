@@ -1,0 +1,251 @@
+Sequence Statistics
+  total BAHDs represented in enzyme database: 431
+  total enzyme entries (Unique + Redundant + No Sequence): 431
+  enzyme entries with sequences (Unique + Redundant Sequence): 368
+  enzyme entries with unique sequences (Unique Sequence): 336
+  BAHD entries lacking sequence information (No Sequence): 63
+  unique species: 161
+  unique sequences with any associated substrate: 336
+  unique sequences with structure files: 334
+  unique sequences without structure files: 2
+  enzymes with UniProt ID: 267
+  enzymes with structure files: 334
+
+Citation Statistics
+  number of papers (DOI): 213
+  number of papers (PMID): 150
+
+Interaction Statistics
+  unique enzyme-acceptor-donor-doi interaction records: 2705
+  unique row_index: 2705
+  unique sequence-acceptor-donor interaction records: 2247
+  mean row_index per enzyme record: 6.28
+  median row_index per enzyme record: 4.00
+  unique donors only associated with phytozome 14 species No Sequence entries: 0
+  unique acceptors only associated with phytozome 14 species No Sequence entries: 13 ((1H-indol-3-yl)methylamine | 3-Methoxytyramine | 4-hydroxyphenylpropylamine | Astroside | Cadaverine | Indoxyl-beta-D-glucoside | Maackiain 3-O-glucoside | Noradrenaline | Octopamine | Pratensein 7-O-glucoside | Quercetagitrin | isoflavone 7-O-glucoside | orobol 7-O-glucoside)
+
+Compound Statistics
+  donor entries: 76
+  acceptor entries: 433
+  enzymes with any donors: 335
+  enzymes with aliphatic-only donors: 146
+  enzymes with aromatic-only donors: 189
+  enzymes with both donor types: 22
+  donor entries with SMILES: 73
+  acceptor entries with SMILES: 412
+  unique donors (SMILES): 73
+  unique acceptors (SMILES): 384
+
+NPClassifier Summary
+  unique class_results (all compounds): 72
+  unique superclass_results (all compounds): 29
+  unique pathway_results (all compounds): 7
+  unique class_results (donors): 1
+  unique superclass_results (donors): 1
+  unique pathway_results (donors): 1
+  unique class_results (acceptors): 71
+  unique superclass_results (acceptors): 28
+  unique pathway_results (acceptors): 7
+  superclass_results present in donors but not acceptors: 1 (Fatty esters)
+  NPClassifier superclass ontology coverage (all compounds): 37.7% (29/77)
+  mean enzymes per donor class_results: 335.00
+  mean enzymes per donor superclass_results: 335.00
+  mean enzymes per donor pathway_results: 335.00
+  mean enzymes per acceptor class_results: 8.42
+  mean enzymes per acceptor superclass_results: 16.00
+  mean enzymes per acceptor pathway_results: 55.29
+
+Generated Figures
+  acceptor class_results histogram: figures/summary_stats_BAHDv7.pfam.og.struct_acceptor_class_results.png
+  acceptor superclass_results histogram: figures/summary_stats_BAHDv7.pfam.og.struct_acceptor_superclass_results.png
+  acceptor pathway_results histogram: figures/summary_stats_BAHDv7.pfam.og.struct_acceptor_pathway_results.png
+
+Generated Tables
+  species coverage summary: BAHDv7_species_coverage_summary.tsv
+  single BAHD species summary: summary_stats_BAHDv7.pfam.og.struct_single_bahd_species.tsv
+  phytozome 14 no-sequence unique acceptors summary: summary_stats_BAHDv7.pfam.og.struct_phytozome14_no_sequence_unique_acceptors.tsv
+
+BAHDs by Species and Sequence Coverage
+  unique species represented among Unique Sequence entries: 142
+  unique species only appearing in No Sequence entries: 18
+  phytozome 14 species in reference list: 183
+  phytozome 14 species also present in enzyme db: 35
+  phytozome 14 species with unique sequence entries: 31
+  phytozome 14 total enzyme entries from reference species: 157
+  phytozome 14 total enzyme entries from other species: 274
+  phytozome 14 Unique Sequence entries from reference species: 117
+  phytozome 14 Unique Sequence entries from other species: 219
+  phytozome 14 Redundant Sequence entries from reference species: 15
+  phytozome 14 Redundant Sequence entries from other species: 17
+  phytozome 14 No Sequence entries from reference species: 25
+  phytozome 14 No Sequence entries from other species: 38
+  phytozome 14 species with Redundant Sequence entries: 8
+  phytozome 14 species with No Sequence entries: 11
+  non-phytozome 14 species with Unique Sequence entries: 111
+  non-phytozome 14 species with Redundant Sequence entries: 13
+  non-phytozome 14 species with No Sequence entries: 25
+Species	Total Enzyme Entries	Unique Sequence Entries	Redundant Sequence Entries	No Sequence Entries
+Arabidopsis thaliana	31	22	5	4
+Oryza sativa	17	15	1	1
+Solanum lycopersicum	15	11	1	3
+Nicotiana tabacum	11	7	0	4
+Cichorium intybus	9	7	0	2
+Echium plantagineum	9	9	0	0
+Hordeum vulgare	9	4	2	3
+Taxus cuspidata	8	6	2	0
+Wurfbainia villosa	8	6	0	2
+Capsicum annuum	6	1	0	5
+Glycine max	6	5	1	0
+Populus trichocarpa	6	5	1	0
+Solanum tuberosum	6	2	0	4
+Trifolium pratense	6	3	3	0
+Camellia sinensis	5	5	0	0
+Dianthus caryophyllus	5	2	1	2
+Euphorbia peplus	5	5	0	0
+Helianthus annuus	5	5	0	0
+Mentha longifolia	5	4	1	0
+Panicum virgatum	5	5	0	0
+Petunia axillaris	5	4	1	0
+Solanum pennellii	5	4	0	1
+Crocosmia x crocosmiiflora	4	3	1	0
+Echinacea purpurea	4	4	0	0
+Erythroxylum coca	4	3	1	0
+Lavandula angustifolia	4	2	2	0
+Lithospermum erythrorhizon	4	4	0	0
+Piper nigrum	4	2	2	0
+Salpiglossis sinuata	4	4	0	0
+Sarcandra glabra	4	4	0	0
+Solanum habrochaites	4	4	0	0
+Solanum nigrum	4	3	0	1
+Solanum quitoense	4	4	0	0
+Sorghum bicolor	4	4	0	0
+Taxus x media	4	4	0	0
+Arnebia euchroma	3	3	0	0
+Avena sativa	3	3	0	0
+Catharanthus roseus	3	3	0	0
+Coleus blumei	3	2	1	0
+Cucumis melo	3	3	0	0
+Cynara cardunculus	3	3	0	0
+Dendranthema x morifolium	3	3	0	0
+Gentiana triflora	3	1	2	0
+Ipomoea batatas	3	1	0	2
+Larrea tridentata	3	1	0	2
+Lonicera maackii	3	0	0	3
+Medicago truncatula	3	3	0	0
+Phacelia campanularia	3	3	0	0
+Rauvolfia serpentina	3	2	1	0
+Sesamum indicum	3	2	1	0
+Taxus species	3	0	0	3
+Triticum aestivum	3	3	0	0
+Vitis vinifera	3	3	0	0
+Wurfbainia longiligularis	3	3	0	0
+Zea mays	3	3	0	0
+Actinidia chinensis	2	2	0	0
+Alstonia scholaris	2	2	0	0
+Anthoceros agrestis	2	2	0	0
+Bambusa multiplex	2	2	0	0
+Brachypodium distachyon	2	1	0	1
+Cicer arietinum	2	0	0	2
+Clarkia breweri	2	2	0	0
+Coffea canephora	2	2	0	0
+Cynara scolymus	2	2	0	0
+Digitalis lanata	2	2	0	0
+Iris hollandica	2	2	0	0
+Jasminum sambac	2	2	0	0
+Lathyrus sativus	2	1	1	0
+Lavandula x intermedia	2	2	0	0
+Malus domestica	2	2	0	0
+Marchantia emarginata	2	1	0	1
+Melia azedarach	2	2	0	0
+Nicotiana attenuata	2	2	0	0
+Ocimum basilicum	2	2	0	0
+Papaver somniferum	2	1	0	1
+Petunia hybrida	2	2	0	0
+Plectranthus scutellarioides	2	2	0	0
+Populus nigra	2	1	0	1
+Salvia splendens	2	2	0	0
+Selaginella moellendorffii	2	2	0	0
+Taraxacum antungense	2	2	0	0
+Actaea racemosa	1	1	0	0
+Actinidia eriantha	1	1	0	0
+Angelica sinensis	1	1	0	0
+Astragalus membranaceus	1	1	0	0
+Atropa belladonna	1	1	0	0
+Boswellia serrata	1	1	0	0
+Capsicum chinense	1	1	0	0
+Capsicum spp.	1	0	0	1
+Carthamus tinctorius	1	0	0	1
+Celastrus angulatus	1	1	0	0
+Chara braunii	1	1	0	0
+Cistus creticus subsp. creticus	1	0	0	1
+Clitoria ternatea	1	0	0	1
+Cucumis sativus	1	1	0	0
+Cymbopogon martinii	1	0	0	1
+Cynara cardunculus var. altilis	1	1	0	0
+Cynara cardunculus var. scolymus	1	1	0	0
+Dahlia pinnata	1	1	0	0
+Dahlia variabilis	1	1	0	0
+Digitalis purpurea	1	0	0	1
+Durio zibethinus Merr.	1	0	0	1
+Eriobotrya japonica	1	0	0	1
+Eustoma grandiflorum	1	1	0	0
+Fragaria ananassa	1	1	0	0
+Fragaria vesca	1	1	0	0
+Hibiscus cannabinus	1	1	0	0
+Hordeum murinum	1	1	0	0
+Hylocereus polyrhizus	1	1	0	0
+Lamium purpureum	1	1	0	0
+Ligustrum robustum	1	1	0	0
+Lilium oriental hybrid (Siberia)	1	1	0	0
+Lonicera japonica	1	1	0	0
+Lupinus albus	1	1	0	0
+Marchantia paleacea	1	1	0	0
+Marchantia polymorpha	1	1	0	0
+Melissa officinalis	1	1	0	0
+Musa sapientum	1	1	0	0
+Nicotiana alata	1	0	0	1
+Olea europaea	1	1	0	0
+Paeonia ostii	1	1	0	0
+Penstemon barbatus	1	1	0	0
+Pericallis cruenta	1	1	0	0
+Perilla frutescens	1	1	0	0
+Petroselinum hortense	1	0	0	1
+Petunia x hybrida	1	1	0	0
+Phaseolus vulgaris	1	1	0	0
+Phyllostachys nigra	1	1	0	0
+Physcomitrella patens	1	1	0	0
+Physcomitrium patens	1	0	1	0
+Pinus radiata	1	1	0	0
+Plagiochasma appendiculatum	1	1	0	0
+Prunus mume	1	0	0	1
+Prunus persica	1	1	0	0
+Pseudognaphalium affine	1	1	0	0
+Pseudomonas aeruginosa	1	0	0	1
+Rehmannia glutinosa	1	1	0	0
+Ricinus communis	1	1	0	0
+Rosa canina	1	1	0	0
+Rosa hybrida	1	1	0	0
+Schisandra chinensis	1	1	0	0
+Senecio cruentus	1	1	0	0
+Setaria italica	1	0	0	1
+Solanum cheesmaniae	1	1	0	0
+Solanum chmielewskii	1	1	0	0
+Solanum galapagense	1	1	0	0
+Solanum lycopersicum var. cerasiforme	1	0	0	1
+Solanum melongena	1	1	0	0
+Solanum neorickii	1	1	0	0
+Solanum pimpinellifolium	1	1	0	0
+Solanum richardii	1	1	0	0
+Sphagnum fallax	1	1	0	0
+Spinacia oleracea	1	1	0	0
+Strychnos nux-vomica	1	1	0	0
+Strychnos potatorum	1	1	0	0
+Symphytum officinale	1	1	0	0
+Taxus canadensis	1	1	0	0
+Taxus wallichiana	1	1	0	0
+Verbena hybrida	1	1	0	0
+Vigna radiata	1	0	0	1
+Vitis labrusca	1	1	0	0
+
+Totals	431	336	32	63
+

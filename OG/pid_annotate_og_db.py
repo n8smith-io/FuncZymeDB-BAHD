@@ -16,9 +16,10 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import sys
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, Iterable, List, Optional, Tuple
 
 
 def parse_args() -> argparse.Namespace:
@@ -44,6 +45,28 @@ def parse_args() -> argparse.Namespace:
         default="NA",
         help="Identifier for the person running the script (used in log metadata).",
     )
+    parser.add_argument(
+        "--char_fasta",
+        default="BAHDv7.pfam.fa",
+        help=(
+            "FASTA of characterized sequences used to check for identical same-species "
+            "duplicates (default: BAHDv7.pfam.fa). If missing, the duplicate check is skipped."
+        ),
+    )
+    parser.add_argument(
+        "--unchar_fasta",
+        default="BLAST_DB_all_BAHD/unchar_BAHD.fa",
+        help=(
+            "FASTA of uncharacterized sequences used to check for identical same-species "
+            "duplicates (default: BLAST_DB_all_BAHD/unchar_BAHD.fa). If missing, the duplicate check is skipped."
+        ),
+    )
+    parser.add_argument(
+        "--duplicate_warning_limit",
+        type=int,
+        default=50,
+        help="Maximum number of duplicate warning lines to print to the terminal (default: 50).",
+    )
     return parser.parse_args()
 
 
@@ -55,6 +78,16 @@ def load_json(path: Path) -> Dict:
 def write_json(path: Path, data: Dict) -> None:
     with path.open("w") as handle:
         json.dump(data, handle, indent=2)
+
+
+def resolve_input_path(path_value: str) -> Path:
+    path = Path(path_value)
+    if path.is_file() or path.is_absolute():
+        return path
+    repo_relative = Path(__file__).resolve().parents[1] / path
+    if repo_relative.is_file():
+        return repo_relative
+    return path
 
 
 def parse_mean_pid(value: str) -> Optional[float]:
@@ -97,6 +130,106 @@ def read_pid_table(tsv_path: Path) -> Tuple[Dict[str, float], List[Dict[str, str
     return og_to_pid, skipped_rows
 
 
+def read_fasta(path: Path) -> Dict[str, str]:
+    sequences: Dict[str, List[str]] = {}
+    current_id: Optional[str] = None
+    with path.open("r") as handle:
+        for raw_line in handle:
+            line = raw_line.strip()
+            if not line:
+                continue
+            if line.startswith(">"):
+                current_id = line[1:].split(None, 1)[0]
+                sequences.setdefault(current_id, [])
+                continue
+            if current_id is not None:
+                sequences[current_id].append(line)
+    return {seq_id: "".join(parts) for seq_id, parts in sequences.items()}
+
+
+def sequence_records_for_og(
+    og_id: str,
+    og_entry: Dict,
+    og_map: Dict[str, Dict[str, str]],
+    char_sequences: Dict[str, str],
+    unchar_sequences: Dict[str, str],
+) -> Iterable[Tuple[str, str, str, str]]:
+    for seq_id in og_entry.get("char_enz") or []:
+        sequence = char_sequences.get(seq_id)
+        if sequence is None:
+            continue
+        species = (og_map.get(seq_id) or {}).get("species") or "NA"
+        yield seq_id, species, sequence, "char"
+    for seq_id in og_entry.get("unchar_enz") or []:
+        sequence = unchar_sequences.get(seq_id)
+        if sequence is None:
+            continue
+        species = (og_map.get(seq_id) or {}).get("species") or "NA"
+        yield seq_id, species, sequence, "unchar"
+
+
+def find_same_species_identical_sequences(
+    orthogroups: Dict,
+    og_map: Dict[str, Dict[str, str]],
+    char_sequences: Dict[str, str],
+    unchar_sequences: Dict[str, str],
+) -> List[Dict[str, object]]:
+    duplicate_warnings: List[Dict[str, object]] = []
+    for og_id, og_entry in sorted(orthogroups.items()):
+        sequence_groups: Dict[Tuple[str, str], List[Tuple[str, str]]] = {}
+        for seq_id, species, sequence, source in sequence_records_for_og(
+            og_id,
+            og_entry,
+            og_map,
+            char_sequences,
+            unchar_sequences,
+        ):
+            if species == "NA":
+                continue
+            sequence_groups.setdefault((species, sequence), []).append((seq_id, source))
+
+        for (species, sequence), matches in sorted(sequence_groups.items()):
+            if len(matches) < 2:
+                continue
+            duplicate_warnings.append({
+                "og": og_id,
+                "species": species,
+                "sequence_length": len(sequence),
+                "sequence_ids": [seq_id for seq_id, _ in matches],
+                "sources": [source for _, source in matches],
+            })
+    return duplicate_warnings
+
+
+def warn_duplicate_sequences(warnings: List[Dict[str, object]], limit: int) -> None:
+    if not warnings:
+        return
+    print(
+        "Warning: found "
+        f"{len(warnings)} same-species groups with 100% identical sequences in the OG database.",
+        file=sys.stderr,
+        flush=True,
+    )
+    if limit <= 0:
+        return
+    for warning in warnings[:limit]:
+        sequence_ids = ", ".join(str(seq_id) for seq_id in warning["sequence_ids"])
+        print(
+            "Warning: same-species identical sequences "
+            f"OG={warning['og']} species={warning['species']} ids={sequence_ids}",
+            file=sys.stderr,
+            flush=True,
+        )
+    remaining = len(warnings) - limit
+    if remaining > 0:
+        print(
+            f"Warning: {remaining} additional same-species identical sequence groups "
+            "were omitted from terminal output; see the OG JSON log entry for details.",
+            file=sys.stderr,
+            flush=True,
+        )
+
+
 def main() -> None:
     args = parse_args()
 
@@ -116,6 +249,45 @@ def main() -> None:
         raise SystemExit("Invalid OG JSON: 'orthogroups' field missing or not a dict.")
 
     og_to_pid, skipped_rows = read_pid_table(og_pid_path)
+    duplicate_sequence_warnings: List[Dict[str, object]] = []
+    duplicate_check_status = "skipped"
+    duplicate_check_inputs = {
+        "char_fasta": args.char_fasta,
+        "unchar_fasta": args.unchar_fasta,
+    }
+    char_fasta_path = resolve_input_path(args.char_fasta)
+    unchar_fasta_path = resolve_input_path(args.unchar_fasta)
+    og_map = og_db.get("og_map")
+    if (
+        isinstance(og_map, dict)
+        and char_fasta_path.is_file()
+        and unchar_fasta_path.is_file()
+    ):
+        char_sequences = read_fasta(char_fasta_path)
+        unchar_sequences = read_fasta(unchar_fasta_path)
+        duplicate_sequence_warnings = find_same_species_identical_sequences(
+            orthogroups,
+            og_map,
+            char_sequences,
+            unchar_sequences,
+        )
+        duplicate_check_status = "completed"
+        warn_duplicate_sequences(duplicate_sequence_warnings, args.duplicate_warning_limit)
+    else:
+        reasons: List[str] = []
+        if not isinstance(og_map, dict):
+            reasons.append("og_map missing from OG JSON")
+        if not char_fasta_path.is_file():
+            reasons.append(f"char_fasta not found: {char_fasta_path}")
+        if not unchar_fasta_path.is_file():
+            reasons.append(f"unchar_fasta not found: {unchar_fasta_path}")
+        duplicate_check_status = "skipped: " + "; ".join(reasons)
+        print(
+            "Warning: same-species identical sequence duplicate check skipped "
+            f"({'; '.join(reasons)}).",
+            file=sys.stderr,
+            flush=True,
+        )
 
     updated_ogs: List[str] = []
     overwritten_ogs: List[Dict[str, str]] = []
@@ -142,6 +314,8 @@ def main() -> None:
         "input": [
             ["og_pid_tsv", args.og_pid_tsv],
             ["og_json", args.og_json],
+            ["char_fasta", args.char_fasta],
+            ["unchar_fasta", args.unchar_fasta],
         ],
         "output": [
             ["output_og_json", str(output_path)],
@@ -150,6 +324,12 @@ def main() -> None:
         "missing_ogs": missing_ogs,
         "skipped_rows": skipped_rows,
         "overwritten_ogs": overwritten_ogs,
+        "same_species_identical_sequence_check": {
+            "status": duplicate_check_status,
+            "input": duplicate_check_inputs,
+            "warning_count": len(duplicate_sequence_warnings),
+            "warnings": duplicate_sequence_warnings,
+        },
     }
     log_section = og_db.setdefault("log", {})
     prefix = "mean_percent_identity_update_"

@@ -208,6 +208,25 @@ def _collect_npclassifier_sets(compounds, predicate=None):
     return categories
 
 
+def _load_npclassifier_schema_counts(schema_path):
+    if not schema_path or not os.path.exists(schema_path):
+        return {}
+    with open(schema_path, "r") as handle:
+        schema = json.load(handle)
+    counts = {}
+    for schema_key, result_key in (
+        ("Class", "class_results"),
+        ("Superclass", "superclass_results"),
+        ("Pathway", "pathway_results"),
+    ):
+        values = schema.get(schema_key)
+        if isinstance(values, dict):
+            counts[result_key] = len(values)
+        elif isinstance(values, list):
+            counts[result_key] = len(values)
+    return counts
+
+
 def _mean_enzyme_count(class_to_enzymes):
     counts = [len(enzyme_ids) for enzyme_ids in class_to_enzymes.values() if enzyme_ids]
     if not counts:
@@ -299,6 +318,14 @@ def parse_args():
             "(default: BAHD_species_seq_coverage_summary.tsv next to the database)"
         ),
     )
+    p.add_argument(
+        "--npclassifier-schema",
+        help=(
+            "Optional path to an NPClassifier schema JSON file. If omitted, "
+            "npclassifier_schema.json is used when found in the working directory "
+            "or database directory."
+        ),
+    )
     return p.parse_args()
 
 
@@ -318,6 +345,16 @@ def main():
     else:
         fig_dir = out_dir
     os.makedirs(fig_dir, exist_ok=True)
+    schema_path = args.npclassifier_schema
+    if schema_path:
+        schema_path = os.path.abspath(schema_path)
+    else:
+        schema_candidates = [
+            os.path.abspath("npclassifier_schema.json"),
+            os.path.join(out_dir, "npclassifier_schema.json"),
+        ]
+        schema_path = next((path for path in schema_candidates if os.path.exists(path)), None)
+    npc_schema_counts = _load_npclassifier_schema_counts(schema_path)
     species_tsv_path = args.species_coverage_tsv
     if species_tsv_path:
         species_tsv_path = os.path.abspath(species_tsv_path)
@@ -829,6 +866,16 @@ def main():
     npc_all = _collect_npclassifier_sets(compounds)
     npc_donors = _collect_npclassifier_sets(compounds, predicate=_is_valid_donor_compound)
     npc_acceptors = _collect_npclassifier_sets(compounds, predicate=lambda c: c.get("is_acceptor"))
+    npc_donor_only = {
+        category: npc_donors[category] - npc_acceptors[category]
+        for category in npc_all
+    }
+    npc_superclass_total = npc_schema_counts.get("superclass_results")
+    npc_all_superclass_coverage = None
+    if npc_superclass_total:
+        npc_all_superclass_coverage = (
+            len(npc_all["superclass_results"]) / npc_superclass_total * 100.0
+        )
 
     class_types = ("class_results", "superclass_results", "pathway_results")
     donor_class_to_enzymes = {key: defaultdict(set) for key in class_types}
@@ -983,6 +1030,10 @@ def main():
             "Sequence Statistics",
             [
                 (
+                    "total BAHDs represented in enzyme database",
+                    total_enzyme_records,
+                ),
+                (
                     "total enzyme entries (Unique + Redundant + No Sequence)",
                     total_enzyme_records,
                 ),
@@ -993,6 +1044,10 @@ def main():
                 (
                     "enzyme entries with unique sequences (Unique Sequence)",
                     enzymes_with_unique_sequences_count,
+                ),
+                (
+                    "BAHD entries lacking sequence information (No Sequence)",
+                    total_enzyme_records - enzymes_with_sequences_count,
                 ),
                 ("unique species", len(unique_species)),
                 (
@@ -1087,6 +1142,19 @@ def main():
                 (
                     "unique pathway_results (acceptors)",
                     len(npc_acceptors["pathway_results"]),
+                ),
+                (
+                    "superclass_results present in donors but not acceptors",
+                    _format_count_with_list(npc_donor_only["superclass_results"]),
+                ),
+                (
+                    "NPClassifier superclass ontology coverage (all compounds)",
+                    (
+                        f"{npc_all_superclass_coverage:.1f}% "
+                        f"({len(npc_all['superclass_results'])}/{npc_superclass_total})"
+                        if npc_all_superclass_coverage is not None
+                        else "N/A"
+                    ),
                 ),
                 (
                     "mean enzymes per donor class_results",

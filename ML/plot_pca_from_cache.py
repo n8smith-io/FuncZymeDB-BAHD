@@ -1861,6 +1861,57 @@ def plot_fdr_architecture_scatter(
     print(f"[INFO] Saved FDR architecture scatter PDF to {out_path}")
 
 
+def plot_fdr_architecture_scatter_compact(
+    *,
+    rows: Sequence[Dict[str, Any]],
+    out_path: str,
+) -> None:
+    mode_order = [
+        ("esmc_seq_embed", MODE_LABEL_MAP["esmc_seq_embed"]),
+        ("esm3_struc_embed", MODE_LABEL_MAP["esm3_struc_embed"]),
+        ("esm3_func_logit", MODE_LABEL_MAP["esm3_func_logit"]),
+        ("esm3_concat", MODE_LABEL_MAP["esm3_concat"]),
+    ]
+    norm_markers = {"raw": "o", "normalized": "s"}
+
+    fig, ax = plt.subplots(figsize=(3.0, 2.0))
+    for mode_key, _ in mode_order:
+        for norm_name in ("raw", "normalized"):
+            row = next(
+                (
+                    r
+                    for r in rows
+                    if normalize_mode_name(r.get("mode_key")) == mode_key and r.get("normalization") == norm_name
+                ),
+                None,
+            )
+            if row is None:
+                continue
+            ax.scatter(
+                float(row["donor_mean_fdr"]),
+                float(row["og_mean_fdr"]),
+                s=100,
+                marker=norm_markers[norm_name],
+                c=MODE_COLOR_MAP[mode_key],
+                edgecolor="k",
+                linewidths=0.6,
+                alpha=0.9,
+            )
+
+    ax.set_xlim(0.1, 0.7)
+    ax.set_ylim(0.4, 0.8)
+    ax.set_xticks(np.round(np.arange(0.1, 0.701, 0.1), 2))
+    ax.set_yticks(np.round(np.arange(0.4, 0.801, 0.1), 2))
+    ax.grid(alpha=0.22, linewidth=0.5)
+    ax.tick_params(axis="both", labelsize=7, length=2.5, width=0.6, pad=1.5)
+    for spine in ax.spines.values():
+        spine.set_linewidth(0.6)
+    fig.subplots_adjust(left=0.14, right=0.98, bottom=0.17, top=0.98)
+    fig.savefig(out_path, format="pdf", dpi=300)
+    plt.close(fig)
+    print(f"[INFO] Saved compact FDR architecture scatter PDF to {out_path}")
+
+
 def main() -> None:
     args = parse_args()
     resolved = _resolve_runtime_paths(args)
@@ -2115,6 +2166,10 @@ def main() -> None:
     plot_fdr_architecture_scatter(
         rows=fdr_rows,
         out_path=os.path.join(resolved["results_dir"], "fdr_architecture_scatter.pdf"),
+    )
+    plot_fdr_architecture_scatter_compact(
+        rows=fdr_rows,
+        out_path=os.path.join(resolved["results_dir"], "fdr_architecture_scatter_compact.pdf"),
     )
 
 
