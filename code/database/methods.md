@@ -9,6 +9,11 @@ DONOR, ACCEPTOR, PRODUCT columns) and `data/database/BAHDv8_compound_data.tsv`
 (compounds typed as donor, acceptor, or product). These tables are the
 provenance root of the project and are tracked in git.
 
+These BAHD files are the first populated example of the shared FuncZymeDB
+schema. A new enzyme-family implementation starts from the blank templates
+below and supplies its own curated records, family boundary, and functional
+roles.
+
 `SUBSTRATE` is the universal list: each semicolon-delimited item requires a name
 but may omit small-molecule identifiers. `DONOR`, `ACCEPTOR`, and `PRODUCT` are
 optional, non-exclusive role lists. The blank family starter and detailed field

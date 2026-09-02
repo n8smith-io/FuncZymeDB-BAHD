@@ -1,8 +1,11 @@
 # FuncZymeDB
 
-FuncZymeDB builds a curated enzyme / compound / sequence database for the BAHD
-acyltransferase family and uses it to predict donor and acceptor-class
-specificity for uncharacterized sequences.
+FuncZymeDB is a workflow for building a curated enzyme / compound / sequence
+database for a protein family and using those records to predict function for
+uncharacterized sequences. BAHD acyltransferases are the first family
+implemented with the workflow. The populated FZ-BAHD data, file names, and run
+sequence in this repository are a worked example that can be adapted to a new
+enzyme family.
 
 The repository is organized by analysis area. Each analysis-specific directory
 under `code/` includes a `methods.md` that documents the scientific purpose,
@@ -13,8 +16,9 @@ and outputs define its provenance, and how the piece fits the larger workflow.
 
 ## Database records, substrates, and provenance
 
-FuncZymeDB uses a shared enzyme–reaction–substrate–publication schema; FZ-BAHD
-is the populated, BAHD-specific implementation used in this study. Substrates
+FuncZymeDB uses a shared enzyme–reaction–substrate–publication schema. FZ-BAHD
+is its first populated implementation and the BAHD-specific example used in
+this study. Substrates
 are stored as lists, and only a name is required, so macromolecules, polymers,
 and unnamed intermediates can be retained without a SMILES string. Donor,
 acceptor, and product are optional, non-exclusive roles. FZ-BAHD assigns those
@@ -32,11 +36,32 @@ removed. Source `INDEX` prefixes preserve acquisition provenance:
 Prefix `3` is not a publication-date boundary. Temporal evaluation uses the
 separate Crossref-verified partition under `data/ml/`.
 
-The empty [`FZ-YourEnz`](data/database/templates/FZ-YourEnz/README.md) starter tables expose
-source and curation fields explicitly and retain `SUBSTRATE` as the universal
-input. They provide a database schema template, not validated prediction models
-for other enzyme families. Source-index semantics, activity counting, and
-sequence provenance are documented in `code/database/methods.md`.
+The empty [`FZ-YourEnz`](data/database/templates/FZ-YourEnz/README.md) starter
+tables expose source and curation fields explicitly and retain `SUBSTRATE` as
+the universal input. They provide a database schema template, not validated
+prediction models for other enzyme families. Source-index semantics, activity
+counting, and sequence provenance are documented in `code/database/methods.md`.
+
+## Adapting the workflow to another enzyme family
+
+Treat FZ-BAHD as an example of the required inputs and workflow contracts, not
+as a universal biochemical configuration. To start another family:
+
+1. Copy the `FZ-YourEnz` activity and compound templates and populate them with
+   the new family's curated records.
+2. Define how membership in the protein family will be established. The BAHD
+   example uses a conventional Pfam profile-HMM search against PF02458 at its
+   gathering threshold, but a custom HMM profile or another defensible boundary
+   method may be more appropriate for a different family. This choice belongs
+   to the user and should be documented with its profile, software version, and
+   acceptance rule.
+3. Adapt family-specific substrate roles, functional labels, reference
+   sequences, and evaluation groupings. The BAHD donor/acceptor ontology and
+   trained models are examples; they are not assumed to transfer to another
+   enzyme family.
+
+The protein-family boundary stage and the interface expected by downstream
+steps are documented in `code/prot_fam_membership/methods.md`.
 
 ## Evaluation design
 
@@ -73,7 +98,8 @@ Current analysis sections:
 
 - `code/database/` — enzyme/compound/sequence database construction from curated
   activity and compound tables, NCBI sequence retrieval, NPClassifier annotation.
-- `code/pfam/` — PF02458 domain annotation and gathering-threshold filtering.
+- `code/prot_fam_membership/` — protein-family boundary definition; the BAHD
+  implementation uses PF02458 domain annotation and its gathering threshold.
 - `code/orthology/` — orthogroup assignment, percent-identity annotation,
   lineage summaries, mapping-route diagnostics, and the matched OG-bounded
   versus unbounded sparse-annotation evaluation.

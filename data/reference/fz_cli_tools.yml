@@ -71,14 +71,14 @@ pipeline_cli_tools:
     hmmscan:
       package_hint: "hmmer"
       required_by:
-        - "PFAM workflow upstream of PFAM/annotate_database_pfam.py"
+        - "optional Pfam workflow in code/prot_fam_membership/"
       purpose: "Pfam domain scanning"
       detected: false
 
     hmmsearch:
       package_hint: "hmmer"
       required_by:
-        - "PFAM/annotate_database_pfam.py upstream inputs"
+        - "code/prot_fam_membership/annotate_database_pfam.py upstream inputs"
       purpose: "Pfam HMM search"
       detected: false
 

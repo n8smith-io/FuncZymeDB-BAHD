@@ -1,11 +1,13 @@
 # Pipeline Rerun Guide
 
-Run from the project root (`/local/storage/nate/1_FuncPred/FuncZymeDB`). All
-paths are relative. Conda environment: `fz`.
+Run from the repository root. All paths are relative. Conda environment: `fz`.
+The commands and filenames below reproduce the FZ-BAHD implementation; a new
+enzyme family should retain the stage interfaces while replacing
+family-specific inputs, labels, and membership criteria.
 
 ## Regenerating every reported artifact
 
-To reproduce the whole charter evaluation rather than one stage, use the queue
+To reproduce the complete reported evaluation rather than one stage, use the queue
 rather than the individual commands below:
 
 ```bash
@@ -130,15 +132,20 @@ python code/database/update_enz_cpd_db_from_tsv.py --help
 
 ---
 
-## 2. Pfam domain annotation
+## 2. Protein-family membership
 
-Requires an `hmmsearch` table for PF02458 at the gathering threshold. Sequences
-failing the GA cutoff are dropped from the filtered FASTA. Generate the table
-first — `--cut_ga` is what makes domain membership reproducible without a
-hand-tuned score cutoff:
+This stage defines which sequences belong to the protein family being modeled.
+The end user may use a suitable Pfam model, a custom HMM profile, or another
+documented family-boundary method, provided it emits a filtered database and
+FASTA with stable identifiers for the downstream stages.
+
+The FZ-BAHD example uses an `hmmsearch` table for PF02458 at the Pfam gathering
+threshold. Sequences failing the GA cutoff are dropped from the filtered FASTA.
+Generate the table first—`--cut_ga` makes this BAHD membership call
+reproducible without a hand-tuned score cutoff:
 
 ```bash
-hmmsearch --tblout data/pfam/BAHDv8_PF02458_hits.cut_ga.tbl --cut_ga --cpu 8 \
+hmmsearch --tblout data/prot_fam_membership/BAHDv8_PF02458_hits.cut_ga.tbl --cut_ga --cpu 8 \
   /NFS4/storage/0_databases/2_protein/1_PFAM/PF02458_bahd.hmm \
   data/database/BAHDv8.fa
 ```
@@ -146,8 +153,8 @@ hmmsearch --tblout data/pfam/BAHDv8_PF02458_hits.cut_ga.tbl --cut_ga --cpu 8 \
 Then annotate and filter:
 
 ```bash
-python code/pfam/annotate_database_pfam.py \
-  --hmm data/pfam/BAHDv8_PF02458_hits.cut_ga.tbl \
+python code/prot_fam_membership/annotate_database_pfam.py \
+  --hmm data/prot_fam_membership/BAHDv8_PF02458_hits.cut_ga.tbl \
   --enz_db data/database/BAHDv8.json \
   --output_db data/database/BAHDv8.pfam.json \
   --fasta data/database/BAHDv8.fa \

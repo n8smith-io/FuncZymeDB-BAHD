@@ -2,14 +2,17 @@
 """
 annotate_database_pfam.py
 
-Given a tabular output of hmmsearch (--hmm_out), a JSON enzyme database (--json_db)
+BAHD/Pfam reference implementation for the protein-family-membership stage.
+Given a tabular output of hmmsearch (--hmm), a JSON enzyme database (--enz_db),
 and an optional FASTA file (--fasta), update each enzyme's additional_metadata
-["PFAM_DOMAIN"] based on whether its sequence passed the gethering (GA) cutoff,
-filter the FASTA accordingly, and record process metadata.
+["PFAM_DOMAIN"] based on whether its sequence passed the gathering (GA) cutoff,
+filter the FASTA accordingly, and record process metadata. Other FuncZymeDB
+families may replace this adapter with a documented family-boundary method that
+produces the same filtered database and FASTA interface.
 
 Usage example:
-python code/pfam/annotate_database_pfam.py \
-  --hmm data/pfam/BAHDv8_PF02458_hits.cut_ga.tbl \
+python code/prot_fam_membership/annotate_database_pfam.py \
+  --hmm data/prot_fam_membership/BAHDv8_PF02458_hits.cut_ga.tbl \
   --enz_db data/database/BAHDv8.json \
   --output_db data/database/BAHDv8.pfam.json \
   --fasta data/database/BAHDv8.fa \
@@ -28,7 +31,10 @@ from Bio import SeqIO
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Annotate PFAM_DOMAIN in JSON enzyme DB and filter FASTA"
+        description=(
+            "Apply an HMMER/Pfam family-membership call to a JSON enzyme DB "
+            "and optional FASTA"
+        )
     )
     parser.add_argument(
         "-m", "--hmm", required=True,

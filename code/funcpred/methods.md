@@ -4,6 +4,8 @@
 
 User-facing prediction tools wrapping the two prediction strategies. Both write
 all runtime files, caches, and outputs under `data/funcpred/{ai,og}/work/`.
+The bundled reference data and trained artifacts are BAHD-specific; another
+enzyme family must rebuild them from its own curated database and labels.
 
 ## Scripts
 
