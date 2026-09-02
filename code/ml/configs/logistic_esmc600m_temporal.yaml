@@ -1,0 +1,86 @@
+# Template for a final supplemental temporal-cutoff evaluation, ESMC-600M.
+#
+# Do not launch this template as part of the model-comparison matrix. If the
+# ESMC-600M method is selected from the complete LOUGO@70 comparison, first
+# generate a locked runnable copy with make_temporal_config.py. If another
+# config-backed method is selected, generate the temporal config from that method
+# instead. The runner rejects this template directly.
+#
+# This final supplement fits without the 23 post-cutoff enzymes and scores them
+# once, to ask a
+# question no cross-validation scheme can ask: are activities reported after a
+# date predictable from a model fitted only on what came before it? The labels
+# cannot have leaked, by construction. (The sequences may still have been in the
+# language model's pre-training corpus; the activity annotations could not.)
+#
+# The fitted model is therefore different from the all-data deployment refit.
+# Report its metrics only in a supplementary or reviewer-facing file and never
+# pool them with, or use them to select among, the LOUGO@70 candidates.
+#
+# What this set can and cannot support, at n=23:
+#   - donor type and pathway level: reportable, with prevalence baselines
+#   - many class nodes have no positives in the 23-enzyme holdout. Their
+#     holdout AUPR is undefined and is reported as such; class-level comparison
+#     evidence comes from LOUGO@70.
+#   - stratify by max identity to training (8 at <=40%, 9 at 40-70%, 6 at >70%)
+#     and report the strata separately -- temporal separation is not sequence
+#     separation, and the >70% stratum is measuring similarity transfer.
+#   - composition is skewed: 11 of 23 act on terpenoids, following the
+#     post-cutoff taxane literature. A natural experiment, non-randomly assigned.
+#
+# The partition is data/ml/holdout_partition.json, built and Crossref-verified
+# by code/ml/holdout.py at a literature cutoff of 2024-05-01. FuncPred-OG reads
+# the same artifact, so a head-to-head from this run compares like with like.
+#
+# Generate after model selection, then run the generated config:
+# python code/ml/make_temporal_config.py \
+#   --selected-config code/ml/configs/logistic_esmc600m_loogo_final.yaml \
+#   --out data/ml/eval/selected_temporal.yaml
+# python code/ml/run.py evaluate --config data/ml/eval/selected_temporal.yaml
+
+evaluation:
+  regime: temporal_holdout
+  role: final_supplement
+  selection_eligible: false
+  run_after_model_selection: true
+  source_regime: lougo_70_pid
+  template: true
+
+data:
+  db: data/database/BAHDv8.pfam.og.json
+  db_sha256: 4ff43e35134a7e1e800821714f714649c05f135441cee1bfff6207e4e10c00b8
+  fasta: data/database/BAHDv8.pfam.fa
+  og_db: data/database/BAHDv8.pfam.og.json
+  # The one config that partitions. Everything else trains on all 337.
+  holdout: exclude
+
+features:
+  name: esmc-600m
+  cache: data/ml/embeddings/esmc_600m_all_layers.npz
+
+splits:
+  # Group support and grouped folds are derived from the 314 training rows only.
+  # The held-out 23 cannot influence label eligibility or model selection and
+  # are scored through evaluate_holdout once.
+  grouping: cluster+orthogroup
+  min_seq_id: 0.7
+  max_component_fraction: 0.5
+  scheme: leave_one_group_out
+  min_positive_groups: 2
+  min_negative_groups: 2
+  require_complete_predictions: true
+
+reporting:
+  co_primary_levels: [class, superclass]
+  secondary_levels: [pathway]
+  k_values: [1, 3]
+  group_bootstrap_replicates: 2000
+  bootstrap_alpha: 0.05
+  bootstrap_seed: 0
+
+model:
+  family: logistic
+  n_jobs: 40
+  params:
+    layer__layer: 35
+    clf__C: 0.1

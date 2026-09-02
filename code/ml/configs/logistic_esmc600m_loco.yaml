@@ -1,0 +1,28 @@
+# Leave-one-cluster-out, ESMC-600M, at one fixed operating point.
+#
+# python code/ml/run.py evaluate --config code/ml/configs/logistic_esmc600m_loco.yaml
+
+data:
+  db: data/database/BAHDv8.pfam.og.json
+  db_sha256: 4ff43e35134a7e1e800821714f714649c05f135441cee1bfff6207e4e10c00b8
+  fasta: data/database/BAHDv8.pfam.fa
+  min_positives: 5
+
+features:
+  name: esmc-600m
+  cache: data/ml/embeddings/esmc_600m_all_layers.npz
+
+splits:
+  grouping: cluster
+  min_seq_id: 0.7
+  max_component_fraction: 0.5
+  scheme: leave_one_group_out
+
+model:
+  family: logistic
+  n_jobs: 40
+  params:
+    layer__layer: 35
+    clf__penalty: l2
+    clf__solver: lbfgs
+    clf__C: 0.1

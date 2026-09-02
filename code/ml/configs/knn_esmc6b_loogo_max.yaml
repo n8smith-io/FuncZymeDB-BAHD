@@ -1,0 +1,61 @@
+# Embedding kNN at our own surface maximum, ESMC-6B, leave-one-OG-out.
+#
+# A selection-ineligible sensitivity ceiling; see knn_esmc600m_loogo_max.yaml
+# for why a point read off these folds can never be promoted.
+#
+# OPERATING POINT: layer 75, k=10, cosine, which is the co-primary maximum of
+# data/ml/eval/knn_grid_esmc_6b.tsv (0.196). Unlike the 600M case this is not a
+# lone cell -- layer 75 holds the top four cells in the table across k=3, 5, 10
+# and 15, so the peak is a property of the layer rather than of a k.
+#
+# This run exists because the gap it measures is large. The pinned final layer
+# 79 scores 0.118, so pre-declaring the final layer costs the ESMC-6B neighbour
+# arm about 0.08 macro AUPR on the co-primary levels -- an order of magnitude
+# more than the 0.004 the same pre-declaration costs the logistic arm. The last
+# few layers of ESMC-6B are specialised in a way that a distance-based method
+# cannot absorb and a fitted linear probe can. That asymmetry is a result about
+# the representation, and it is the reason both ends have to be run.
+#
+# Run:
+# python code/ml/run.py evaluate --config code/ml/configs/knn_esmc6b_loogo_max.yaml
+
+evaluation:
+  regime: lougo_70_pid
+  role: sensitivity
+  selection_eligible: false
+
+data:
+  db: data/database/BAHDv8.pfam.og.json
+  db_sha256: 4ff43e35134a7e1e800821714f714649c05f135441cee1bfff6207e4e10c00b8
+  fasta: data/database/BAHDv8.pfam.fa
+  og_db: data/database/BAHDv8.pfam.og.json
+  holdout: include
+
+features:
+  name: esmc-6b
+  cache: data/ml/embeddings/esmc_6b_all_layers.npz
+
+splits:
+  grouping: cluster+orthogroup
+  min_seq_id: 0.7
+  max_component_fraction: 0.5
+  scheme: leave_one_group_out
+  min_positive_groups: 2
+  min_negative_groups: 2
+  require_complete_predictions: true
+
+reporting:
+  co_primary_levels: [class, superclass]
+  secondary_levels: [pathway]
+  k_values: [1, 3]
+  group_bootstrap_replicates: 2000
+  bootstrap_alpha: 0.05
+  bootstrap_seed: 0
+
+model:
+  family: knn
+  n_jobs: 8
+  params:
+    layer__layer: 75
+    clf__n_neighbors: 10
+    clf__metric: cosine

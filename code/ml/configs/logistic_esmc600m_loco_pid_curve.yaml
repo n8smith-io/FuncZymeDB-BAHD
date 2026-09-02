@@ -1,0 +1,75 @@
+# Identity-sensitivity curve: nested leave-one-cluster-out at six thresholds.
+#
+# This is the direct answer to R2/R3 #2 -- "it was not described how the training
+# data was split ... which should ideally be done with respect to a sequence
+# similarity threshold". Rather than defend one threshold, report the whole
+# range: performance as a function of how much sequence similarity the fold is
+# allowed to leave in training.
+#
+# Grouping is `cluster`, not `cluster+orthogroup`, and that is the point. The
+# union used by logistic_esmc600m_loogo.yaml is orthogroup-dominated -- across
+# 0.95 -> 0.50 it moves the partition by five groups (54 -> 49) and never changes
+# the largest component -- so a curve on those folds would be flat because the
+# folds do not respond to the threshold, which is not the same claim. LOOGO
+# answers "no characterized ortholog"; this config answers "no close homolog",
+# and the two are reported separately.
+#
+# Every threshold is an independently hashed run with its own results directory;
+# `identity_curve.tsv` in the results root indexes them. Nothing is selected on
+# the curve; layer and classifier parameters stay fixed in every run.
+#
+# Component structure at each threshold, on the n=337 population this config
+# actually evaluates (data/ml/eval/cluster_threshold_scan_n337.json):
+# 0.95 -> 294 groups, largest 6 (1.8%); 0.90 -> 269, 8 (2.4%);
+# 0.80 -> 217, 17 (5.0%); 0.70 -> 176, 21 (6.2%); 0.60 -> 137, 53 (15.7%);
+# 0.50 -> 89, 65 (19.3%). No threshold trips the max_component_fraction guard.
+#
+# Note `run.py scan` reports a *different* table: it calls load_dataset without a
+# holdout argument, so it takes the default 'exclude' and scans 309 sequences.
+# Use the n337 file above for anything describing this curve.
+#
+# Read the low end with care: at 0.50 only 89 groups remain and 42 are
+# singletons, so per-fold sd is noisy and more labels fall below the positive
+# floor inside folds. Those are recorded per run (spec E8), not silently dropped.
+#
+# Run detached -- six nested LOCO runs is many hours:
+# code/utils/run_detached.sh pid_curve \
+#   python code/ml/run.py evaluate \
+#   --config code/ml/configs/logistic_esmc600m_loco_pid_curve.yaml
+
+data:
+  db: data/database/BAHDv8.pfam.og.json
+  db_sha256: 4ff43e35134a7e1e800821714f714649c05f135441cee1bfff6207e4e10c00b8
+  fasta: data/database/BAHDv8.pfam.fa
+  min_positives: 5
+  # All 337, as in the LOOGO config. The temporal holdout is documented but no
+  # longer carved out: the strictness claim here is carried by the folds, and
+  # spending 28 enzymes on a single-shot set costs 9% of the data plus label
+  # nodes at the floor for nothing this curve needs. It also moots the two
+  # enzymes flagged as carrying both test and non-test row indices -- those are
+  # newly reported activities on previously characterized enzymes, not a split
+  # ambiguity, and with holdout=include they train like any other row.
+  holdout: include
+
+features:
+  name: esmc-600m
+  cache: data/ml/embeddings/esmc_600m_all_layers.npz
+
+splits:
+  grouping: cluster
+  # The sweep axis. A list here produces one run per value.
+  min_seq_id: [0.95, 0.90, 0.80, 0.70, 0.60, 0.50]
+  max_component_fraction: 0.5
+  scheme: leave_one_group_out
+
+model:
+  family: logistic
+  # 40 = the physical core count. Was 16 while this shared the box with the
+  # LOOGO headline run; that finished 2026-08-03, so the first launch of this
+  # curve was leaving 24 cores idle and was killed and restarted at 40.
+  n_jobs: 40
+  params:
+    layer__layer: 35
+    clf__penalty: l2
+    clf__solver: lbfgs
+    clf__C: 0.1

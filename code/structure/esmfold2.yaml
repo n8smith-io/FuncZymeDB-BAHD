@@ -1,0 +1,62 @@
+# esmfold2 -- the one deliberate exception to the single-env rule.
+#
+# code/conventions.md says every Python step runs in `fz`. ESMFold2 cannot:
+#
+#   1. Import-name collision. Biohub's fork installs as `esm`, the same import
+#      name as EvolutionaryScale's `esm==3.2.0`, which `fz` needs for the ESM3
+#      and ESMC feature stages. One env cannot hold both.
+#   2. Python version. The fork requires '<3.13,>=3.12'; `fz` is pinned to 3.11
+#      because the 3.12 scipy/sklearn builds were unstable on the Rocky 9 runtime.
+#   3. transformers. ESMFold2 needs >=4.57.6 for transformers.models.esmfold2;
+#      `fz` pins 4.48.1 alongside tokenizers 0.21.1.
+#
+# The blast radius is contained: nothing in this env imports the repo beyond
+# code/structure/seq_hash.py, which is stdlib-only for exactly that reason.
+#
+# Create locally:
+#   conda env create -f code/structure/esmfold2.yaml
+#
+# On Bridges-2 the torch line must be the CUDA build instead -- the pip block
+# below installs the CPU wheel, which is correct for local smoke tests only.
+# See bridges2_fold.slurm.
+#
+# The CUDA build must match the *driver*, not the card. Deleting the CPU
+# index-url and letting pip resolve the default is not sufficient: on 2026-08-04
+# that produced torch 2.13.0+cu130, which needs a CUDA 13 driver, while the
+# Bridges-2 H100 nodes run 560.35.03 (CUDA 12.6). The wheel imports fine on the
+# login node and fails only when a GPU is touched, so the mismatch surfaces
+# inside the first job rather than at install time. Measured, not assumed:
+#
+#   srun -A <alloc> -p GPU-shared --gres=gpu:h100-80:1 -t 00:05:00 \
+#     nvidia-smi --query-gpu=name,driver_version,compute_cap --format=csv
+#
+# driver 5xx -> CUDA 12.x -> use the cu126 index; driver 580+ -> cu130 is right.
+#   pip install --index-url https://download.pytorch.org/whl/cu126 \
+#     --force-reinstall torch==2.13.0
+
+name: esmfold2
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+
+  - pip:
+      # CPU wheel. On a GPU host replace this index-url with the one matching
+      # the driver (see the header) -- do not simply delete it, or pip resolves
+      # whatever CUDA build is newest, which is how the cu130-on-a-12.6-driver
+      # failure happened.
+      - --index-url https://download.pytorch.org/whl/cpu
+      - torch==2.13.0
+
+      # Pinned to the commit that resolved on 2026-08-03. The model card says a
+      # PyPI release is forthcoming; move to it when it exists rather than
+      # tracking @main, which is not reproducible.
+      - --extra-index-url https://pypi.org/simple
+      - esm @ git+https://github.com/Biohub/esm.git@26b0bc2b771e3e419ea74f445a5f35cc094a1509
+
+      # Pinned explicitly, not left to the esm pin's resolution: fold_esmfold2.py
+      # imports transformers.models.esmfold2, which does not exist before
+      # 4.57.6. The local env happened to land on 4.57.6 exactly, but nothing
+      # was forcing that, so a fresh solve on another host could drift under it.
+      - transformers==4.57.6

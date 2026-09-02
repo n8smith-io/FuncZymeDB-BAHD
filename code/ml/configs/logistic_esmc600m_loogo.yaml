@@ -1,0 +1,66 @@
+# FuncPred-AI: logistic regression on ESMC embeddings, leave-one-OG-out.
+#
+# This historical fixed-point run uses the common union-group folds, but its
+# older label-floor contract does not match the final comparison matrix. It is
+# retained as an optimization sensitivity and cannot select FuncPred-AI.
+#
+# It is a cross-validation scheme rather than a carved-out test set on purpose.
+# At n=337 the binding constraint is dataset scale, so nothing is spent on a
+# holdout: all 337 train and all 337 are evaluated, each in the OG-unseen regime.
+#
+# Compare against logistic_esmc.yaml (leave-one-cluster-out) -- same data, same
+# model, strictly weaker holdout. The gap between the two is itself a reported
+# result: it is how much of the signal is orthology-shaped.
+#
+# Run:
+# python code/ml/run.py evaluate --config code/ml/configs/logistic_esmc600m_loogo.yaml
+
+# Historical fixed-point LOUGO run. It remains an optimization sensitivity,
+# not a selection-eligible candidate, because its older label-floor contract is
+# not matched to the final comparison matrix.
+evaluation:
+  regime: lougo_70_pid
+  role: sensitivity
+  selection_eligible: false
+
+data:
+  db: data/database/BAHDv8.pfam.og.json
+  db_sha256: 4ff43e35134a7e1e800821714f714649c05f135441cee1bfff6207e4e10c00b8
+  fasta: data/database/BAHDv8.pfam.fa
+  # Orthogroup assignment is read from the snapshot FuncPred-OG serves, so both
+  # arms group enzymes identically and the comparison is about the methods.
+  og_db: data/database/BAHDv8.pfam.og.json
+  min_positives: 5
+  # All 337. The OG-unseen condition is enforced by the folds, not by a carve-out,
+  # so spending 28 enzymes on a temporal holdout would buy nothing here and cost
+  # 9% of the data plus two acceptor nodes -- class::Flavones (5 -> 3 positives)
+  # and class::Ingenane diterpenoids (-> 0). Those positives also roll up into
+  # their superclass and pathway ancestors, so the loss is not confined to the
+  # two class nodes. The temporal set is still identified in the manifest under
+  # dataset.holdout for anyone who wants the single-shot check.
+  holdout: include
+
+features:
+  name: esmc-600m
+  cache: data/ml/embeddings/esmc_600m_all_layers.npz
+
+splits:
+  # Union of the orthogroup and 0.7-cluster partitions. Leave-one-OG-out alone
+  # would leave a >=70%-identical sequence in training for the 17 enzymes whose
+  # cluster straddles two OGs, and "no characterized ortholog" would not be true
+  # of those folds. The union costs two folds (54 -> 52) and closes it.
+  grouping: cluster+orthogroup
+  min_seq_id: 0.7
+  # The largest orthogroup holds 76 of 337 (22.6%), so the default 0.5 guard has
+  # room -- but that one fold trains on 261 enzymes and should be reported
+  # separately rather than buried in the pooled estimate.
+  max_component_fraction: 0.5
+  scheme: leave_one_group_out
+
+model:
+  family: logistic
+  params:
+    layer__layer: 35
+    clf__penalty: l2
+    clf__solver: lbfgs
+    clf__C: 0.1

@@ -1,0 +1,146 @@
+{
+  "pathways": {
+    "Shikimates and Phenylpropanoids": {
+      "code": "anchor-#00ff00",
+      "hex": "#35b814"
+    },
+    "Terpenoids": {
+      "code": "anchor-#ffff00",
+      "hex": "#04957b"
+    },
+    "Fatty acids": {
+      "code": "anchor-#0000ff",
+      "hex": "#f906e0"
+    },
+    "Polyketides": {
+      "code": "#7e1b45",
+      "hex": "#7e1b45"
+    },
+    "Amino acids and Peptides": {
+      "code": "#bdbdbd",
+      "hex": "#bdbdbd"
+    }
+  },
+  "superclasses": {
+    "Flavonoids": {
+      "code": "anchor-#ff0000",
+      "hex": "#f90606"
+    },
+    "Fatty acyls": {
+      "code": "anchor-#0000ff",
+      "hex": "#0b06f9"
+    },
+    "Phenylpropanoids (C6-C3)": {
+      "code": "anchor-#00ff00",
+      "hex": "#0bf906"
+    },
+    "Small peptides": {
+      "code": "#6ac7fb",
+      "hex": "#6ac7fb"
+    },
+    "Triterpenoids": {
+      "code": "anchor-#ffff00",
+      "hex": "#f9b506"
+    },
+    "Phenolic acids (C6-C1)": {
+      "code": "anchor-#00ff00",
+      "hex": "#06f9a1"
+    },
+    "Tryptophan alkaloids": {
+      "code": "anchor-#ff00ff",
+      "hex": "#f90698"
+    },
+    "Tyrosine alkaloids": {
+      "code": "anchor-#ff00ff",
+      "hex": "#d081e4"
+    },
+    "Monoterpenoids": {
+      "code": "anchor-#ffff00",
+      "hex": "#e4c281"
+    },
+    "Diterpenoids": {
+      "code": "anchor-#ffff00",
+      "hex": "#7e4b1b"
+    },
+    "Fatty Acids and Conjugates": {
+      "code": "anchor-#0000ff",
+      "hex": "#8f47eb"
+    },
+    "Isoflavonoids": {
+      "code": "anchor-#ff0000",
+      "hex": "#fa7e38"
+    },
+    "Phenylethanoids (C6-C2)": {
+      "code": "anchor-#00ff00",
+      "hex": "#d5fb6a"
+    },
+    "Steroids": {
+      "code": "#b81432",
+      "hex": "#b81432"
+    },
+    "Ornithine alkaloids": {
+      "code": "anchor-#ff00ff",
+      "hex": "#6a1b7e"
+    },
+    "Saccharides": {
+      "code": "#06f9f9",
+      "hex": "#06f9f9"
+    },
+    "Pseudoalkaloids": {
+      "code": "anchor-#ff00ff",
+      "hex": "#f075a1"
+    },
+    "Lysine alkaloids": {
+      "code": "anchor-#ff00ff",
+      "hex": "#0684f9"
+    },
+    "Naphthalenes": {
+      "code": "#1b667e",
+      "hex": "#1b667e"
+    },
+    "Coumarins": {
+      "code": "#1b3d7e",
+      "hex": "#1b3d7e"
+    },
+    "Phenanthrenoids": {
+      "code": "anchor-#00ff00",
+      "hex": "#3b7e1b"
+    },
+    "Amino acid glycosides": {
+      "code": "#bdbdbd",
+      "hex": "#bdbdbd"
+    },
+    "Cyclic polyketides": {
+      "code": "#bdbdbd",
+      "hex": "#bdbdbd"
+    },
+    "Diarylheptanoids": {
+      "code": "#bdbdbd",
+      "hex": "#bdbdbd"
+    },
+    "Fatty esters": {
+      "code": "#bdbdbd",
+      "hex": "#bdbdbd"
+    },
+    "Lignans": {
+      "code": "#bdbdbd",
+      "hex": "#bdbdbd"
+    },
+    "Polyols": {
+      "code": "#bdbdbd",
+      "hex": "#bdbdbd"
+    },
+    "Sesquiterpenoids": {
+      "code": "#bdbdbd",
+      "hex": "#bdbdbd"
+    },
+    "Stilbenoids": {
+      "code": "#bdbdbd",
+      "hex": "#bdbdbd"
+    },
+    "Unclassified": {
+      "code": "#636363",
+      "hex": "#636363"
+    }
+  }
+}

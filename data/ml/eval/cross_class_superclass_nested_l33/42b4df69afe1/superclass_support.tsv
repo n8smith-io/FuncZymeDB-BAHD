@@ -1,0 +1,22 @@
+node	positives	positive_groups	negative_groups	included	reason
+superclass::Coumarins	2	2	52	False	positive_groups<3
+superclass::Diterpenoids	18	4	51	True	nested_group_support
+superclass::Fatty Acids and Conjugates	12	3	52	True	nested_group_support
+superclass::Fatty acyls	36	8	49	True	nested_group_support
+superclass::Flavonoids	39	11	47	True	nested_group_support
+superclass::Isoflavonoids	11	4	51	True	nested_group_support
+superclass::Lignans	2	2	52	False	positive_groups<3
+superclass::Monoterpenoids	25	11	51	True	nested_group_support
+superclass::Naphthalenes	19	3	52	True	nested_group_support
+superclass::Ornithine alkaloids	38	9	46	True	nested_group_support
+superclass::Phenanthrenoids	3	3	52	True	nested_group_support
+superclass::Phenolic acids (C6-C1)	73	6	49	True	nested_group_support
+superclass::Phenylethanoids (C6-C2)	20	8	50	True	nested_group_support
+superclass::Phenylpropanoids (C6-C3)	37	12	48	True	nested_group_support
+superclass::Pseudoalkaloids	23	9	51	True	nested_group_support
+superclass::Saccharides	7	3	52	True	nested_group_support
+superclass::Small peptides	17	5	51	True	nested_group_support
+superclass::Steroids	6	3	52	True	nested_group_support
+superclass::Triterpenoids	9	8	49	True	nested_group_support
+superclass::Tryptophan alkaloids	13	4	50	True	nested_group_support
+superclass::Tyrosine alkaloids	12	7	51	True	nested_group_support

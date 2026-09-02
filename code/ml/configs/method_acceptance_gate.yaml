@@ -1,0 +1,115 @@
+# Frozen stage-transition and claim policy.  This is deliberately not a
+# post-hoc performance-promotion gate: LOUGO@70 has already completed the
+# balanced comparison, and no candidate receives further tuning or a private
+# threshold search after that comparison is read.
+
+status: frozen
+freeze_date: 2026-08-17
+amended_date: 2026-08-17
+authorized_by: project_author_interactive_authorization
+implemented_by: Codex
+base_git_commit: 3b19f0fb490ddd24e16669cc4fd939d4f51aa9b0
+
+evaluation_reporting:
+  benchmark: LOUGO@70
+  comparison_unit: direct_outer_oof_macro_aupr
+  uncertainty: 95pct_union_group_bootstrap_confidence_interval
+  significant_difference_rule: paired_95pct_confidence_interval_for_the_difference_excludes_zero
+  direction: positive_paired_difference_is_superior
+  bootstrap_protocol:
+    resampling_unit: persisted_LOUGO70_union_group
+    replicates: 2000
+    alpha: 0.05
+    rng: numpy.random.Generator(PCG64)
+    seed: 0
+    paired_comparisons: identical_group_draws_for_both_arms_and_common_nodes_per_draw
+    artifact_audit: record_seed_draw_digest_and_input_matching_contract
+  requirements:
+    - same_characterized_enzyme_panel
+    - same_reportable_nodes_for_endpoint
+    - same_persisted_LOUGO70_union_groups
+    - same_direct_score_metric_and_paired_resampling_procedure
+  prohibited_substitutions:
+    - practical_effect_size_threshold
+    - calibration_threshold
+    - selective_precision_threshold
+    - retained_coverage_threshold
+    - noninferiority_margin
+    - result_selected_seed_or_hyperparameter
+  resolved_claims:
+    donor:
+      global_configuration_lr_vs_mmseqs2: superior
+      global_configuration_lr_vs_foldseek: superior
+      global_configuration_lr_vs_cosine_knn: no_significant_difference
+    acceptor_class: no_significant_difference_from_registered_baselines
+    acceptor_superclass: no_significant_difference_from_registered_baselines
+    acceptor_pathway: no_significant_difference_from_registered_baselines
+
+# The nested complete-configuration procedure is a historical part of the
+# completed comparison.  It preserves the exact selection mechanics used to
+# create the saved OOF artifact; it is not an additional promotion criterion
+# and must not be reopened for deployment or assay selection.
+historical_selection_procedure:
+  donor_noninferiority_margin: 0.03
+  acceptor_stage_practical_tolerance: 0.005
+  objective_order:
+    - donor_noninferiority_set
+    - min_class_superclass_macro_aupr
+    - mean_class_superclass_macro_aupr
+    - pathway_macro_aupr
+  deterministic_tie_break:
+    - measured_model_size_feasibility
+    - nearest_final_layer
+    - nearest_registered_C_0.1
+    - lexical_candidate_key
+  further_hyperparameter_tuning: prohibited
+
+deployment_hypothesis_release:
+  allowed_after: completed_LOUGO70_comparison_and_pinned_model_artifact
+  purpose: coverage_inventory_and_experimental_hypothesis_generation
+  performance_claim: prohibited_for_individual_proteome_predictions
+  required_prediction_label: unvalidated_FuncPred_AI_hypothesis
+  required_disclosure: >-
+    Proteome-wide FuncPred-AI annotations are unvalidated predictions. They
+    nominate enzyme--donor--acceptor hypotheses for follow-up and do not
+    establish activity, substrate specificity, or a genome-wide annotation
+    accuracy rate.
+  output_requirements:
+    - model_and_database_version
+    - direct_score_or_rank
+    - top_three_acceptor_superclass_hypotheses
+    - both_donor_types_for_prospective_assay
+    - coverage_and_abstention_counts_reported_separately
+  forbidden_interpretations:
+    - accepted_or_validated_annotation
+    - acceptor_performance_advantage
+    - thresholded_high_confidence_call
+
+assay_validation:
+  selected_enzymes: 10
+  prospective_unit: enzyme
+  candidate_criteria:
+    - valid_full_length_BAHD_sequence_with_HxxxD_motif
+    - acceptable_structure_quality_for_construct_selection
+    - no_characterized_member_in_assigned_orthogroup
+    - maximum_pinned_identity_to_characterized_sequence_below_70pct
+    - one_representative_per_candidate_union_group
+    - balance_of_confirmatory_agreement_and_extrapolative_disagreement_candidates
+    - diversity_across_species_and_conserved_orthogroups
+    - construct_expression_and_substrate_availability_feasibility
+  assay_matrix:
+    donor_types: [aromatic, aliphatic]
+    acceptor_superclass_panels_per_enzyme: 3
+    combinations_per_enzyme: 6
+    total_predicted_panels: 60
+  primary_readout:
+    name: acceptor_superclass_hit_rate_at_3
+    definition: >-
+      Fraction of assayed enzymes with detectable activity for at least one
+      substrate in any of their three predeclared predicted acceptor-superclass
+      panels, tested with both donor types.  An enzyme with an incomplete
+      2-by-3 matrix is reported as incomplete rather than counted as a miss.
+  secondary_readouts:
+    - donor_hit_rate_at_1_using_the_predeclared_top_donor
+    - joint_donor_and_acceptor_superclass_hit_rate_at_3
+  analysis_rule: report_counts_proportions_and_exact_binomial_95pct_intervals

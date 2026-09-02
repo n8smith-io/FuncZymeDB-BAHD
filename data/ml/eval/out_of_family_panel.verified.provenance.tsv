@@ -1,0 +1,610 @@
+seq_id	tier	pfam	pfam_label	accession	entry_name	organism	length	source
+OOF-catlike-PF00302-P06135	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	P06135	CAT3_STAAU	Staphylococcus aureus	215	uniprot_reviewed
+OOF-catlike-PF00302-P11504	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	P11504	CAT_CLODI	Clostridioides difficile	212	uniprot_reviewed
+OOF-catlike-PF00302-Q02736	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	Q02736	CAT_CLOBU	Clostridium butyricum	219	uniprot_reviewed
+OOF-catlike-PF00302-P00485	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	P00485	CAT1_STAAU	Staphylococcus aureus	216	uniprot_reviewed
+OOF-catlike-PF00302-P22782	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	P22782	CAT_CAMCO	Campylobacter coli	207	uniprot_reviewed
+OOF-catlike-PF00302-P36883	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	P36883	CAT5_STAAU	Staphylococcus aureus	209	uniprot_reviewed
+OOF-catlike-PF00302-P62577	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	P62577	CAT_ECOLX	Escherichia coli	219	uniprot_reviewed
+OOF-catlike-PF00302-P00486	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	P00486	CAT2_STAAU	Staphylococcus aureus	215	uniprot_reviewed
+OOF-catlike-PF00302-P00487	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	P00487	CAT_BACPU	Bacillus pumilus	220	uniprot_reviewed
+OOF-catlike-PF00302-P07641	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	P07641	CAT_PROMI	Proteus mirabilis	217	uniprot_reviewed
+OOF-catlike-PF00302-P20074	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	P20074	CAT_STRAC	Streptomyces acrimycini	220	uniprot_reviewed
+OOF-catlike-PF00302-P26825	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	P26825	CAT1_CLOPF	Clostridium perfringens	219	uniprot_reviewed
+OOF-catlike-PF00302-P26826	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	P26826	CAT2_CLOPF	Clostridium perfringens	207	uniprot_reviewed
+OOF-catlike-PF00302-P00484	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	P00484	CAT3_ECOLX	Escherichia coli	213	uniprot_reviewed
+OOF-catlike-PF00302-P22615	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	P22615	CAT2_ECOLX	Escherichia coli	213	uniprot_reviewed
+OOF-catlike-PF00302-P22616	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	P22616	CAT2_HAEIF	Haemophilus influenzae	213	uniprot_reviewed
+OOF-catlike-PF00302-P25309	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	P25309	CAT_STAIN	Staphylococcus intermedius	215	uniprot_reviewed
+OOF-catlike-PF00302-P36882	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	P36882	CAT4_STAAU	Staphylococcus aureus	215	uniprot_reviewed
+OOF-catlike-PF00302-Q03058	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	Q03058	CAT_STRAG	Streptococcus agalactiae	215	uniprot_reviewed
+OOF-catlike-PF00302-P49417	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	P49417	CAT_VIBAN	Vibrio anguillarum	216	uniprot_reviewed
+OOF-catlike-PF00302-P58777	catlike	PF00302	Chloramphenicol acetyltransferase (CAT-like fold)	P58777	CAT_KLESP	Klebsiella sp	219	uniprot_reviewed
+OOF-acyltransfer-PF00450-P10619	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	P10619	PPGB_HUMAN	Homo sapiens	480	uniprot_reviewed
+OOF-acyltransfer-PF00450-P16675	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	P16675	PPGB_MOUSE	Mus musculus	474	uniprot_reviewed
+OOF-acyltransfer-PF00450-P38109	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	P38109	ATG42_YEAST	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	508	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q8RUW5	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q8RUW5	SCP8_ARATH	Arabidopsis thaliana	433	uniprot_reviewed
+OOF-acyltransfer-PF00450-P00729	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	P00729	CBPY_YEAST	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	532	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9M099	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9M099	SCP24_ARATH	Arabidopsis thaliana	465	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q8VZU3	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q8VZU3	SCP19_ARATH	Arabidopsis thaliana	465	uniprot_reviewed
+OOF-acyltransfer-PF00450-P32825	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	P32825	SXA2_SCHPO	Schizosaccharomyces pombe (strain 972 / ATCC 24843)	507	uniprot_reviewed
+OOF-acyltransfer-PF00450-P08818	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	P08818	CBP2_HORVU	Hordeum vulgare	476	uniprot_reviewed
+OOF-acyltransfer-PF00450-P07519	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	P07519	CBP1_HORVU	Hordeum vulgare	499	uniprot_reviewed
+OOF-acyltransfer-PF00450-P08819	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	P08819	CBP2_WHEAT	Triticum aestivum	444	uniprot_reviewed
+OOF-acyltransfer-PF00450-A0A0C3VJP4	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	A0A0C3VJP4	SCP1_MEDTR	Medicago truncatula	495	uniprot_reviewed
+OOF-acyltransfer-PF00450-P21529	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	P21529	CBP3_HORVU	Hordeum vulgare	508	uniprot_reviewed
+OOF-acyltransfer-PF00450-P52708	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	P52708	HNLS_SORBI	Sorghum bicolor	510	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9H3G5	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9H3G5	CPVL_HUMAN	Homo sapiens	476	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9HB40	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9HB40	RISC_HUMAN	Homo sapiens	452	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q8H780	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q8H780	SCP13_ARATH	Arabidopsis thaliana	430	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q920A5	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q920A5	RISC_MOUSE	Mus musculus	452	uniprot_reviewed
+OOF-acyltransfer-PF00450-O64811	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	O64811	SCP9_ARATH	Arabidopsis thaliana	437	uniprot_reviewed
+OOF-acyltransfer-PF00450-O64810	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	O64810	SCP10_ARATH	Arabidopsis thaliana	437	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q920A6	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q920A6	RISC_RAT	Rattus norvegicus	452	uniprot_reviewed
+OOF-acyltransfer-PF00450-D4AIF1	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	D4AIF1	SCPA_ARTBC	Arthroderma benhamiae (strain ATCC MYA-4681 / CBS 112371)	652	uniprot_reviewed
+OOF-acyltransfer-PF00450-D4DD24	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	D4DD24	SCPA_TRIVH	Trichophyton verrucosum (strain HKI 0517)	652	uniprot_reviewed
+OOF-acyltransfer-PF00450-P52718	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	P52718	PEPF_ASPNG	Aspergillus niger	531	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q2UPI1	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q2UPI1	KEX1_ASPOR	Aspergillus oryzae (strain ATCC 42149 / RIB 40)	625	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q5J6J1	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q5J6J1	SPCA_TRIRU	Trichophyton rubrum	652	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q96VC4	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q96VC4	CBPYA_EMENI	Emericella nidulans (strain FGSC A4 / ATCC 38163 / CBS 112.46 / NRRL 194 / M139)	552	uniprot_reviewed
+OOF-acyltransfer-PF00450-A0A3B6XRA5	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	A0A3B6XRA5	LS_ATRBE	Atropa belladonna	476	uniprot_reviewed
+OOF-acyltransfer-PF00450-A7UKV5	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	A7UKV5	SPCA_TRIEQ	Trichophyton equinum	652	uniprot_reviewed
+OOF-acyltransfer-PF00450-P52710	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	P52710	CBPY_KOMPG	Komagataella phaffii (strain GS115 / ATCC 20864)	523	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q5J6J2	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q5J6J2	SCPB_TRIRU	Trichophyton rubrum	662	uniprot_reviewed
+OOF-acyltransfer-PF00450-C5FW30	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	C5FW30	SPCA_ARTOC	Arthroderma otae (strain ATCC MYA-4605 / CBS 113480)	651	uniprot_reviewed
+OOF-acyltransfer-PF00450-P42660	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	P42660	VCP_AEDAE	Aedes aegypti	471	uniprot_reviewed
+OOF-acyltransfer-PF00450-P30574	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	P30574	CBPY_CANAX	Candida albicans	542	uniprot_reviewed
+OOF-acyltransfer-PF00450-B6V867	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	B6V867	SCPA_TRITO	Trichophyton tonsurans	651	uniprot_reviewed
+OOF-acyltransfer-PF00450-O82229	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	O82229	SCP23_ARATH	Arabidopsis thaliana	454	uniprot_reviewed
+OOF-acyltransfer-PF00450-P37890	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	P37890	CBP1_ORYSJ	Oryza sativa subsp. japonica	510	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q0WRX3	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q0WRX3	SCP40_ARATH	Arabidopsis thaliana	502	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q56WF8	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q56WF8	SCP48_ARATH	Arabidopsis thaliana	510	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q8VY01	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q8VY01	SCP46_ARATH	Arabidopsis thaliana	465	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q949Q7	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q949Q7	SCP29_ARATH	Arabidopsis thaliana	479	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9CAU1	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9CAU1	SCP3_ARATH	Arabidopsis thaliana	441	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9CAU3	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9CAU3	SCPL2_ARATH	Arabidopsis thaliana	441	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9FH05	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9FH05	SCP42_ARATH	Arabidopsis thaliana	473	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9MAR8	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9MAR8	SCP44_ARATH	Arabidopsis thaliana	479	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9SV04	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9SV04	SCP36_ARATH	Arabidopsis thaliana	482	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q0WPR4	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q0WPR4	SCP34_ARATH	Arabidopsis thaliana	499	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q1PF08	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q1PF08	SCP22_ARATH	Arabidopsis thaliana	464	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q3MI05	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q3MI05	PPGB_BOVIN	Bos taurus	479	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q84W27	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q84W27	SCP43_ARATH	Arabidopsis thaliana	442	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q8L7B2	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q8L7B2	SCP20_ARATH	Arabidopsis thaliana	497	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q93Y09	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q93Y09	SCP45_ARATH	Arabidopsis thaliana	461	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9C7Z9	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9C7Z9	SCP18_ARATH	Arabidopsis thaliana	464	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9D3S9	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9D3S9	CPVL_MOUSE	Mus musculus	478	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9SFB5	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9SFB5	SCP27_ARATH	Arabidopsis thaliana	459	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9SV02	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9SV02	SCP39_ARATH	Arabidopsis thaliana	501	uniprot_reviewed
+OOF-acyltransfer-PF00450-O04084	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	O04084	SCP31_ARATH	Arabidopsis thaliana	492	uniprot_reviewed
+OOF-acyltransfer-PF00450-P37891	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	P37891	CBP3_ORYSJ	Oryza sativa subsp. japonica	500	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q2V465	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q2V465	SCP11_ARATH	Arabidopsis thaliana	433	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q8S8K6	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q8S8K6	SCP28_ARATH	Arabidopsis thaliana	462	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9CAU2	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9CAU2	SCP5_ARATH	Arabidopsis thaliana	438	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9FH06	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9FH06	SCP41_ARATH	Arabidopsis thaliana	469	uniprot_reviewed
+OOF-acyltransfer-PF00450-O23364	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	O23364	SCP30_ARATH	Arabidopsis thaliana	488	uniprot_reviewed
+OOF-acyltransfer-PF00450-O81009	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	O81009	SCP12_ARATH	Arabidopsis thaliana	435	uniprot_reviewed
+OOF-acyltransfer-PF00450-P32826	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	P32826	SCP49_ARATH	Arabidopsis thaliana	516	uniprot_reviewed
+OOF-acyltransfer-PF00450-P52712	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	P52712	CBPX_ORYSJ	Oryza sativa subsp. japonica	429	uniprot_reviewed
+OOF-acyltransfer-PF00450-P52716	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	P52716	CTS31_CAEEL	Caenorhabditis elegans	574	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q4PSY2	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q4PSY2	SCP32_ARATH	Arabidopsis thaliana	463	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q8RWJ6	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q8RWJ6	SCP1_ARATH	Arabidopsis thaliana	441	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9C7D2	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9C7D2	SCP15_ARATH	Arabidopsis thaliana	436	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9C7D3	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9C7D3	SCP14_ARATH	Arabidopsis thaliana	435	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9C7D6	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9C7D6	SCP17_ARATH	Arabidopsis thaliana	437	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9FFB0	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9FFB0	SCP47_ARATH	Arabidopsis thaliana	505	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9LEY1	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9LEY1	SCP35_ARATH	Arabidopsis thaliana	480	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9SQX6	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9SQX6	SCP7_ARATH	Arabidopsis thaliana	437	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9ZQQ0	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9ZQQ0	SCP26_ARATH	Arabidopsis thaliana	452	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9ZUG3	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9ZUG3	SCP38_ARATH	Arabidopsis thaliana	487	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q09991	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q09991	CTS41_CAEEL	Caenorhabditis elegans	470	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q54VW1	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q54VW1	SCPL2_DICDI	Dictyostelium discoideum	563	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q5W727	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q5W727	SCP26_ORYSJ	Oryza sativa subsp. japonica	482	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q67Y83	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q67Y83	SCP51_ARATH	Arabidopsis thaliana	461	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q84WF0	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q84WF0	SCP37_ARATH	Arabidopsis thaliana	487	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q8L9Y0	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q8L9Y0	SCP25_ARATH	Arabidopsis thaliana	473	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9C7D4	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9C7D4	SCP16_ARATH	Arabidopsis thaliana	435	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9CAU0	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9CAU0	SCP6_ARATH	Arabidopsis thaliana	452	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9CAU4	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9CAU4	SCP4_ARATH	Arabidopsis thaliana	441	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9LSM9	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9LSM9	SCP33_ARATH	Arabidopsis thaliana	478	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9LSV8	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9LSV8	SCP21_ARATH	Arabidopsis thaliana	494	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q9M9Q6	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q9M9Q6	SCP50_ARATH	Arabidopsis thaliana	444	uniprot_reviewed
+OOF-acyltransfer-PF00450-A5DAT0	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	A5DAT0	KEX1_PICGU	Meyerozyma guilliermondii (strain ATCC 6260 / CBS 566 / DSM 6381 / JCM 1539 / NBRC 10279 / NRRL Y-324)	656	uniprot_reviewed
+OOF-acyltransfer-PF00450-B0XQ16	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	B0XQ16	KEX1_ASPFC	Aspergillus fumigatus (strain CBS 144.89 / FGSC A1163 / CEA10)	632	uniprot_reviewed
+OOF-acyltransfer-PF00450-C5FGX1	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	C5FGX1	SCPB_ARTOC	Arthroderma otae (strain ATCC MYA-4605 / CBS 113480)	655	uniprot_reviewed
+OOF-acyltransfer-PF00450-D4ASE6	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	D4ASE6	SCPF_ARTBC	Arthroderma benhamiae (strain ATCC MYA-4681 / CBS 112371)	486	uniprot_reviewed
+OOF-acyltransfer-PF00450-D5G4B1	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	D5G4B1	KEX1_TUBMM	Tuber melanosporum (strain Mel28)	625	uniprot_reviewed
+OOF-acyltransfer-PF00450-E3L8A5	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	E3L8A5	KEX1_PUCGT	Puccinia graminis f. sp. tritici (strain CRL 75-36-700-3 / race SCCL)	656	uniprot_reviewed
+OOF-acyltransfer-PF00450-E9CS37	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	E9CS37	KEX1_COCPS	Coccidioides posadasii (strain RMSCC 757 / Silveira)	641	uniprot_reviewed
+OOF-acyltransfer-PF00450-E9E1Z2	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	E9E1Z2	KEX1_METAQ	Metarhizium acridum (strain CQMa 102)	616	uniprot_reviewed
+OOF-acyltransfer-PF00450-O74702	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	O74702	KEX1_PICPA	Komagataella pastoris	623	uniprot_reviewed
+OOF-acyltransfer-PF00450-P34946	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	P34946	CPS1_PENJA	Penicillium janthinellum	423	uniprot_reviewed
+OOF-acyltransfer-PF00450-Q0USX0	acyltransfer	PF00450	Serine carboxypeptidase-like (SCPL)	Q0USX0	KEX1_PHANO	Phaeosphaeria nodorum (strain SN15 / ATCC MYA-4574 / FGSC 10173)	642	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q86UY6	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q86UY6	NAA40_HUMAN	Homo sapiens	237	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q93015	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q93015	NAA80_HUMAN	Homo sapiens	286	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9H7X0	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9H7X0	NAA60_HUMAN	Homo sapiens	242	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q147X3	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q147X3	NAA30_HUMAN	Homo sapiens	362	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q8N9F0	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q8N9F0	NAT8L_HUMAN	Homo sapiens	302	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9UHF3	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9UHF3	NAT8B_HUMAN	Homo sapiens	227	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q16613	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q16613	SNAT_HUMAN	Homo sapiens	207	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9UHE5	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9UHE5	NAT8_HUMAN	Homo sapiens	227	uniprot_reviewed
+OOF-acyltransfer-PF00583-P41227	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	P41227	NAA10_HUMAN	Homo sapiens	235	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9BSU3	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9BSU3	NAA11_HUMAN	Homo sapiens	229	uniprot_reviewed
+OOF-acyltransfer-PF00583-A3KPA3	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	A3KPA3	NAA60_DANRE	Danio rerio	242	uniprot_reviewed
+OOF-acyltransfer-PF00583-D3ZVU9	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	D3ZVU9	NAT8L_RAT	Rattus norvegicus	299	uniprot_reviewed
+OOF-acyltransfer-PF00583-E0CYC6	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	E0CYC6	NAT8B_MOUSE	Mus musculus	232	uniprot_reviewed
+OOF-acyltransfer-PF00583-O88816	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	O88816	SNAT_MOUSE	Mus musculus	205	uniprot_reviewed
+OOF-acyltransfer-PF00583-P35208	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	P35208	SPT10_YEAST	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	640	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q338B9	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q338B9	GCN5_ORYSJ	Oryza sativa subsp. japonica	511	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q3UX61	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q3UX61	NAA11_MOUSE	Mus musculus	218	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q95SX8	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q95SX8	NAA60_DROME	Drosophila melanogaster	276	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9C7G6	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9C7G6	GNT10_ARATH	Arabidopsis thaliana	256	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q64666	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q64666	SNAT_RAT	Rattus norvegicus	205	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q8VE10	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q8VE10	NAA40_MOUSE	Mus musculus	237	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q93ZR1	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q93ZR1	ELP3_ARATH	Arabidopsis thaliana	565	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q95RC0	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q95RC0	NA30A_DROME	Drosophila melanogaster	377	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9VMG0	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9VMG0	DNAT2_DROME	Drosophila melanogaster	216	uniprot_reviewed
+OOF-acyltransfer-PF00583-P07347	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	P07347	ARD1_YEAST	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	238	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q03330	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q03330	GCN5_YEAST	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	439	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q17QK9	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q17QK9	NAA60_BOVIN	Bos taurus	242	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q2KI14	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q2KI14	NAA10_BOVIN	Bos taurus	235	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q5KQI6	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q5KQI6	SNAT1_ORYSJ	Oryza sativa subsp. japonica	254	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q8CES0	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q8CES0	NAA30_MOUSE	Mus musculus	364	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q8GUT5	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q8GUT5	GNAT6_ARATH	Arabidopsis thaliana	288	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9AR19	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9AR19	GCN5_ARATH	Arabidopsis thaliana	568	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9DBU2	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9DBU2	NAA60_MOUSE	Mus musculus	242	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9LR91	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9LR91	GNAT5_ARATH	Arabidopsis thaliana	319	uniprot_reviewed
+OOF-acyltransfer-PF00583-P39065	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	P39065	ACUA_BACSU	Bacillus subtilis (strain 168)	210	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q02908	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q02908	ELP3_YEAST	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	557	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q23651	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q23651	ELP3_CAEEL	Caenorhabditis elegans	547	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q42381	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q42381	HLS1_ARATH	Arabidopsis thaliana	403	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q940H2	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q940H2	GNAT3_ARATH	Arabidopsis thaliana	237	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q94521	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q94521	DNAT_DROME	Drosophila melanogaster	275	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q94AC8	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q94AC8	GNAT7_ARATH	Arabidopsis thaliana	274	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9JIY7	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9JIY7	NAT8_MOUSE	Mus musculus	227	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9JIY8	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9JIY8	NT8F3_MOUSE	Mus musculus	226	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9ZV08	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9ZV08	GNAT4_ARATH	Arabidopsis thaliana	291	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q12341	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q12341	HAT1_YEAST	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	374	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q3MHC1	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q3MHC1	NAA60_RAT	Rattus norvegicus	242	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q3UGX3	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q3UGX3	NAT8L_MOUSE	Mus musculus	299	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q6Z1Y6	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q6Z1Y6	SNAT2_ORYSJ	Oryza sativa subsp. japonica	200	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q7X9V3	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q7X9V3	GNAT2_ARATH	Arabidopsis thaliana	258	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9QY36	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9QY36	NAA10_MOUSE	Mus musculus	235	uniprot_reviewed
+OOF-acyltransfer-PF00583-A0A7U2QYM2	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	A0A7U2QYM2	GCNE_ASPFN	Aspergillus flavus (strain ATCC 200026 / FGSC A1120 / IAM 13836 / NRRL 3357 / JCM 12722 / SRRC 167)	402	uniprot_reviewed
+OOF-acyltransfer-PF00583-E9P8D2	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	E9P8D2	MPR1_YEASX	Saccharomyces cerevisiae	229	uniprot_reviewed
+OOF-acyltransfer-PF00583-K7MTW9	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	K7MTW9	TAP1_SOYBN	Glycine max	231	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q6FTW5	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q6FTW5	GCN5_CANGA	Candida glabrata (strain ATCC 2001 / BCRC 20586 / JCM 3761 / NBRC 0622 / NRRL Y-65 / CBS 138)	546	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9UUK2	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9UUK2	GCN5_SCHPO	Schizosaccharomyces pombe (strain 972 / ATCC 24843)	454	uniprot_reviewed
+OOF-acyltransfer-PF00583-P79774	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	P79774	SNAT_CHICK	Gallus gallus	205	uniprot_reviewed
+OOF-acyltransfer-PF00583-D5VRB9	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	D5VRB9	ELP3_METIM	Methanocaldococcus infernus (strain DSM 11812 / JCM 15783 / ME)	534	uniprot_reviewed
+OOF-acyltransfer-PF00583-O97756	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	O97756	SNAT_MACMU	Macaca mulatta	204	uniprot_reviewed
+OOF-acyltransfer-PF00583-P9WJM7	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	P9WJM7	MSHD_MYCTU	Mycobacterium tuberculosis (strain ATCC 25618 / H37Rv)	315	uniprot_reviewed
+OOF-acyltransfer-PF00583-A8E5V7	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	A8E5V7	NAA60_XENTR	Xenopus tropicalis	242	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q29495	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q29495	SNAT_SHEEP	Ovis aries	207	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q8WUY8	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q8WUY8	NAT14_HUMAN	Homo sapiens	206	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q67UR2	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q67UR2	GW6A_ORYSJ	Oryza sativa subsp. japonica	419	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9ZV06	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9ZV06	GNAT8_ARATH	Arabidopsis thaliana	236	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q1ZXC6	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q1ZXC6	ELP3_DICDI	Dictyostelium discoideum	559	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q4V8K3	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q4V8K3	NAA11_RAT	Rattus norvegicus	246	uniprot_reviewed
+OOF-acyltransfer-PF00583-P0ADQ2	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	P0ADQ2	FABY_ECOLI	Escherichia coli (strain K12)	329	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9QXS8	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9QXS8	CMLO5_MOUSE	Mus musculus	227	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9QXT3	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9QXT3	NAT8_RAT	Rattus norvegicus	222	uniprot_reviewed
+OOF-acyltransfer-PF00583-E0CYR6	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	E0CYR6	NT8F7_MOUSE	Mus musculus	227	uniprot_reviewed
+OOF-acyltransfer-PF00583-O02785	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	O02785	SNAT_BOVIN	Bos taurus	207	uniprot_reviewed
+OOF-acyltransfer-PF00583-P0A6C5	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	P0A6C5	ARGA_ECOLI	Escherichia coli (strain K12)	443	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q04751	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q04751	NAA40_YEAST	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	285	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9FJT8	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9FJT8	HATB_ARATH	Arabidopsis thaliana	467	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9JIZ0	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9JIZ0	CMLO1_MOUSE	Mus musculus	222	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9R123	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9R123	NAA80_MOUSE	Mus musculus	314	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q7X7L3	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q7X7L3	ELP3_ORYSJ	Oryza sativa subsp. japonica	573	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q8CHQ9	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q8CHQ9	NT8F2_MOUSE	Mus musculus	238	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9JIY6	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9JIY6	NAT8B_RAT	Rattus norvegicus	222	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9ZV05	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9ZV05	NATA1_ARATH	Arabidopsis thaliana	228	uniprot_reviewed
+OOF-acyltransfer-PF00583-A2Y5T7	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	A2Y5T7	SNAT1_ORYSI	Oryza sativa subsp. indica	254	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q6CXW4	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q6CXW4	GCN5_KLULA	Kluyveromyces lactis (strain ATCC 8585 / CBS 2359 / DSM 70799 / NBRC 1267 / NRRL Y-1140 / WM37)	516	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9P6R8	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9P6R8	CWC24_SCHPO	Schizosaccharomyces pombe (strain 972 / ATCC 24843)	533	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q5IS55	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q5IS55	SNAT_PANTR	Pan troglodytes	207	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q6BGW1	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q6BGW1	GCN5_DEBHA	Debaryomyces hansenii (strain ATCC 36239 / CBS 767 / BCRC 21394 / JCM 1990 / NBRC 0083 / IGC 2968)	455	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9UTM7	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9UTM7	HAT1_SCHPO	Schizosaccharomyces pombe (strain 972 / ATCC 24843)	378	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q09927	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q09927	ACA1_SCHPO	Schizosaccharomyces pombe (strain 972 / ATCC 24843)	209	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q0IHH1	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q0IHH1	NAA30_XENLA	Xenopus laevis	273	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q8WZM0	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q8WZM0	GCN5_YARLI	Yarrowia lipolytica (strain CLIB 122 / E 150)	464	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9R0A9	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9R0A9	SNAT_MESAU	Mesocricetus auratus	207	uniprot_reviewed
+OOF-acyltransfer-PF00583-P80969	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	P80969	THT10_TOBAC	Nicotiana tabacum	226	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q65G33	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q65G33	ACUA_BACLD	Bacillus licheniformis (strain ATCC 14580 / DSM 13 / JCM 2505 / CCUG 7422 / NBRC 12200 / NCIMB 9375 / NCTC 10341 / NRRL NRS-1264 / Gibson 46)	210	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q756G9	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q756G9	GCN5_EREGS	Eremothecium gossypii (strain ATCC 10895 / CBS 109.51 / FGSC 9923 / NRRL Y-1056)	452	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q60LW7	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q60LW7	ELP3_CAEBR	Caenorhabditis briggsae	548	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q8FBQ3	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q8FBQ3	WECD_ECOL6	Escherichia coli O6:H1 (strain CFT073 / ATCC 700928 / UPEC)	224	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9I8W5	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9I8W5	CMLO_XENLA	Xenopus laevis	219	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q9SMB8	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q9SMB8	THT11_TOBAC	Nicotiana tabacum	226	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q86VE3	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q86VE3	SATL1_HUMAN	Homo sapiens	695	uniprot_reviewed
+OOF-acyltransfer-PF00583-Q8N8M0	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	Q8N8M0	NAT16_HUMAN	Homo sapiens	369	uniprot_reviewed
+OOF-acyltransfer-PF00583-P85118	acyltransfer	PF00583	GNAT acetyltransferase (Acetyltransf_1)	P85118	NT8F2_RAT	Rattus norvegicus	226	uniprot_reviewed
+OOF-acyltransfer-PF13508-Q2JFW4	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	Q2JFW4	MSHD_FRACC	Frankia casuarinae (strain DSM 45818 / CECT 9043 / HFP020203 / CcI3)	344	uniprot_reviewed
+OOF-acyltransfer-PF13508-Q5EDG0	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	Q5EDG0	MSHD_AMYMU	Amycolatopsis mediterranei (strain U-32)	301	uniprot_reviewed
+OOF-acyltransfer-PF13508-D1BV84	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	D1BV84	MSHD_XYLCX	Xylanimonas cellulosilytica (strain DSM 15894 / JCM 12276 / CECT 5975 / KCTC 9989 / LMG 20990 / NBRC 107835 / XIL07)	367	uniprot_reviewed
+OOF-acyltransfer-PF13508-D5UJR1	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	D5UJR1	MSHD_CELFN	Cellulomonas flavigena (strain ATCC 482 / DSM 20109 / BCRC 11376 / JCM 18109 / NBRC 3775 / NCIMB 8073 / NRS 134)	348	uniprot_reviewed
+OOF-acyltransfer-PF13508-D7AWZ7	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	D7AWZ7	MSHD_NOCDD	Nocardiopsis dassonvillei (strain ATCC 23218 / DSM 43111 / CIP 107115 / JCM 7437 / KCTC 9190 / NBRC 14626 / NCTC 10488 / NRRL B-5397 / IMRU 509)	330	uniprot_reviewed
+OOF-acyltransfer-PF13508-D7GG24	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	D7GG24	MSHD_PROFC	Propionibacterium freudenreichii subsp. shermanii (strain ATCC 9614 / DSM 4902 / CIP 103027 / NCIMB 8099 / CIRM-BIA1)	312	uniprot_reviewed
+OOF-acyltransfer-PF13508-Q9KZV0	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	Q9KZV0	MSHD_STRCO	Streptomyces coelicolor (strain ATCC BAA-471 / A3(2) / M145)	309	uniprot_reviewed
+OOF-acyltransfer-PF13508-A1R8Y2	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	A1R8Y2	MSHD_PAEAT	Paenarthrobacter aurescens (strain TC1)	323	uniprot_reviewed
+OOF-acyltransfer-PF13508-B1VII5	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	B1VII5	MSHD_CORU7	Corynebacterium urealyticum (strain ATCC 43042 / DSM 7109)	339	uniprot_reviewed
+OOF-acyltransfer-PF13508-C3K3V3	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	C3K3V3	ARGA_PSEFS	Pseudomonas fluorescens (strain SBW25)	433	uniprot_reviewed
+OOF-acyltransfer-PF13508-D2S4P5	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	D2S4P5	MSHD_GEOOG	Geodermatophilus obscurus (strain ATCC 25078 / DSM 43160 / JCM 3152 / CCUG 61914 / KCC A-0152 / KCTC 9177 / NBRC 13315 / NRRL B-3577 / G-20)	308	uniprot_reviewed
+OOF-acyltransfer-PF13508-Q47LA0	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	Q47LA0	MSHD_THEFY	Thermobifida fusca (strain YX)	323	uniprot_reviewed
+OOF-acyltransfer-PF13508-Q4K434	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	Q4K434	ARGA_PSEF5	Pseudomonas fluorescens (strain ATCC BAA-477 / NRRL B-23932 / Pf-5)	432	uniprot_reviewed
+OOF-acyltransfer-PF13508-Q6NFH9	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	Q6NFH9	MSHD_CORDI	Corynebacterium diphtheriae (strain ATCC 700971 / NCTC 13129 / Biotype gravis)	303	uniprot_reviewed
+OOF-acyltransfer-PF13508-A4QGX4	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	A4QGX4	MSHD_CORGB	Corynebacterium glutamicum (strain R)	292	uniprot_reviewed
+OOF-acyltransfer-PF13508-B0RAV5	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	B0RAV5	MSHD_CLASE	Clavibacter sepedonicus	304	uniprot_reviewed
+OOF-acyltransfer-PF13508-B8HD44	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	B8HD44	MSHD_PSECP	Pseudarthrobacter chlorophenolicus (strain ATCC 700700 / DSM 12829 / CIP 107037 / JCM 12360 / KCTC 9906 / NCIMB 13794 / A6)	323	uniprot_reviewed
+OOF-acyltransfer-PF13508-D7C376	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	D7C376	MSHD_STRBB	Streptomyces bingchenggensis (strain BCW-1)	308	uniprot_reviewed
+OOF-acyltransfer-PF13508-Q0RS64	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	Q0RS64	MSHD_FRAAA	Frankia alni (strain DSM 45986 / CECT 9034 / ACN14a)	333	uniprot_reviewed
+OOF-acyltransfer-PF13508-Q88AR2	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	Q88AR2	ARGA_PSESM	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	432	uniprot_reviewed
+OOF-acyltransfer-PF13508-Q8FMN5	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	Q8FMN5	MSHD_COREF	Corynebacterium efficiens (strain DSM 44549 / YS-314 / AJ 12310 / JCM 11189 / NBRC 100395)	296	uniprot_reviewed
+OOF-acyltransfer-PF13508-A4FQD4	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	A4FQD4	MSHD_SACEN	Saccharopolyspora erythraea (strain ATCC 11635 / DSM 40517 / JCM 4748 / NBRC 13426 / NCIMB 8594 / NRRL 2338)	303	uniprot_reviewed
+OOF-acyltransfer-PF13508-A9WNI5	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	A9WNI5	MSHD_RENSM	Renibacterium salmoninarum (strain ATCC 33209 / DSM 20767 / JCM 11484 / NBRC 15589 / NCIMB 2235)	338	uniprot_reviewed
+OOF-acyltransfer-PF13508-B1VS15	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	B1VS15	MSHD_STRGG	Streptomyces griseus subsp. griseus (strain JCM 4626 / CBS 651.72 / NBRC 13350 / KCC S-0626 / ISP 5235)	307	uniprot_reviewed
+OOF-acyltransfer-PF13508-C1DJG1	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	C1DJG1	ARGA_AZOVD	Azotobacter vinelandii (strain DJ / ATCC BAA-1303)	432	uniprot_reviewed
+OOF-acyltransfer-PF13508-P59099	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	P59099	ARGA_BUCAP	Buchnera aphidicola subsp. Schizaphis graminum (strain Sg)	442	uniprot_reviewed
+OOF-acyltransfer-PF13508-Q4ZZU5	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	Q4ZZU5	ARGA_PSEU2	Pseudomonas syringae pv. syringae (strain B728a)	432	uniprot_reviewed
+OOF-acyltransfer-PF13508-A4T7H0	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	A4T7H0	MSHD_MYCGI	Mycolicibacterium gilvum (strain PYR-GCK)	303	uniprot_reviewed
+OOF-acyltransfer-PF13508-C9ZFL1	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	C9ZFL1	MSHD_STRSW	Streptomyces scabiei (strain 87.22)	308	uniprot_reviewed
+OOF-acyltransfer-PF13508-Q3K4Z8	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	Q3K4Z8	ARGA_PSEPF	Pseudomonas fluorescens (strain Pf0-1)	432	uniprot_reviewed
+OOF-acyltransfer-PF13508-Q82G40	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	Q82G40	MSHD_STRAW	Streptomyces avermitilis (strain ATCC 31267 / DSM 46492 / JCM 5070 / NBRC 14893 / NCIMB 12804 / NRRL 8165 / MA-4680)	308	uniprot_reviewed
+OOF-acyltransfer-PF13508-Q8NMJ7	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	Q8NMJ7	MSHD_CORGL	Corynebacterium glutamicum (strain ATCC 13032 / DSM 20300 / JCM 1318 / BCRC 11384 / CCUG 27702 / LMG 3730 / NBRC 12168 / NCIMB 10025 / NRRL B-2784 / 534)	292	uniprot_reviewed
+OOF-acyltransfer-PF13508-A0JZC2	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	A0JZC2	MSHD_ARTS2	Arthrobacter sp. (strain FB24)	323	uniprot_reviewed
+OOF-acyltransfer-PF13508-A8LDL3	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	A8LDL3	MSHD_PARS2	Parafrankia sp. (strain EAN1pec)	322	uniprot_reviewed
+OOF-acyltransfer-PF13508-D6Y4C5	acyltransfer	PF13508	GNAT acetyltransferase (Acetyltransf_7)	D6Y4C5	MSHD_THEBD	Thermobispora bispora (strain ATCC 19993 / DSM 43833 / CBS 139.67 / JCM 10125 / KCTC 9307 / NBRC 14880 / R51)	295	uniprot_reviewed
+OOF-acyltransfer-PF01553-O15120	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	O15120	PLCB_HUMAN	Homo sapiens	278	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q6UWP7	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q6UWP7	LCLT1_HUMAN	Homo sapiens	414	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q86UL3	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q86UL3	GPAT4_HUMAN	Homo sapiens	456	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q99943	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q99943	PLCA_HUMAN	Homo sapiens	283	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q9NUQ2	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q9NUQ2	PLCE_HUMAN	Homo sapiens	364	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q16635	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q16635	TAZ_HUMAN	Homo sapiens	262	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q96MH6	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q96MH6	DIESL_HUMAN	Homo sapiens	324	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q9NRZ7	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q9NRZ7	PLCC_HUMAN	Homo sapiens	376	uniprot_reviewed
+OOF-acyltransfer-PF01553-O15228	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	O15228	GNPAT_HUMAN	Homo sapiens	680	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q643R3	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q643R3	LPCT4_HUMAN	Homo sapiens	524	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q92604	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q92604	LGAT1_HUMAN	Homo sapiens	370	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q9NRZ5	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q9NRZ5	PLCD_HUMAN	Homo sapiens	378	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q53EU6	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q53EU6	GPAT3_HUMAN	Homo sapiens	434	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q7L5N7	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q7L5N7	PCAT2_HUMAN	Homo sapiens	544	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q8NF37	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q8NF37	PCAT1_HUMAN	Homo sapiens	534	uniprot_reviewed
+OOF-acyltransfer-PF01553-P32129	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	P32129	YIHG_ECOLI	Escherichia coli (strain K12)	310	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q20800	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q20800	LPIAT_CAEEL	Caenorhabditis elegans	391	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q6NVG1	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q6NVG1	LPCT4_MOUSE	Mus musculus	524	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q8BYI6	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q8BYI6	PCAT2_MOUSE	Mus musculus	544	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q91WF0	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q91WF0	TAZ_MOUSE	Mus musculus	262	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q91YX5	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q91YX5	LGAT1_MOUSE	Mus musculus	370	uniprot_reviewed
+OOF-acyltransfer-PF01553-P0C1Q3	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	P0C1Q3	PCAT2_RAT	Rattus norvegicus	544	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q06510	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q06510	TAZ_YEAST	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	381	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q3TFD2	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q3TFD2	PCAT1_MOUSE	Mus musculus	534	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q3UN02	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q3UN02	LCLT1_MOUSE	Mus musculus	376	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q6DG38	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q6DG38	GPAT3_DANRE	Danio rerio	449	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q8GXU8	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q8GXU8	LPAT1_ARATH	Arabidopsis thaliana	356	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q8LG50	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q8LG50	LPAT2_ARATH	Arabidopsis thaliana	389	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q9D850	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q9D850	DIESL_MOUSE	Mus musculus	329	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q1LWG4	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q1LWG4	PCAT1_DANRE	Danio rerio	517	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q4V8J4	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q4V8J4	GPAT3_RAT	Rattus norvegicus	457	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q8C0N2	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q8C0N2	GPAT3_MOUSE	Mus musculus	438	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q8GWG0	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q8GWG0	GPAT9_ARATH	Arabidopsis thaliana	376	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q8K4X7	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q8K4X7	PLCD_MOUSE	Mus musculus	378	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q8L7R3	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q8L7R3	LPCT1_ARATH	Arabidopsis thaliana	398	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q95JH2	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q95JH2	PLCA_BOVIN	Bos taurus	287	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q9D517	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q9D517	PLCC_MOUSE	Mus musculus	376	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q9SHJ5	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q9SHJ5	GPAT1_ARATH	Arabidopsis thaliana	585	uniprot_reviewed
+OOF-acyltransfer-PF01553-F1QCP6	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	F1QCP6	TAZ_DANRE	Danio rerio	262	uniprot_reviewed
+OOF-acyltransfer-PF01553-O35083	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	O35083	PLCA_MOUSE	Mus musculus	285	uniprot_reviewed
+OOF-acyltransfer-PF01553-P33333	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	P33333	PLSC_YEAST	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	303	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q0KHU5	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q0KHU5	PCAT_DROME	Drosophila melanogaster	533	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q502J0	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q502J0	PCAT2_DANRE	Danio rerio	529	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q6NYV8	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q6NYV8	LCLT1_DANRE	Danio rerio	388	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q8K3K7	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q8K3K7	PLCB_MOUSE	Mus musculus	278	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q8S8S2	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q8S8S2	LPCT2_ARATH	Arabidopsis thaliana	539	uniprot_reviewed
+OOF-acyltransfer-PF01553-P98192	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	P98192	GNPAT_MOUSE	Mus musculus	678	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q1HAQ0	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q1HAQ0	PCAT1_RAT	Rattus norvegicus	534	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q8K2C8	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q8K2C8	GPAT4_MOUSE	Mus musculus	456	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q9D1E8	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q9D1E8	PLCE_MOUSE	Mus musculus	365	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q9ES71	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q9ES71	GNPAT_RAT	Rattus norvegicus	678	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q9V6G5	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q9V6G5	TAZ_DROME	Drosophila melanogaster	378	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q95JH0	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q95JH0	PLCA_SHEEP	Ovis aries	287	uniprot_reviewed
+OOF-acyltransfer-PF01553-G1SPE9	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	G1SPE9	GNPAT_RABIT	Oryctolagus cuniculus	679	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q5RA57	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q5RA57	PLCC_PONAB	Pongo abelii	376	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q28C60	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q28C60	LPCT4_XENTR	Xenopus tropicalis	522	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q5ZLL8	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q5ZLL8	GPAT3_CHICK	Gallus gallus	446	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q5F3X0	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q5F3X0	LCLT1_CHICK	Gallus gallus	378	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q68F37	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q68F37	GPAT3_XENLA	Xenopus laevis	446	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q6DCK1	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q6DCK1	LPCT4_XENLA	Xenopus laevis	522	uniprot_reviewed
+OOF-acyltransfer-PF01553-P26647	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	P26647	PLSC_ECOLI	Escherichia coli (strain K12)	245	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q5XF03	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q5XF03	GPAT8_ARATH	Arabidopsis thaliana	500	uniprot_reviewed
+OOF-acyltransfer-PF01553-A3FPG8	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	A3FPG8	GPAT4_BOVIN	Bos taurus	456	uniprot_reviewed
+OOF-acyltransfer-PF01553-O80437	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	O80437	GPAT6_ARATH	Arabidopsis thaliana	501	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q54DX7	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q54DX7	TAZ_DICDI	Dictyostelium discoideum	285	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q8L4Y2	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q8L4Y2	LPAT4_ARATH	Arabidopsis thaliana	378	uniprot_reviewed
+OOF-acyltransfer-PF01553-P38226	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	P38226	CST26_YEAST	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	397	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q9LMM0	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q9LMM0	GPAT4_ARATH	Arabidopsis thaliana	503	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q43307	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q43307	PLSB_ARATH	Arabidopsis thaliana	459	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q924S1	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q924S1	PLCD_RAT	Rattus norvegicus	378	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q9LHN4	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q9LHN4	LPAT5_ARATH	Arabidopsis thaliana	375	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q9ZV87	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q9ZV87	NAPES_ARATH	Arabidopsis thaliana	284	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q0VCR6	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q0VCR6	DIESL_BOVIN	Bos taurus	334	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q12185	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q12185	YD018_YEAST	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	396	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q9CAY3	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q9CAY3	GPAT5_ARATH	Arabidopsis thaliana	502	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q9LLY4	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q9LLY4	LPAT1_BRANA	Brassica napus	344	uniprot_reviewed
+OOF-acyltransfer-PF01553-D5AQD5	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	D5AQD5	OLSA_RHOCB	Rhodobacter capsulatus (strain ATCC BAA-309 / NBRC 16581 / SB1003)	276	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q6IV77	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q6IV77	TAZ_MACMU	Macaca mulatta	262	uniprot_reviewed
+OOF-acyltransfer-PF01553-K7PEY4	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	K7PEY4	RAM2_MEDTR	Medicago truncatula	526	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q6IV78	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q6IV78	TAZ_SAISC	Saimiri sciureus	262	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q5R6J7	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q5R6J7	GPAT4_PONAB	Pongo abelii	456	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q5ZJD8	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q5ZJD8	DIESL_CHICK	Gallus gallus	332	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q6IV84	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q6IV84	TAZ_PANTR	Pan troglodytes	262	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q6IV82	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q6IV82	TAZ_PONPY	Pongo pygmaeus	262	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q9I7C1	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q9I7C1	PLSC_PSEAE	Pseudomonas aeruginosa (strain ATCC 15692 / DSM 22644 / CIP 104116 / JCM 14847 / LMG 12228 / 1C / PRS 101 / PAO1)	257	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q9LHS7	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q9LHS7	GPAT7_ARATH	Arabidopsis thaliana	500	uniprot_reviewed
+OOF-acyltransfer-PF01553-A3KGT9	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	A3KGT9	GPT3L_DANRE	Danio rerio	443	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q9D5U0	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q9D5U0	PCT2B_MOUSE	Mus musculus	516	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q9FZ22	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q9FZ22	GPAT2_ARATH	Arabidopsis thaliana	530	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q9SYC8	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q9SYC8	LPAT3_ARATH	Arabidopsis thaliana	376	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q9SYJ2	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q9SYJ2	GPAT3_ARATH	Arabidopsis thaliana	520	uniprot_reviewed
+OOF-acyltransfer-PF01553-A4IF87	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	A4IF87	GNPAT_BOVIN	Bos taurus	680	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q22267	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q22267	PLC2_CAEEL	Caenorhabditis elegans	282	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q4V8A1	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q4V8A1	PCT2B_RAT	Rattus norvegicus	517	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q5E9R2	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q5E9R2	PLCD_BOVIN	Bos taurus	378	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q93841	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q93841	PLC1_CAEEL	Caenorhabditis elegans	262	uniprot_reviewed
+OOF-acyltransfer-PF01553-P44848	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	P44848	PLSC_HAEIN	Haemophilus influenzae (strain ATCC 51907 / DSM 11121 / KW20 / Rd)	240	uniprot_reviewed
+OOF-acyltransfer-PF01553-Q42870	acyltransfer	PF01553	Lysophospholipid acyltransferase (LPLAT)	Q42870	PLSC_LIMDO	Limnanthes douglasii	281	uniprot_reviewed
+OOF-unrelated-PF00069-O00506	unrelated	PF00069	Protein kinase domain	O00506	STK25_HUMAN	Homo sapiens	426	uniprot_reviewed
+OOF-unrelated-PF00069-O14757	unrelated	PF00069	Protein kinase domain	O14757	CHK1_HUMAN	Homo sapiens	476	uniprot_reviewed
+OOF-unrelated-PF00069-O94768	unrelated	PF00069	Protein kinase domain	O94768	ST17B_HUMAN	Homo sapiens	372	uniprot_reviewed
+OOF-unrelated-PF00069-P11801	unrelated	PF00069	Protein kinase domain	P11801	KPSH1_HUMAN	Homo sapiens	424	uniprot_reviewed
+OOF-unrelated-PF00069-P17252	unrelated	PF00069	Protein kinase domain	P17252	KPCA_HUMAN	Homo sapiens	672	uniprot_reviewed
+OOF-unrelated-PF00069-P20794	unrelated	PF00069	Protein kinase domain	P20794	MAK_HUMAN	Homo sapiens	623	uniprot_reviewed
+OOF-unrelated-PF00069-P25098	unrelated	PF00069	Protein kinase domain	P25098	GRK2_HUMAN	Homo sapiens	689	uniprot_reviewed
+OOF-unrelated-PF00069-P27037	unrelated	PF00069	Protein kinase domain	P27037	AVR2A_HUMAN	Homo sapiens	513	uniprot_reviewed
+OOF-unrelated-PF00069-P32298	unrelated	PF00069	Protein kinase domain	P32298	GRK4_HUMAN	Homo sapiens	578	uniprot_reviewed
+OOF-unrelated-PF00069-P36897	unrelated	PF00069	Protein kinase domain	P36897	TGFR1_HUMAN	Homo sapiens	503	uniprot_reviewed
+OOF-unrelated-PF00069-P48730	unrelated	PF00069	Protein kinase domain	P48730	KC1D_HUMAN	Homo sapiens	415	uniprot_reviewed
+OOF-unrelated-PF00069-P49137	unrelated	PF00069	Protein kinase domain	P49137	MAPK2_HUMAN	Homo sapiens	400	uniprot_reviewed
+OOF-unrelated-PF00069-P49761	unrelated	PF00069	Protein kinase domain	P49761	CLK3_HUMAN	Homo sapiens	490	uniprot_reviewed
+OOF-unrelated-PF00069-P51817	unrelated	PF00069	Protein kinase domain	P51817	PRKX_HUMAN	Homo sapiens	358	uniprot_reviewed
+OOF-unrelated-PF00069-P51956	unrelated	PF00069	Protein kinase domain	P51956	NEK3_HUMAN	Homo sapiens	506	uniprot_reviewed
+OOF-unrelated-PF00069-Q00537	unrelated	PF00069	Protein kinase domain	Q00537	CDK17_HUMAN	Homo sapiens	523	uniprot_reviewed
+OOF-unrelated-PF00069-Q13043	unrelated	PF00069	Protein kinase domain	Q13043	STK4_HUMAN	Homo sapiens	487	uniprot_reviewed
+OOF-unrelated-PF00069-Q13177	unrelated	PF00069	Protein kinase domain	Q13177	PAK2_HUMAN	Homo sapiens	524	uniprot_reviewed
+OOF-unrelated-PF00069-Q13705	unrelated	PF00069	Protein kinase domain	Q13705	AVR2B_HUMAN	Homo sapiens	512	uniprot_reviewed
+OOF-unrelated-PF00069-Q13976	unrelated	PF00069	Protein kinase domain	Q13976	KGP1_HUMAN	Homo sapiens	671	uniprot_reviewed
+OOF-unrelated-PF00069-Q15835	unrelated	PF00069	Protein kinase domain	Q15835	GRK1_HUMAN	Homo sapiens	563	uniprot_reviewed
+OOF-unrelated-PF00069-Q7RTN6	unrelated	PF00069	Protein kinase domain	Q7RTN6	STRAA_HUMAN	Homo sapiens	431	uniprot_reviewed
+OOF-unrelated-PF00069-Q8IU85	unrelated	PF00069	Protein kinase domain	Q8IU85	KCC1D_HUMAN	Homo sapiens	385	uniprot_reviewed
+OOF-unrelated-PF00069-Q8IVW4	unrelated	PF00069	Protein kinase domain	Q8IVW4	CDKL3_HUMAN	Homo sapiens	592	uniprot_reviewed
+OOF-unrelated-PF00069-Q8NCB2	unrelated	PF00069	Protein kinase domain	Q8NCB2	CAMKV_HUMAN	Homo sapiens	501	uniprot_reviewed
+OOF-unrelated-PF00069-Q92630	unrelated	PF00069	Protein kinase domain	Q92630	DYRK2_HUMAN	Homo sapiens	601	uniprot_reviewed
+OOF-unrelated-PF00069-Q96GD4	unrelated	PF00069	Protein kinase domain	Q96GD4	AURKB_HUMAN	Homo sapiens	344	uniprot_reviewed
+OOF-unrelated-PF00069-Q96RU8	unrelated	PF00069	Protein kinase domain	Q96RU8	TRIB1_HUMAN	Homo sapiens	372	uniprot_reviewed
+OOF-unrelated-PF00069-Q99759	unrelated	PF00069	Protein kinase domain	Q99759	M3K3_HUMAN	Homo sapiens	626	uniprot_reviewed
+OOF-unrelated-PF00069-Q9UEE5	unrelated	PF00069	Protein kinase domain	Q9UEE5	ST17A_HUMAN	Homo sapiens	414	uniprot_reviewed
+OOF-unrelated-PF00069-Q9UEW8	unrelated	PF00069	Protein kinase domain	Q9UEW8	STK39_HUMAN	Homo sapiens	545	uniprot_reviewed
+OOF-unrelated-PF00069-Q9UQB9	unrelated	PF00069	Protein kinase domain	Q9UQB9	AURKC_HUMAN	Homo sapiens	309	uniprot_reviewed
+OOF-unrelated-PF00069-Q9Y6M4	unrelated	PF00069	Protein kinase domain	Q9Y6M4	KC1G3_HUMAN	Homo sapiens	447	uniprot_reviewed
+OOF-unrelated-PF00069-O15530	unrelated	PF00069	Protein kinase domain	O15530	PDPK1_HUMAN	Homo sapiens	556	uniprot_reviewed
+OOF-unrelated-PF00069-O43187	unrelated	PF00069	Protein kinase domain	O43187	IRAK2_HUMAN	Homo sapiens	625	uniprot_reviewed
+OOF-unrelated-PF00069-O94921	unrelated	PF00069	Protein kinase domain	O94921	CDK14_HUMAN	Homo sapiens	469	uniprot_reviewed
+OOF-unrelated-PF00069-O96013	unrelated	PF00069	Protein kinase domain	O96013	PAK4_HUMAN	Homo sapiens	591	uniprot_reviewed
+OOF-unrelated-PF00069-P34947	unrelated	PF00069	Protein kinase domain	P34947	GRK5_HUMAN	Homo sapiens	590	uniprot_reviewed
+OOF-unrelated-PF00069-P41743	unrelated	PF00069	Protein kinase domain	P41743	KPCI_HUMAN	Homo sapiens	596	uniprot_reviewed
+OOF-unrelated-PF00069-P46734	unrelated	PF00069	Protein kinase domain	P46734	MP2K3_HUMAN	Homo sapiens	347	uniprot_reviewed
+OOF-unrelated-PF00069-P50613	unrelated	PF00069	Protein kinase domain	P50613	CDK7_HUMAN	Homo sapiens	346	uniprot_reviewed
+OOF-unrelated-PF00069-P53779	unrelated	PF00069	Protein kinase domain	P53779	MK10_HUMAN	Homo sapiens	464	uniprot_reviewed
+OOF-unrelated-PF00069-Q00532	unrelated	PF00069	Protein kinase domain	Q00532	CDKL1_HUMAN	Homo sapiens	357	uniprot_reviewed
+OOF-unrelated-PF00069-Q00535	unrelated	PF00069	Protein kinase domain	Q00535	CDK5_HUMAN	Homo sapiens	292	uniprot_reviewed
+OOF-unrelated-PF00069-Q00536	unrelated	PF00069	Protein kinase domain	Q00536	CDK16_HUMAN	Homo sapiens	496	uniprot_reviewed
+OOF-unrelated-PF00069-Q02750	unrelated	PF00069	Protein kinase domain	Q02750	MP2K1_HUMAN	Homo sapiens	393	uniprot_reviewed
+OOF-unrelated-PF00069-Q05655	unrelated	PF00069	Protein kinase domain	Q05655	KPCD_HUMAN	Homo sapiens	676	uniprot_reviewed
+OOF-unrelated-PF00069-Q13153	unrelated	PF00069	Protein kinase domain	Q13153	PAK1_HUMAN	Homo sapiens	545	uniprot_reviewed
+OOF-unrelated-PF00069-Q13188	unrelated	PF00069	Protein kinase domain	Q13188	STK3_HUMAN	Homo sapiens	491	uniprot_reviewed
+OOF-unrelated-PF00069-Q13555	unrelated	PF00069	Protein kinase domain	Q13555	KCC2G_HUMAN	Homo sapiens	558	uniprot_reviewed
+OOF-unrelated-PF00069-Q15208	unrelated	PF00069	Protein kinase domain	Q15208	STK38_HUMAN	Homo sapiens	465	uniprot_reviewed
+OOF-unrelated-PF00069-Q16671	unrelated	PF00069	Protein kinase domain	Q16671	AMHR2_HUMAN	Homo sapiens	573	uniprot_reviewed
+OOF-unrelated-PF00069-Q6PHR2	unrelated	PF00069	Protein kinase domain	Q6PHR2	ULK3_HUMAN	Homo sapiens	472	uniprot_reviewed
+OOF-unrelated-PF00069-Q86SG6	unrelated	PF00069	Protein kinase domain	Q86SG6	NEK8_HUMAN	Homo sapiens	692	uniprot_reviewed
+OOF-unrelated-PF00069-Q86Y07	unrelated	PF00069	Protein kinase domain	Q86Y07	VRK2_HUMAN	Homo sapiens	508	uniprot_reviewed
+OOF-unrelated-PF00069-Q8IW41	unrelated	PF00069	Protein kinase domain	Q8IW41	MAPK5_HUMAN	Homo sapiens	473	uniprot_reviewed
+OOF-unrelated-PF00069-Q8IZL9	unrelated	PF00069	Protein kinase domain	Q8IZL9	CDK20_HUMAN	Homo sapiens	346	uniprot_reviewed
+OOF-unrelated-PF00069-Q8NG66	unrelated	PF00069	Protein kinase domain	Q8NG66	NEK11_HUMAN	Homo sapiens	645	uniprot_reviewed
+OOF-unrelated-PF00069-Q96NX5	unrelated	PF00069	Protein kinase domain	Q96NX5	KCC1G_HUMAN	Homo sapiens	476	uniprot_reviewed
+OOF-unrelated-PF00069-Q96PF2	unrelated	PF00069	Protein kinase domain	Q96PF2	TSSK2_HUMAN	Homo sapiens	358	uniprot_reviewed
+OOF-unrelated-PF00069-Q9C0K7	unrelated	PF00069	Protein kinase domain	Q9C0K7	STRAB_HUMAN	Homo sapiens	418	uniprot_reviewed
+OOF-unrelated-PF00069-Q9HCP0	unrelated	PF00069	Protein kinase domain	Q9HCP0	KC1G1_HUMAN	Homo sapiens	422	uniprot_reviewed
+OOF-unrelated-PF00069-Q9NSY0	unrelated	PF00069	Protein kinase domain	Q9NSY0	NRBP2_HUMAN	Homo sapiens	501	uniprot_reviewed
+OOF-unrelated-PF00069-Q9P1W9	unrelated	PF00069	Protein kinase domain	Q9P1W9	PIM2_HUMAN	Homo sapiens	311	uniprot_reviewed
+OOF-unrelated-PF00069-Q9UBS0	unrelated	PF00069	Protein kinase domain	Q9UBS0	KS6B2_HUMAN	Homo sapiens	482	uniprot_reviewed
+OOF-unrelated-PF00069-Q9UPE1	unrelated	PF00069	Protein kinase domain	Q9UPE1	SRPK3_HUMAN	Homo sapiens	567	uniprot_reviewed
+OOF-unrelated-PF00069-Q9UQM7	unrelated	PF00069	Protein kinase domain	Q9UQM7	KCC2A_HUMAN	Homo sapiens	478	uniprot_reviewed
+OOF-unrelated-PF00069-Q9Y616	unrelated	PF00069	Protein kinase domain	Q9Y616	IRAK3_HUMAN	Homo sapiens	596	uniprot_reviewed
+OOF-unrelated-PF00069-O75716	unrelated	PF00069	Protein kinase domain	O75716	STK16_HUMAN	Homo sapiens	305	uniprot_reviewed
+OOF-unrelated-PF00069-O75914	unrelated	PF00069	Protein kinase domain	O75914	PAK3_HUMAN	Homo sapiens	559	uniprot_reviewed
+OOF-unrelated-PF00069-P05129	unrelated	PF00069	Protein kinase domain	P05129	KPCG_HUMAN	Homo sapiens	697	uniprot_reviewed
+OOF-unrelated-PF00069-P05771	unrelated	PF00069	Protein kinase domain	P05771	KPCB_HUMAN	Homo sapiens	671	uniprot_reviewed
+OOF-unrelated-PF00069-P11309	unrelated	PF00069	Protein kinase domain	P11309	PIM1_HUMAN	Homo sapiens	313	uniprot_reviewed
+OOF-unrelated-PF00069-P23443	unrelated	PF00069	Protein kinase domain	P23443	KS6B1_HUMAN	Homo sapiens	525	uniprot_reviewed
+OOF-unrelated-PF00069-P24723	unrelated	PF00069	Protein kinase domain	P24723	KPCL_HUMAN	Homo sapiens	683	uniprot_reviewed
+OOF-unrelated-PF00069-P27361	unrelated	PF00069	Protein kinase domain	P27361	MK03_HUMAN	Homo sapiens	379	uniprot_reviewed
+OOF-unrelated-PF00069-P28482	unrelated	PF00069	Protein kinase domain	P28482	MK01_HUMAN	Homo sapiens	360	uniprot_reviewed
+OOF-unrelated-PF00069-P31152	unrelated	PF00069	Protein kinase domain	P31152	MK04_HUMAN	Homo sapiens	587	uniprot_reviewed
+OOF-unrelated-PF00069-P43250	unrelated	PF00069	Protein kinase domain	P43250	GRK6_HUMAN	Homo sapiens	576	uniprot_reviewed
+OOF-unrelated-PF00069-P45984	unrelated	PF00069	Protein kinase domain	P45984	MK09_HUMAN	Homo sapiens	424	uniprot_reviewed
+OOF-unrelated-PF00069-P45985	unrelated	PF00069	Protein kinase domain	P45985	MP2K4_HUMAN	Homo sapiens	399	uniprot_reviewed
+OOF-unrelated-PF00069-P48729	unrelated	PF00069	Protein kinase domain	P48729	KC1A_HUMAN	Homo sapiens	337	uniprot_reviewed
+OOF-unrelated-PF00069-P49760	unrelated	PF00069	Protein kinase domain	P49760	CLK2_HUMAN	Homo sapiens	499	uniprot_reviewed
+OOF-unrelated-PF00069-P50750	unrelated	PF00069	Protein kinase domain	P50750	CDK9_HUMAN	Homo sapiens	372	uniprot_reviewed
+OOF-unrelated-PF00069-P52564	unrelated	PF00069	Protein kinase domain	P52564	MP2K6_HUMAN	Homo sapiens	334	uniprot_reviewed
+OOF-unrelated-PF00069-P78368	unrelated	PF00069	Protein kinase domain	P78368	KC1G2_HUMAN	Homo sapiens	415	uniprot_reviewed
+OOF-unrelated-PF00069-Q09013	unrelated	PF00069	Protein kinase domain	Q09013	DMPK_HUMAN	Homo sapiens	629	uniprot_reviewed
+OOF-unrelated-PF00069-Q13131	unrelated	PF00069	Protein kinase domain	Q13131	AAPK1_HUMAN	Homo sapiens	559	uniprot_reviewed
+OOF-unrelated-PF00069-Q13163	unrelated	PF00069	Protein kinase domain	Q13163	MP2K5_HUMAN	Homo sapiens	448	uniprot_reviewed
+OOF-unrelated-PF00069-Q16539	unrelated	PF00069	Protein kinase domain	Q16539	MK14_HUMAN	Homo sapiens	360	uniprot_reviewed
+OOF-unrelated-PF00069-Q16566	unrelated	PF00069	Protein kinase domain	Q16566	KCC4_HUMAN	Homo sapiens	473	uniprot_reviewed
+OOF-unrelated-PF00069-Q16644	unrelated	PF00069	Protein kinase domain	Q16644	MAPK3_HUMAN	Homo sapiens	382	uniprot_reviewed
+OOF-unrelated-PF00069-Q6P2M8	unrelated	PF00069	Protein kinase domain	Q6P2M8	KCC1B_HUMAN	Homo sapiens	343	uniprot_reviewed
+OOF-unrelated-PF00069-Q86V86	unrelated	PF00069	Protein kinase domain	Q86V86	PIM3_HUMAN	Homo sapiens	326	uniprot_reviewed
+OOF-unrelated-PF00069-Q8IY84	unrelated	PF00069	Protein kinase domain	Q8IY84	NIM1_HUMAN	Homo sapiens	436	uniprot_reviewed
+OOF-unrelated-PF00069-Q8N165	unrelated	PF00069	Protein kinase domain	Q8N165	PDK1L_HUMAN	Homo sapiens	341	uniprot_reviewed
+OOF-unrelated-PF00069-Q8N2I9	unrelated	PF00069	Protein kinase domain	Q8N2I9	STK40_HUMAN	Homo sapiens	435	uniprot_reviewed
+OOF-unrelated-PF00069-Q8NE63	unrelated	PF00069	Protein kinase domain	Q8NE63	HIPK4_HUMAN	Homo sapiens	616	uniprot_reviewed
+OOF-unrelated-PF00069-Q8NEV1	unrelated	PF00069	Protein kinase domain	Q8NEV1	CSK23_HUMAN	Homo sapiens	391	uniprot_reviewed
+OOF-unrelated-PF00069-Q8TAS1	unrelated	PF00069	Protein kinase domain	Q8TAS1	UHMK1_HUMAN	Homo sapiens	419	uniprot_reviewed
+OOF-unrelated-PF00042-Q54D73	unrelated	PF00042	Globin	Q54D73	FHBB_DICDI	Dictyostelium discoideum	423	uniprot_reviewed
+OOF-unrelated-PF00042-P39676	unrelated	PF00042	Globin	P39676	FHP_YEAST	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	399	uniprot_reviewed
+OOF-unrelated-PF00042-P49852	unrelated	PF00042	Globin	P49852	HMP_BACSU	Bacillus subtilis (strain 168)	399	uniprot_reviewed
+OOF-unrelated-PF00042-Q9UAG7	unrelated	PF00042	Globin	Q9UAG7	FHBA_DICDI	Dictyostelium discoideum	397	uniprot_reviewed
+OOF-unrelated-PF00042-P24232	unrelated	PF00042	Globin	P24232	HMP_ECOLI	Escherichia coli (strain K12)	396	uniprot_reviewed
+OOF-unrelated-PF00042-Q47266	unrelated	PF00042	Globin	Q47266	HMP_DICD3	Dickeya dadantii (strain 3937)	395	uniprot_reviewed
+OOF-unrelated-PF00042-E2RTZ4	unrelated	PF00042	Globin	E2RTZ4	HMP_GIAIC	Giardia intestinalis (strain ATCC 50803 / WB clone C6)	458	uniprot_reviewed
+OOF-unrelated-PF00042-P26353	unrelated	PF00042	Globin	P26353	HMP_SALTY	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	396	uniprot_reviewed
+OOF-unrelated-PF00042-P39662	unrelated	PF00042	Globin	P39662	HMP_CUPNH	Cupriavidus necator (strain ATCC 17699 / DSM 428 / KCTC 22496 / NCIMB 10442 / H16 / Stanier 337)	403	uniprot_reviewed
+OOF-unrelated-PF00042-Q59MV9	unrelated	PF00042	Globin	Q59MV9	FHP_CANAL	Candida albicans (strain SC5314 / ATCC MYA-2876)	398	uniprot_reviewed
+OOF-unrelated-PF00042-A0A072ULZ1	unrelated	PF00042	Globin	A0A072ULZ1	GLB12_MEDTR	Medicago truncatula	351	uniprot_reviewed
+OOF-unrelated-PF00042-Q03331	unrelated	PF00042	Globin	Q03331	FHP_CANNO	Candida norvegensis	390	uniprot_reviewed
+OOF-unrelated-PF00042-Q8ZCR0	unrelated	PF00042	Globin	Q8ZCR0	HMP_YERPE	Yersinia pestis	396	uniprot_reviewed
+OOF-unrelated-PF00042-Q9URY5	unrelated	PF00042	Globin	Q9URY5	FHP_SCHPO	Schizosaccharomyces pombe (strain 972 / ATCC 24843)	427	uniprot_reviewed
+OOF-unrelated-PF00042-Q18086	unrelated	PF00042	Globin	Q18086	GLOB6_CAEEL	Caenorhabditis elegans	389	uniprot_reviewed
+OOF-unrelated-PF00042-C6LR75	unrelated	PF00042	Globin	C6LR75	HMP_GIAIB	Giardia intestinalis (strain ATCC 50581 / GS clone H7)	458	uniprot_reviewed
+OOF-unrelated-PF00042-P40609	unrelated	PF00042	Globin	P40609	HMP_VIBPA	Vibrio parahaemolyticus serotype O3:K6 (strain RIMD 2210633)	394	uniprot_reviewed
+OOF-unrelated-PF00042-Q73B49	unrelated	PF00042	Globin	Q73B49	HMP_BACC1	Bacillus cereus (strain ATCC 10987 / NRS 248)	402	uniprot_reviewed
+OOF-unrelated-PF00042-Q7ABK6	unrelated	PF00042	Globin	Q7ABK6	HMP_ECO57	Escherichia coli O157:H7	396	uniprot_reviewed
+OOF-unrelated-PF00042-Q7C0F9	unrelated	PF00042	Globin	Q7C0F9	HMP_SHIFL	Shigella flexneri	396	uniprot_reviewed
+OOF-unrelated-PF00042-Q7TTP2	unrelated	PF00042	Globin	Q7TTP2	HMP_BORPA	Bordetella parapertussis (strain 12822 / ATCC BAA-587 / NCTC 13253)	402	uniprot_reviewed
+OOF-unrelated-PF00042-Q87F90	unrelated	PF00042	Globin	Q87F90	HMP_XYLFT	Xylella fastidiosa (strain Temecula1 / ATCC 700964)	397	uniprot_reviewed
+OOF-unrelated-PF00042-Q8FF30	unrelated	PF00042	Globin	Q8FF30	HMP_ECOL6	Escherichia coli O6:H1 (strain CFT073 / ATCC 700928 / UPEC)	396	uniprot_reviewed
+OOF-unrelated-PF00042-Q57LF5	unrelated	PF00042	Globin	Q57LF5	HMP_SALCH	Salmonella choleraesuis (strain SC-B67)	396	uniprot_reviewed
+OOF-unrelated-PF00042-Q6D245	unrelated	PF00042	Globin	Q6D245	HMP_PECAS	Pectobacterium atrosepticum (strain SCRI 1043 / ATCC BAA-672)	396	uniprot_reviewed
+OOF-unrelated-PF00042-Q6LM37	unrelated	PF00042	Globin	Q6LM37	HMP_PHOPR	Photobacterium profundum (strain SS9)	394	uniprot_reviewed
+OOF-unrelated-PF00042-Q7UIY1	unrelated	PF00042	Globin	Q7UIY1	HMP_RHOBA	Rhodopirellula baltica (strain DSM 10527 / NCIMB 13988 / SH1)	408	uniprot_reviewed
+OOF-unrelated-PF00042-Q81FW4	unrelated	PF00042	Globin	Q81FW4	HMP_BACCR	Bacillus cereus (strain ATCC 14579 / DSM 31 / CCUG 7414 / JCM 2152 / NBRC 15305 / NCIMB 9373 / NCTC 2599 / NRRL B-3711)	402	uniprot_reviewed
+OOF-unrelated-PF00042-Q81T23	unrelated	PF00042	Globin	Q81T23	HMP_BACAN	Bacillus anthracis	402	uniprot_reviewed
+OOF-unrelated-PF00042-Q8ETH0	unrelated	PF00042	Globin	Q8ETH0	HMP_OCEIH	Oceanobacillus iheyensis (strain DSM 14371 / CIP 107618 / JCM 11309 / KCTC 3954 / HTE831)	406	uniprot_reviewed
+OOF-unrelated-PF00042-E1F8Q4	unrelated	PF00042	Globin	E1F8Q4	HMP1_GIAIA	Giardia intestinalis (strain P15)	457	uniprot_reviewed
+OOF-unrelated-PF00042-Q6HLA6	unrelated	PF00042	Globin	Q6HLA6	HMP_BACHK	Bacillus thuringiensis subsp. konkukian (strain 97-27)	402	uniprot_reviewed
+OOF-unrelated-PF00042-Q7TTP0	unrelated	PF00042	Globin	Q7TTP0	HMP_BORPE	Bordetella pertussis (strain Tohama I / ATCC BAA-589 / NCTC 13251)	402	uniprot_reviewed
+OOF-unrelated-PF00042-Q8Z4M3	unrelated	PF00042	Globin	Q8Z4M3	HMP_SALTI	Salmonella typhi	396	uniprot_reviewed
+OOF-unrelated-PF00042-Q9RC40	unrelated	PF00042	Globin	Q9RC40	HMP_HALH5	Halalkalibacterium halodurans (strain ATCC BAA-125 / DSM 18197 / FERM 7344 / JCM 9153 / C-125)	411	uniprot_reviewed
+OOF-unrelated-PF00042-A0A072TK64	unrelated	PF00042	Globin	A0A072TK64	GLB13_MEDTR	Medicago truncatula	349	uniprot_reviewed
+OOF-unrelated-PF00042-Q5PIH6	unrelated	PF00042	Globin	Q5PIH6	HMP_SALPA	Salmonella paratyphi A (strain ATCC 9150 / SARB42)	396	uniprot_reviewed
+OOF-unrelated-PF00042-Q7NSD8	unrelated	PF00042	Globin	Q7NSD8	HMP_CHRVO	Chromobacterium violaceum (strain ATCC 12472 / DSM 30191 / JCM 1249 / CCUG 213 / NBRC 12614 / NCIMB 9131 / NCTC 9757 / MK)	404	uniprot_reviewed
+OOF-unrelated-PF00042-Q7WUM8	unrelated	PF00042	Globin	Q7WUM8	HMP_RHIME	Rhizobium meliloti (strain 1021)	403	uniprot_reviewed
+OOF-unrelated-PF00042-Q8GAZ4	unrelated	PF00042	Globin	Q8GAZ4	HMP_BURST	Burkholderia sp. (strain TH2)	393	uniprot_reviewed
+OOF-unrelated-PF00042-Q9KMY3	unrelated	PF00042	Globin	Q9KMY3	HMP_VIBCH	Vibrio cholerae serotype O1 (strain ATCC 39315 / El Tor Inaba N16961)	394	uniprot_reviewed
+OOF-unrelated-PF00042-Q9PH91	unrelated	PF00042	Globin	Q9PH91	HMP_XYLFA	Xylella fastidiosa (strain 9a5c)	397	uniprot_reviewed
+OOF-unrelated-PF00042-E1F8H4	unrelated	PF00042	Globin	E1F8H4	HMP2_GIAIA	Giardia intestinalis (strain P15)	457	uniprot_reviewed
+OOF-unrelated-PF00042-P28316	unrelated	PF00042	Globin	P28316	GLB_ASCSU	Ascaris suum	338	uniprot_reviewed
+OOF-unrelated-PF00042-Q7MH09	unrelated	PF00042	Globin	Q7MH09	HMP_VIBVY	Vibrio vulnificus (strain YJ016)	394	uniprot_reviewed
+OOF-unrelated-PF00042-Q7N215	unrelated	PF00042	Globin	Q7N215	HMP_PHOLL	Photorhabdus laumondii subsp. laumondii (strain DSM 15139 / CIP 105565 / TT01)	396	uniprot_reviewed
+OOF-unrelated-PF00042-Q88PP0	unrelated	PF00042	Globin	Q88PP0	HMP_PSEPK	Pseudomonas putida (strain ATCC 47054 / DSM 6125 / CFBP 8728 / NCIMB 11950 / KT2440)	392	uniprot_reviewed
+OOF-unrelated-PF00042-Q8DCU2	unrelated	PF00042	Globin	Q8DCU2	HMP_VIBVU	Vibrio vulnificus (strain CMCP6)	394	uniprot_reviewed
+OOF-unrelated-PF00042-Q9I0H4	unrelated	PF00042	Globin	Q9I0H4	HMP_PSEAE	Pseudomonas aeruginosa (strain ATCC 15692 / DSM 22644 / CIP 104116 / JCM 14847 / LMG 12228 / 1C / PRS 101 / PAO1)	393	uniprot_reviewed
+OOF-unrelated-PF00042-Q9RYR5	unrelated	PF00042	Globin	Q9RYR5	HMP_DEIRA	Deinococcus radiodurans (strain ATCC 13939 / DSM 20539 / JCM 16871 / CCUG 27074 / LMG 4051 / NBRC 15346 / NCIMB 9279 / VKM B-1422 / R1)	403	uniprot_reviewed
+OOF-unrelated-PF00042-P53857	unrelated	PF00042	Globin	P53857	YNX4_YEAST	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	426	uniprot_reviewed
+OOF-unrelated-PF00042-Q19601	unrelated	PF00042	Globin	Q19601	GLB13_CAEEL	Caenorhabditis elegans	282	uniprot_reviewed
+OOF-unrelated-PF00042-P26914	unrelated	PF00042	Globin	P26914	GLB_PSEDC	Pseudoterranova decipiens	333	uniprot_reviewed
+OOF-unrelated-PF00042-Q09240	unrelated	PF00042	Globin	Q09240	GLOB9_CAEEL	Caenorhabditis elegans	249	uniprot_reviewed
+OOF-unrelated-PF00042-A8XGY6	unrelated	PF00042	Globin	A8XGY6	GLOB9_CAEBR	Caenorhabditis briggsae	244	uniprot_reviewed
+SHUF-Sfal_HFT-like_KAH8954438.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Sfal_HFT-like_KAH8954438.1	NA	447	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Sneo_AAT10247_BCJ78484.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Sneo_AAT10247_BCJ78484.1	NA	442	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Cang_AT20_QLI57449.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Cang_AT20_QLI57449.1	NA	456	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Some_HCT_EFJ20018.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Some_HCT_EFJ20018.1	NA	451	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Epla_AAT1-2_BDW80082.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Epla_AAT1-2_BDW80082.1	NA	436	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Abel_TS_WPF47615.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Abel_TS_WPF47615.1	NA	436	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Aeri_AT9_AIC83789.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Aeri_AT9_AIC83789.1	NA	432	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Vhyb_3MAT1_AAS77402.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Vhyb_3MAT1_AAS77402.1	NA	461	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Snig_AGAT1_WES72146.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Snig_AGAT1_WES72146.1	NA	451	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Sbic_FMT_EES15804.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Sbic_FMT_EES15804.1	NA	440	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Sgla_HQT1_WYJ75404.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Sgla_HQT1_WYJ75404.1	NA	427	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Pscu_RAS_CAK55166.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Pscu_RAS_CAK55166.1	NA	430	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Epla_SAT1-2_BDW80076.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Epla_SAT1-2_BDW80076.1	NA	442	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Lpur_3MAT1_AAS77404.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Lpur_3MAT1_AAS77404.1	NA	461	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Stub_FHT_NP_001275190.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Stub_FHT_NP_001275190.1	NA	433	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Wvil_BAT1_WvBAHD8	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Wvil_BAT1_WvBAHD8	NA	458	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Dvar_3MAT_AAO12206.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Dvar_3MAT_AAO12206.1	NA	460	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Stub_COSY_M0ZYT4	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Stub_COSY_M0ZYT4	NA	444	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Slyc_ASAT3_AJF98582.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Slyc_ASAT3_AJF98582.1	NA	430	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Hann_HQT2_QBM78939.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Hann_HQT2_QBM78939.1	NA	440	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Tmed_BAHD6-13_BEK82039.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Tmed_BAHD6-13_BEK82039.1	NA	458	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Mtru_MAT1_ABY91220.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Mtru_MAT1_ABY91220.1	NA	472	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Vvin_SHT_QNO39112.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Vvin_SHT_QNO39112.1	NA	456	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Ecoc_CS_AGT56097.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Ecoc_CS_AGT56097.1	NA	437	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Cint_SHT2_AXY93626.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Cint_SHT2_AXY93626.1	NA	452	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Tpra_HDT1_AXB87812.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Tpra_HDT1_AXB87812.1	NA	452	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Sbic_COSY_OQU75851.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Sbic_COSY_OQU75851.1	NA	456	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Taes_ACT2_AMY96376.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Taes_ACT2_AMY96376.1	NA	441	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Ecoc_HQT_AFF19203.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Ecoc_HQT_AFF19203.1	NA	433	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Epur_HMT_UHJ19789.2	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Epur_HMT_UHJ19789.2	NA	425	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Tant_HQT2_QBQ52948.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Tant_HQT2_QBQ52948.1	NA	439	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Rcom_SHT_QNO39108.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Rcom_SHT_QNO39108.1	NA	449	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Pnig_PAS_QUS53101.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Pnig_PAS_QUS53101.1	NA	460	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Pcam_HQT_QDF44406.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Pcam_HQT_QDF44406.1	NA	433	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Wvil_BAT6_WvBAHD28	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Wvil_BAT6_WvBAHD28	NA	435	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Vvin_AAT2_CBI26419.3	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Vvin_AAT2_CBI26419.3	NA	459	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Aeuc_AAT1_BDW80083.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Aeuc_AAT1_BDW80083.1	NA	437	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Smel_SHT_AKP24035.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Smel_SHT_AKP24035.1	NA	447	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Cint_HCT1_ANN12608.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Cint_HCT1_ANN12608.1	NA	434	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Pcam_RAS_QDF44407.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Pcam_RAS_QDF44407.1	NA	461	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Atha_5MAT_BAB01191.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Atha_5MAT_BAB01191.1	NA	449	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Dpin_3MAT_AAO12206.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Dpin_3MAT_AAO12206.1	NA	460	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Osat_MAT-2_BAG96218.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Osat_MAT-2_BAG96218.1	NA	488	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Arac_HPT1_QAA12830.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Arac_HPT1_QAA12830.1	NA	448	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Bmul_HQT1_BDR61289.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Bmul_HQT1_BDR61289.1	NA	439	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Asch_AKS1_URS65387.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Asch_AKS1_URS65387.1	NA	419	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Sbic_HCT_EES05411.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Sbic_HCT_EES05411.1	NA	448	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Cros_TAT_AQP25667.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Cros_TAT_AQP25667.1	NA	436	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Cint_HCT2_ANN12609.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Cint_HCT2_ANN12609.1	NA	430	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Paxi_ASAT4_AOR06334.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Paxi_ASAT4_AOR06334.1	NA	461	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Psom_SALAT_AAK73661.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Psom_SALAT_AAK73661.1	NA	474	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Phyb_AAT_AAW31948.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Phyb_AAT_AAW31948.1	NA	457	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Mdom_AAT1_AAU14879.2	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Mdom_AAT1_AAU14879.2	NA	455	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Ccro_HCT_WKA69991.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Ccro_HCT_WKA69991.1	NA	440	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Slyc_PHT2_UTQ10235.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Slyc_PHT2_UTQ10235.1	NA	443	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Dmor_3MAT3_BAF50706.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Dmor_3MAT3_BAF50706.1	NA	454	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Cros_DAT_AAC99311.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Cros_DAT_AAC99311.1	NA	439	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Mdom_SHT_ALF00095.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Mdom_SHT_ALF00095.1	NA	455	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Epla_AAT1-1_BDW80081.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Epla_AAT1-1_BDW80081.1	NA	436	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Csin_HCT2_THG02040.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Csin_HCT2_THG02040.1	NA	436	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Fana_SAAT_AAG13130.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Fana_SAAT_AAG13130.1	NA	452	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Tpra_HMT_ACI16631.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Tpra_HMT_ACI16631.1	NA	454	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Tcus_DBNTBT_AAM75818.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Tcus_DBNTBT_AAM75818.1	NA	441	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Hvul_ACT1-1_BAF97626	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Hvul_ACT1-1_BAF97626	NA	439	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Dcar_HCBT3_CAB06429.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Dcar_HCBT3_CAB06429.1	NA	445	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Maze_AT8824_KAJ4723782.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Maze_AT8824_KAJ4723782.1	NA	457	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Tcus_BAPT_AAL92459.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Tcus_BAPT_AAL92459.1	NA	445	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Ljap_HQT_ACZ52698.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Ljap_HQT_ACZ52698.1	NA	439	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Pcam_HCT_QDF44405.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Pcam_HCT_QDF44405.1	NA	430	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Rser_YAT_PQ801655	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Rser_YAT_PQ801655	NA	426	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Rcan_SHT_QNO39111.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Rcan_SHT_QNO39111.1	NA	469	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Rser_VS_CAD89104.2	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Rser_VS_CAD89104.2	NA	421	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Tcus_TBT_AAG38049.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Tcus_TBT_AAG38049.1	NA	440	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Osat_THT2_AAM74310.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Osat_THT2_AAM74310.1	NA	434	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Paxi_ASAT3_AOR06333.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Paxi_ASAT3_AOR06333.1	NA	430	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Paxi_ASAT1_AOR06331.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Paxi_ASAT1_AOR06331.1	NA	429	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Atha_SDT_AAC23766.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Atha_SDT_AAC23766.1	NA	451	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Sgla_HQT2_WYJ75406.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Sgla_HQT2_WYJ75406.1	NA	441	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Snig_ASAT2_WES72145.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Snig_ASAT2_WES72145.1	NA	442	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Cint_HQT3_ANN12612.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Cint_HQT3_ANN12612.1	NA	441	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Dmor_3MAT2_AAQ63616.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Dmor_3MAT2_AAQ63616.1	NA	460	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Ihol_3AT2_BAE94328.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Ihol_3AT2_BAE94328.1	NA	429	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Dlan_MAT1_QUW17232.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Dlan_MAT1_QUW17232.1	NA	457	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Cmel_AAT1_CAA94432.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Cmel_AAT1_CAA94432.1	NA	455	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Csat_HCT_AEJ88365.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Csat_HCT_AEJ88365.1	NA	430	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Atha_HHT1_AAL34170.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Atha_HHT1_AAL34170.1	NA	457	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Epep_BAHD12_NA	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Epep_BAHD12_NA	NA	448	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Epep_BAHD11_NA	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Epep_BAHD11_NA	NA	445	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Pnig_PHT1_BGB46908.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Pnig_PHT1_BGB46908.1	NA	443	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Snux_AT_UQZ09626.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Snux_AT_UQZ09626.1	NA	464	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Ibat_HQT_BAA87043.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Ibat_HQT_BAA87043.1	NA	431	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Lint_AAT-4_AIW81432.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Lint_AAT-4_AIW81432.1	NA	417	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Sric_SHT_AMB21755.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Sric_SHT_AMB21755.1	NA	447	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Lsat_BOS_QYL33117.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Lsat_BOS_QYL33117.1	NA	439	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Pcru_3MAT_AAO38058.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Pcru_3MAT_AAO38058.1	NA	461	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Sche_AAT10422_BCJ78482.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Sche_AAT10422_BCJ78482.1	NA	442	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Spot_AT_UQZ09635.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Spot_AT_UQZ09635.1	NA	461	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Sole_SOAP10_KNA12459.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Sole_SOAP10_KNA12459.1	NA	512	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Lery_SAT1_BBV14785.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Lery_SAT1_BBV14785.1	NA	438	shuffled:data/database/BAHDv8.pfam.fa
+SHUF-Epla_SAT2-2_BDW80079.1	shuffled	NA	Residue-shuffled BAHD (composition-matched null)	NA	Epla_SAT2-2_BDW80079.1	NA	441	shuffled:data/database/BAHDv8.pfam.fa

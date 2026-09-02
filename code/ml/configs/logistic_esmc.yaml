@@ -1,0 +1,56 @@
+# FuncPred-AI: logistic regression on ESMC embeddings, leave-one-cluster-out.
+#
+# One config file per reported result. The config hash names the results
+# directory, so every figure and table traces to exactly one run.
+#
+# Run:
+# python code/ml/run.py evaluate --config code/ml/configs/logistic_esmc.yaml
+
+data:
+  db: data/database/BAHDv8.pfam.og.json
+  db_sha256: 4ff43e35134a7e1e800821714f714649c05f135441cee1bfff6207e4e10c00b8
+  fasta: data/database/BAHDv8.pfam.fa
+  # Applies per ontology node, counted on training rows only.
+  min_positives: 5
+  # LOUGO@70 model selection trains on all 337. This weaker cluster-only
+  # supplement does the same. A temporal config is generated from the selected
+  # LOUGO candidate only after selection closes; it is not this run's holdout.
+  holdout: include
+
+features:
+  name: esmc-600m
+  # All-layer mean-pooled cache, shape (n_enzymes, n_layers, d). Built with
+  # LogitsConfig(return_mean_hidden_states=True) -- about 57 MB for the
+  # characterized set at 600M. This config fixes one layer throughout.
+  # Swap this path for the 6B cache to run the model-size comparison; that
+  # comparison is a config diff, not a separate script.
+  cache: data/ml/embeddings/esmc_600m_all_layers.npz
+
+splits:
+  # MMseqs2 connected components (--cluster-mode 1). CD-HIT is retired: its
+  # greedy seeding from the longest sequences left a length-confounded
+  # singleton set (R2/R3 comment 2).
+  grouping: cluster
+  min_seq_id: 0.7
+  # Guard against a degenerate split. At 0.7 over the v8 characterized set the
+  # largest component holds 21/337 sequences (6.2%), so this has headroom --
+  # but connected components chain transitively and the threshold scan should
+  # be re-run whenever the sequence set changes.
+  max_component_fraction: 0.5
+  # leave_one_group_out is the strict evaluation the reviewers asked for.
+  # group_kfold is the cheaper variant for iteration.
+  scheme: leave_one_group_out
+  # Inner, group-aware folds for hyperparameter search. Tuning happens here and
+  # nowhere else -- the previous stack tuned C on all rows with a plain KFold
+  # and then reported LOOCV using it.
+
+model:
+  family: logistic  # also: knn, random_forest, svm, mlp -- identical harness
+  # class_weight is absent by design and is not searchable. Balanced weighting
+  # distorts probabilities away from the prior and fights calibration, which is
+  # the deliverable. See models.assert_no_class_weight.
+  params:
+    layer__layer: 35
+    clf__penalty: l2
+    clf__solver: lbfgs
+    clf__C: 0.1

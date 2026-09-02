@@ -1,0 +1,19 @@
+name: fz-eval
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  # Minimal, pinned CPU environment for the cached-feature evaluation harness.
+  # Embedding generation is intentionally excluded from this environment.
+  - python=3.11
+  - numpy=1.26
+  - scipy=1.15
+  - scikit-learn=1.6
+  - pyyaml
+  - psutil
+  - pytest=8.3
+  - mmseqs2=18
+  - libgcc=15
+  - libgcc-ng=15
+  - libstdcxx=15
+  - libstdcxx-ng=15

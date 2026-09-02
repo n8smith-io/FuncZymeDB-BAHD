@@ -1,0 +1,83 @@
+# FuncPred-AI: logistic regression on ESMC embeddings, leave-one-OG-out.
+#
+# This is a selection-ineligible sensitivity ceiling on the common LOUGO@70
+# benchmark. Every enzyme is scored by a model that saw no member of its union
+# group, but the operating point was located from the same response surface and
+# cannot be promoted as FuncPred-AI.
+#
+# It is a cross-validation scheme rather than a carved-out test set on purpose.
+# At n=337 the binding constraint is dataset scale, so nothing is spent on a
+# holdout: all 337 train and all 337 are evaluated, each in the OG-unseen regime.
+#
+# Compare against logistic_esmc.yaml (leave-one-cluster-out) -- same data, same
+# model, strictly weaker holdout. The gap between the two is itself a reported
+# result: it is how much of the signal is orthology-shaped.
+#
+# OPERATING POINT: the maximum of our own response surface.
+#
+# Layer 33 with C=0.1 is where sensitivity_map.py peaks on the acceptor task
+# (0.2222 over the historical 46-node set). That maximum was found on the same folds
+# this run reports on, so this number is optimistically biased and must be
+# labelled as such wherever it appears -- it is a ceiling, not an estimate.
+#
+# It is run because the honest comparison needs both ends: the pre-declared
+# point in logistic_esmc600m_loogo_final.yaml owes nothing to these folds, and
+# the gap between the two is the price of the pre-declaration.
+#
+# Run:
+# python code/ml/run.py evaluate --config code/ml/configs/logistic_esmc600m_loogo_max.yaml
+
+evaluation:
+  regime: lougo_70_pid
+  role: sensitivity
+  selection_eligible: false
+
+data:
+  db: data/database/BAHDv8.pfam.og.json
+  db_sha256: 4ff43e35134a7e1e800821714f714649c05f135441cee1bfff6207e4e10c00b8
+  fasta: data/database/BAHDv8.pfam.fa
+  # Orthogroup assignment is read from the snapshot FuncPred-OG serves, so both
+  # arms group enzymes identically and the comparison is about the methods.
+  og_db: data/database/BAHDv8.pfam.og.json
+  # All 337. The OG-unseen condition is enforced by the folds, not by a carve-out,
+  # so spending 28 enzymes on a temporal holdout would answer a different
+  # question while costing 9% of the primary training population. The temporal
+  # run is retained as a separate single-shot evaluation.
+  holdout: include
+
+features:
+  name: esmc-600m
+  cache: data/ml/embeddings/esmc_600m_all_layers.npz
+
+splits:
+  # Union of the orthogroup and 0.7-cluster partitions. Leave-one-OG-out alone
+  # would leave a >=70%-identical sequence in training for the 17 enzymes whose
+  # cluster straddles two OGs, and "no characterized ortholog" would not be true
+  # of those folds. The union costs two folds (54 -> 52) and closes it.
+  grouping: cluster+orthogroup
+  min_seq_id: 0.7
+  # The largest orthogroup holds 76 of 337 (22.6%), so the default 0.5 guard has
+  # room -- but that one fold trains on 261 enzymes and should be reported
+  # separately rather than buried in the pooled estimate.
+  max_component_fraction: 0.5
+  scheme: leave_one_group_out
+  min_positive_groups: 2
+  min_negative_groups: 2
+  require_complete_predictions: true
+
+reporting:
+  co_primary_levels: [class, superclass]
+  secondary_levels: [pathway]
+  k_values: [1, 3]
+  group_bootstrap_replicates: 2000
+  bootstrap_alpha: 0.05
+  bootstrap_seed: 0
+
+model:
+  family: logistic
+  # A pinned point is one fit per node per fold -- minutes, not hours -- so this
+  # deliberately leaves the machine free for whatever else is running.
+  n_jobs: 8
+  params:
+    layer__layer: 33
+    clf__C: 0.1

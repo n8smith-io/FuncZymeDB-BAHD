@@ -1,0 +1,64 @@
+# Selection-eligible nested procedure: one complete LR configuration is shared
+# across every label node. The outer LOUGO@70 group is predicted exactly once.
+# The five final-depth candidates are architecture-neutral and matched across
+# model sizes; no layer observed on the exploratory surface is inserted alone.
+
+evaluation:
+  regime: lougo_70_pid
+  role: candidate_procedure
+  selection_eligible: true
+  selection_unit: complete_configuration
+
+acceptance_gate:
+  path: code/ml/configs/method_acceptance_gate.yaml
+  sha256: 9936bf8bd5275edf7543a13ec19b7a0fe6261a178143d67eddc2027b49d4f979
+
+data:
+  db: data/database/BAHDv8.pfam.og.json
+  db_sha256: 4ff43e35134a7e1e800821714f714649c05f135441cee1bfff6207e4e10c00b8
+  fasta: data/database/BAHDv8.pfam.fa
+  og_db: data/database/BAHDv8.pfam.og.json
+
+outer_folds:
+  source: data/ml/results/3c69acd2cc96/folds.json
+  enzyme_ids_source: data/ml/results/3c69acd2cc96/predictions_donor.npz
+  fold_hash: fb107319aa151a00d3c0a4af769a302a65632d8877ce2a118b9d57693c51c132
+
+representations:
+  - model_size: ESMC-600M
+    cache: data/ml/embeddings/esmc_600m_all_layers.npz
+    layers: [31, 32, 33, 34, 35]
+  - model_size: ESMC-6B
+    cache: data/ml/embeddings/esmc_6b_all_layers.npz
+    layers: [75, 76, 77, 78, 79]
+
+classifier:
+  penalty: l2
+  solver: lbfgs
+  C: [0.01, 0.1, 1.0]
+
+inner_cv:
+  scheme: deterministic_balanced_group_kfold
+  n_splits: 5
+  node_eligibility: two_class_in_every_inner_training_fold
+
+selection:
+  module_priority: donor_primary_acceptor_qualified
+  donor_noninferiority_margin: 0.03
+  practical_tolerance: 0.005
+  objective_order:
+    - donor_noninferiority_set
+    - min_class_superclass_macro_aupr
+    - mean_class_superclass_macro_aupr
+    - pathway_macro_aupr
+  model_preference: [ESMC-600M, ESMC-6B]
+  deterministic_tie_break:
+    - measured_model_size_feasibility
+    - nearest_final_layer
+    - nearest_registered_C_0.1
+    - lexical_candidate_key
+
+# Retained because the completed run hash and published provenance refer to
+# this legacy directory. New runs should override this with
+# data/ml/eval/global_configuration_lr.
+output_dir: data/ml/eval/bounded_global_lr

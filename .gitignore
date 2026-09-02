@@ -1,111 +1,107 @@
-# env / OS
+# Local environment and credentials
 .env
-.DS_Store
+.env.*
+!.env.example
+*.token
+*_token
 
-# large artifacts
-*.pdb
-*.pkl
-*.npy
-*.pt
-*.png
-*.svg
-*.pdf
-*.json
-
-# root-level regenerated sequence artifacts kept locally, not tracked
-/BAHDv7.fa
-/BAHDv7.pfam.fa
-
-# TSV files not essential for reproducibility
-/**/*.tsv
-!/*.tsv
-!/OG/**/*.tsv
-!/phylogeny/BAHDv7_XYchar/BAHDv7_XYchar.tsv
-
-# ignored directories: archives / data / outputs
-/archive/
-/archive/**
-/archive_ML/
-/archive_ML/**
-/og_sequences/
-/og_sequences/**
-/color/
-/color/**
-/BAHDv6_FP_OG_predictions/
-/BAHDv6_FP_OG_predictions/**
-/BLAST_DB_all_BAHD/
-/BLAST_DB_all_BAHD/**
-/figures/
-/figures/**
-/acc_don_net/
-/acc_don_net/**
-
-# public Pfam HMM files are not tracked
-/PF02458.hmm
-/PF02458.hmm.gz
-/PFAM/PF02458.hmm
-/PFAM/PF02458.hmm.gz
-
-# structure: ignore data-heavy structure directories
-/structure/BAHD_AF_generated_structures_1/
-/structure/BAHD_AF_generated_structures_1/**
-/structure/BAHD_AF_generated_structures_2/
-/structure/BAHD_AF_generated_structures_2/**
-/structure/BAHD_AF_generated_structures_all/
-/structure/BAHD_AF_generated_structures_all/**
-/structure/BAHDv7_structures/
-/structure/BAHDv7_structures/**
-/structure/missing_structures_1/
-/structure/missing_structures_1/**
-/structure/missing_structures_2/
-/structure/missing_structures_2/**
-/structure/old_structures/
-/structure/old_structures/**
-/structure/unchar_structures/
-/structure/unchar_structures/**
-
-# ML: ignore known data/output/reference directories
-/ML/cdhit/
-/ML/cdhit/**
-/ML/figures/
-/ML/figures/**
-/ML/results/
-/ML/results/**
-/ML/reference/
-/ML/reference/**
-/ML/prediction/og_ai_test_set_compare/
-/ML/prediction/og_ai_test_set_compare/**
-
-# phylogeny: ignore all generated phylogeny data/outputs
-/phylogeny/**
-
-# keep helper scripts anywhere under phylogeny
-!/phylogeny/
-!/phylogeny/**/
-!/phylogeny/**/*.py
-!/phylogeny/**/*.sh
-
-# explicitly kept assay data
-!/phylogeny/BAHDv7_XYchar/
-!/phylogeny/BAHDv7_XYchar/assay_sequences.fa
-!/phylogeny/BAHDv7_XYchar/BAHDv7_XYchar.tsv
-
-# FuncPred: generated work/cache/output files kept locally, not tracked
-/BAHDv7_FP_AI/work/
-/BAHDv7_FP_AI/work/**
-/BAHDv7_FP_OG/work/
-/BAHDv7_FP_OG/work/**
-
-# OG: keep scripts + reproducible TSVs
-/OG/*
-!/OG/**/
-!/OG/**/*.tsv
-!/OG/**/*.py
-!/OG/**/*.sh
-
-# generated OG artifact kept locally, not tracked
-/OG/BAHDv7_OG.json
-
-# Python
+# Python generated files
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*~
+.swp
+.swo
+
+# Local working notes and generated outputs
+archive/
+docs/
+results/
+scratch/
+
+# Everything under data/ is generated and regenerable from code/, EXCEPT the
+# curated source files re-included below. Each level is ignored explicitly
+# (`data/<area>/*`) before its keepers are negated -- a bare `!data/*/` would
+# re-open the whole subtree.
+data/*
+
+# database: hand-curated activity, compound, and manual sequence tables, plus
+# reusable blank database templates and the duplicate-sequence merge log
+# (records irreproducible manual choices about which header to keep; rewritten
+# in place by --merge_seqs)
+!data/database/
+data/database/*
+!data/database/BAHDv8_activity_data.tsv
+!data/database/BAHDv8_compound_data.tsv
+!data/database/BAHDv8_manual_seqs.fa
+!data/database/BAHDv8_seq_merge.log
+!data/database/templates/
+!data/database/templates/**
+# recovered v7 build output, seeds --seq_cache so a rebuild need not refetch
+!data/database/BAHDv7_seq_cache.fa
+
+# orthology: orthogroup assignments, the reference proteome sequences they
+# describe, and merged species lineages. Expensive to regenerate, consumed by
+# most downstream steps, and not reproducible from code/ -- the 85 source
+# proteomes and the OrthoFinder run that produced the table both live outside
+# this repo, so unchar_BAHD.fa is a curated input, not a build product.
+!data/orthology/
+data/orthology/*
+!data/orthology/BAHD_orthogroups.tsv
+!data/orthology/BAHDv8_species_lineages.tsv
+!data/orthology/unchar_BAHD.fa
+
+# phylo: curated XY-characterization assay set
+!data/phylo/
+data/phylo/*
+!data/phylo/BAHDv8_XYchar/
+data/phylo/BAHDv8_XYchar/*
+!data/phylo/BAHDv8_XYchar/BAHDv8_XYchar.tsv
+!data/phylo/BAHDv8_XYchar/assay_sequences.fa
+
+# ml: held-out test set and curated prediction inputs
+!data/ml/
+data/ml/*
+!data/ml/test_set.fa
+!data/ml/prediction_species.txt
+!data/ml/ids.txt
+
+# ml/eval: out-of-family evaluation panel. UniProt is a moving target, so a
+# re-fetch will not reproduce this panel -- the reported numbers refer to the
+# tracked copy, not to whatever UniProt returns later.
+!data/ml/eval/
+data/ml/eval/*
+!data/ml/eval/out_of_family_panel.verified.fa
+!data/ml/eval/out_of_family_panel.verified.provenance.tsv
+!data/ml/eval/out_of_family_panel.verification.tsv
+# Small, deterministic sidecars for the fully nested fixed-L33 superclass audit.
+!data/ml/eval/cross_class_superclass_nested_l33/
+!data/ml/eval/cross_class_superclass_nested_l33/42b4df69afe1/
+!data/ml/eval/cross_class_superclass_nested_l33/42b4df69afe1/**
+
+# reference: external schemas, genome lists, CLI tool audit
+!data/reference/
+data/reference/*
+!data/reference/npclassifier_schema.json
+!data/reference/phytozome_14_genomes.txt
+!data/reference/fz_cli_tools.yml
+
+# viz: the curated figure palette. color_choices.json records manual hue anchors
+# and the accepted output of a delta-E separation search, so re-running
+# code/viz/color_palette.py does not reproduce it -- it is an input, not a build
+# product, and every figure's category colors are read from it.
+!data/viz/
+data/viz/*
+!data/viz/color_choices.json
