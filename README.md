@@ -1,11 +1,12 @@
-# FuncZymeDB
+# FuncZymeDB-BAHD
 
-FuncZymeDB is a workflow for building a curated enzyme / compound / sequence
-database for a protein family and using those records to predict function for
-uncharacterized sequences. BAHD acyltransferases are the first family
-implemented with the workflow. The populated FZ-BAHD data, file names, and run
-sequence in this repository are a worked example that can be adapted to a new
-enzyme family.
+FuncZymeDB-BAHD is the BAHD acyltransferase instance of the FuncZymeDB workflow.
+It builds a curated enzyme / compound / sequence database and uses those
+records to predict function for uncharacterized sequences. This repository
+contains the populated FZ-BAHD data, family-specific code, trained models, and
+reproducible run sequence. New enzyme-family instances should start from the
+family-neutral [FuncZymeDB template](https://github.com/n8smith-io/FuncZymeDB)
+rather than copying this implementation.
 
 The repository is organized by analysis area. Each analysis-specific directory
 under `code/` includes a `methods.md` that documents the scientific purpose,
