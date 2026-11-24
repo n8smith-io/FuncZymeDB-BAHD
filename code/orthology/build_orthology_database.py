@@ -12,7 +12,7 @@ manuscript's orthogroup assignments come from a file whose generating command
 was not recorded anywhere in the repo. The search parameters are now pinned in
 `og_assignment.py`, and every run writes them into the output's log block.
 
-The default backend is MMseqs2 (plan 0.5/0.6, R2/R3 comment 2), so orthogroup
+The default backend is MMseqs2, so orthogroup
 assignment uses the same tool and the same parameters as every other percent
 identity in the paper. `--backend blast` reproduces the previous behaviour and
 exists for the concordance check in `concordance.py`.

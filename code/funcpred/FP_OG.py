@@ -64,8 +64,7 @@ assign a query to a different orthogroup than the one the same sequence held in
 the database it was querying. Both now run the same search at the same settings.
 
 `Bootstrap_Support_*` columns come from `code/orthology/bootstrap_support.py`
-and answer "how much should I trust this?" for the orthogroup a query landed in
-(plan 6.3, R2/R3 comment 10). They are blank when the analysis has not been run,
+and report masking-based support for the assigned orthogroup. They are blank when the analysis has not been run,
 and null for an orthogroup whose annotation was never recoverable under masking
 -- which must be displayed as "unsupported", never as zero.
 

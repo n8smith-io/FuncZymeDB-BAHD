@@ -23,9 +23,7 @@ every node, and the spread across layers is the result.
 Reading. A flat profile means depth does not matter for this task, and the
 pinned final layer is as good a choice as any. A structured profile with an
 interior peak is positive evidence that the classifier uses learned
-representational features rather than reproducing sequence similarity, which is
-the reviewer question this sweep was built for -- see
-`code/ml/layer_sweep.py` for the charter position on *selecting* from it.
+representational features rather than reproducing sequence similarity.
 
 Colour: two model families as identity steps from plasma (validated at
 adjacent dE 40.0 protan / 43.1 normal on a light surface); the light step falls

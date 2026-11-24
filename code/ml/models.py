@@ -13,9 +13,7 @@ evaluation config represents one layer (or one declared concatenation).
 Balanced weighting pushes predicted probabilities away from the prior, which
 calibration then partially undoes -- the two mechanisms fight. Corrected
 conventional Platt is the selected LR deployment's calibration procedure;
-non-LR calibration remains a family-specific diagnostic. Reviewer R1 comment 4
-names the parameter explicitly as a reason uncalibrated outputs cannot be read
-as probabilities. Ranking metrics (AUPR) use direct OOF scores and are
+non-LR calibration remains a family-specific diagnostic. Ranking metrics (AUPR) use direct OOF scores and are
 threshold-free and unaffected.
 """
 

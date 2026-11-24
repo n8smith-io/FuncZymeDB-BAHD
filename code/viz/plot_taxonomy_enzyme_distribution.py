@@ -2,8 +2,7 @@
 """
 Where the characterized BAHD entries actually sit on the taxonomy.
 
-Answers the reviewers' point that the dataset's taxonomic *breadth* and its
-characterization *density* are two different claims: the species list spans land
+Compares taxonomic breadth and characterization density: the species list spans land
 plants, but the entries pile up in a handful of families, Solanaceae above all.
 `plot_taxonomic_coverage_tree.py` makes the same argument on the cladogram; this
 figure makes it as a distribution, so the concentration can be quoted as a
@@ -14,8 +13,7 @@ segmented by family, and the segment fill is the plasma ramp on that family's
 entry count, so a bright segment is a family carrying the clade. Bar length is
 the clade total and colour is the family total: two different quantities, no
 redundant encoding. Clades whose families have no characterized entry have no
-bar at all, and are listed with what they do contain -- that absence is the
-part of the figure that answers the reviewer.
+bar at all, and are listed with what they do contain.
 
 Panel B — the same distribution as a concentration curve over all families in
 the dataset, against the diagonal a uniform distribution would follow.
@@ -270,8 +268,7 @@ def draw_clade_rows(ax, records: Sequence[Dict[str, object]], norm) -> List[Tupl
                 family=FONT_FAMILY,
             )
         else:
-            # No bar to hang a number on. These clades are the reviewer's point:
-            # breadth the dataset claims with no functional evidence behind it.
+            # Label clades with zero characterized enzymes.
             ax.text(
                 3,
                 y,

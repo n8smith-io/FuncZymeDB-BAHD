@@ -14,7 +14,7 @@
 # language model's pre-training corpus; the activity annotations could not.)
 #
 # The fitted model is therefore different from the all-data deployment refit.
-# Report its metrics only in a supplementary or reviewer-facing file and never
+# Report its metrics only in the temporal evaluation supplement and never
 # pool them with, or use them to select among, the LOUGO@70 candidates.
 #
 # What this set can and cannot support, at n=23:

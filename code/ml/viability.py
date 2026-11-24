@@ -36,11 +36,7 @@ Why nodes go unevaluable here
 
 Almost always ``inner_fold_single_class``: a node at the >=5 floor has its
 positives spread across groups, so an inner group-aware fold ends up with none
-of them and cannot be tuned. This is the condition the revision plan predicted
-("expect some labels to fall below viability under cluster-aware folds") and it
-is a property of the *fold scheme*, not of the label -- the same node is fine
-under a random split. That is exactly why it must be reported next to the
-number rather than folded into it.
+of them and cannot be tuned. Trainability depends on the grouping scheme and is reported per label.
 
 Comparing runs (the identity curve)
 -----------------------------------

@@ -4,7 +4,7 @@ Characterization coverage painted onto the taxonomy itself, branch by branch.
 
 `plot_taxonomy_enzyme_distribution.py` makes the concentration argument as a
 distribution: one row per clade, ranked. That flattening buys a readable bar
-chart at the cost of the thing the reviewers actually asked about -- *where* on
+chart at the cost of information about where on
 the plant tree the evidence sits. A clade only appears there if it happens to be
 the deepest resolved rank of some lineage, so Angiosperms is a row (two species
 stop there) while the 193 species below it are scattered across six other rows,

@@ -4,15 +4,9 @@ provenance.py
 
 Run manifests and config hashing.
 
-Every reported number must be reproducible from a recorded config: reviewers may
-ask which code produced which figure, and the honest answer has to be a path.
-Results are keyed by config hash so a figure traces to exactly one run.
+The manifest records the configuration and code revision used for a run.
 
-The version capture is not boilerplate. ESM models are moving fast and
-everything in the submitted manuscript was benchmarked on ESMC-600M, so model
-versions and weight hashes are pinned and recorded (plan 4.0). MMseqs2
-parameters are recorded because percent identity is load-bearing in five places
-and only comparable if computed identically.
+Model versions, input hashes and MMseqs2 parameters support comparison across runs.
 """
 
 from __future__ import annotations

@@ -6,10 +6,7 @@ Turn the fold run records into a table that can be cited.
 
 `fold_esmfold2.py` writes one JSON per run into `<store_dir>/runs/`, holding the
 hardware it ran on, the software versions, the settings, and every timing it
-produced. The queue takes more than one 48-hour allocation, so a finished store
-normally holds several records -- one per link of the job chain. This script
-collapses those into the two things a methods section and a reviewer response
-actually need:
+produced. Summaries cover two aspects of each run.
 
 1. What hardware produced the structures, stated as a fact of the run rather
    than as a recollection of what was requested. A link that landed on a
@@ -198,9 +195,7 @@ def main() -> int:
         lines.append("")
 
         # --- aggregate ------------------------------------------------------
-        # Broken out by hardware. Pooling a V100 link and an H100 link into one
-        # mean produces a seconds-per-sequence figure that describes no machine
-        # that exists, and it is the figure a reviewer would quote.
+        # Compare processing times within each hardware configuration.
         by_hardware: dict[str, list[dict]] = defaultdict(list)
         for run, f in ok_folds:
             by_hardware[hardware_label(run)].append(f)

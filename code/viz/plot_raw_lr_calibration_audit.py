@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Audit out-of-the-box LR calibration before applying any recalibration.
 
-This is the first, deliberately uncalibrated, branch of the calibration
-argument requested by the reviewers.  It consumes the direct grouped
+This diagnostic uses the direct grouped
 out-of-fold ``predict_proba`` matrices from one explicitly named LR run and
 asks whether those values already behave like probabilities.  Platt outputs
 are neither loaded nor drawn.

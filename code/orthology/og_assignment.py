@@ -127,8 +127,7 @@ class Assignment:
     tcov: Optional[float] = None
     status: str = "no_hit"
     # Distance in bitscore from the best hit to the best hit carrying a
-    # *different* orthogroup. Small margins are the assignments a reviewer
-    # should be told about, and they are invisible in a bare best-hit table.
+    # *different* orthogroup. Small margins indicate competing placements.
     og_margin: Optional[float] = None
     n_competing_ogs: int = 0
 

@@ -2,8 +2,7 @@
 """
 Tests for the FuncPred-AI ML harness.
 
-The three tests the spec calls for (H3) are worth more than broad coverage,
-because they are the three things a reviewer would be right to doubt:
+The harness tests cover three evaluation invariants:
 
     a) leakage is detected when it is deliberately introduced
     b) no emitted fold shares a group between train and test
@@ -1594,7 +1593,7 @@ def test_paired_bootstrap_resamples_groups_not_enzymes():
 
 
 def test_paired_bootstrap_scores_both_arms_on_identical_rows_and_nodes():
-    """Pairing is the point: an unmatched comparison is the reviewers' objection.
+    """Both arms must use identical enzymes and labels.
 
     Feeding the same score matrix as both arms must give exactly zero
     difference in every draw, which can only hold if the rows and the surviving

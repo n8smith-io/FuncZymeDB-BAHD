@@ -276,7 +276,7 @@ def make_folds(
 ) -> FoldSet:
     """Materialise folds for a grouping scheme.
 
-    ``leave_one_group_out`` is the strict evaluation the reviewers asked for;
+    ``leave_one_group_out`` supplies the grouped outer evaluation;
     ``group_kfold`` is what runs inside GridSearchCV, where one fold per group
     would be prohibitively expensive.
     """

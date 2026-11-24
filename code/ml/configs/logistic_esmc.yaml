@@ -29,7 +29,7 @@ features:
 splits:
   # MMseqs2 connected components (--cluster-mode 1). CD-HIT is retired: its
   # greedy seeding from the longest sequences left a length-confounded
-  # singleton set (R2/R3 comment 2).
+  # singleton set.
   grouping: cluster
   min_seq_id: 0.7
   # Guard against a degenerate split. At 0.7 over the v8 characterized set the
@@ -37,7 +37,7 @@ splits:
   # but connected components chain transitively and the threshold scan should
   # be re-run whenever the sequence set changes.
   max_component_fraction: 0.5
-  # leave_one_group_out is the strict evaluation the reviewers asked for.
+  # leave_one_group_out holds out every member of a group together.
   # group_kfold is the cheaper variant for iteration.
   scheme: leave_one_group_out
   # Inner, group-aware folds for hyperparameter search. Tuning happens here and

@@ -22,7 +22,7 @@ Two tracks are aligned to the tips:
   2. species sampled (>=1 characterized enzyme) out of species available in the
      dataset.
 
-Track 2 carries the reviewer's point. A clade can look well covered in track 1
+A clade can look well covered in track 1
 while resting on very few species -- Malvids draws 39 enzymes from 7 of its 15
 available species, 31 of them from Arabidopsis alone -- and clades with zero
 characterized entries are breadth the dataset claims but has no functional
@@ -127,8 +127,7 @@ DISPLAY_NAMES = {
     "NonMD Angiosperms": "Angiosperms (non-monocot/dicot)",
 }
 
-# Families the reviewer named, called out on their parent tip rather than
-# plotted as 84 separate tips.
+# Selected families are labeled at the parent tip.
 CALLOUT_FAMILIES = ["Solanaceae", "Poaceae", "Brassicaceae", "Asteraceae"]
 
 # Some lineages terminate at a clade name that is an internal node elsewhere in

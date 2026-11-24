@@ -4,12 +4,8 @@ calibration.py
 
 Per-node probability calibration, reliability, and hierarchy diagnostics.
 
-Calibration is a reviewer-requested analysis, not a cosmetic write-up step.
-It tests whether a node-specific score can support reliability or threshold
-language and supplies a monotone score for ranking enzymes when one label is
-specified a priori. It does not make independently calibrated nodes a common
-biochemical probability scale; reviewer R1 comment 4 requires this distinction
-to remain visible.
+Per-label calibration measures reliability against reported activities. A map
+fitted for one label does not establish a common scale across biochemical functions.
 
 Choices, each of which is stated in Methods:
 
@@ -824,7 +820,7 @@ def reliability_by_prevalence(
 ) -> Dict[str, Any]:
     """ECE within prevalence strata.
 
-    This is the cross-class comparability question in R2/R3 comment 5: whether a
+    Compare whether a
     0.9 from a well-populated class means the same as a 0.9 from a rare one.
     Answering it needs reliability stratified by prevalence, not a global number.
     """

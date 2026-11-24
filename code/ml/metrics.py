@@ -4,13 +4,8 @@ metrics.py
 
 Metrics for the two declared tasks.
 
-Three rules the reviews make non-negotiable:
+Report AUPR with class prevalence as its baseline.
 
-- **AUPR is never reported bare.** Its baseline is class prevalence, not 0.5, so
-  every AUPR carries the prevalence it should be read against. An AUPR of 0.74
-  against a 0.11 baseline and one of 0.90 against a 0.54 baseline are not
-  comparable, and the submitted version let the second stand in for overall
-  accuracy (R2/R3 comment 7).
 - **Macro alongside micro and weighted.** Weighted aggregation is dominated by
   well-populated classes and hides minority-class failure, and the minority
   classes are of equal biological interest.

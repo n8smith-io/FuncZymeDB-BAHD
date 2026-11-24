@@ -3,7 +3,7 @@
 
 The inputs are completed LOUGO@70 artifacts.  This script does not refit a
 model or resample predictions; it only normalizes already-computed summaries
-and paired group-bootstrap reports into reviewer-facing TSV files. Eligibility
+and paired group-bootstrap reports into TSV tables. Eligibility
 is carried by ``selection_status``: the point table also retains one retired
 context row and the explicitly marked post-panel shared-trunk sensitivity.
 """

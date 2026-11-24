@@ -24,7 +24,7 @@ python code/ml/run.py evaluate --config code/ml/configs/logistic_esmc600m.yaml
 Both declared tasks are run and reported separately. There is no option to
 aggregate them: donor type is a binary problem with a ~0.54 prevalence baseline
 and acceptor class is a multi-label problem reaching ~0.11, so a combined
-headline number would say nothing (R2/R3 comment 7).
+headline number would say nothing.
 """
 
 from __future__ import annotations

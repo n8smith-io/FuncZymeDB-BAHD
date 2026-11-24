@@ -4,14 +4,8 @@ summarize_out_of_family_scores.py
 
 Characterize FuncPred-AI score distributions on out-of-family input.
 
-The reviewer question (R2/R3 comment 11; revision plan 6.2) is not "does the
-model get out-of-family sequences right" -- there is no right answer for a
-kinase. It is whether the model returns *confident but spurious* predictions on
-input it was never trained to see. So the reported statistic is the per-sequence
-maximum probability across labels within a task: the score a user would actually
-act on. A panel whose maximum probabilities pile up near zero is evidence the
-classifier is not confidently wrong; mass above the operating threshold is
-evidence it is, and quantifies how much.
+For each sequence and task, report the maximum probability across labels.
+High values on the verified controls quantify confident out-of-family calls.
 
 Every number is reported against the in-family distribution, because the
 out-of-family scores are only interpretable relative to what real BAHDs score

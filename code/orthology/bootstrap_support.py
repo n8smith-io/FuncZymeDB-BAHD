@@ -2,8 +2,7 @@
 """
 bootstrap_support.py
 
-Per-prediction confidence for FuncPred-OG by resampling its evidence
-(plan 6.1; R2/R3 comment 10).
+Per-prediction confidence for FuncPred-OG by resampling its evidence.
 
 LEGACY IMPLEMENTATION NOTICE (2026-08-07): this module regenerates the existing
 web-tool support table. It evaluates only reference-anchored, OG-bounded
@@ -11,7 +10,7 @@ transfer under a global random mask and pools acceptor ontology levels in one
 label set. Its outputs are not charter endpoints. The final matched analysis is
 implemented in `sparsity_evaluation.py`.
 
-The reviewers' point is that FuncPred-OG has no error bars. Its accuracy
+Annotation transfer accuracy
 depends on how many characterized enzymes happen to populate the orthogroup a
 query lands in, and that varies enormously -- 46.7% of BAHDs map to an
 orthogroup with no characterized member at all. A single reported hit rate
@@ -314,8 +313,7 @@ def og_support_table(rows: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=(
-            "Bootstrap support values for FuncPred-OG annotation transfer "
-            "(plan 6.1; R2/R3 comment 10)."
+            "Bootstrap support values for FuncPred-OG annotation transfer."
         )
     )
     parser.add_argument("--enz_db", required=True,

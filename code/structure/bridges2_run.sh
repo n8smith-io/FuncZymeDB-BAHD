@@ -1,41 +1,6 @@
 #!/usr/bin/env bash
-# bridges2_run.sh -- submit the folding. One GPU, one process at a time, serial.
-#
-#   bash run.sh probe     # ~12 folds per model, and a measured price for each
-#   bash run.sh           # both models in sequence: Fast first, then full
-#   bash run.sh fast      # biohub/ESMFold2-Fast only
-#   bash run.sh full      # biohub/ESMFold2 only
-#   bash run.sh status    # what is queued or running, plus progress
-#
-# TWO MODELS, IN SEQUENCE, NOT IN PARALLEL.
-#
-#   order  model                   store
-#   1      biohub/ESMFold2-Fast    folded_esmfold2-fast/
-#   2      biohub/ESMFold2         folded_esmfold2/
-#
-# Separate stores are not a preference: the store is keyed on the sequence hash
-# alone, with no model in the path, so a shared store would make the second
-# model skip every sequence the first had already folded.
-#
-# Fast runs first because it is the cheaper way to find out that the whole
-# pipeline works end to end -- weights, dtype, quality, VRAM on the long tail,
-# and the return trip -- and because a complete Fast store is a usable fallback
-# if the full model's run is interrupted. The two are chained, so only one holds
-# a GPU at any moment.
-#
-# WHY NOT AN ARRAY. The previous version submitted 32 tasks per model and
-# assumed they would hold 32 H100s at once. One ran; the rest sat PENDING.
-# GPU-shared bills per GPU-hour, so the array never saved SUs -- it only ever
-# bought wall clock, and only if the slots existed. A single long job schedules
-# against one free GPU instead of thirty-two, pays the 13 GB model load once,
-# and reports one honest progress figure. See the header of bridges2_fold.slurm.
-#
-# THE CHAIN. Neither model's queue fits in one 48-hour allocation. Links are
-# submitted with --dependency=afterany, so the next starts whether its
-# predecessor completed, stopped at its deadline, or crashed. The store is
-# content-addressed, so a link only folds what is still missing, and a link with
-# nothing left to do exits in about a minute. Over-provisioning the chain is
-# therefore cheap; under-provisioning means coming back to submit more.
+# Submit serial GPU jobs for the Fast and full ESMFold2 models.
+# Usage: bash run.sh [probe|fast|full|status]
 
 set -euo pipefail
 

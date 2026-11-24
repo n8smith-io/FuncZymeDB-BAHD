@@ -5,120 +5,13 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=12
-# 12 ~ the H100/L40S core:GPU ratio (104/8 and 96/8). GPU-shared bills GPU-hours,
-# not cores, so the extra cores are free. On a V100-32 node (40/8) drop this to
-# 5 or the job will not schedule. Affects CPU-side glue only, not fold speed.
 #SBATCH --time=48:00:00
 #SBATCH --signal=B:TERM@600
 #SBATCH --output=logs/fold_%j.out
 #SBATCH --error=logs/fold_%j.err
-#
-# ESMFold2 folding of the BAHDv8 structure queue on PSC Bridges-2.
-#
-# ONE GPU, ONE PROCESS, SERIAL. Submit with bridges2_run.sh rather than by hand.
-#
-# ---------------------------------------------------------------------------
-# Why serial, and what the previous design got wrong
-# ---------------------------------------------------------------------------
-# This was a 32-task job array. That was a wall-clock optimisation resting on an
-# assumption nobody checked: that 32 tasks would hold 32 H100 slots at once. In
-# practice one task ran and the rest sat PENDING (Priority), which is the worst
-# of both worlds -- the same GPU-hours, spread over a queue that would not give
-# them out, with 32 copies of the 13 GB checkpoint load to pay for.
-#
-# Three things made it worse than merely slow:
-#
-#   - --time=48:00:00 on every task. A 48-hour request backfills into almost
-#     nothing. The array asked for the partition maximum for work that needed
-#     under two hours per task, and the scheduler priced it accordingly.
-#   - Two arrays were submitted by default, one per model, competing with each
-#     other for the same cards and doubling the SUs.
-#   - The array size did not reduce cost at all. GPU-shared bills per GPU-hour,
-#     so 32 shards x 1.6 h and 1 process x 50 h are the same charge. Sharding
-#     only ever bought wall clock, and it did not buy that either.
-#
-# A single serial process asks for one GPU for as long as it needs it, which the
-# scheduler can actually satisfy, pays the model load once instead of 32 times,
-# and produces one progress figure instead of 32 partial ones. It is slower in
-# the best case and much faster in the case that actually happened.
-#
-# If the probe shows the card is underused at batch size 1 -- the model is
-# ~13 GB on an 80 GB card -- two processes can share one GPU:
-#
-#   FOLD_SHARDS=2 bash bridges2_run.sh
-#
-# That is a measured decision, not a default. Take it from the probe's peak-VRAM
-# and seconds-per-fold numbers, not from the assumption that made the array.
-#
-# ---------------------------------------------------------------------------
-# Wall clock and the job chain
-# ---------------------------------------------------------------------------
-# The queue is 9,055 sequences and 3,730,469 residues. At any plausible H100
-# rate that is more than one 48-hour allocation, so the run is designed to be
-# resumed rather than to finish in one job:
-#
-#   - The store is content-addressed and a folded sequence is skipped, so a
-#     resumed job costs nothing for work already done.
-#   - fold_esmfold2.py reads SLURM_JOB_END_TIME and stops itself ~15 min short
-#     of the wall clock, between folds, so the last structure is complete and
-#     the run record is final. --signal=B:TERM@600 is the backstop.
-#   - bridges2_run.sh submits a chain with --dependency=afterany, so the next
-#     link starts whether this one finished, stopped at the deadline, or died.
-#     A link with nothing left to do exits in about a minute.
-#
-# Run the probe first (bridges2_run.sh probe). It folds ~12 sequences spanning
-# the length range, prices the whole queue from the measured curve, and tells
-# you how many links the chain needs. It asks for one hour, so it schedules
-# quickly.
-#
-# ---------------------------------------------------------------------------
-# Hardware
-# ---------------------------------------------------------------------------
-#   nodes  GPUs/node                 VRAM    host CPUs                   interconnect
-#   10     8x NVIDIA H100-80GB SXM5  80 GB   2x Xeon 8470 (52c ea)       NVLink
-#    3     8x NVIDIA L40S-48GB       48 GB   2x Xeon 6740E (96c)         PCIe
-#   24     8x Tesla V100-32GB SXM2   32 GB   2x Xeon Gold 6248 (40c)     NVLink
-#    9     8x V100-16GB              16 GB   2x Xeon Gold 6148 (40c)     PCIe
-#    1    16x Volta V100-32GB        32 GB   2x Xeon Platinum 8168 (48c) NVLink
-#
-# H100 is sm_90 (bf16 and TF32 both available); V100 is Volta (sm_70) with
-# neither, so fp32 diffusion on a V100 gets no tensor-core path at all. The
-# charge rate is not flat: an H100 GPU-hour is 2 SUs against 1 for V100 and
-# L40S, so H100 has to be more than 2x faster to be the cheaper card, not merely
-# faster. L40S is the interesting middle -- sm_89, so it has the bf16 and TF32
-# paths V100 lacks, at V100's price -- but there are only 3 L40S nodes.
-#
-# With one serial job the queue length matters more than the card's price. Check
-# what is actually free before assuming H100 is the fast choice:
-#
-#   sinfo -p GPU-shared -o "%20P %12G %10l %D %t"
-#   projects
-#
-# then override at submit time rather than editing this file:
-#
-#   FOLD_GRES=gpu:l40s:1 bash bridges2_run.sh
-#
-# The 3,703 aa outlier is the memory constraint. The probe folds it first, so
-# whether it fits on a 48 GB or 32 GB card is a measurement you will have before
-# committing the long allocation, not a guess.
-#
-# The RM partition (488 nodes, 2x AMD EPYC 7742) is *not* an alternative for
-# folding: a 442 aa sequence at floor quality settings took 616 s on 16 CPU
-# threads locally, which is ~1,550 core-hours-equivalent for the queue at a
-# quality we would discard. RM is for the CPU stages, not this.
-#
-# ---------------------------------------------------------------------------
-# Provenance: every job writes <store>/runs/<run_id>.json with the GPU it
-# actually got, the host CPU/RAM, the Slurm allocation, the software versions,
-# and per-sequence timings and peak GPU memory. Collapse them afterwards with
-# summarize_fold_runs.py. Timing and feasibility statements come out of those
-# records; do not restate them from memory.
-#
-# SUBMIT FROM INSIDE THE BUNDLE DIRECTORY. Slurm opens the --output/--error
-# paths above before this script runs, so `logs/` must already exist in the
-# submit directory -- `mkdir -p logs` below is too late to help.
-# ---------------------------------------------------------------------------
 
+# Submit from the bundle directory with its logs/ directory already present.
+# Each job resumes the sequence-keyed store for one model.
 set -uo pipefail
 
 mkdir -p logs

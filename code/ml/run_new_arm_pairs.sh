@@ -1,19 +1,6 @@
 #!/usr/bin/env bash
-# Paired group-bootstrap contrasts for the arms that landed after the frozen
-# seven-config set: the two development-array classifiers, the Euclidean kNN
-# baseline and the seeded random-forest and MLP panel arms.
-#
-# Every contrast is A minus B on direct out-of-fold scores, which is the score
-# field the charter's 2026-08-08 amendment assigns to rank-based metrics.
-# --skip-hierarchy is therefore mandatory here: hierarchical PRF stays on the
-# calibrated, hierarchy-consistent branch.
-#
-# The seeded arms are represented by their deployment seed (0). The charter
-# makes the ten-seed aggregate the selection unit for those, so a single-seed
-# paired interval is a diagnostic and cannot promote an architecture on its own.
-#
-# Usage (activate fz first):
-#   code/utils/run_detached.sh new_arm_pairs bash code/ml/run_new_arm_pairs.sh
+# Compare direct out-of-fold scores using paired group bootstrap draws.
+# Stochastic comparisons use seed 0. Run in the fz environment.
 
 set -euo pipefail
 cd "$(dirname "$0")/../.."

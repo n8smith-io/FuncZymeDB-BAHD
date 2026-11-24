@@ -1,4 +1,4 @@
-# Embedding kNN baseline, leave-one-OG-out (revision plan 3.1).
+# Embedding kNN baseline, leave-one-OG-out.
 #
 # Identical to logistic_esmc600m_loogo.yaml in every respect except the model
 # family. That is the point: the nearest-neighbour baseline has to run on the

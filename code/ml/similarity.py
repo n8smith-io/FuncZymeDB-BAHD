@@ -49,7 +49,7 @@ def _cpu_supports_avx2() -> bool:
 # proteins (section "How to set the right alignment coverage to cluster": "This
 # coverage mode should be used to cluster full length protein sequences") and
 # recommends coverage >80% to preserve multi-domain structure. ``--cluster-mode
-# 1`` below is the separate connected-component choice requested by the reviewer.
+# 1`` below is the separate connected-component choice for sequence clustering.
 # Source: https://www.mmseqs.com/latest/userguide.pdf
 PID_PARAMS: Dict[str, Any] = {
     "tool": "mmseqs2",
@@ -175,8 +175,7 @@ def cluster_connected_components(
 ) -> ClusteringResult:
     """Cluster with ``mmseqs easy-cluster --cluster-mode 1`` (connected components).
 
-    Components have no cross-component edge above the threshold, which is the
-    bounded guarantee the reviewers asked for and CD-HIT could not give.
+    No edge above the threshold connects separate components.
 
     ``max_component_fraction`` is the S3 guard: if the largest component exceeds
     that fraction of the input, raise rather than return a split that cannot

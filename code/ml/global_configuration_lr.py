@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Nested selection of one complete LR configuration across all label nodes.
 
-This module implements the estimand registered in ``code/ml/README.md``.
 It deliberately does not use :func:`evaluation.evaluate`: that function tunes
 one classifier independently for every (node, outer-fold) cell, while this
 procedure must select one ESMC size/layer/C tuple for the complete label panel.

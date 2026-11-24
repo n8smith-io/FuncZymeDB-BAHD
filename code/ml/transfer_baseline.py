@@ -2,41 +2,11 @@
 """
 transfer_baseline.py
 
-MMseqs2 sequence-similarity label transfer, evaluated under both regimes
-(revision plan 3.2).
-
-This is the homology baseline the reviewers asked for, and it is also the
-technique FuncPred-OG is an instance of. Naming order matters: the operation is
-"transfer the annotations of the best MMseqs2 hit", characterized generically
-here; FuncPred-OG is the orthogroup-bounded special case of it.
-
-Two regimes, one script:
-
-``regime 1``  every other enzyme is an available donor (leave-one-enzyme-out).
-              The ortholog conjecture holds -- a close relative is usually
-              present -- and this is where transfer should look good.
-``regime 2``  donors in the query's own group are withheld, where a group is an
-              orthogroup or the cluster-or-orthogroup union at a stated identity
-              threshold under the grouping alignment coverage rule.
-
-The point of running both is that **the two arms fail differently in regime 2**.
-FuncPred-OG abstains: with its own orthogroup withheld it returns nothing, for
-every one of the 337 enzymes, by construction. Unbounded MMseqs2 transfer does
-not abstain -- it finds a remoter hit and copies its labels anyway. The quantity
-that matters is therefore not transfer's accuracy but its *precision when it
-answers*: how often the confident cross-group answer is wrong. Coverage and
-precision are reported separately for exactly this reason; a single accuracy
-number would average the two failure modes into something meaningless.
-
-Two scoring rules, from one identity matrix:
-
-``best_hit``          copy the label vector of the single highest-identity
-                      donor. Binary. This is the technique as practiced, and
-                      the precision/recall/F1 here are the narrative numbers.
-``nearest_positive``  per node, score the query by its highest identity to any
-                      donor positive for that node. Graded, so it yields an
-                      AP directly comparable to the classifier's -- the
-                      nearest-neighbour baseline of R2/R3 #3.
+Evaluate MMseqs2 label transfer with each query enzyme excluded, then with
+its evaluation group excluded. For each query, best-hit transfer copies the
+labels of the eligible neighbor with the highest identity. The nearest-positive
+score for each label uses the highest identity to any eligible positive donor.
+Report coverage, precision on transferred labels and average precision.
 
 Identity comes from ``similarity.pairwise_identity``. An explicit
 ``--alignment-coverage`` applies to the transfer search. The union regime
@@ -293,9 +263,7 @@ def per_enzyme_rows(
 ) -> List[Dict[str, Any]]:
     """One row per enzyme: who its donor was and whether the transfer held.
 
-    Written because the aggregate is not auditable on its own -- a reviewer
-    asking "which enzymes does this get wrong, and at what identity" needs the
-    rows, and the cluster bootstrap needs the group column.
+    Rows retain donor identity and group membership for inspection and resampling.
     """
     space = space or dataset.task(task)
     Y = space.Y.astype(int)

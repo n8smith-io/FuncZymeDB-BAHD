@@ -5,12 +5,7 @@ fetch_out_of_family_seqs.py
 Assemble an out-of-family (OOF) evaluation panel for FuncPred-AI from UniProt,
 plus a composition-matched shuffled null.
 
-FuncPred-AI is trained and tested only on BAHDs, so its behavior on non-BAHD
-input is unmeasured: reviewers asked whether confident but spurious predictions
-are returned (MOLECULAR-PLANT-D-26-00732, R2/R3 comment 11; revision plan 6.2).
-Answering that needs sequences that are definitely not BAHDs, graded by how
-close they are to the family, because "related acyltransferase" and "unrelated
-protein" are different questions:
+The panel spans four comparison groups:
 
   catlike       CAT-like fold relatives -- the hardest case. BAHDs adopt the
                 chloramphenicol acetyltransferase fold, so these share

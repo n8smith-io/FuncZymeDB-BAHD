@@ -1,40 +1,5 @@
-# Random-forest classifier family under the common LOUGO@70 harness.
-#
-# The random-forest arm of the classifier comparison charter section 7 requires
-# and reviewers 2/3 minor 6 ask for. Same 337 enzymes, same label nodes, same 52
-# persisted union-group folds as every other arm.
-#
-# LAYER: the final layer, the same a priori choice the fixed logistic arms, the
-# kNN baseline and the SVM arm make. It comes from the published ESMC pipeline
-# and not from any LOUGO@70 result. A single 500-tree fit costs 5-16 s
-# at n=331, d=1152, so 36 layers x 2 max_features x 5 inner folds x 52 outer folds
-# x 64 nodes x 10 seeds is on the order of 10^5 core-hours. The layer is
-# therefore pinned by the same rule that pins it everywhere else, which keeps
-# the family comparison matched rather than making this one arm a layer search.
-#
-# STOCHASTIC: a forest's fit depends on its seed, so the charter's
-# seed_aggregate rule applies exactly as it does for the MLP -- ten declared
-# seeds, mean and sample SD, and no promotion of an individual seed. Run it
-# through run_seeded_baselines.py, never as a single run.py invocation.
-#
-# OPERATING POINT: pinned, not searched, and the reason is budget rather than
-# principle -- stated plainly here so nobody later reads the pin as a claim that
-# tuning was unnecessary.
-#
-# max_features='sqrt' is scikit-learn's default and the canonical choice for
-# classification forests; at d=1152 it draws 34 features per split. Searching it
-# against 0.1 (115 features) inside the inner CV costs 5 x 2 fits per node-fold
-# instead of one, which measured ~1,060 SUs over the ten seeds against ~48 for
-# the pinned arm -- 22x, for about a quarter of the remaining allocation, on an
-# arm whose purpose is to show a forest does not beat logistic regression. A
-# forest at its documented defaults establishes that honestly. min_samples_leaf
-# stays at 1 for the same reason, and because at 5-30 positives per node the
-# leaf floor is dominated by class imbalance a forest cannot fix. n_estimators
-# is fixed at the project's declared 500: more trees is monotone-better-then-
-# flat, so it is a budget decision rather than a model-selection one.
-#
-# If a reviewer asks specifically whether a tuned forest would do better, the
-# search is one config change away and is the honest response to that question.
+# Fixed 500-tree comparator on final-layer ESMC-600M features. The ten seeds
+# share union-group folds. Hyperparameters were fixed to limit fitting cost.
 #
 # Run (never bare run.py -- the seed aggregate is the selection unit):
 # python code/ml/run_seeded_baselines.py \

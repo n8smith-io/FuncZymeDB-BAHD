@@ -239,7 +239,7 @@ def test_a_pair_below_the_coverage_floor_ranks_below_any_measured_pair():
 
 
 def test_a_lone_characterized_member_always_abstains_when_masked():
-    """The sparse regime the reviewers asked about, in its limiting case."""
+    """Masking the sole characterized member removes the only annotation donor."""
     rows, summary = bs.run_bootstrap(
         ["solo", "pair_a", "pair_b"],
         {"solo": "OG0", "pair_a": "OG1", "pair_b": "OG1"},

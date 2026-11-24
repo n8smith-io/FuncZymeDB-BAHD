@@ -1,27 +1,9 @@
 #!/usr/bin/env python3
 """Emit the predeclared MLP architecture panel as hashed run configs.
 
-The existing MLP arm is a single architecture -- one hidden layer of 64 ReLU
-units -- run at ten seeds on four representations. That measures initialization
-stability, which is worth measuring, but the reviewer-request audit records it
-as a narrow construction: it is not evidence about MLP *depth*, *width*, or
-*activation*, and reviewers 2/3 minor 6 ask for the MLP as a motivation for
-choosing logistic regression. A family cannot be ruled out on one architecture.
-
-This script writes that panel. Every config differs from the registered
-esmc600m_mlp_loogo.yaml arm in the architecture block and nothing else: same
-enzymes, same layer 35, same folds, same optimiser, same ten seeds, same
-seed_aggregate selection rule. Generating them rather than hand-writing eight
-near-identical files keeps that "and nothing else" true by construction, and the
-emitted YAML is committed so each remains an auditable, separately hashed
-artifact.
-
-DECLARED BEFORE ANY PANEL RESULT WAS INSPECTED. The panel is a cross of two
-depths, two widths and two activations, chosen because they are the three axes
-the audit names; it is not a search refined from a first look at the outcome.
-The (64,)/relu cell is the already-registered architecture and is emitted here
-too, so the panel is a complete factorial rather than seven additions read
-against an arm that was declared under different circumstances.
+Vary depth, width and activation while holding the representation, folds,
+optimizer and ten evaluation seeds fixed. The committed configurations
+identify the individual cells of the factorial comparison.
 
 Usage:
     python code/ml/make_mlp_panel_configs.py           # write configs

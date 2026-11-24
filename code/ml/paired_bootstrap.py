@@ -11,8 +11,7 @@ structure, so a comparison such as ESMC versus MMseqs2 or matched ESM3 E versus
 FL versus E-FL is an aggregation, not a compute job.
 
 The script refuses to proceed unless the two artifacts agree on enzyme order and
-node order. An unmatched comparison is the specific failure the reviewers
-objected to, and silently intersecting on the way past would reproduce it.
+node order.
 
 Levels are reported separately. A macro average pooled over class, superclass
 and pathway nodes mixes three prediction resolutions and counts one chemical

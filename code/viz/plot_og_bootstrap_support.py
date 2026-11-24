@@ -8,8 +8,7 @@ random, FuncPred-OG is re-run on the remainder, and recovery of the masked
 substrate classes is measured across resamples.
 
 Panel A reports pooled support against the number of characterized members that
-survive masking in the query's orthogroup -- the sparse-annotation axis the
-reviewers asked about. Panel B reports the distribution of per-enzyme support,
+survive masking in the query's orthogroup. Panel B reports the distribution of per-enzyme support,
 which is the per-prediction confidence value exposed in the web tool.
 
 Note on terminology: the summary JSON calls the surviving characterized members

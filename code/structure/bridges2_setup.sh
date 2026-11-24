@@ -1,28 +1,6 @@
 #!/usr/bin/env bash
-# bridges2_setup.sh -- one command, login node, no decisions.
-#
-#   bash setup.sh
-#
-# Builds the conda env with the torch wheel that matches this cluster's driver,
-# puts both the env and the model cache on Ocean, downloads the weights, and
-# verifies the result on a real GPU. Idempotent: re-running it after a failure
-# picks up where it stopped, and re-running it after success is a no-op that
-# re-verifies.
-#
-# Every step here exists because it went wrong the manual way:
-#
-#   - conda's default envs_dirs is ~/.conda/envs, and $HOME is a 25 GB quota.
-#     The env is ~8 GB and the two checkpoints are ~20 GB more. Both go to
-#     $PROJECT instead.
-#   - `pip install torch` without an index-url resolves whatever CUDA build is
-#     newest. On 2026-08-04 that was cu130 against a 560.35.03 (CUDA 12.6)
-#     driver: it imports fine on the login node and fails only once a job
-#     touches the GPU. The driver is read here and the index chosen from it.
-#   - HF_HOME defaults to ~/.cache/huggingface. Unset, the weights land in the
-#     quota-limited home directory.
-#   - A job that starts with an empty cache spends GPU time on a 13 GB download
-#     before it folds anything. The weights are fetched here, on a login node,
-#     where the wait is free.
+# Prepare the ESMFold2 environment and model cache in project storage.
+# Run bash setup.sh on a Bridges-2 login node.
 
 set -euo pipefail
 

@@ -1,21 +1,4 @@
-# Embedding nearest-neighbour baseline, Euclidean distance.
-#
-# Reviewer 3 asked for a PLM-embedding nearest-neighbour baseline and gave
-# Euclidean distance as the example. The registered arm
-# (knn_esmc600m_loogo.yaml) uses cosine distance, so the audit recorded the
-# request as "complete, cosine rather than requested Euclidean" and left open
-# whether the exact metric mattered. This config closes that by running it,
-# which costs minutes: kNN has no inner search and one fit per node per fold.
-#
-# It is deliberately identical to the cosine arm in every other respect -- same
-# enzymes, same layer 35, same five distance-weighted neighbours, same folds --
-# so the paired difference isolates the metric and nothing else. Whether the two
-# differ is the answer to the reviewer's question; the cosine arm remains the
-# registered one either way, because it was declared first and the metric is not
-# to be chosen from these folds.
-#
-# Run:
-# python code/ml/run.py evaluate --config code/ml/configs/knn_euclidean_esmc600m_loogo.yaml
+# Euclidean-distance kNN comparator using the shared LOUGO@70 evaluation.
 
 evaluation:
   regime: lougo_70_pid

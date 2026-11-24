@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Audit landed fold stores and emit a per-enzyme structure QC manifest.
 
-This is the label-blind gate documented in ``code/ml/README.md``.
 It resolves structures by sequence hash, prefers stores in command-line order,
 and independently reconstructs the residue sequence from PDB CA records.  A
 row is usable only when the FASTA, fold manifest, confidence record and PDB all

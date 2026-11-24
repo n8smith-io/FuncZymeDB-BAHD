@@ -19,10 +19,7 @@ Two backends, selected by model name:
   format, not the esm-native .pth). Requires transformers >= 4.57, which is what
   wrote the published config; the pinned 4.48 does not know `model_type: esmc`.
 
-Timings are reported per sequence and written into the cache metadata. They feed
-the serving-latency argument directly (plan 6.5/6.6): the reviewers' ~3.8 s
-ESMFold figure is a GPU number, and the response letter rests on measured CPU
-numbers from the production host.
+Timings per sequence and the execution device are recorded in the cache metadata.
 
 Usage examples:
 
