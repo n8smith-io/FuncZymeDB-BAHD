@@ -84,6 +84,34 @@ orthogroups get no LCA node (`collect_og_lcas` skips groups with fewer than two
 leaves), so adding the OG to `BAHDv8_og_to_clade_labels.tsv` would be silently
 ignored rather than take effect.
 
+## Manuscript database and assay trees
+
+`build_manuscript_trees.sh` uses the same MAFFT 7.522 `--auto` and IQ-TREE
+3.0.1 ModelFinder/BIC recipe with 1,000 ultrafast bootstrap replicates.
+The build sets the IQ-TREE seed to 0 for both trees. The seed-0 rerun reuses
+the original alignments. The database alignment contains the 337 Pfam-passing
+BAHDs. The supplementary alignment adds the two orthogroup assay sequences
+and the eight frozen FuncPred-AI validation sequences.
+Each figure uses the best-scoring maximum-likelihood tree (`.treefile`)
+with ultrafast bootstrap support. Branch lengths are retained in the Newick
+and ignored for display.
+
+```bash
+bash code/phylo/build_manuscript_trees.sh database
+bash code/phylo/build_manuscript_trees.sh assayed
+conda run -n fz python code/phylo/prepare_manuscript_trees.py
+conda run -n fz python code/viz/generate_manuscript_figures.py --figures 3
+conda run -n fz python code/viz/plot_main_figure3.py --assayed
+```
+
+The shell script accepts the thread count as its second argument, an optional
+output directory as its third, and an optional existing alignment as its fourth.
+By default it writes IQ-TREE files under `results/phylogeny/manuscript_trees/`.
+The preparation
+script validates the tip sets, roots the trees, and writes the plot annotations
+beside them. The assay labels are applied from a local TSV without updating
+the database. Both figures render locally in Matplotlib.
+
 ## Percent identity
 
 `og_clade_analysis.py` uses `code/ml/similarity.py`, the single pinned identity
@@ -149,9 +177,8 @@ comparable across the change.
 > MMseqs2 18 (`-s 7.5`, `--cov-mode 0`), together with Jaccard similarity of
 > functional annotations. For this descriptive statistic no coverage threshold
 > was applied, so that divergent pairs contribute to the mean rather than being
-> dropped from it; the coverage floor of 0.8 used elsewhere in this work applies
-> to the identity thresholds and baselines, not to these summaries. Pairs for
-> which no alignment was returned were excluded rather than scored as zero, and
+> dropped from it. The sequence NN benchmark records its search coverage
+> separately. Each mean includes the alignments returned by MMseqs2, and
 > the number of pairs contributing to each mean is reported alongside it. Tree
 > annotations distinguishing characterized from uncharacterized sequences were
 > generated for visualization in iTOL.

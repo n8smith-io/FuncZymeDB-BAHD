@@ -21,6 +21,7 @@ python code/phylo/itol_tree_annotation.py \
 """
 
 import argparse
+from bisect import bisect_left
 import json
 import sys
 from pathlib import Path
@@ -32,6 +33,25 @@ from Bio import Phylo
 
 def parse_tree(tree_path):
     return Phylo.read(tree_path, "newick")
+
+
+def order_display_tips(tree, tip_order):
+    """Rotate siblings to follow the reference order as closely as their splits allow."""
+    rank = {name: i for i, name in enumerate(tip_order)}
+    positions = {}
+    for node in tree.find_clades(order="postorder"):
+        if node.is_terminal():
+            positions[node] = [rank[node.name]] if node.name in rank else []
+            continue
+        if len(node.clades) == 2:
+            left, right = (positions[child] for child in node.clades)
+            inversions = sum(bisect_left(right, i) for i in left)
+            if 2 * inversions > len(left) * len(right):
+                node.clades.reverse()
+        else:
+            node.clades.sort(key=lambda child: (
+                sum(positions[child]) / len(positions[child]) if positions[child] else float("inf")))
+        positions[node] = sorted(i for child in node.clades for i in positions[child])
 
 
 def build_compound_lookup(compounds):
@@ -328,7 +348,7 @@ def invert_og_clade_mapping(clade_to_ogs, subclade_to_ogs):
     return og_to_clades, og_to_subclades
 
 
-def build_clade_label_nodes(tree, og_lcas, og_to_clade_path):
+def build_clade_label_nodes(tree, og_lcas, og_to_clade_path, clade_tips=()):
     clade_to_ogs, subclade_to_ogs = parse_og_to_clade(og_to_clade_path)
     og_to_node = {item["og"]: item["ancestor"] for item in og_lcas}
     clade_nodes = {}
@@ -341,6 +361,12 @@ def build_clade_label_nodes(tree, og_lcas, og_to_clade_path):
         nodes = [og_to_node[og] for og in ogs]
         ancestor = nodes[0] if len(nodes) == 1 else tree.common_ancestor(*nodes)
         clade_nodes[clade_label] = ancestor
+
+    tips = {tip.name: tip for tip in tree.get_terminals()}
+    for label, tip in clade_tips:
+        if label not in clade_nodes or tip not in tips:
+            raise ValueError(f"Unknown clade or tree tip in clade inclusion: {label}, {tip}")
+        clade_nodes[label] = tree.common_ancestor(clade_nodes[label], tips[tip])
 
     for subclade_label in sorted(subclade_to_ogs.keys()):
         ogs = [og for og in subclade_to_ogs[subclade_label] if og in og_to_node]
@@ -1201,6 +1227,76 @@ def write_itol_ranges(og_ranges, output_path, colors):
     Path(output_path).write_text("\n".join(lines) + "\n")
 
 
+def separate_adjacent_og_colors(tree, og_ranges, colors):
+    """Recolor touching sectors using the existing palette and preferred colors."""
+    tips = {tip.name: tip for tip in tree.get_terminals()}
+    ranges_by_node = {}
+    for item in og_ranges:
+        names = item["node_id"].split("|")
+        node = tree.common_ancestor(*(tips[name] for name in names))
+        ranges_by_node[node] = item
+
+    neighbors = {node: set() for node in ranges_by_node if not node.is_terminal()}
+    height = {}
+    for node in tree.find_clades(order="postorder"):
+        height[node] = 1 + max((height[child] for child in node.clades), default=-1)
+    layers_by_node = {tree.root: ()}
+    leaf_layers = []
+
+    def connect(left, right):
+        if left is not None and right is not None and left is not right:
+            neighbors[left].add(right)
+            neighbors[right].add(left)
+
+    for node in tree.find_clades(order="preorder"):
+        layers = layers_by_node[node]
+        if node in neighbors:
+            if layers:
+                connect(node, layers[-1])
+            layers += (node,)
+        if node.is_terminal():
+            # White singleton sectors cover everything outward from the tip radius.
+            if node in ranges_by_node:
+                layers += (node,)
+            leaf_layers.append({height[layer]: layer if layer in neighbors else None
+                                for layer in layers})
+        layers_by_node.update(dict.fromkeys(node.clades, layers))
+
+    for left, right in zip(leaf_layers, leaf_layers[1:]):
+        if left == right:
+            continue
+        left_sector = right_sector = None
+        for level in sorted(left.keys() | right.keys(), reverse=True):
+            left_sector = left.get(level, left_sector)
+            right_sector = right.get(level, right_sector)
+            connect(left_sector, right_sector)
+
+    preferred = {node: ranges_by_node[node]["color_index"] for node in neighbors}
+    index = {node: i for i, node in enumerate(neighbors)}
+    assigned = {}
+
+    def assign():
+        if len(assigned) == len(neighbors):
+            return True
+        blocked = {node: {assigned[n] for n in adjacent if n in assigned}
+                   for node, adjacent in neighbors.items() if node not in assigned}
+        node = max(blocked, key=lambda n: (len(blocked[n]), len(neighbors[n]), -index[n]))
+        candidates = sorted(set(range(len(colors))) - blocked[node],
+                            key=lambda color: (color != preferred[node], color))
+        for color in candidates:
+            assigned[node] = color
+            if assign():
+                return True
+            del assigned[node]
+        return False
+
+    if not assign():
+        raise ValueError("The existing OG palette cannot separate all touching sectors")
+    for node, color in assigned.items():
+        ranges_by_node[node]["color_index"] = color
+        ranges_by_node[node]["color"] = colors[color]
+
+
 def main():
     parser = argparse.ArgumentParser(
         description=(
@@ -1298,6 +1394,12 @@ def main():
         action="store_true",
         help="Rotate clades with ete3 to cluster shared acceptor superclasses within shared lineages.",
     )
+    parser.add_argument("--display-tip-order", type=Path,
+                        help="One reference tip per line for clockwise ordering by sibling rotation")
+    parser.add_argument("--separate-adjacent-og-colors", action="store_true",
+                        help="Give touching OG sectors different colors from the supplied palette")
+    parser.add_argument("--clade-tip", nargs=2, action="append", default=[], metavar=("CLADE", "TIP"),
+                        help="Include a tip in the displayed clade's common ancestor")
     parser.add_argument(
         "--output-tree-rotate",
         help="Optional path to write a rotated Newick tree (ete3).",
@@ -1327,6 +1429,8 @@ def main():
             and (rooted_outgroup.branch_length in (None, 0))
         ):
             rooted_outgroup.branch_length = outgroup_length
+    if args.display_tip_order:
+        order_display_tips(tree, args.display_tip_order.read_text().splitlines())
     leaves = [term.name for term in tree.get_terminals() if term.name]
     if not leaves:
         sys.exit("No leaf labels found in tree file.")
@@ -1427,8 +1531,6 @@ def main():
                     forced_index = min(2, len(colors) - 1)
                     entry["color_index"] = forced_index
                     entry["color"] = colors[forced_index]
-            if args.og_report:
-                report_og_colors(og_lcas, og_ranges, colors)
             if not args.single_seq_og_no_white_range:
                 leaf_order = [term.name for term in tree.get_terminals() if term.name]
                 leaf_index = {name: idx for idx, name in enumerate(leaf_order)}
@@ -1449,6 +1551,10 @@ def main():
                             "color": "#ffffff",
                         }
                     )
+            if args.separate_adjacent_og_colors:
+                separate_adjacent_og_colors(tree, og_ranges, colors)
+            if args.og_report:
+                report_og_colors(og_lcas, og_ranges, colors)
             write_itol_ranges(og_ranges, args.og_range_out, colors)
             used_colors = len({item.get("color_index") for item in og_ranges})
             print(f"OG range coloring used {used_colors} colors.")
@@ -1460,6 +1566,7 @@ def main():
             tree,
             og_lcas,
             args.og_to_clade,
+            args.clade_tip,
         )
         clade_labels = build_clade_label_annotations(tree, og_lcas, clade_nodes, subclade_nodes)
         if clade_labels:
