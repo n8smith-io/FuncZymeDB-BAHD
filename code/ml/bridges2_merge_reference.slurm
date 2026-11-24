@@ -2,7 +2,6 @@
 # Merge a completed H100 embedding array. Submitted with afterok dependency.
 
 #SBATCH --partition=RM-shared
-#SBATCH --account=bio250095p
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 # The 6B cache is ~7.3 GB; 32 RM-shared cores provide 64 GB under PSC's

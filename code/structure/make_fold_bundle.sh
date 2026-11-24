@@ -117,7 +117,7 @@ full model's run is interrupted. They are chained, so only one holds a GPU at
 any moment. \`bash run.sh fast\` or \`bash run.sh full\` for one only.
 
 Defaults: H100, bf16, 3 loops / 50 sampling steps / 1 diffusion sample.
-Account \`bio250095p\`; override with \`FOLD_ACCOUNT\`.
+Set FOLD_ACCOUNT to select a Slurm allocation.
 
 ## Fold order
 

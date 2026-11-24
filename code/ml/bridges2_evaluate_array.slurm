@@ -4,7 +4,6 @@
 #   sbatch code/ml/bridges2_evaluate_array.slurm
 
 #SBATCH --job-name=fz-eval
-#SBATCH --account=bio250095p
 #SBATCH --partition=RM-shared
 #SBATCH --nodes=1
 #SBATCH --ntasks=1

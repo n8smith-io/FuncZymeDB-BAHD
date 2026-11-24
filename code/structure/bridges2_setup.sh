@@ -26,7 +26,10 @@
 
 set -euo pipefail
 
-ACCOUNT="${FOLD_ACCOUNT:-bio250095p}"
+account_args=()
+if [[ -n "${FOLD_ACCOUNT:-}" ]]; then
+  account_args=(-A "$FOLD_ACCOUNT")
+fi
 GRES="${FOLD_GRES:-gpu:h100-80:1}"
 ENV_NAME="${FOLD_ENV:-esmfold2}"
 BUNDLE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -77,7 +80,7 @@ if command -v nvidia-smi >/dev/null 2>&1; then
 fi
 if [[ -z "$DRIVER" ]]; then
   echo "no local nvidia-smi; asking a compute node (a few SU-minutes)"
-  DRIVER="$(srun -A "$ACCOUNT" -p GPU-shared --gres="$GRES" -t 00:05:00 \
+  DRIVER="$(srun "${account_args[@]}" -p GPU-shared --gres="$GRES" -t 00:05:00 \
               nvidia-smi --query-gpu=driver_version --format=csv,noheader 2>/dev/null \
             | head -1 || true)"
 fi
@@ -161,7 +164,7 @@ say "6/6  verify on a real GPU"
 
 # The login node has no GPU, so torch.cuda.is_available() is False here no
 # matter what the install did. This is the only check that means anything.
-srun -A "$ACCOUNT" -p GPU-shared --gres="$GRES" -t 00:10:00 \
+srun "${account_args[@]}" -p GPU-shared --gres="$GRES" -t 00:10:00 \
   bash -c "
     module load anaconda3 2>/dev/null || true
     source \"\$(conda info --base)/etc/profile.d/conda.sh\"

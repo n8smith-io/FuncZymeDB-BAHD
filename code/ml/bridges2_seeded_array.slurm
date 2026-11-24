@@ -26,7 +26,6 @@
 #   sbatch code/ml/bridges2_seeded_array.slurm
 
 #SBATCH --job-name=fz-seed
-#SBATCH --account=bio250095p
 #SBATCH --partition=RM-shared
 #SBATCH --nodes=1
 #SBATCH --ntasks=1

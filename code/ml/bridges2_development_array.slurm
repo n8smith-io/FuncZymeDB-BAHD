@@ -11,7 +11,6 @@
 #   sbatch code/ml/bridges2_development_array.slurm
 
 #SBATCH --job-name=fz-dev
-#SBATCH --account=bio250095p
 #SBATCH --partition=RM-shared
 #SBATCH --nodes=1
 #SBATCH --ntasks=1

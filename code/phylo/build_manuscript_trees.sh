@@ -11,8 +11,13 @@ case "$variant" in
     *) echo "Unknown tree variant: $variant" >&2; exit 2 ;;
 esac
 
+# Prefer the study binaries where installed, otherwise resolve tools on PATH.
 mafft=/programs/mafft/bin/mafft
 iqtree=/programs/iqtree-3.0.1-Linux/bin/iqtree3_intel
+[[ -x "$mafft" ]] || mafft=mafft
+[[ -x "$iqtree" ]] || iqtree=iqtree3
+mafft="${MAFFT_BIN:-$mafft}"
+iqtree="${IQTREE_BIN:-$iqtree}"
 out="${3:-results/phylogeny/manuscript_trees/$variant}"
 inputs=(data/database/BAHDv8.pfam.fa)
 if [[ "$variant" == assayed ]]; then

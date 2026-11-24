@@ -1,44 +1,15 @@
 #!/usr/bin/env bash
-# Bring finished PSC result directories back to this host.
-#
-# The counterpart to sync_to_psc.sh, and it obeys the same rule: bulk data moves
-# through Bridges-2's data transfer node, never the login node.
-#
-#   data.bridges2.psc.edu   rsync payloads only; arbitrary remote shells are refused.
-#   bridges2.psc.edu        result-state queries, git, sbatch, squeue. Has no rsync/scp.
-#
-# See code/conventions.md, "PSC data transfer". Do not move the data leg onto
-# the login node because a payload seems small; the DTN is the supported path
-# and the only one with the tools.
-#
-# AUTHENTICATION. Bridges-2 refuses key-only auth from this host, and the
-# second-factor prompt needs a terminal, so open shared SSH masters once,
-# interactively, and everything below rides them:
-#
-#   ssh -MNf -o ControlMaster=yes -o ControlPersist=1h \
-#     -o ControlPath=/tmp/psc-%r@%h:%p nss97@data.bridges2.psc.edu
-#   ssh -MNf -o ControlMaster=yes -o ControlPersist=1h \
-#     -o ControlPath=/tmp/psc-%r@%h:%p nss97@bridges2.psc.edu
-#
-# WHAT IT REFUSES TO DO. A result directory is keyed by a config hash, which
-# identifies the estimand and not the code that produced it. Overwriting a local
-# hash directory with a remote one built from a different commit would silently
-# mix implementations inside one reported number, so a git_sha mismatch is an
-# error here exactly as it is in the array scripts. Directories that already
-# exist locally with matching provenance are skipped, not re-fetched.
-#
-# Usage:
-#   bash code/ml/fetch_from_psc.sh --from-sweep            # every layer_sweep task
-#   bash code/ml/fetch_from_psc.sh --hashes 1f200c8c4cc5,fc454b40b3f5
-#   FZ_DRY_RUN=1 bash code/ml/fetch_from_psc.sh --from-sweep
+# Fetch completed runs from Bridges-2, checking the source commit.
+# Use --from-sweep or --hashes HASH1,HASH2. Set FZ_PSC_REPO and reuse
+# SSH control sockets for the login and data-transfer hosts.
 
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 
-PSC_DATA_HOST="${FZ_PSC_DATA_HOST:-nss97@data.bridges2.psc.edu}"
-PSC_LOGIN_HOST="${FZ_PSC_LOGIN_HOST:-nss97@bridges2.psc.edu}"
-PSC_REPO="${FZ_PSC_REPO:-/ocean/projects/bio250095p/nss97/FuncZymeDB}"
+PSC_DATA_HOST="${FZ_PSC_DATA_HOST:-data.bridges2.psc.edu}"
+PSC_LOGIN_HOST="${FZ_PSC_LOGIN_HOST:-bridges2.psc.edu}"
+PSC_REPO="${FZ_PSC_REPO:?set FZ_PSC_REPO to the remote checkout path}"
 PSC_CONTROL="${FZ_PSC_CONTROL:-/tmp/psc-%r@%h:%p}"
 DRY_RUN="${FZ_DRY_RUN:-}"
 SSH_OPTS=(-o "ControlPath=${PSC_CONTROL}" -o BatchMode=yes -o ConnectTimeout=15)

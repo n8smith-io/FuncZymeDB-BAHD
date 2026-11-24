@@ -21,7 +21,7 @@ Usage:
     python code/ml/eval/verify_out_of_family.py \
       --input_fasta data/ml/eval/out_of_family_panel.fa \
       --provenance_tsv data/ml/eval/out_of_family_panel.provenance.tsv \
-      --hmm /NFS4/storage/0_databases/2_protein/1_PFAM/PF02458_bahd.hmm \
+      --hmm data/prot_fam_membership/PF02458.20.hmm \
       --output_fasta data/ml/eval/out_of_family_panel.verified.fa \
       --report_tsv data/ml/eval/out_of_family_panel.verification.tsv
 """
@@ -110,7 +110,7 @@ def main() -> None:
     )
     parser.add_argument("--input_fasta", required=True, help="Candidate panel FASTA.")
     parser.add_argument("--output_fasta", required=True, help="Verified panel FASTA to write.")
-    parser.add_argument("--hmm", default="/NFS4/storage/0_databases/2_protein/1_PFAM/PF02458_bahd.hmm",
+    parser.add_argument("--hmm", default=Path(__file__).resolve().parents[3] / "data/prot_fam_membership/PF02458.20.hmm",
                         help="PF02458 profile HMM.")
     parser.add_argument("--provenance_tsv", default=None,
                         help="Provenance TSV from fetch_out_of_family_seqs.py, for tier labels.")

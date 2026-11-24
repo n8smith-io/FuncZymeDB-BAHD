@@ -39,7 +39,10 @@
 
 set -euo pipefail
 
-ACCOUNT="${FOLD_ACCOUNT:-bio250095p}"
+account_args=()
+if [[ -n "${FOLD_ACCOUNT:-}" ]]; then
+  account_args=(-A "$FOLD_ACCOUNT")
+fi
 GRES="${FOLD_GRES:-gpu:h100-80:1}"
 PARTITION="${FOLD_PARTITION:-GPU-shared}"
 WALL="${FOLD_TIME:-48:00:00}"
@@ -80,7 +83,7 @@ submit() {  # submit <job-name> <model> <walltime> <extra-env>
   local name="$1" model="$2" wall="$3" extra="$4"
   local args=(
     --parsable
-    -A "$ACCOUNT"
+    "${account_args[@]}"
     -p "$PARTITION"
     --gres="$GRES"
     --time="$wall"

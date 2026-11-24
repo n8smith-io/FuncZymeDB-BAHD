@@ -3,7 +3,6 @@
 # Submit through bridges2_submit_embedding_bundle.sh.
 
 #SBATCH --partition=GPU-shared
-#SBATCH --account=bio250095p
 #SBATCH --gpus=h100-80:1
 #SBATCH --nodes=1
 #SBATCH --ntasks=1

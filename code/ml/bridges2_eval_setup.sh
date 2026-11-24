@@ -3,7 +3,10 @@
 
 set -euo pipefail
 
-account="${FZ_ACCOUNT:-bio250095p}"
+account_args=()
+if [[ -n "${FZ_ACCOUNT:-}" ]]; then
+  account_args=(-A "$FZ_ACCOUNT")
+fi
 
 module load anaconda3 2>/dev/null || true
 if ! command -v conda >/dev/null 2>&1; then
@@ -32,7 +35,7 @@ conda activate "$env_prefix"
 # Package solving/installing above is login-node setup. Everything that imports
 # the scientific stack, runs tests, or invokes MMseqs belongs on a compute node.
 echo "Environment installed. Requesting a short RM-shared smoke-test allocation."
-srun -A "$account" -p RM-shared --nodes=1 --ntasks=1 --cpus-per-task=4 \
+srun "${account_args[@]}" -p RM-shared --nodes=1 --ntasks=1 --cpus-per-task=4 \
   --time=00:15:00 \
   env FZ_REPO="$repo" FZ_ENV_PREFIX="$env_prefix" \
       FZ_MMSEQS_BIN="$env_prefix/bin/mmseqs" \

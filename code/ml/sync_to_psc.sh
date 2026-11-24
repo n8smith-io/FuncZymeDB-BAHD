@@ -1,55 +1,7 @@
 #!/usr/bin/env bash
-# Ship the tested commit and its cached inputs to Bridges-2.
-#
-# WHY A BUNDLE. The runbook's sync step assumes `git push origin HEAD` on this
-# side and `git fetch origin` on PSC. This repository has no remote configured,
-# so there is nothing for PSC to fetch from, and rsync alone cannot carry the
-# commit: the arrays reject a run whose .git/HEAD is not the clean SHA that
-# produced the code, which is the check that stops PSC quietly evaluating one
-# commit's configs with another commit's harness. A git bundle is a single file
-# that *is* a fetchable remote, so the commit travels with the data over the one
-# channel we have.
-#
-# TWO HOSTS, ONE RULE. Bridges-2 separates data movement from job control, and
-# so does this script:
-#
-#   data.bridges2.psc.edu   the data transfer node. All bulk data. Has rsync.
-#   bridges2.psc.edu        the login node. git, sbatch, squeue. Has no rsync
-#                           and no scp -- `which rsync` finds nothing on its
-#                           entire default PATH.
-#
-# This is PSC's documented arrangement, and the rest of the repo already
-# follows it (code/structure/make_fold_bundle.sh, code/structure/methods.md,
-# and code/run_pipeline.md). Do not "simplify" the data leg onto the login
-# node because a payload seems small. It is not a size threshold; the DTN is
-# the supported path and the only one with the tools. That mistake has now been
-# made twice here: once by pointing this script at the login node on the
-# grounds that 300 MB did not need the DTN, and once by then working around the
-# resulting "remote command not found (code 127)" with a hand-rolled tar pipe
-# instead of reading the failure as "wrong host".
-#
-# AUTHENTICATION. Bridges-2 refuses key-only auth from this host -- both hosts
-# answer "Permission denied (publickey,...,password,...)" -- and the
-# password/second-factor prompt needs a terminal a script does not have. So
-# this script does not authenticate. It reuses shared SSH master connections
-# that you open once, interactively, one per host:
-#
-#   ssh -MNf -o ControlMaster=yes -o ControlPersist=1h \
-#     -o ControlPath=/tmp/psc-%r@%h:%p bridges2.psc.edu
-#   ssh -MNf -o ControlMaster=yes -o ControlPersist=1h \
-#     -o ControlPath=/tmp/psc-%r@%h:%p nss97@data.bridges2.psc.edu
-#
-# The ControlPath template expands per host, so the same command opens a
-# separate socket for each. Every ssh and rsync below rides the matching
-# channel, and rsync is given -e ssh with the same ControlPath explicitly --
-# otherwise it opens a second connection and prompts, which is the failure that
-# looks like the master not working.
-#
-# Usage:
-#   bash code/ml/sync_to_psc.sh              # sync, then print the launch commands
-#   FZ_DRY_RUN=1 bash code/ml/sync_to_psc.sh # show what would transfer
-#
-# FZ_PSC_CONTROL overrides the socket path if your master used a different one.
+# Transfer the checked-out commit and benchmark inputs to Bridges-2.
+# Set FZ_PSC_REPO to the remote checkout and open shared SSH connections
+# to the login and data-transfer hosts. FZ_DRY_RUN=1 previews the transfer.
 
 set -euo pipefail
 
@@ -58,8 +10,8 @@ cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 # Login node: git and Slurm only.
 PSC_HOST="${FZ_PSC_HOST:-bridges2.psc.edu}"
 # Data transfer node: every byte of bulk data.
-PSC_DATA_HOST="${FZ_PSC_DATA_HOST:-nss97@data.bridges2.psc.edu}"
-PSC_REPO="${FZ_PSC_REPO:-/ocean/projects/bio250095p/nss97/FuncZymeDB}"
+PSC_DATA_HOST="${FZ_PSC_DATA_HOST:-data.bridges2.psc.edu}"
+PSC_REPO="${FZ_PSC_REPO:?set FZ_PSC_REPO to the remote checkout path}"
 PSC_CONTROL="${FZ_PSC_CONTROL:-/tmp/psc-%r@%h:%p}"
 DRY_RUN="${FZ_DRY_RUN:-}"
 
@@ -76,8 +28,7 @@ require_master () {
     cat >&2 <<EOF
 ERROR: no live SSH master for ${host} (${purpose}).
 
-Bridges-2 will not accept a key from this host, and the password/second-factor
-prompt needs a terminal, so open the shared connection yourself first:
+Open a shared connection in an interactive terminal:
 
   ssh -MNf -o ControlMaster=yes -o ControlPersist=1h \\
     -o ControlPath=${PSC_CONTROL} ${host}

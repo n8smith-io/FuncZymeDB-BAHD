@@ -29,7 +29,6 @@
 #   python code/ml/layer_sweep.py --print-tasks
 
 #SBATCH --job-name=fz-lsweep
-#SBATCH --account=bio250095p
 #SBATCH --partition=RM-shared
 #SBATCH --nodes=1
 #SBATCH --ntasks=1

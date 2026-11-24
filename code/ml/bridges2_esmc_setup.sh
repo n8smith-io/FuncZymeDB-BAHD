@@ -5,7 +5,10 @@
 
 set -euo pipefail
 
-account="${FZ_ACCOUNT:-bio250095p}"
+account_args=()
+if [[ -n "${FZ_ACCOUNT:-}" ]]; then
+  account_args=(-A "$FZ_ACCOUNT")
+fi
 gres="${FZ_GRES:-gpu:h100-80:1}"
 setup_time="${FZ_SETUP_TIME:-02:00:00}"
 selected_model="${FZ_SELECTED_ESMC_MODEL:-}"
@@ -45,7 +48,7 @@ repo="${FZ_REPO:-${PROJECT}/FuncZymeDB}"
 # node. Keep only the lightweight Slurm submission on the shared login node.
 if [[ -z "${SLURM_JOB_ID:-}" ]]; then
     echo "Requesting one H100 for environment installation, model downloads, and smoke tests."
-    exec srun -A "$account" -p GPU-shared --nodes=1 --ntasks=1 \
+    exec srun "${account_args[@]}" -p GPU-shared --nodes=1 --ntasks=1 \
       --gres="$gres" --cpus-per-task=12 --time="$setup_time" \
       --chdir="$repo" bash "$repo/code/ml/bridges2_esmc_setup.sh"
 fi
