@@ -28,4 +28,10 @@ conda activate fz
 
 The checkout includes curated sequences, the Pfam profile, reference orthogroups and figure annotations. Database builds can fetch missing records from external services. Model evaluation additionally requires embedding caches and, for structural comparisons, folded structures. Fitted model bundles, assay workbooks, supplied Figure 6 artwork and the completed manuscript bundle are outside Git. Each guide identifies the inputs its commands expect. Optional executable and cache overrides are listed in [.env.example](.env.example).
 
-Run the tests with `python -m pytest -q code/tests`. Some integration tests use the generated database and analysis inputs from a populated checkout.
+## Verify a checkout
+
+```bash
+python -m pytest -q code/tests -m "not study_inputs"
+```
+
+With the generated databases, temporal partition, frozen candidate workbooks, model evaluation outputs and Arial fonts available, run `python -m pytest -q code/tests` for the full suite.

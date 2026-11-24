@@ -3,6 +3,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import pytest
+
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "code/ml"))
@@ -33,6 +35,7 @@ def test_shared_ground_requires_complete_matching_records() -> None:
     assert not mismatched["all_complete_arms_match"]
 
 
+@pytest.mark.study_inputs
 def test_charless_freeze_is_still_five_distinct_orthogroups() -> None:
     record = audit.freeze_record()
     assert record["complete"]

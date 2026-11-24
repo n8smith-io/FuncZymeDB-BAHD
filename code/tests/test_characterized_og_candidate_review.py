@@ -2,6 +2,8 @@ import csv
 import sys
 from zipfile import ZipFile
 from pathlib import Path
+
+import pytest
 from xml.etree import ElementTree as ET
 
 
@@ -73,6 +75,7 @@ def test_common_decision_view_uses_locked_filters_and_score_order():
     ]
 
 
+@pytest.mark.study_inputs
 def test_generated_workbook_has_locked_filter_and_sort_state(tmp_path):
     row = {column: "" for column in COLUMNS}
     row.update({

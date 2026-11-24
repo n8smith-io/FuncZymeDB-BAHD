@@ -705,6 +705,7 @@ def test_unassigned_orthogroups_do_not_pool_under_the_union():
     assert merged[0] != merged[1]
 
 
+@pytest.mark.study_inputs
 def test_both_arms_read_the_same_locked_temporal_partition():
     """The one invariant the head-to-head comparison rests on.
 
@@ -726,6 +727,7 @@ def test_both_arms_read_the_same_locked_temporal_partition():
     assert not (set(ml_mixed) & og_holdout)
 
 
+@pytest.mark.study_inputs
 def test_locked_partition_holds_out_only_post_cutoff_enzymes():
     """The check the structural rule failed: every held-out enzyme is prospective.
 

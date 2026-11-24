@@ -1,6 +1,8 @@
 """Verify that scientific inputs, rather than saved drawing positions, drive panels."""
 import sys
 from pathlib import Path
+
+import pytest
 from types import SimpleNamespace
 import copy
 import json
@@ -29,6 +31,7 @@ def test_species_states_follow_database_records(tmp_path):
     assert (changed[0].unique,changed[0].no_seq)==(2,0)
 
 
+@pytest.mark.study_inputs
 def test_network_counts_are_recomputed_from_reactions():
     db=json.loads(m.MANUSCRIPT_DB.read_text())
     graph=m.reaction_graph(db)
@@ -72,6 +75,7 @@ def test_reaction_graph_filters_free_coa_before_counting_edges():
     assert historical.nodes['Unclassified']['unique_compounds'] == 2
 
 
+@pytest.mark.study_inputs
 def test_figure2_uses_current_linkage_and_unconstrained_spring_layout(tmp_path, monkeypatch):
     args = SimpleNamespace(output=tmp_path / 'figure2.pdf', heatmap_min_degree=3,
                            colors=ROOT / 'data/viz/color_choices.json')
@@ -146,6 +150,7 @@ def test_entry_points_use_numerical_builder():
     assert '_reference.json' not in source
 
 
+@pytest.mark.study_inputs
 def test_figure1_draws_group_dividers_and_annotations(tmp_path, monkeypatch):
     args = SimpleNamespace(
         output=tmp_path / 'figure1.pdf',

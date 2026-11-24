@@ -86,6 +86,7 @@ def test_completed_input_gate_rejects_training_leakage(tmp_path, monkeypatch):
         plot.loocv_sources()
 
 
+@pytest.mark.study_inputs
 def test_completed_figure_has_two_panels_on_letter_page(tmp_path, monkeypatch):
     def collect(evaluation='LOUGO@70', loocv_paths=None, *, sequence_nn_dir):
         rows = [dict(evaluation=evaluation, endpoint=endpoint, label=f'{endpoint}::{i}',

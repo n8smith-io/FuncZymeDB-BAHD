@@ -313,6 +313,7 @@ def test_primary_endpoint_registry_has_one_fixed_independent_mlp():
     assert len(endpoint_stats.MLP_PANEL_ARMS) == 8
 
 
+@pytest.mark.study_inputs
 def test_supplementary_mlp_panel_contains_all_cells_and_shared_sensitivity():
     assert mlp_panel.PRIMARY_ARM_KEY == endpoint_stats.PRIMARY_MLP_ARM_KEY
     assert mlp_panel.SHARED_ARM_KEY == endpoint_stats.EXPLORATORY_ARM_KEY
