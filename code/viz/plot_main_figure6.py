@@ -191,7 +191,7 @@ def prepare(args, data):
                                       for label in donor_labels],
         "reference_enzymes": len(ids),
     })
-    # Apply the user's assay correction after loading the historical calls.
+    # Apply the curated G6 donor correction after loading the historical calls.
     ranked_path = ROOT / "results/assay/BAHD_assay_ranked_donor_acceptor_activities.tsv"
     ranked = pd.read_csv(ranked_path, sep="\t")
     supported = set(zip(ranked.loc[ranked.has_confirmed_or_probable.eq(True), "enzyme_number"],
@@ -766,7 +766,7 @@ def build_figure6(args, data):
         "new_to_og_donor_points": int(donors.new_to_og.sum()),
         "minimum_marker_separation_pt": minima,
         "novelty_rule": "New to OG: numbered triangle denotes a label absent from the OG's recorded activities, for both characterized and uncharacterized OGs. All predictions for uncharacterized OGs (1–5) receive triangles because their recorded label sets are empty. Black/gray fill independently denotes product support.",
-        "outcome_rule": "Union of prior curated confirmed/probable calls and the six assays the user identified as successful in Fig_EnzyAssay.pdf, with the user's correction that G6 has no aliphatic activity; no re-adjudication of chromatograms or spectra.",
+        "outcome_rule": "Union of prior curated confirmed/probable calls and the six curated positive assays in Fig_EnzyAssay.pdf, including the correction that G6 has no aliphatic activity.",
         "support_corrections": [{"enzyme": "G6", "donor_type": "aliphatic", "supported": False,
                                  "source": "User correction during figure review"}],
         "donor_lines": "Each line joins the two separately calibrated scores of one enzyme; scores are neither normalized nor complementary. Lines do not demonstrate statistical independence.",

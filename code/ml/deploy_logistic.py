@@ -18,9 +18,7 @@ with fitted, positive-slope maps are exported. Acceptor scores remain
 independent model outputs. The hypothesis release emits neither a confidence-
 threshold call nor a hierarchy-corrected annotation.
 
-This command deliberately refuses to run until the method-selection record is
-complete and names the source run hash.  Building the tool is pre-selection
-work; fitting an official all-data deployment model is not.
+The selection record identifies the source run authorized for deployment.
 """
 
 from __future__ import annotations
@@ -54,7 +52,7 @@ from provenance import git_sha, write_json
 from splitters import FoldSet
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_SELECTION_RECORD = REPO_ROOT / "code/ml/methods.md"
+DEFAULT_SELECTION_RECORD = REPO_ROOT / "code/ml/selected_model.md"
 DEFAULT_DEPLOYMENTS = REPO_ROOT / "data/ml/deployments"
 DEFAULT_SCHEMA = REPO_ROOT / "data/reference/npclassifier_schema.json"
 TASKS = ("donor", "acceptor")
@@ -151,7 +149,7 @@ def validate_frozen_selection(record: Path, run_hash: str) -> None:
     ):
         raise ValueError(
             "Method selection is not marked frozen or complete; deployment fitting is "
-            "forbidden until code/ml/methods.md records a complete selection."
+            f"forbidden until {record} records a complete selection."
         )
     unresolved = (
         "[define]",

@@ -94,7 +94,7 @@ RULE = "#D9D9D9"
 #: Shared type stack, so panels composed side by side in Illustrator match.
 FONT_FAMILY = ["Arial", "Helvetica", "DejaVu Sans"]
 
-#: Print settings, per code/conventions.md: every figure ships an *editable*
+#: Print settings, for manuscript exports: every figure ships an *editable*
 #: SVG. Matplotlib's default converts text to outlines, which is vector but not
 #: text -- a label cannot be retyped, restyled or searched, and a figure being
 #: assembled into a multi-panel layout is exactly where that bites. `none`

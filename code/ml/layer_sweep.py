@@ -6,39 +6,9 @@ One transformer layer and one complete classifier operating point per config.
 Each config trains the full model -- every node, every one of the 52 LOUGO@70
 outer folds -- and returns one aggregate per endpoint.
 
-Why this exists, and what it replaces. The retired nested all-layer arm put the
-layer inside the inner-CV grid, and the harness tuned per (node, fold): one
-GridSearchCV per node per fold in `evaluation._fit_one`. At 2-4 positives on a
-third of the eligible class nodes, that argmax over 324 grid points is a
-coin flip. Measured on the ESMC-600M run, it lands on the pinned specification
-7.6% of the time, spreads across all 36 layers, and selects layer 0 -- the
-least-processed representation in the cache -- 101 times out of 1,768. That arm
-therefore estimates the behaviour of a noisy selection rule. It does not answer
-"which layer", and nothing in it should be read as a depth result.
-
-A layer is a property of the representation, not of an individual label node in
-one fold. Fixing the complete operating point per config means each aggregate
-rests on all 52 folds instead of tens of thousands of noisy local selections.
-
-With `--grid`, the declared LR or kNN range is expanded into separate fixed
-configs.  No hyperparameter is selected per node or per fold.  This makes the
-comparison unit exactly one `(model, family, layer, params)` tuple and cuts out
-the five inner-CV refits per candidate that drove the old compute estimate.
-
-The same LR and kNN operating-point ranges are used at both model sizes.
-
-Charter position. Reading a layer off these folds is selection on the
-evaluation data, so every generated config is emitted with
-`role: sensitivity` and `selection_eligible: false`, matching the existing
-surface-maximum arm. The profile is reportable as a sensitivity result; a layer
-*chosen* from it cannot re-enter selection without a design amendment. As
-documented in ``code/ml/methods.md``, an arm may search the layer, but it may
-not inherit one that was read off the folds it reports.
-
-    python code/ml/layer_sweep.py --model esmc_600m --n-jobs 32
-    python code/ml/layer_sweep.py --model esmc_6b --n-jobs 32 --collect-only
-    python code/ml/layer_sweep.py --model esmc_6b --family logistic --grid --emit-only
-    python code/ml/layer_sweep.py --model esmc_6b --family knn --grid --emit-only
+Each configuration fixes the layer and classifier parameters across all folds.
+With --grid, each operating point is evaluated separately. A layer chosen from
+a sensitivity profile requires independent evaluation.
 """
 from __future__ import annotations
 

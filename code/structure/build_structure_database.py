@@ -8,14 +8,6 @@ directory, then a subfolder per `fasta_id`, and writes downloaded .pdb files
 inside.  Finally, it annotates each enzyme entry with a new "structure_files"
 list and writes out a separate JSON.
 
-TODO: once all structures are folded locally with ESMFold2, the retrieval half
-of this script (UniProt ID mapping, UniParc traversal, UniProt BLAST, PDB
-cross-reference lookup, AlphaFold DB download -- roughly 700 of these lines)
-becomes dead code and should be deleted rather than maintained. Only the
-`structure_files` annotation is still needed, and `place_structures_in_directory.py`
-already does that for locally predicted structures. See the TODO in
-`code/structure/methods.md`.
-
 Usage example:
     python code/structure/build_structure_database.py \
       --enz_db data/database/BAHDv8.pfam.og.json \

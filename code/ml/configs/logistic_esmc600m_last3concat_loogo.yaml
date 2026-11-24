@@ -1,29 +1,5 @@
-# Ad hoc exploratory arm: the last three ESMC-600M layers concatenated.
-#
-# WHY. The per-layer LOUGO@70 sweep (code/ml/layer_sweep.py) shows the final
-# block carrying more signal than the earlier layers on every endpoint --
-# +0.038 macro AUPR at class, +0.049 at superclass, +0.067 at donor, each with a
-# paired group-bootstrap interval excluding zero. If those three layers hold
-# partly complementary information rather than three views of the same thing,
-# concatenating them should beat any one of them. If they are redundant, the
-# concatenation buys nothing and costs 3x the columns at the same n=337, which
-# is itself the informative outcome.
-#
-# WHAT IT IS NOT. This layer set was read off the LOUGO@70 folds, so under
-# the frozen design in code/ml/methods.md it cannot re-enter selection: an arm "may
-# search the layer instead, but it may not inherit one that was read off these
-# folds." role: sensitivity, selection_eligible: false, exactly as the existing
-# surface-maximum arm. It is an explanatory experiment about where information
-# sits in the network, not a deployment candidate.
-#
-# C IS NOT RE-TUNED. Held at the pinned arm's 0.1 so the only difference from
-# logistic_esmc600m_loogo_final.yaml is the feature block. Tripling the columns
-# at fixed C does change the effective penalty per dimension, so a C=0.01
-# variant is run alongside it; if the two disagree the comparison is about
-# regularisation, not about layer content.
-#
-# Run:
-# python code/ml/run.py evaluate --config code/ml/configs/logistic_esmc600m_last3concat_loogo.yaml
+# Sensitivity analysis of the concatenated final three ESMC-600M layers.
+# The layer choice was informed by these folds, so this arm is excluded from selection.
 
 evaluation:
   regime: lougo_70_pid

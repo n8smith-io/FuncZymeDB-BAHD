@@ -1082,7 +1082,7 @@ def _evaluate_config(config: Dict[str, Any], args: argparse.Namespace) -> Dict[s
                 "score_field": "y_score",
                     "calibrated_score_field": "y_calibrated_cross_fitted",
                 "score_field_rule": (
-                    "code/ml/methods.md score-field rule: per-node AP, "
+                    "code/ml/README.md score-field rule: per-node AP, "
                     "macro/micro/weighted AUPR, AUROC and ranking at k are "
                     "computed from direct out-of-fold scores. Brier, ECE and "
                     "reliability, threshold/coverage/selective-performance "

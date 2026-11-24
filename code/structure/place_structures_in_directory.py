@@ -8,12 +8,7 @@ files (named like `1.fa`, `2.fa`, ...), an `alphafold_out/` directory with
 subdirectories matching those numeric indices, and a JSON enzyme database that
 uses `fasta_id` as the key for each enzyme entry.
 
-TODO: this is the ingest path that survives the move to folding everything with
-ESMFold2, so it needs two changes -- accept whatever output layout ESMFold2
-emits (the `alphafold_out/` shape is assumed throughout), and key the structures
-directory on a hash of the sequence rather than on `fasta_id`, so a folded
-structure survives renames and is shared between the characterized and
-uncharacterized stages. See the TODO in `code/structure/methods.md`.
+For ESMFold2 results use ingest_folded_structures.py.
 
 Usage:
 python code/structure/place_structures_in_directory.py \

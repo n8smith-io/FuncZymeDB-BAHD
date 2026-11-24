@@ -1,20 +1,5 @@
 #!/usr/bin/env bash
-# build_tree.sh -- build the BAHDv8 XYchar phylogeny, matching the v7 recipe.
-#
-# The v7 run was recovered from FuncZymeDB_BACKUP/phylogeny/BAHDv7_XYchar/,
-# whose IQ-TREE .log records the exact command. Nothing in this repo recorded
-# it, which is why this script exists: the tree stage was the one pipeline
-# stage with no reproducible entry point.
-#
-# Launch DETACHED so it survives the terminal and the session that started it:
-#
-# setsid nohup bash code/phylo/build_tree.sh \
-#   > data/phylo/BAHDv8_XYchar/build_tree.log 2>&1 < /dev/null &
-#
-# Then watch:
-#   tail -f data/phylo/BAHDv8_XYchar/build_tree.log
-#
-# Expect ~1.5 h wall: the v7 tree over 338 taxa took 1h28m on 40 threads.
+# Build the database-plus-two-assay XYchar alignment, tree and provenance.
 
 set -u  # not -e: the trap below reports the failing stage rather than dying mute
 
@@ -29,8 +14,6 @@ TREE_FA="${OUT_DIR}/BAHDv8_XYchar.pfam.fa"
 MSA="${OUT_DIR}/BAHDv8_XYchar.pfam.msa.fa"
 PROV="${OUT_DIR}/BAHDv8_tree_provenance.json"
 
-# Pinned to the binaries the v7 run used. MAFFT is the inferred half of the
-# recipe -- see the caveat recorded in provenance below and in methods.md.
 MAFFT="/programs/mafft/bin/mafft"
 IQTREE="/programs/iqtree-3.0.1-Linux/bin/iqtree3_intel"
 THREADS=40
@@ -69,12 +52,6 @@ if [ -n "$dupes" ]; then
 fi
 
 # --- 2) Align --------------------------------------------------------------
-# NOTE: --auto is INFERRED, not recovered. MAFFT writes no log and the v7
-# command was never recorded. Re-aligning the v7 input with --auto gives 1585
-# columns (v7.522) or 1589 (v7.526) against v7's stored 1574 -- same strategy
-# family (FFT-NS-i), so --auto is near-certainly right and the drift is a
-# version artifact. Consequence: v8 alignments are reproducible from here on,
-# but are not byte-identical to v7's.
 echo "=== [$(date '+%F %T')] MAFFT --auto"
 t0=$SECONDS
 "$MAFFT" --auto --thread "$THREADS" "$TREE_FA" > "$MSA" 2> "${MSA}.mafft.log"

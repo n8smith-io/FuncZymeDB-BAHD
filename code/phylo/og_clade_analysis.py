@@ -5,38 +5,9 @@ og_clade_analysis.py
 Compute mean pairwise % identity within orthologous groups (OGs) and clades
 using the OG-to-clade sequence map plus OG membership and sequence FASTAs.
 
-Identity comes from `code/ml/similarity.py` -- the single pinned definition for
-the project (plan 0.6). This script previously aligned every pair with a
-Biopython `PairwiseAligner` and divided matches by total alignment columns,
-gaps included. That was a third definition of percent identity alongside BLAST
-`pident` and MMseqs2 `fident`, and it was the one surfaced to users in
-FuncPred-OG's `Mean_Percent_Identity` column, so the number the tool displayed
-was not comparable to any other identity in the paper.
-
-**This statistic relaxes the coverage floor to 0 by default** (`--coverage`).
-The project pins `-c 0.8` because a short local match at high identity can
-otherwise masquerade as a close homolog, but that floor is there to protect the
-five load-bearing identity numbers -- the clustering threshold, the wet-lab
-identity ceiling, the held-out-vs-training distribution, the identity/agreement
-curve and the sequence NN baseline. None of them come through this path.
-`mean_percent_identity` is a descriptive per-group summary, and for a summary an
-absent pair is more damaging than a short alignment: at `-c 0.8` a divergent
-orthogroup loses most of its pairs and its mean is computed over the
-best-aligning minority, which biases it upward exactly where it should read low.
-Reviewers did not raise this field.
-
-`-c 0` still does not guarantee a value for every pair -- it drops the coverage
-*threshold*, but a pair must still survive the prefilter and the E-value cutoff.
-So every row carries `possible_pairs_*` beside `pair_count_*` and the residual
-omission stays visible; the coverage actually used is written to
-`--provenance-out`.
-
-Searching is done **per group**, not once globally. A single all-vs-all over all
-9,234 sequences computes 42.6M pairs to use the 0.95M that lie within an
-orthogroup -- 45x the work, and roughly 7 GB of resident dictionary. Orthogroups
-partition the sequences, so per-group searches cost the sum of C(n_g, 2) instead
-and peak memory is set by the largest single group. Both are still far cheaper
-than the O(n^2) Biopython alignment pool this replaced.
+MMseqs2 computes identity within each group. The default coverage floor for
+these descriptive means is 0. Only observed alignments enter the mean. The
+output reports the observed and possible pair counts and the search settings.
 
 Usage:
 python code/phylo/og_clade_analysis.py \

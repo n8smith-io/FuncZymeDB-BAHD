@@ -27,7 +27,7 @@ Two consequences drive this module:
    what makes "the hierarchy is pre-specified from the published ontology" a
    checkable claim rather than a sentence in Methods.
 
-See the hierarchy and metrics sections of ``code/ml/methods.md``.
+See the hierarchy and metrics sections of ``code/ml/README.md``.
 """
 
 from __future__ import annotations

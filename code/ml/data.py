@@ -5,7 +5,7 @@ data.py
 Database load and label-space construction for the FuncPred-AI classifier.
 
 Design points that the evaluation depends on (documented in
-``code/ml/methods.md``):
+``code/ml/README.md``):
 
 - D1  The DB is loaded from a pinned, versioned snapshot and its content hash is
       recorded. An unpinned load is refused.

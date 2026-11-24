@@ -63,7 +63,7 @@ TASKS = ("donor", "acceptor")
 SUPPORT_BINS = (("2_to_4", 2, 4), ("5_to_9", 5, 9), ("10_plus", 10, None))
 
 SCORE_FIELD_RULE = (
-    "code/ml/methods.md score-field rule: per-node AP, macro/micro/"
+    "code/ml/README.md score-field rule: per-node AP, macro/micro/"
     "weighted AUPR, AUROC and ranking at k are computed from direct "
     "out-of-fold scores. Brier, ECE and reliability, threshold/coverage/"
     "selective-performance curves, and declared-threshold MCC use independent "

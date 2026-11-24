@@ -489,7 +489,7 @@ def hierarchical_prf(
     declared ontology-aware replacement for label merging: it credits shared
     ancestors without the circularity of merging labels chosen from a confusion
     matrix. See Kiritchenko et al. 2006 (DOI: 10.1007/11766247_34) and the
-    hierarchy policy in ``code/ml/methods.md``.
+    hierarchy policy in ``code/ml/README.md``.
     """
     if len(true_sets) != len(pred_sets):
         raise ValueError("true_sets and pred_sets differ in length.")

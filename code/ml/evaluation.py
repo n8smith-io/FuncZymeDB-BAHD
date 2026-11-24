@@ -492,7 +492,7 @@ def evaluate(
             "threshold": hierarchical_threshold,
             "note": (
                 "ontology-aware summary reported beside separate class and "
-                "superclass endpoints; see code/ml/methods.md"
+                "superclass endpoints; see code/ml/README.md"
             ),
             **hierarchical_prf(truth_sets, pred),
         }

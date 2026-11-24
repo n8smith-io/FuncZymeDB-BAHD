@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sparse-annotation evaluation of similarity transfer.
 
-This is the executable design documented in ``code/orthology/methods.md``. One
+This is the executable design documented in ``code/orthology/README.md``. One
 MMseqs2 query-to-characterized hit table feeds both transfer arms.  The arms
 differ only in donor eligibility:
 
@@ -1457,7 +1457,7 @@ def main() -> None:
     np.savez_compressed(args.output_dir / "sparsity_predictions.npz", **arrays)
 
     report_payload = {
-        "charter": "code/orthology/methods.md and code/ml/methods.md",
+        "charter": "code/orthology/README.md and code/ml/README.md",
         "matched_contrast": (
             "one q-to-C hit table and one labelwise nearest-positive rule; arms "
             "differ only in OG donor eligibility"

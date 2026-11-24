@@ -28,7 +28,7 @@ python code/database/build_enz_cpd_seq_database.py \
   --output_db data/database/BAHDv8.json \
   --output_fasta data/database/BAHDv8.fa \
   --person NS \
-  --fetch_seqs --ncbi_email nss97@cornell.edu --seq_db protein \
+  --fetch_seqs --ncbi_email you@example.org --seq_db protein \
   --manual_fasta data/database/BAHDv8_manual_seqs.fa \
   --merge_seqs --merge_log BAHDv8_seq_merge.log
 """

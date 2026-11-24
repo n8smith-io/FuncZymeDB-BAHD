@@ -2,24 +2,9 @@
 """
 similarity.py
 
-The single definition of percent identity for the whole project (spec D6).
-
-Percent identity is load-bearing in at least five places -- the clustering
-threshold, the 70% wet-lab candidate ceiling, the held-out-vs-training identity
-distribution, the identity-vs-class-agreement curve, and the sequence
-nearest-neighbour baseline. They are only comparable if computed identically, so
-every one of them calls into this module and no other code path computes
-identity.
-
-Parameters are pinned in :data:`PID_PARAMS` and reported once in Methods. The
-coverage floor matters and is not a default: without one, a short local match at
-70% identity can hide a protein that is a close homolog over the catalytic core.
-
-CD-HIT is deliberately absent. It seeds clusters from the longest sequences and
-grows them greedily, so the singletons left over skew toward short sequences
-that happen not to match a long seed -- which made the previous
-evaluate-on-singletons scheme length-confounded as well as residually leaky
-(R2/R3 comment 2). Connected-component clustering replaces it.
+Shared MMseqs2 search and clustering settings. The default coverage floor
+is 0.8 for grouping. Callers can specify a different floor for descriptive
+identity summaries and nearest-neighbor comparisons.
 """
 
 from __future__ import annotations
@@ -43,14 +28,7 @@ if str(UTILS_DIR) not in sys.path:
 
 from env import get as env_get  # noqa: E402
 
-# Cluster-maintained BioHPC builds, per code/conventions.md. These are preferred
-# over anything on PATH: the conda env also ships an mmseqs2, and silently using
-# it would mean the reported identity numbers came from a different binary than
-# the one named in Methods.
-#
-# BioHPC guidance: AVX2 on generation-2 machines, SSE4 elsewhere. The GPU build
-# is not auto-selected -- it does not run on gen-1 GPU servers, and this project
-# has no GPU host. Set FZ_MMSEQS_BIN in .env to use it deliberately.
+# Prefer the study CPU build when installed. FZ_MMSEQS_BIN overrides detection.
 MMSEQS_AVX2 = Path("/programs/mmseqs-avx2-18/bin/mmseqs")
 MMSEQS_SSE4 = Path("/programs/mmseqs-sse4-18/bin/mmseqs")
 
@@ -124,8 +102,7 @@ def resolve_mmseqs_binary() -> str:
 
     raise MMseqsNotFound(
         "mmseqs was not found via FZ_MMSEQS_BIN in .env, in "
-        "/programs/mmseqs-{avx2,sse4}-18/bin, or on PATH. See code/conventions.md "
-        "-- cluster-maintained tools are invoked by pinned path."
+        "/programs/mmseqs-{avx2,sse4}-18/bin, or on PATH."
     )
 
 

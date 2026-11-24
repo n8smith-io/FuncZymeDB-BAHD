@@ -10,13 +10,7 @@ sequences against characterized ones, and fetches structures for only the novel
 sequences. All outputs are organized under species-specific folders in a
 dedicated prediction structures directory.
 
-TODO: this script keeps `--funcpred_structures_dir` separate from the
-characterized `--structures_dir`, so a sequence that is uncharacterized now and
-characterized later gets folded twice. Once the structure store is
-content-addressed by sequence hash (see the TODO in `code/structure/methods.md`),
-both stages should read and write one shared store and the de-duplication here
-becomes a manifest lookup. Fetching is also superseded by folding everything
-locally with ESMFold2.
+For sequence-hash keyed ESMFold2 structures see code/structure/README.md.
 
 Usage:
     python code/ml/prediction/00_fetch_structures.py \
@@ -30,7 +24,7 @@ Usage:
         --species_file data/ml/prediction_species.txt \
         --retrieval_scope selected \
         --resolution_order uniprot_first \
-        --ncbi_email nss97@cornell.edu \
+        --ncbi_email you@example.org \
         --person NS
     # Optional:
     #   --retrieval_scope selected  # only retrieve structures for --species/--species_file entries

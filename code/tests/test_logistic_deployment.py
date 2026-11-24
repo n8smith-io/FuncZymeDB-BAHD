@@ -14,6 +14,7 @@ if str(ML_DIR) not in sys.path:
     sys.path.insert(0, str(ML_DIR))
 
 from deploy_logistic import (  # noqa: E402
+    DEFAULT_SELECTION_RECORD,
     LogisticWeightBundle,
     _model_fit_signature,
     _rank_preserving_calibrator_nodes,
@@ -140,6 +141,10 @@ def test_selected_reference_cache_must_match_bundle_layer():
         X, layer=5, expected_dim=7, cache_metadata={"layer": 5}
     )
     assert selected.shape == (3, 7)
+
+
+def test_tracked_selection_record_identifies_the_deployed_model():
+    validate_frozen_selection(DEFAULT_SELECTION_RECORD, "56f957c2c612")
 
 
 def test_selection_gate_rejects_incomplete_or_wrong_artifact(tmp_path):
