@@ -237,7 +237,7 @@ def main() -> int:
             f"{result['group_regime']:>20}: groups={result['n_groups']:>3} "
             f"nodes={nn['n_nodes']:>3} cover={result['coverage']['fraction']:.4f} "
             f"median_sim={bh['median']} "
-            f"macro AUPR={nn['macro_aupr']:.4f}, baseline={nn['macro_aupr_baseline']:.4f}"
+            f"macro AP={nn['macro_aupr']:.4f}, baseline={nn['macro_aupr_baseline']:.4f}"
         )
     print(f"wrote {result_path}")
     for path in written:

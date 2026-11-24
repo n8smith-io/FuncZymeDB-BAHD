@@ -838,6 +838,18 @@ def test_explicit_search_grid_replaces_registry_default_without_adding_layers():
     assert "layer__layer" not in layered.param_grid[0]
 
 
+def test_svm_comparison_uses_one_fixed_specification():
+    model = ml_run.load_config(ML_DIR / "configs/svm_esmc600m_loogo.yaml")["model"]
+    assert "search_grid" not in model and "fallback_params" not in model
+    spec = build_model(model["family"])
+    assert not spec.param_grid
+    params = spec.pipeline.get_params()
+    assert model["params"]["layer__layer"] == 35
+    for key, value in {"clf__C": 0.1, "clf__kernel": "rbf", "clf__gamma": "scale",
+                       "clf__probability": True}.items():
+        assert model["params"][key] == params[key] == value
+
+
 def test_multi_layer_inner_search_is_rejected():
     spec = build_model("logistic")
     spec.param_grid = [{"clf__C": [0.1], "layer__layer": [2, 4]}]

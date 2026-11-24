@@ -17,7 +17,7 @@ Two regimes, one script:
               present -- and this is where transfer should look good.
 ``regime 2``  donors in the query's own group are withheld, where a group is an
               orthogroup or the cluster-or-orthogroup union at a stated identity
-              threshold. No characterized close relative is available.
+              threshold under the grouping alignment coverage rule.
 
 The point of running both is that **the two arms fail differently in regime 2**.
 FuncPred-OG abstains: with its own orthogroup withheld it returns nothing, for
@@ -35,13 +35,12 @@ Two scoring rules, from one identity matrix:
                       the precision/recall/F1 here are the narrative numbers.
 ``nearest_positive``  per node, score the query by its highest identity to any
                       donor positive for that node. Graded, so it yields an
-                      AUPR directly comparable to the classifier's -- the
+                      AP directly comparable to the classifier's -- the
                       nearest-neighbour baseline of R2/R3 #3.
 
-Identity comes from ``similarity.pairwise_identity`` at the pinned
-:data:`similarity.PID_PARAMS`, like every other identity number in the project.
-A pair with no alignment clearing the coverage floor is absent, and absence is
-read as "no usable donor", which is what makes abstention measurable at all.
+Identity comes from ``similarity.pairwise_identity``. An explicit
+``--alignment-coverage`` applies to the transfer search. The union regime
+uses the persisted folds when supplied through ``--groups-run``.
 
 Usage::
 
@@ -71,8 +70,10 @@ from data import (  # noqa: E402
     apply_group_support_floor,
     load_dataset,
     load_orthogroup_map,
+    sha256_file,
 )
 from metrics import node_metrics  # noqa: E402
+from paired_bootstrap import load_groups  # noqa: E402
 from provenance import write_json, write_rows_tsv  # noqa: E402
 from splitters import build_groups  # noqa: E402
 
@@ -87,7 +88,12 @@ DEFAULT_OUT = REPO_ROOT / "data/ml/eval/transfer_baseline"
 # -- identity ------------------------------------------------------------
 
 
-def identity_matrix(sequences: Dict[str, str], enzyme_ids: Sequence[str]) -> np.ndarray:
+def identity_matrix(
+    sequences: Dict[str, str],
+    enzyme_ids: Sequence[str],
+    *,
+    coverage: Optional[float] = None,
+) -> np.ndarray:
     """Dense all-vs-all identity, ``[i, j]`` = identity of query i to target j.
 
     Missing pairs stay at ``-1`` rather than 0 so "no alignment above the
@@ -101,7 +107,8 @@ def identity_matrix(sequences: Dict[str, str], enzyme_ids: Sequence[str]) -> np.
     n = len(enzyme_ids)
     index = {eid: i for i, eid in enumerate(enzyme_ids)}
     pairs = similarity.pairwise_identity(
-        sequences, sequences, max_seqs=max(n + 1, similarity.PID_PARAMS["max_seqs"])
+        sequences, sequences, max_seqs=max(n + 1, similarity.PID_PARAMS["max_seqs"]),
+        coverage=coverage,
     )
     matrix = np.full((n, n), -1.0, dtype=float)
     for (query, target), value in pairs.items():
@@ -155,7 +162,7 @@ def nearest_positive_scores(
     """Per node, the highest identity to any allowed donor positive for it.
 
     The graded companion to :func:`best_hit_transfer`, and the arm that is
-    directly comparable to a classifier's AUPR. A node with no allowed positive
+    directly comparable to a classifier's AP. A node with no allowed positive
     donor scores 0 -- correctly, since the evidence for it is absent rather
     than merely weak.
     """
@@ -218,7 +225,7 @@ def evaluate_regime(
     *,
     space: Optional[LabelSpace] = None,
 ) -> Dict[str, Any]:
-    """One regime, one task: coverage, transfer precision, and NN AUPR."""
+    """One regime, one task: coverage, transfer precision, and NN AP."""
     space = space or dataset.task(task)
     Y = space.Y.astype(int)
     allowed = donor_mask(groups)
@@ -334,10 +341,10 @@ def write_regime_predictions(
 ) -> Path:
     """Persist the nearest-positive score matrix for one regime and task.
 
-    :func:`evaluate_regime` reduces these scores to per-node AUPR and throws the
+    :func:`evaluate_regime` reduces these scores to per-node AP and throws the
     matrix away, which is enough to quote a number and not enough to compare
     against anything. A paired bootstrap resamples enzymes and recomputes both
-    methods' macro-AUPR on each resample, so it needs the per-enzyme scores of
+    methods' macro AP on each resample, so it needs the per-enzyme scores of
     *both* arms; the classifier's have always been written (``predictions_
     <task>.npz``) and the baseline's were the missing half.
 
@@ -373,7 +380,8 @@ def write_regime_predictions(
 
 
 def build_regimes(
-    dataset: Dataset, min_seq_id: float, workdir: Optional[Path]
+    dataset: Dataset, min_seq_id: float, workdir: Optional[Path],
+    *, groups_run: Optional[Path] = None,
 ) -> List[Tuple[str, np.ndarray]]:
     """The regimes to evaluate, as ``(name, group vector)``.
 
@@ -383,21 +391,19 @@ def build_regimes(
     """
     ids = dataset.enzyme_ids
     ogs = dataset.orthogroups
-    clustering = similarity.cluster_connected_components(
-        dataset.sequences, min_seq_id, workdir=workdir, max_component_fraction=None
-    )
+    if groups_run is None:
+        clustering = similarity.cluster_connected_components(
+            dataset.sequences, min_seq_id, workdir=workdir, max_component_fraction=None
+        )
+        union_groups = build_groups(
+            "cluster+orthogroup", ids, cluster_of=clustering.cluster_of, orthogroups=ogs
+        )
+    else:
+        union_groups = load_groups(groups_run, ids)
     return [
         ("regime1_leave_one_enzyme_out", build_groups("singleton", ids)),
         ("regime2_orthogroup", build_groups("orthogroup", ids, orthogroups=ogs)),
-        (
-            f"regime2_union_{min_seq_id:g}",
-            build_groups(
-                "cluster+orthogroup",
-                ids,
-                cluster_of=clustering.cluster_of,
-                orthogroups=ogs,
-            ),
-        ),
+        (f"regime2_union_{min_seq_id:g}", union_groups),
     ]
 
 
@@ -409,6 +415,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--fasta", default=str(DEFAULT_FASTA))
     parser.add_argument("--og-db", default=str(DEFAULT_OG_DB))
     parser.add_argument("--min-seq-id", type=float, default=0.70)
+    parser.add_argument(
+        "--alignment-coverage", type=float, default=None,
+        help="MMseqs2 alignment coverage floor for the transfer search (0 disables it).",
+    )
+    parser.add_argument(
+        "--groups-run", type=Path, help="Run directory containing the persisted union groups.tsv.",
+    )
     parser.add_argument("--min-positive-groups", type=int, default=2)
     parser.add_argument("--min-negative-groups", type=int, default=2)
     parser.add_argument("--holdout", default="include")
@@ -416,6 +429,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--out", default=str(DEFAULT_OUT), help="output path stem")
     parser.add_argument("--workdir", default=None)
     args = parser.parse_args(argv)
+    if args.alignment_coverage is not None and not 0 <= args.alignment_coverage <= 1:
+        parser.error("--alignment-coverage must be between 0 and 1")
 
     dataset = load_dataset(
         args.db,
@@ -427,17 +442,20 @@ def main(argv: Optional[List[str]] = None) -> int:
     print(f"{dataset.n} enzymes, holdout={dataset.holdout_mode}")
 
     workdir = Path(args.workdir) if args.workdir else None
-    identity = identity_matrix(dataset.sequences, dataset.enzyme_ids)
+    identity = identity_matrix(
+        dataset.sequences, dataset.enzyme_ids, coverage=args.alignment_coverage
+    )
     aligned = float(np.mean(identity.max(axis=1) >= 0.0))
     print(
         f"identity matrix: {int((identity >= 0).sum())} aligned pairs, "
         f"{aligned:.1%} of enzymes have at least one aligned partner"
     )
 
-    regimes = build_regimes(dataset, args.min_seq_id, workdir)
+    regimes = build_regimes(dataset, args.min_seq_id, workdir, groups_run=args.groups_run)
     tasks = (args.task,) if args.task else TASKS
 
     out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
     results: List[Dict[str, Any]] = []
     rows: List[Dict[str, Any]] = []
     written: List[Path] = []
@@ -469,10 +487,19 @@ def main(argv: Optional[List[str]] = None) -> int:
                 )
             )
 
+    search_provenance = similarity.provenance()
+    if args.alignment_coverage is not None:
+        search_provenance["pid_params"]["coverage"] = args.alignment_coverage
+    groups_file = args.groups_run / "groups.tsv" if args.groups_run else None
     payload = {
         "min_seq_id": args.min_seq_id,
         "dataset": dataset.provenance(),
-        "identity_params": similarity.provenance(),
+        "identity_params": search_provenance,
+        "union_grouping": {
+            "pid_params": dict(similarity.PID_PARAMS),
+            "groups_file": str(groups_file) if groups_file else None,
+            "groups_file_sha256": sha256_file(groups_file) if groups_file else None,
+        },
         "label_eligibility": eligibility,
         "results": results,
     }
@@ -482,7 +509,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     print(
         f"\n{'task':>9s} {'regime':>28s} {'groups':>7s} {'cover':>7s} "
         f"{'medPID':>7s} {'prec':>7s} {'recall':>7s} {'F1':>7s} {'exact':>7s} "
-        f"{'nnAUPR':>7s} {'base':>7s}"
+        f"{'NN AP':>7s} {'base':>7s}"
     )
     for r in results:
         pid = r["best_hit_identity"]

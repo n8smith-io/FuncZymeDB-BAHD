@@ -6,9 +6,8 @@
 #
 # LAYER: the final layer, the same a priori choice the fixed logistic arms, the
 # kNN baseline and the SVM arm make. It comes from the published ESMC pipeline
-# and not from any LOUGO@70 result. Unlike the SVM, searching the layer here is
-# not merely expensive but infeasible: a single 500-tree fit costs 5-16 s at
-# n=331, d=1152, so 36 layers x 2 max_features x 5 inner folds x 52 outer folds
+# and not from any LOUGO@70 result. A single 500-tree fit costs 5-16 s
+# at n=331, d=1152, so 36 layers x 2 max_features x 5 inner folds x 52 outer folds
 # x 64 nodes x 10 seeds is on the order of 10^5 core-hours. The layer is
 # therefore pinned by the same rule that pins it everywhere else, which keeps
 # the family comparison matched rather than making this one arm a layer search.

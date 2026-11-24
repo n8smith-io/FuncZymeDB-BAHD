@@ -44,6 +44,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -91,6 +92,27 @@ TRANSFER = {
 }
 TRANSFER_PER_ENZYME = CURRENT_GLOBAL_LR / "mmseqs2_transfer_per_enzyme.tsv"
 
+MANUSCRIPT_SEQUENCE_NN_DIR = REPO_ROOT / "results/mmseqs_nn_relaxed"
+SEQUENCE_NN_CAPTION = "Sequence neighbors were identified with MMseqs2 without a minimum alignment coverage requirement."
+
+
+def manuscript_sequence_nn_parameters(directory: Path, groups_file: Path) -> Dict[str, Any]:
+    """Validate the relaxed sequence NN search against the manuscript groups."""
+    summary = json.loads((directory / "mmseqs2_transfer.json").read_text())
+    parameters = summary["identity_params"]["pid_params"]
+    if parameters["coverage"] != 0:
+        raise ValueError(f"Expected MMseqs2 sequence NN scores generated with -c 0 in {directory}")
+    digest = hashlib.sha256(groups_file.read_bytes()).hexdigest()
+    if summary["union_grouping"]["groups_file_sha256"] != digest:
+        raise ValueError(f"Sequence NN scores in {directory} use a different union grouping")
+    return parameters
+
+
+def manuscript_sequence_nn_scores(directory: Path, task: str, *, loocv: bool = False) -> Path:
+    regime = "regime1_leave_one_enzyme_out" if loocv else "regime2_union_0.7"
+    return directory / f"mmseqs2_transfer_predictions_{task}_{regime}.npz"
+
+
 METRICS = ("macro_aupr", "micro_aupr", "precision_at_1", "precision_at_3",
            "hit_rate_at_3")
 
@@ -120,7 +142,7 @@ RUN_ARMS: List[tuple] = [
         current_result_hash(CONFIG_ROOT / "knn_euclidean_esmc600m_loogo.yaml"),
     ),
     (
-        "ESMC-600M SVM (RBF, tuned)",
+        "ESMC-600M SVM (RBF, C=0.1)",
         "esmc",
         current_result_hash(CONFIG_ROOT / "svm_esmc600m_loogo.yaml"),
     ),

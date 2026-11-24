@@ -317,15 +317,10 @@ def pairwise_identity(
     over a set larger than that must silently drop real pairs otherwise, which
     looks identical to pairs falling below the coverage floor.
 
-    ``coverage`` **does** change the definition, so it is the one override that
-    needs justifying at each call site. It exists for descriptive statistics
-    that want a value for as many pairs as possible -- a per-group mean, say --
-    where an absent pair is more damaging to the summary than a short local
-    alignment is. It must not be used for any of the five load-bearing identity
-    numbers (clustering threshold, wet-lab identity ceiling,
-    held-out-vs-training distribution, identity/agreement curve, sequence NN
-    baseline), which are only comparable to each other at the pinned floor.
-    Callers that override it are expected to record the value they used.
+    ``coverage`` overrides the alignment coverage floor. Descriptive group
+    summaries and the explicitly relaxed sequence NN benchmark record the
+    coverage they use. The clustering, novelty screen, and applicability
+    analyses use the pinned settings.
 
     Note that ``coverage=0.0`` does not guarantee a value for every pair. It
     removes the coverage *threshold*, but a pair still has to survive the

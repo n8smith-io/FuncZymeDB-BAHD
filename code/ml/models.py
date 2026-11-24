@@ -158,9 +158,9 @@ def svm(random_state: int = DEFAULT_RANDOM_STATE) -> ModelSpec:
     return ModelSpec(
         name="svm",
         pipeline=_pipeline(
-            SVC(kernel="rbf", probability=True, random_state=random_state)
+            SVC(kernel="rbf", C=0.1, gamma="scale",
+                probability=True, random_state=random_state)
         ),
-        param_grid=[{"clf__C": [0.1, 1.0, 10.0], "clf__gamma": ["scale", "auto"]}],
     )
 
 

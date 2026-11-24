@@ -1,39 +1,6 @@
-# RBF-SVM classifier family under the common LOUGO@70 harness.
-#
-# Charter section 7 requires logistic regression, SVM, random forest, kNN and
-# the predeclared small MLP through the same harness; reviewers 2/3 minor 6 ask
-# for the same set as the motivation for choosing logistic regression. This is
-# the SVM arm. It runs on the same 337 enzymes, the same label nodes and the
-# same 52 persisted union-group folds as every other arm, so the comparison
-# varies the prediction head and nothing else.
-#
-# LAYER: the final layer, which is the same a priori choice the fixed logistic
-# arms and the kNN baseline already make. It comes from the published ESMC
-# pipeline, not from any LOUGO@70 result, so it does not smuggle outer-fold
-# information into a family that is being compared on those folds. The
-# LOUGO-derived surface maximum is layer 33 and lives only in
-# logistic_esmc600m_loogo_max.yaml, which is role: sensitivity and not
-# selection-eligible. Searching the layer here instead was considered and
-# rejected on cost, not on principle: see the random-forest config.
-#
-# C and gamma ARE searched, in the five-fold group-aware inner CV of each outer
-# training partition. An SVM with a badly scaled gamma is not a weak baseline,
-# it is a broken one, and a baseline that loses because nobody tuned it is a
-# vulnerability rather than a result. The search is affordable here -- SVC with
-# probability=True fits in ~0.22 s at n=331, d=1152, so the whole nested search
-# is single-digit core-hours.
-#
-# probability=True is required, not a preference: the persisted direct score
-# consumed by the common harness is SVC.predict_proba. It costs an internal
-# five-fold sigmoid fit per SVC fit, which is already in the timing above. The
-# later conventional-Platt correction is deliberately scoped to LR decision
-# scores; the SVM's historical cross-fitted probability/L2 calibration remains
-# a diagnostic and is not presented as method-equivalent to corrected LR Platt.
-# Selection comparisons use the direct OOF score, so this distinction cannot
-# alter the SVM-versus-LR AUPR result.
-#
-# Run:
-# python code/ml/run.py evaluate --config code/ml/configs/svm_esmc600m_loogo.yaml
+# Support vector machine on ESMC-600M layer 35 under LOUGO@70.
+# Fit one fixed classifier specification across all labels and outer folds.
+# The scale rule sets gamma from the standardized training features in each fold.
 
 evaluation:
   # candidate, not baseline: kNN and the MMseqs2/Foldseek arms are reference
@@ -76,19 +43,9 @@ reporting:
 model:
   family: svm
   n_jobs: 40
-  # The layer is pinned inside the searched grid rather than under model.params,
-  # because model.params and model.search_grid are mutually exclusive and the
-  # layer is the one axis that is *not* being searched here. Declaring it in
-  # every block also makes the representation auditable in the hashed config.
-  search_grid:
-    - layer__layer: [35]
-      clf__C: [0.1, 1.0, 10.0]
-      clf__gamma: [scale, auto]
-  # Folds whose training block holds a single positive cannot form an inner CV,
-  # so they fit at scikit-learn's documented SVC defaults rather than a tuned
-  # point. C=1.0 with gamma='scale' is the library default and is inside the
-  # searched grid, so the fallback is not a setting this project invented.
-  fallback_params:
+  params:
     layer__layer: 35
-    clf__C: 1.0
+    clf__kernel: rbf
+    clf__C: 0.1
     clf__gamma: scale
+    clf__probability: true

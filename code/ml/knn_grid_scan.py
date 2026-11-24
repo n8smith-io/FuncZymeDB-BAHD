@@ -34,6 +34,8 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
+import json
 import sys
 from pathlib import Path
 
@@ -52,6 +54,77 @@ KS = (1, 3, 5, 10, 15, 20, 30, 50, 75, 100, 150, 200)
 SCALINGS = ("standard", "center", "none")
 METRICS = ("cosine", "euclidean")
 EPS = 1e-10
+BENCHMARK_GRID = REPO_ROOT / "data/ml/eval/knn_neighborhood_benchmark.tsv"
+BENCHMARK_KS = tuple(k for k in KS if k <= 100)
+BENCHMARK_LAYER = 35
+
+
+def benchmark_grid(out: Path, jobs: int) -> None:
+    """Score the manuscript k range with the benchmark labels and core fit pipeline."""
+    from data import LabelSpace
+    from evaluation import evaluate
+    from features import EmbeddingCache
+    from metrics import score_matrix_metric_suite
+    from sensitivity_map import cell_spec
+    from splitters import FoldSet
+    from summary_figure_stats import REFERENCE, RES, RUN_ARMS, load_arm, read_groups
+
+    reference = RES / REFERENCE
+    manifest = json.loads((reference / "manifest.json").read_text())
+    db = REPO_ROOT / manifest["config"]["data"]["db"]
+    folds = FoldSet.from_json(reference / "folds.json")
+    cache = REPO_ROOT / MODELS["esmc_600m"][0]
+    ids = load_arm(reference, "donor")["enzyme_ids"]
+    if not np.array_equal(folds.groups, read_groups(reference / "groups.tsv", ids)):
+        raise ValueError("kNN benchmark fold groups do not match prediction rows")
+    sources = {db, cache, reference / "manifest.json", reference / "folds.json", reference / "groups.tsv",
+               Path(__file__), *(REPO_ROOT / f"code/ml/{name}.py" for name in
+                                 ("evaluation", "features", "models", "sensitivity_map", "metrics"))}
+    X = np.ascontiguousarray(EmbeddingCache.load(cache).matrix_for(ids)[:, BENCHMARK_LAYER, :])
+    arms = {label: RES / run for label, _, run in RUN_ARMS}
+    rows = []
+    for task, level in (("donor", "donor"), ("acceptor", "superclass")):
+        sources.add(reference / f"predictions_{task}.npz")
+        arm = load_arm(reference, task)
+        if arm["enzyme_ids"] != ids:
+            raise ValueError("kNN benchmark tasks have different enzyme orders")
+        names = [n for n in arm["node_names"] if n.startswith(level + "::")]
+        truth = arm["y_true"][:, [arm["node_names"].index(n) for n in names]]
+        labels = LabelSpace(names, truth, [level] * len(names))
+        for metric in METRICS:
+            baseline = arms[f"ESMC-600M kNN ({metric.capitalize() if metric == 'euclidean' else metric}, k=5)"]
+            sources.update((baseline / f"predictions_{task}.npz", baseline / "groups.tsv"))
+            baseline_arm = load_arm(baseline, task)
+            base_rows = [baseline_arm["enzyme_ids"].index(e) for e in ids]
+            base_cols = [baseline_arm["node_names"].index(n) for n in names]
+            if (not np.array_equal(read_groups(baseline / "groups.tsv", ids), folds.groups)
+                    or not np.array_equal(baseline_arm["y_true"][np.ix_(base_rows, base_cols)], truth)):
+                raise ValueError(f"k=5 model does not match the benchmark: {baseline}")
+            for k in BENCHMARK_KS:
+                if k == 5:
+                    scores = baseline_arm["y_score"][np.ix_(base_rows, base_cols)]
+                else:
+                    result = evaluate(cell_spec("knn", k, knn_metric=metric), X, labels, folds,
+                                      task=task, tune=False, n_jobs=jobs, require_complete_predictions=True)
+                    scores = result.Y_score
+                values = score_matrix_metric_suite(truth, scores, range(len(names)))
+                rows.append(dict(model="esmc_600m", layer=BENCHMARK_LAYER, scaling="standard",
+                                 metric=metric, k=k, task=task, level=level, n_nodes=len(names),
+                                 macro_aupr=values["macro_aupr"], micro_aupr=values["micro_aupr"]))
+                print(f"{level} {metric} k={k}: {values['macro_aupr']:.6f}", flush=True)
+
+    def digest(path):
+        with path.open("rb") as handle:
+            return hashlib.file_digest(handle, "sha256").hexdigest()
+
+    hashes = {str(path.relative_to(REPO_ROOT)): digest(path) for path in sorted(sources)}
+    if hashes[str(db.relative_to(REPO_ROOT))] != manifest["dataset"]["db_sha256"]:
+        raise ValueError("kNN sensitivity labels do not match the current database")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_csv(out, sep="\t", index=False)
+    out.with_suffix(".json").write_text(json.dumps(dict(reference=REFERENCE, fold_hash=folds.hash(),
+                                                        source_sha256=hashes, values_sha256=digest(out)),
+                                                   indent=2) + "\n")
 
 
 def load_task(task: str):
@@ -109,8 +182,18 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--model", choices=sorted(MODELS), default="esmc_600m")
     ap.add_argument("--layers", default=None)
-    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--out", type=Path)
+    ap.add_argument("--benchmark", action="store_true",
+                    help="Use the current LOUGO@70 benchmark and the core kNN pipeline at layer 35.")
+    ap.add_argument("--jobs", type=int, default=1)
     args = ap.parse_args()
+    if args.benchmark:
+        if args.model != "esmc_600m" or args.layers not in (None, str(BENCHMARK_LAYER)):
+            ap.error("The benchmark neighbourhood comparison uses ESMC-600M layer 35.")
+        benchmark_grid(args.out or BENCHMARK_GRID, args.jobs)
+        return 0
+    if args.out is None:
+        ap.error("--out is required for the exploratory grid.")
 
     cache, n_layers = MODELS[args.model]
     layers = ([int(x) for x in args.layers.split(",")] if args.layers

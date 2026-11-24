@@ -43,6 +43,33 @@ This is a **numbered pipeline**: `00_` -> `01_` -> `02_` encode run order.
   probability thresholds may be used only when the selected score semantics are
   actually calibrated probabilities.
 
+## Selected logistic deployment: training and calibration
+
+The selected logistic deployment uses `code/ml/deploy_logistic.py` and its
+numeric weight bundles, separately from the legacy numbered pickled-model
+pipeline above. Final classifiers use all available characterized training
+enzymes. One per-label sigmoid map is fitted to the matched fixed-model
+LOUGO@70 out-of-fold decision scores and original activity labels, then applied
+to the final classifier's decision scores. The deployment maps are pooled-OOF
+fits, not averages of fold-specific maps or fits to in-sample predictions.
+
+This calibration targets score interpretation under transfer to groups without
+characterized members. Figure 5's nearest-characterized-enzyme distributions
+place mean LOUGO@70 separation between deployment BAHDs with and without a
+characterized OG-mate on both cosine-distance and sequence-identity axes.
+These are applicability-domain proxies, not direct measurements of prediction
+error or guarantees of calibration in either population. The sigmoid does not
+receive similarity or OG membership as inputs. Identity summaries exclude
+sequences without an alignment at the pinned coverage threshold.
+
+See the [deployment calibration and applicability-domain note](../methods.md#deployment-calibration-and-applicability-domain)
+for the measured means, calibration-transfer assumption, literature, and
+evaluation qualifications. Preserve the declared score branch for each
+candidate-selection step: per-label calibration does not establish a common
+probability scale for ranking functions against one another. Prospective assays
+test selected hypotheses; reported-activity probabilities remain distinct from
+the probability of activity in a new biochemical assay.
+
 ## Reproducibility assumptions
 
 - Structure fetching is network-dependent; `--retrieval_scope selected` limits

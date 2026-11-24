@@ -166,8 +166,7 @@ def build_rows(artifact: Path) -> tuple[List[Dict[str, Any]], Dict[str, Any]]:
             "hit_rate_at_1": "equals precision_at_1 by construction"
         },
         "separation_rule": (
-            "nominal paired 95% union-group-bootstrap interval excluding zero; "
-            "no multiplicity adjustment across the reported metrics"
+            "paired 95% union-group-bootstrap interval excluding zero in an exploratory contrast"
         ),
     }
     return rows, contract

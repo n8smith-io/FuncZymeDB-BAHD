@@ -41,9 +41,9 @@ POINT_META: Mapping[str, Mapping[str, str]] = {
         "prediction_head": "distance-weighted kNN, Euclidean, k=5",
         "selection_status": "matched reviewer diagnostic",
     },
-    "ESMC-600M SVM (RBF, tuned)": {
+    "ESMC-600M SVM (RBF, C=0.1)": {
         "feature_input": "ESMC-600M layer 35",
-        "prediction_head": "RBF SVM, group-aware tuned",
+        "prediction_head": "SVM with RBF kernel, C=0.1, gamma=scale",
         "selection_status": "completed classifier-panel candidate",
     },
     "ESMC-600M nested all-layer LR": {
@@ -480,7 +480,7 @@ def paired_contrasts() -> List[Dict[str, Any]]:
             "alternative": spec["alternative"],
             "reported_difference": "reference minus alternative",
             "comparison_unit": spec["unit"],
-            "interval_scope": "nominal paired 95% union-group bootstrap; no multiplicity adjustment",
+            "interval_scope": "per-comparison paired 95% union-group bootstrap interval",
         }
         relations = []
         for endpoint in ENDPOINTS:
@@ -538,7 +538,7 @@ def surface_paired_contrasts() -> List[Dict[str, Any]]:
             "reported_difference": "arm A minus arm B",
             "rationale": spec["rationale"],
             "selection_status": "exploratory LOUGO@70 surface; not selection-eligible",
-            "interval_scope": "nominal paired 95% union-group bootstrap; no multiplicity adjustment",
+            "interval_scope": "per-comparison paired 95% union-group bootstrap interval",
         }
         relations = []
         for endpoint in ENDPOINTS:

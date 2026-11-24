@@ -325,9 +325,8 @@ def get_smiles_key(record: Mapping) -> str:
 
 
 def is_valid_donor_record(record: Mapping) -> bool:
-    if not record:
-        return False
-    return record.get("is_donor") is True and record.get("is_product") is not True
+    # Donor and product flags are independent roles across reactions.
+    return bool(record) and record.get("is_donor") is True
 
 
 def load_npclassifier_hierarchy(schema_path: Path) -> Dict[str, List[str]]:

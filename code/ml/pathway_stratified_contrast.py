@@ -410,9 +410,8 @@ def main() -> int:
         "n_boot": args.n_boot,
         "seed": args.seed,
         "inferential_scope": (
-            "descriptive localisation; strata are small and confounded with "
-            "union-group membership, and no multiplicity adjustment is applied "
-            "across strata, endpoints, baselines, or metrics"
+            "exploratory localization in small strata confounded with union-group "
+            "membership; some contrasts may be false positives"
         ),
     }
     path = EVAL_DIR / "pathway_stratified_contrast.json"

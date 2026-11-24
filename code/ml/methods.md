@@ -62,13 +62,15 @@ Anything with its own CV loop cannot be compared with anything else.
   there is no additional enzyme-count floor in the primary path.
 - `similarity.py` — the single percent-identity definition for the project
   (`PID_PARAMS`), MMseqs2 connected-component clustering, and the threshold scan.
-  No other code path may compute identity.
 - `splitters.py` — group construction (cluster / orthogroup / their union) and
   materialised folds, with a fold-integrity check on every emitted fold set.
 - `features.py` — all-layer mean-pooled embedding cache and `LayerSelector`.
   Primary comparisons pin the representation layer in their configs; explicitly
   nested supplementary runs may search it on group-aware inner folds.
-- `models.py` — pipeline and grid per family (logistic, kNN, RF, SVM, MLP).
+- `models.py` — model pipelines for logistic regression, kNN, random forest,
+  support vector machines (SVMs), and MLPs. The SVM comparison uses a radial
+  basis function kernel on standardized ESMC-600M layer-35 embeddings, with
+  `C=0.1`, `gamma="scale"`, and positive-class probability scores in every fold.
 - `run_seeded_baselines.py` — resumable multi-seed stochastic-model runs. Any
   active neural sensitivity must use the same pinned architecture and seeds for
   ESM3:E, ESM3:FL, and ESM3:E-FL. Ten seeds are reported as mean +/- sample SD;
@@ -106,7 +108,7 @@ Anything with its own CV loop cannot be compared with anything else.
 - `reaggregate.py` — rebuilds `charter_report` in an existing result directory
   from the stored prediction arrays, without refitting. Used to bring results
   produced before the score-field split onto the current reporting rule.
-- `metrics.py` — AUPR always with its prevalence baseline, macro alongside
+- `metrics.py` — AP always with its prevalence baseline, macro alongside
   micro, supplemental AUROC/MCC/weighted summaries, Precision@k and
   recorded-label Recall@k
   alongside hit-rate@k, and Kiritchenko-style hierarchical precision/recall/F1.
@@ -114,7 +116,7 @@ Anything with its own CV loop cannot be compared with anything else.
   ontology level, the viable set, the nodes common to every cell of the
   sensitivity map): it re-averages scores the folds already produced and never
   refits. `group_bootstrap_metrics` supplies absolute and paired intervals for
-  macro- and micro-AUPR, ranking, coverage, and hierarchy-aware metrics while
+  macro and micro AP, ranking, coverage, and hierarchy-aware metrics while
   applying the charter's per-draw macro-node degeneracy rule.
 - `provenance.py` — config hashing and run manifests.
 - `reference/esmc_layer_sweep.ipynb` — the ESMC layer-sweep tutorial. Take its
@@ -142,24 +144,27 @@ boundary):
    predictions or the run fails.
 4. Report acceptor class and superclass as co-primary resolution endpoints;
    pathway is a full secondary endpoint. Never pool nodes from different levels
-   into one AUPR. Report fixed support strata of 2-4, 5-9 and 10+ positive
+   into one AP. Report fixed support strata of 2-4, 5-9 and 10+ positive
    enzymes at each level where the strata are non-empty.
-5. Report macro- and micro-AUPR with their prevalence baselines at every level,
+5. Report macro and micro AP with their prevalence baselines at every level,
    together with the declared ranking and hierarchy-aware summaries. AUROC is
    retained as a supplemental diagnostic.
 6. Compare methods on identical enzyme, node and fold sets using paired
    bootstrap resampling of the 52 evaluation groups. Both macro- and
-   micro-AUPR receive absolute and paired intervals; the same group resampling
+   micro AP receive absolute and paired intervals; the same group resampling
    applies to the other declared aggregates.
 
-All 95% confidence intervals in the LOUGO@70 classifier-evaluation and
-calibration analyses use one canonical procedure: 2,000 resamples of the 52
-persisted evaluation groups with replacement, NumPy `Generator(PCG64)`, seed
-0, and the 2.5th and 97.5th percentiles. `make_group_bootstrap_draws` creates
-the ordered draw stream once; the same draws are reused across endpoints,
-metrics, and compared methods, making method contrasts paired. Each result
+Figure 5F–I, S4, S5, S6A–C, and S8 use the same stored matrix of 20,000
+draws with replacement from the 52 persisted union groups. `manuscript_bootstrap.py`
+materializes it with `make_group_bootstrap_draws` using NumPy `Generator(PCG64)`
+with seed 0. The shared draws pair the methods and configurations within each
+endpoint and metric. Intervals use the 2.5th and 97.5th percentiles. Each result
 sidecar records the `np.unique(groups)` population order and a SHA-256 digest
-of the complete draw stream. Analyses with a different declared independent
+of the complete draw stream. Other classifier-evaluation and calibration
+analyses use the draw count recorded in their own provenance.
+These per-comparison intervals support exploratory interpretation. Examining
+several contrasts increases the chance of at least one false positive.
+Analyses with a different declared independent
 unit, such as the reference-OG sparsity experiment, name that unit separately
 rather than treating its intervals as LOUGO@70 intervals.
 
@@ -195,7 +200,7 @@ fields, and the charter's 2026-08-08 amendment assigns them different jobs:
 
 | field | metrics |
 |---|---|
-| `y_score` (direct OOF) | per-node AP, macro/micro/weighted AUPR, AUROC, ranking at k |
+| `y_score` (direct OOF) | per-node AP, macro/micro/weighted AP, AUROC, ranking at k |
 | `y_calibrated_cross_fitted` (independent per-node Platt; `y_report` compatibility alias) | Brier, ECE/reliability, threshold/coverage/selective curves, declared-threshold MCC; hierarchical PRF uses metric-only ancestor expansion |
 | `y_deployment` (full-data Platt) | the map applied to new candidates; rank-preserving only for nodes whose fitted slope is positive |
 
@@ -214,8 +219,8 @@ node's examples; a negative-slope fit is decreasing and reverses that node's
 ranking. `deployment_calibration` names those nodes and sets `rank_preserving`
 to false, so the selection record must define their deployment policy before a
 bundle is promoted. In either case the map saw every row used to score its
-apparent calibration, so that ECE is optimistic and the cross-fitted ECE
-remains the honest number.
+apparent calibration, so that ECE is optimistic; use the cross-fitted ECE for
+evaluation, subject to the pipeline-separation qualification below.
 
 Independent per-node calibration is not used as evidence that different label
 heads share a scale. The later fixed-L33 nested superclass experiment directly
@@ -236,6 +241,77 @@ classifier has escaped similarity transfer. Layers can encode sequence
 similarity and taxonomy differently. That question is answered by the grouped
 splits, nearest-neighbor baselines, performance versus nearest-training PID, and
 incremental performance over those baselines.
+
+### Deployment calibration and applicability domain
+
+Final logistic classifiers are refitted on all available characterized training
+enzymes. Separately, one Platt map per label is fitted to the pooled LOUGO@70
+out-of-fold decision scores and the same binary activity labels used to train
+the classifiers. Each input score was generated with that enzyme's entire
+union group excluded from classifier training. The corrected procedure fits
+an unpenalized two-parameter sigmoid with Platt's count-smoothed targets:
+`p = sigmoid(a * decision_score + b)`. These pooled-OOF coefficients are carried
+into the final model bundle and applied to its decision scores for new
+sequences. They are neither averages of the fold-specific calibration maps nor
+fits to the full-data classifier's in-sample predictions. Calibration sources
+must match the deployed representation and fixed classifier configuration.
+
+This is an established cross-validation-based calibration strategy: see
+[Niculescu-Mizil and Caruana (2005), section 3.2](https://www.cs.cornell.edu/~caruana/niculescu.scldbst.crc.rev4.pdf)
+and the single-refit strategy documented for
+[`CalibratedClassifierCV(ensemble=False)`](https://scikit-learn.org/stable/modules/generated/sklearn.calibration.CalibratedClassifierCV.html).
+Using grouped cross-validation for internal evaluation and all available data
+for the final fit preserves scarce label support; avoiding a permanent random
+test split in a small dataset has methodological support
+([Steyerberg, 2018](https://pure.eur.nl/ws/files/48015912/Steyerberg_Validation-in-prediction-research.pdf)).
+Prospective assays of selected predictions provide complementary evidence of
+discovery performance. They do not by themselves establish calibration across
+all labels and score ranges.
+
+The intended transfer setting is prediction for BAHDs without a characterized
+member of their group. LOUGO@70 simulates this by treating each characterized
+union group as unseen. Thus full-data fitting and prediction outside represented
+groups are compatible. Applying the pooled map to the final classifier assumes
+that the score-to-label relationship transfers sufficiently between the grouped
+evaluation and the full-data fit. The sigmoid receives only the decision score;
+it does not explicitly condition on orthogroup membership or sequence distance.
+
+The nearest-characterized-enzyme panels of
+[Figure 5](../../results/figures/ml/03_results_funcpred_ai_homology_guarded/main_figure5.pdf)
+provide the available empirical assessment of this applicability-domain
+assumption. Means reconstructed from the plotted vectors in
+`data/ml/applicability_stats.json` place LOUGO@70 between the two deployment
+populations on both similarity axes:
+
+| population | mean ESMC-600M layer-35 cosine distance | mean sequence identity |
+|---|---:|---:|
+| Uncharacterized BAHDs with a characterized OG-mate | 0.227 | 56.2% |
+| Characterized BAHDs under LOUGO@70 | 0.329 | 40.0% |
+| Uncharacterized BAHDs without a characterized OG-mate | 0.373 | 36.0% |
+
+Larger cosine distance and lower sequence identity indicate greater separation
+from characterized training examples, used here as proxies for transfer
+difficulty. Cosine means include all 337 evaluation and 8,897 deployment
+sequences. Identity means include only sequences with an alignment under the
+pinned 80% coverage rule: 334 evaluation sequences and 6,802 deployment
+sequences; the 2,095 deployment sequences without an alignment are reported
+separately, not assigned zero identity. The no-characterized-OG-mate population
+includes sequences unplaced in an orthogroup. These layer-35 population summaries
+contextualize Figure 5; they do not measure activity-prediction error or validate
+calibration for every model, label, or individual sequence. The intermediate
+LOUGO means therefore support its relevance to deployment without establishing
+a universally conservative calibration adjustment.
+
+For evaluation, the fold-specific Platt maps exclude each evaluated group's
+labels from their direct fit. This second-stage cross-fit of the existing OOF
+matrix is not fully nested evaluation of the classifier-plus-calibrator:
+scores used to train a map can come from classifiers trained with the evaluated
+group included. Strict separation requires generating inner grouped-OOF scores
+wholly within each outer training partition, as done in the separately named
+fixed-L33 superclass calibration experiment. The pooled map remains a
+deployment fit, not an independently evaluated calibration result. Probabilities
+describe reported activity under the annotation process; unreported activity
+does not establish experimental inactivity.
 
 ### PLM weights and measured CPU latency
 
@@ -374,10 +450,20 @@ clustering, so the modalities cannot drift apart in how a rung is defined. The
 unsuffixed `foldseek_transfer.json` remains the single-regime artifact and is
 reproduced exactly by the ladder's union rung.
 
+For the reviewer-requested sequence nearest-neighbor comparison, MMseqs2
+nearest-positive scoring accepts local alignments with no minimum coverage
+(`-c 0`). Donor eligibility and paired resampling follow the same 52 persisted
+union groups. These groups use 70% sequence identity and 80% bidirectional
+alignment coverage (`--cov-mode 0 -c 0.8`). Supplementary Figure 1 uses the same
+relaxed coverage for its label-overlap comparison. FuncPred-OG and the Figure 5B
+identity distributions use the pinned coverage rule. The sequence NN score can
+use a local high-identity alignment across groups when that alignment falls
+below the grouping coverage floor.
+
 The ladder measures what homology control costs a fixed method. Its scientific
 point is the contrast between how much each modality's *similarity* degrades and
 how much its *performance* does: identity falls 51% across the rungs and
-alnTMscore only 5%, yet acceptor macro-AUPR falls 64% and 62% respectively.
+alnTMscore only 5%, yet acceptor macro AP falls 64% and 62% respectively.
 Detectable homology therefore survives the orthogroup boundary in both spaces
 while the substrate-class label does not.
 
@@ -404,7 +490,7 @@ supplementary paths but cannot enter any aggregate.
 
 Rare-node behavior is measured rather than removed. The 34 primary class nodes
 are reported in predeclared support bins: 13 nodes with 2-4 positives, 7 with
-5-9, and 14 with 10 or more. Each bin receives its own macro AUPR, prevalence
+5-9, and 14 with 10 or more. Each bin receives its own macro AP, prevalence
 baseline and pooled metrics alongside the overall 34-class result.
 
 After method selection is frozen, the selected method may receive a formal
@@ -412,10 +498,10 @@ support-scaling analysis. This is interpretation of the locked LOUGO@70 result,
 not additional model-selection evidence. The primary support variable is the
 number of independent positive union groups per label; raw positive-enzyme
 count is secondary because several homologous enzymes can contribute only one
-independent training unit. The analysis plots direct OOF per-label AUPR against
+independent training unit. The analysis plots direct OOF per-label AP against
 `log10(positive union-group count)` and reports a Theil-Sen slope with an
-uncertainty interval. Raw AUPR is shown with its prevalence baseline, alongside
-prevalence-adjusted AUPR and the selected-method-minus-MMseqs2 paired per-label
+uncertainty interval. Raw AP is shown with its prevalence baseline, alongside
+prevalence-adjusted AP and the selected-method-minus-MMseqs2 paired per-label
 difference. Donor, pathway, superclass, and class points remain visibly marked
 and are not allowed to imply that a cross-resolution association is a causal
 learning curve.
@@ -433,19 +519,27 @@ support. It is optional post-selection work and cannot reopen promotion.
 
 ### Which average, and MCC alongside them
 
+All classifiers and transfer baselines use non-interpolated average precision (AP).
+At each distinct held-out score threshold, precision is weighted by the increase in
+recall. Tied scores enter together. The per-label scorer and figure bootstrap both call
+`sklearn.metrics.average_precision_score`. Each bootstrap draw supplies the
+original enzyme rows and passes each group’s draw count as `sample_weight`
+for its member enzymes. Validation compares this to scoring unit-weight rows
+repeated according to the same draw.
+
 Three summaries of the same out-of-fold scores, reported together because they
 fail in different directions:
 
 - **Macro** weights every label equally and exposes minority-label failure; its
   denominator is governed by the viability accounting above. It is paired with
-  micro-AUPR rather than treated as the sole model-selection headline.
+  micro AP rather than treated as the sole model-selection headline.
 - **Micro** pools the (enzyme, node) pairs and therefore follows the common
   labels. On acceptor it runs above macro at every depth — median +0.11 on
   ESMC-600M, +0.08 on ESMC-6B — which is the size of the gap between "how well
   does the model do on a typical label" and "how well does it do on a typical
   prediction". Both are true; neither alone is the answer.
 - **MCC** is the threshold metric. Its no-skill value is 0 at every prevalence,
-  so unlike AUPR it needs no baseline printed beside it, and it is the one
+  so unlike AP it needs no baseline printed beside it, and it is the one
   number here that a reader cannot misread as "0.9 means good" on a task whose
   prevalence is already 0.53.
 
@@ -469,12 +563,12 @@ prevalence for everyone is marginally calibrated and has AP exactly at the
 baseline.
 
 The consequence for reporting is that "ranking" names two different orderings.
-Per-node AP and macro-AUPR order *enzymes within a label* and are invariant to
+Per-node AP and macro AP order *enzymes within a label* and are invariant to
 per-node rescaling. `precision_recall_at_k` orders *labels within an enzyme*,
-and micro-AUPR pools every (enzyme, node) pair; both assume a 0.7 on a common
+and micro AP pools every (enzyme, node) pair; both assume a 0.7 on a common
 class means what a 0.7 means on a rare one, which is the cross-class
-comparability question rather than a discrimination result. AUPR is also not
-invariant to prevalence — its no-skill value is the prevalence — so every AUPR
+comparability question rather than a discrimination result. AP is also not
+invariant to prevalence — its no-skill value is the prevalence — so every AP
 here is printed against that baseline.
 
 This is why the charter routes discrimination/ranking metrics to direct OOF
@@ -602,7 +696,7 @@ Features are cached once and reused across all training runs:
 
 - `train_function_classifier.py` — the single training entrypoint. Trains donor
   and acceptor-class models over a battery of feature modes, evaluates by LOOCV
-  plus an optional held-out test set, and reports AUPR, AUROC, and mean margin.
+  plus an optional held-out test set, and reports AP, AUROC, and mean margin.
   Writes per-run metrics, summaries, predictions, and frozen params under
   `data/ml/results/v12/<run_name>/`.
 - `experiment_matrix.py` — run-id construction and variant/option resolution.
@@ -630,7 +724,7 @@ Features are cached once and reused across all training runs:
 > structure embeddings, and ESMC sequence embeddings. Donor and acceptor-class
 > classifiers were trained on these representations and evaluated by
 > leave-one-out cross-validation together with a held-out test set, with
-> performance summarized by area under the precision-recall and receiver
-> operating characteristic curves. To control for sequence redundancy, models
+> performance summarized by non-interpolated average precision and the area under
+> the receiver operating characteristic curve. To control for sequence redundancy, models
 > were additionally evaluated across sequence-identity thresholds of 100, 95,
 > 90, 80, and 70 percent, and compared against expected-random baselines.

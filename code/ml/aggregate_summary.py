@@ -3,7 +3,7 @@
 aggregate_summary.py
 
 Produce:
-1) one condensed TSV focused on train vs test donor/acceptor AUPR+AUROC
+1) one condensed TSV focused on train vs test donor/acceptor AP+AUROC
 2) battery comparison plot with class-level point overlays and expected-random lines
 3) architecture-only boxplots to summarize run-to-run metric variance
 4) architecture grid-search boxplots across all tested parameter trials (5-fold CV)
@@ -115,7 +115,7 @@ def parse_args() -> argparse.Namespace:
         const="__AUTO__",
         default=None,
         help=(
-            "Optional compact donor/acceptor AUPR plot path. If provided without a value, "
+            "Optional compact donor/acceptor AP plot path. If provided without a value, "
             "uses <plot_prefix>_battery_train_test_publication_subset.pdf."
         ),
     )
@@ -549,7 +549,7 @@ def _plot_battery_train_test(
                     if exp_line is not None:
                         legend_label = None
                         if r == 0 and c == 0:
-                            legend_label = "Train Baseline AUPR" if split == "train" else "Test Baseline AUPR"
+                            legend_label = "Train Baseline AP" if split == "train" else "Test Baseline AP"
                         ax.axhline(
                             exp_line,
                             color="black",
@@ -559,7 +559,8 @@ def _plot_battery_train_test(
                             label=legend_label,
                         )
 
-            ax.set_title(f"{_task_label(task)} {metric.upper()}")
+            metric_label = "AP" if metric == "aupr" else metric.upper()
+            ax.set_title(f"{_task_label(task)} {metric_label}")
             if task == "donor":
                 ax.set_ylim(0.4, 1.0)
                 ax.set_yticks(np.round(np.arange(0.4, 1.01, 0.1), 2))
@@ -1233,7 +1234,7 @@ def _plot_battery_threshold_effect(agg: pd.DataFrame, cls: pd.DataFrame, out_pat
                 f"median slope={(median_slope if median_slope is not None else np.nan):.3g}, "
                 f"{_format_p_value(test.get('p_value'))}"
             )
-        ax.set_title(f"{_task_label(task)} AUPR")
+        ax.set_title(f"{_task_label(task)} AP")
         ax.set_ylim(0.4, 1.0)
         ax.set_yticks(np.round(np.arange(0.4, 1.001, 0.05), 2))
         ax.grid(axis="y", alpha=0.2, linewidth=0.6)
@@ -1256,8 +1257,8 @@ def _plot_battery_threshold_effect(agg: pd.DataFrame, cls: pd.DataFrame, out_pat
     axes[-1].set_xticklabels([str(t) for t in thresholds], rotation=0)
     axes[-1].set_xlim(float(max(thresholds)) + 1.0, float(min(thresholds)) - 1.0)
     axes[-1].set_xlabel("CD-HIT Max Identity Threshold (%)")
-    axes[0].set_ylabel("AUPR")
-    axes[1].set_ylabel("AUPR")
+    axes[0].set_ylabel("AP")
+    axes[1].set_ylabel("AP")
     handles, labels = axes[0].get_legend_handles_labels()
     uniq: Dict[str, Any] = {}
     for h, l in zip(handles, labels):
@@ -1364,11 +1365,11 @@ def _plot_acceptor_level_comparison(agg: pd.DataFrame, cls: pd.DataFrame, out_pa
             annotation_lines.append(
                 f"{MODE_LABELS.get(mode, mode)}: {_format_p_value(p_value)}"
             )
-        ax.set_title(f"Acceptor Level Comparison ({split_label} AUPR)")
+        ax.set_title(f"Acceptor Level Comparison ({split_label} AP)")
         ax.set_ylim(0.0, 1.02)
         ax.grid(axis="y", alpha=0.2, linewidth=0.6)
         ax.set_axisbelow(True)
-        ax.set_ylabel("AUPR")
+        ax.set_ylabel("AP")
         if annotation_lines:
             ax.text(
                 0.02,
@@ -1452,7 +1453,7 @@ def _plot_battery_test_variant_effect(agg: pd.DataFrame, out_path: str) -> None:
                 alpha=0.95,
                 label=MODE_LABELS.get(mode, mode),
             )
-        ax.set_title(f"{_task_label(task)} AUPR")
+        ax.set_title(f"{_task_label(task)} AP")
         ax.set_ylim(0.7, 1.0)
         ax.set_yticks(np.round(np.arange(0.7, 1.001, 0.05), 2))
         ax.grid(axis="y", alpha=0.2, linewidth=0.6)
@@ -1480,8 +1481,8 @@ def _plot_battery_test_variant_effect(agg: pd.DataFrame, out_path: str) -> None:
         axes[-1].plot([x[2], x[2]], [-0.19, -0.15], transform=bottom_trans, color="black", lw=1.0, clip_on=False)
         axes[-1].plot([x[3], x[3]], [-0.19, -0.15], transform=bottom_trans, color="black", lw=1.0, clip_on=False)
         axes[-1].text((x[2] + x[3]) / 2.0, -0.24, "Sequence Input", transform=bottom_trans, ha="center", va="top")
-    axes[0].set_ylabel("AUPR")
-    axes[1].set_ylabel("AUPR")
+    axes[0].set_ylabel("AP")
+    axes[1].set_ylabel("AP")
     handles, labels = axes[0].get_legend_handles_labels()
     uniq: Dict[str, Any] = {}
     for h, l in zip(handles, labels):
@@ -1780,14 +1781,14 @@ def _plot_train_aupr_vs_class_size(cls: pd.DataFrame, out_path: str) -> None:
             fontsize=8.5,
             bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.85, "pad": 1.5},
         )
-    ax.set_title("Train AUPR vs Class Size")
+    ax.set_title("Train AP vs Class Size")
     ax.set_xscale("linear")
     ax.set_yscale("linear")
     ax.set_ylim(0.0, 1.05)
     ax.set_yticks(np.round(np.arange(0.0, 1.01, 0.1), 2))
     ax.grid(axis="both", alpha=0.2, linewidth=0.6)
     ax.set_axisbelow(True)
-    ax.set_ylabel("AUPR")
+    ax.set_ylabel("AP")
     ax.set_xlabel("log10(Positive Label Count)")
 
     mode_handles = [
@@ -1983,7 +1984,7 @@ def _plot_architecture_boxplots(arch: pd.DataFrame, out_path: str) -> None:
     for task in task_order:
         if task not in set(arch["task"].astype(str)):
             continue
-        metric_defs.append((task, "aupr", f"{_task_label(task)} AUPR"))
+        metric_defs.append((task, "aupr", f"{_task_label(task)} AP"))
         metric_defs.append((task, "auroc", f"{_task_label(task)} AUROC"))
     if not metric_defs:
         return
@@ -2044,7 +2045,7 @@ def _plot_architecture_grid_boxplots(
     for task in task_order:
         if task not in present_tasks:
             continue
-        metric_defs.append((task, "aupr", f"{_task_label(task)} AUPR"))
+        metric_defs.append((task, "aupr", f"{_task_label(task)} AP"))
         metric_defs.append((task, "auroc", f"{_task_label(task)} AUROC"))
     if not metric_defs:
         return
@@ -2058,7 +2059,7 @@ def _plot_architecture_grid_boxplots(
 
     def _short_metric_label(task: str, metric: str) -> str:
         prefix = tick_label_prefix.get(task, _task_label(task))
-        metric_label = metric.upper()
+        metric_label = "AP" if metric == "aupr" else metric.upper()
         return metric_label if not prefix else f"{prefix} {metric_label}"
 
     donor_positions: List[float] = []
@@ -2143,7 +2144,7 @@ def _plot_architecture_grid_boxplots(
                     alpha=0.9,
                     zorder=3,
                 )
-        # Draw baseline AUPR reference segments only over relevant metric boxes.
+        # Draw baseline AP reference segments only over relevant metric boxes.
         if aupr_baselines:
             for idx, (task, metric, _) in enumerate(metric_defs):
                 if metric != "aupr":
@@ -2234,7 +2235,7 @@ def _plot_architecture_grid_boxplots(
                 color="black",
                 linestyle=":",
                 linewidth=2.2,
-                label="Baseline AUPR",
+                label="Baseline AP",
             )
         )
     fig.legend(
