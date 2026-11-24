@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Pairwise-identity nearest-neighbor label overlap in the reference database.
+"""Render Supplementary Figure 1 on US Letter with its caption.
+
+Prepare the leave-one-enzyme-out statistics with code/ml/figure4_og_bootstrap.py,
+then run python code/ml/og_transfer_overlap.py to assemble panels A–D.
 
 This is a set-based companion to ``transfer_ladder_panel.py``.  The ladder's
-primary estimand is labelwise nearest-positive macro-AUPR, which is continuous
+primary estimand is labelwise nearest-positive macro AP, which is continuous
 and therefore cannot be drawn as a Venn diagram without choosing a threshold.
 Here each characterized entry is paired with its highest-identity eligible
 neighbor, either within its OG or without an OG bound.  A Venn region then
@@ -10,12 +13,12 @@ counts known enzyme-label associations shared with the within-OG neighbor, the
 unrestricted neighbor, or both.  This is a descriptive property of the
 database rather than an independent predictive validation.
 
-The database population and node floor are identical to the node-matched
-transfer ladder (337 entries; 34 Class, 21 Superclass, 7 Pathway, and 2 donor
-nodes).  The four regions partition the known query-label associations by
+The label support rule follows the node-matched transfer ladder. The four
+regions partition the known query-label associations by
 whether each label is also present in either nearest neighbor.  The emitted
 tables retain the prediction-oriented diagnostics used by the companion
-analysis, but those are not the claim made by this figure.
+analysis. Each label-level panel includes the paired enzyme-bootstrap
+comparison of the two transfer rules.
 """
 
 from __future__ import annotations
@@ -29,12 +32,7 @@ from math import acos, pi, sqrt
 from pathlib import Path
 from typing import Any, Dict, Iterable, Mapping, Sequence
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Circle
 
 MODULE_DIR = Path(__file__).resolve().parent
 if str(MODULE_DIR) not in sys.path:
@@ -44,30 +42,35 @@ VIZ_DIR = MODULE_DIR.parent / "viz"
 if str(VIZ_DIR) not in sys.path:
     sys.path.insert(0, str(VIZ_DIR))
 
+from manuscript_style import (FONT_SIZE, OUT, PAGE, PANEL_REFERENCE, PANEL_SIZE,  # noqa: E402
+                              configure, draw_caption_body, plt)
+import manuscript_style as S
+from matplotlib.lines import Line2D
+from matplotlib.patches import Circle  # noqa: E402
 import palette as P  # noqa: E402
 import similarity  # noqa: E402
 from data import apply_group_support_floor, load_dataset, load_orthogroup_map  # noqa: E402
 from transfer_baseline import best_hit_transfer, identity_matrix  # noqa: E402
 from transfer_ladder_panel import exclusion_mask, load_groups, same_group_mask  # noqa: E402
+from summary_figure_stats import REFERENCE, RES  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DB = REPO_ROOT / "data/database/BAHDv8.pfam.og.json"
 DEFAULT_FASTA = REPO_ROOT / "data/database/BAHDv8.pfam.fa"
-DEFAULT_GROUPS = REPO_ROOT / "data/ml/results/3c69acd2cc96/groups.tsv"
+DEFAULT_GROUPS = RES / REFERENCE / "groups.tsv"
 DEFAULT_OUTPUT = REPO_ROOT / "data/ml/eval/og_transfer_true_positive_overlap"
-DEFAULT_FIGURE = REPO_ROOT / "results/figures/ml/03_results_funcpred_ai_homology_guarded/og_transfer_true_positive_overlap"
+DEFAULT_FIGURE = OUT / "supplementary_figure1"
+DEFAULT_BOOTSTRAP = REPO_ROOT / "data/ml/eval/figure4_og_bootstrap/statistics.json"
+CAPTION_TITLE = "Supplementary Figure 1: Shared substrate labels and FuncPred-OG performance in FZ-BAHD."
 
 ENDPOINTS = (
     ("class", "Class", "acceptor"),
     ("superclass", "Superclass", "acceptor"),
     ("pathway", "Pathway", "acceptor"),
-    ("donor", "Donor type", "donor"),
+    ("donor", "Donor-type", "donor"),
 )
 ARM_KEYS = ("within_og", "unrestricted")
-ARM_LABELS = {
-    "within_og": "Within-OG neighbor",
-    "unrestricted": "Unrestricted neighbor",
-}
+PANEL_LETTERS = "ABCD"
 
 
 def parse_args() -> argparse.Namespace:
@@ -78,6 +81,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--groups", type=Path, default=DEFAULT_GROUPS)
     parser.add_argument("--output-prefix", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--figure-prefix", type=Path, default=DEFAULT_FIGURE)
+    parser.add_argument("--bootstrap-stats", type=Path, default=DEFAULT_BOOTSTRAP,
+                        help="Paired enzyme-bootstrap report from figure4_og_bootstrap.py.")
     parser.add_argument("--dpi", type=int, default=400)
     return parser.parse_args()
 
@@ -218,7 +223,7 @@ def draw_venn_panel(
     r_left, r_right, separation = proportional_circle_geometry(
         left_only_area, shared_area, right_only_area, area_scale
     )
-    pair_center = (0.34, 0.53)
+    pair_center = (0.53, 0.39)
     left_center = (pair_center[0] - separation / 2, pair_center[1])
     right_center = (pair_center[0] + separation / 2, pair_center[1])
 
@@ -239,7 +244,7 @@ def draw_venn_panel(
     # A separate complement circle puts all four transformed partition areas
     # on the same visual scale.
     neither_radius = sqrt(neither_area / pi) * area_scale
-    neither_center = (0.78, 0.20)
+    neither_center = (1.32, 0.39)
     ax.add_patch(
         Circle(
             neither_center,
@@ -250,120 +255,98 @@ def draw_venn_panel(
         )
     )
 
-    # Compact keys identify two circles whose boundaries nearly coincide.
-    for x, color, arm in (
-        (0.055, colors[0], "within_og"),
-        (0.535, colors[1], "unrestricted"),
+    # Place callouts above the narrow exclusive regions.
+    leader = {"arrowstyle": "-", "color": P.MUTED_INK, "linewidth": 0.8, "shrinkB": 0}
+    for x, count, label, center, radius, side in (
+        (0.19, left_only, "Within OG only", left_center, r_left, -1),
+        (0.87, right_only, "Unrestricted only", right_center, r_right, 1),
     ):
-        ax.add_patch(
-            Circle(
-                (x, 0.865),
-                0.014,
-                facecolor=color,
-                edgecolor=P.INK,
-                linewidth=0.7,
-            )
+        ax.text(
+            x, 0.89, label,
+            ha="center", va="center", fontsize=FONT_SIZE,
         )
-        ax.text(x + 0.025, 0.865, ARM_LABELS[arm], ha="left", va="center", fontsize=7.2)
+        ax.annotate(
+            str(count),
+            xy=(center[0] + side * radius * sqrt(3) / 2, center[1] + radius / 2),
+            xytext=(x, 0.795),
+            ha="center",
+            va="center",
+            fontsize=10,
+            fontweight="bold",
+            arrowprops=leader if count else None,
+        )
 
-    ax.text(
-        pair_center[0],
-        pair_center[1] + 0.012,
-        str(shared),
-        ha="center",
-        va="center",
-        fontsize=14,
-        fontweight="bold",
-    )
-    ax.text(
-        pair_center[0],
-        pair_center[1] - 0.050,
-        "shared",
-        ha="center",
-        va="center",
-        fontsize=7,
-        color=P.MUTED_INK,
-    )
-
-    # The unique sectors are extremely small (including one exact zero), so
-    # their numerals sit in white space with leader lines to the actual zones.
-    left_target = (left_center[0] - r_left, left_center[1])
-    right_target = (right_center[0] + r_right, right_center[1])
-    leader = {"arrowstyle": "-", "color": P.MUTED_INK, "linewidth": 0.8}
-    ax.annotate(
-        str(left_only),
-        xy=left_target,
-        xytext=(0.035, 0.57),
-        ha="center",
-        va="center",
-        fontsize=12,
-        fontweight="bold",
-        arrowprops=leader,
-    )
-    ax.text(
-        0.035,
-        0.625,
-        "Within-OG\nonly",
-        ha="center",
-        va="center",
-        fontsize=6.8,
-        color=P.MUTED_INK,
-    )
-    ax.annotate(
-        str(right_only),
-        xy=right_target,
-        xytext=(0.675, 0.57),
-        ha="center",
-        va="center",
-        fontsize=12,
-        fontweight="bold",
-        arrowprops=leader,
-    )
-    ax.text(
-        0.675,
-        0.625,
-        "Unrestricted\nonly",
-        ha="center",
-        va="center",
-        fontsize=6.8,
-        color=P.MUTED_INK,
-    )
-
-    ax.text(
-        neither_center[0],
-        neither_center[1] + neither_radius + 0.022,
-        "Neither",
-        ha="center",
-        va="center",
-        fontsize=7.2,
-        color=P.MUTED_INK,
-    )
-    ax.text(
-        neither_center[0],
-        neither_center[1],
-        str(neither),
-        ha="center",
-        va="center",
-        fontsize=13,
-        fontweight="bold",
-    )
-    ax.text(
-        pair_center[0],
-        0.055,
-        f"n = {row['n_truth_associations']} known associations",
-        ha="center",
-        va="center",
-        fontsize=7,
-        color=P.MUTED_INK,
-    )
-    ax.set_title(str(row["endpoint_label"]), loc="left", fontsize=10, fontweight="bold", pad=3)
-    ax.set_xlim(0, 1)
+    for (x, y), count, label in (
+        (pair_center, shared, "Both"),
+        (neither_center, neither, "Neither"),
+    ):
+        ax.text(
+            x, y + 0.048, str(count),
+            ha="center", va="center", fontsize=11, fontweight="bold",
+        )
+        ax.text(
+            x, y - 0.052, label,
+            ha="center", va="center", fontsize=FONT_SIZE,
+        )
+    ax.set_xlim(-.03, 1.68)
     ax.set_ylim(0, 1)
     ax.set_aspect("equal")
     ax.axis("off")
 
 
-def make_figure(rows: Sequence[Mapping[str, Any]], prefix: Path, dpi: int) -> list[Path]:
+def og_bootstrap_panel(ax, level, report, method_colors, letter):
+    metrics = ['macro_aupr'] if level == 'donor' else ['macro_aupr', 'micro_aupr']
+    ax.set(xlim=(0, 1), ylim=(len(metrics) - .5, -.5))
+    ax.set_yticks(range(len(metrics)), [metric.split('_')[0].capitalize() + ' AP' for metric in metrics])
+    ax.tick_params(axis='y', length=0)
+    for i, metric in enumerate(metrics):
+        def matches(row):
+            return (row['endpoint'], row['metric']) == (level, metric)
+
+        rows = {r['method']: r for r in report['point_estimates'] if matches(r)}
+        for (method, color), offset in zip(method_colors.items(), (-.17, .17)):
+            r = rows[method]
+            S.draw_interval(ax, r['lower'], r['point'], r['upper'], i + offset,
+                            color, f'{letter}-{level}-{metric}-{method}')
+        ax.vlines(report['prevalence'][level], i-.43, i+.43, color='black', lw=.9, ls=(0, (3, 2)))
+        comparison, = [r for r in report['contrasts'] if matches(r)]
+        if [comparison['method_a'], comparison['method_b']] != list(method_colors):
+            raise ValueError('Unexpected direction of the FuncPred-OG paired contrast')
+        if comparison['ci_excludes_zero']:
+            transform = ax.get_yaxis_transform()
+            ax.plot([1.018, 1.038, 1.038, 1.018], [i-.17, i-.17, i+.17, i+.17],
+                    transform=transform, clip_on=False, color=P.INK, lw=.65)
+            ax.annotate(S.paired_ci_label(comparison['lower'], comparison['upper']),
+                        (1.038, i), xycoords=transform, xytext=(2, 0), textcoords='offset points',
+                        va='center', annotation_clip=False)
+    S.style_axes(ax, 'x')
+
+
+def caption_body(rows: Sequence[Mapping[str, Any]], report: Mapping[str, Any]) -> str:
+    panels = " ".join(
+        f"({letter}) {row['endpoint_label']} ({row['n_nodes']} labels, "
+        f"{row['n_truth_associations']} associations)."
+        for letter, row in zip(PANEL_LETTERS, rows)
+    )
+    return (
+        f"For {report['n_enzymes']} characterized enzymes in FuncZymeDB-BAHD (FZ-BAHD), "
+        f"we evaluated three NPClassifier acceptor levels and donor type. {panels} "
+        "Left, counts of known enzyme–label associations shared with the highest-identity neighbor within the "
+        "orthogroup (OG), the highest-identity neighbor across FZ-BAHD, both, or neither. Areas scale with "
+        "the square root of the count. Right, average precision (AP) after withholding each enzyme’s annotations. "
+        "Both MMseqs2 searches used no minimum alignment coverage. Both transfer rules retain aligned within-OG "
+        "hits. FuncPred-OG also retains outside hits above the lowest within-OG identity, or one best hit if "
+        "no within-OG hit aligns. Each label receives the highest identity among retained hits carrying it, or zero "
+        "without one. Macro AP averages across labels and micro AP pools enzyme–label pairs. Dashed lines mark prevalence. "
+        f"Bands show 95% intervals from {report['n_boot']:,} paired resamples of held-out enzymes. Brackets show "
+        "paired 95% intervals for FuncPred-OG minus OG-only AP when they exclude zero."
+    )
+
+
+def make_figure(
+    rows: Sequence[Mapping[str, Any]], prefix: Path, dpi: int, caption: str, report: Mapping[str, Any]
+) -> list[Path]:
+    configure()
     colors = P.plasma_middle_colors(2)
     max_circle_area = max(
         max(
@@ -374,56 +357,36 @@ def make_figure(rows: Sequence[Mapping[str, Any]], prefix: Path, dpi: int) -> li
         for row in rows
     )
     area_scale = 0.26 / sqrt(max_circle_area / pi)
-    fig, axes = plt.subplots(2, 2, figsize=(9.0, 7.2))
-    for ax, row in zip(axes.flat, rows):
-        draw_venn_panel(ax, row, colors, area_scale)
-    fig.suptitle(
-        "Pairwise-identity nearest-neighbor shared labels",
-        x=0.06,
-        ha="left",
-        fontsize=13,
-        fontweight="bold",
-    )
-    fig.text(
-        0.06,
-        0.018,
-        "Unit: known enzyme–label association shared with the highest-identity eligible MMseqs2 neighbor. "
-        "Displayed area is proportional to the square root of count on a common scale across panels; "
-        "numerals report raw counts.",
-        fontsize=7.5,
-        color=P.MUTED_INK,
-    )
-    fig.tight_layout(rect=(0.035, 0.06, 0.985, 0.94), h_pad=1.0, w_pad=0.8)
+    fig = plt.figure(figsize=PAGE)
+    method_colors = {'FuncPred-OG': P.plasma_middle_colors(3)[0],
+                     'OG-only transfer': P.plasma_colors(1, lo=.90, hi=.90)[0]}
+    fig.text(.25, .963, 'Labels shared with the nearest neighbor', ha='center', fontweight='bold')
+    fig.text(.705, .963, 'Leave-one-enzyme-out average precision', ha='center', fontweight='bold')
+    fig.legend(handles=[Line2D([], [], ls='', marker='o', color=color, label=method)
+                        for method, color in method_colors.items()], loc='center',
+               bbox_to_anchor=(.705, .94), ncol=2, frameon=False, handletextpad=.2)
+    for i, (row, letter) in enumerate(zip(rows, PANEL_LETTERS, strict=True)):
+        top = .913 - .180 * i
+        level = row['endpoint']
+        label = 'Donor type' if level == 'donor' else 'Acceptor ' + row['endpoint_label']
+        fig.text(.055, top, letter, va='center', fontsize=PANEL_SIZE, fontweight='bold',
+                 fontstyle='italic', gid='panel-' + letter)
+        fig.text(.09, top, label, va='center', fontweight='bold')
+        venn = fig.add_axes([.073, top-.144, .365, .142])
+        draw_venn_panel(venn, row, colors, area_scale)
+        height = .049 if level == 'donor' else .098
+        ax = fig.add_axes([.55, top-.073-height/2, .285, height])
+        og_bootstrap_panel(ax, level, report, method_colors, letter)
+    fig.text(.06, .194, CAPTION_TITLE, va="top", fontsize=FONT_SIZE, fontweight="bold")
+    draw_caption_body(fig, caption, .06, .176, .88 * PAGE[0], linespacing=1.2)
     prefix.parent.mkdir(parents=True, exist_ok=True)
     paths = []
     for suffix in (".svg", ".pdf", ".png"):
         path = prefix.with_suffix(suffix)
-        fig.savefig(path, dpi=dpi, bbox_inches="tight")
+        fig.savefig(path, dpi=dpi)
         paths.append(path)
     plt.close(fig)
     return paths
-
-
-def write_caption(path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        "**Supplementary Fig. X. Pairwise-identity nearest-neighbor shared "
-        "labels.** For each characterized database entry, we identified the "
-        "single highest-identity eligible MMseqs2 neighbor within its OG and "
-        "without an OG bound. Venn regions count known enzyme–label "
-        "associations shared with the within-OG neighbor, the unrestricted "
-        "neighbor, or both, using the "
-        "same 337 entries and node-matched label floor as the sequence-transfer "
-        "ladder (34 Classes, 21 Superclasses, 7 Pathways, and 2 donor types). "
-        "The separate grey circle contains associations shared with neither "
-        "neighbor. To keep small unique sectors visible, displayed area is "
-        "proportional to the square root of association count on a common scale "
-        "across panels; numerals give the raw counts. Leader lines identify "
-        "regions too small to label internally. This is a descriptive property "
-        "of the assembled reference database, not an independent predictive "
-        "validation.\n",
-        encoding="utf-8",
-    )
 
 
 def run(args: argparse.Namespace) -> Dict[str, Any]:
@@ -435,7 +398,7 @@ def run(args: argparse.Namespace) -> Dict[str, Any]:
         orthogroup_map=load_orthogroup_map(args.og_db),
     )
     union_groups = load_groups(args.groups, dataset.enzyme_ids)
-    identity = identity_matrix(dataset.sequences, dataset.enzyme_ids)
+    identity = identity_matrix(dataset.sequences, dataset.enzyme_ids, coverage=0.0)
     if dataset.orthogroups is None:
         raise ValueError("The evaluation dataset has no orthogroup assignments")
     allowed = {
@@ -537,21 +500,38 @@ def run(args: argparse.Namespace) -> Dict[str, Any]:
     event_path = args.output_prefix.with_name(args.output_prefix.name + "_associations.tsv")
     metadata_path = args.output_prefix.with_suffix(".json")
     caption_path = args.figure_prefix.with_suffix(".caption.md")
+    report = json.loads(args.bootstrap_stats.read_text())
+    if (report["n_enzymes"] != dataset.n or report["enzymes_per_draw"] != dataset.n
+            or report["n_boot"] != 20_000 or report["resampling_unit"] != "held-out enzyme"
+            or any(report[stage]["coverage"] != 0 for stage in ("reference_search", "transfer_search"))):
+        raise ValueError("The bootstrap panels require matching enzyme counts, 20,000 enzyme-level draws and zero minimum coverage")
+    with np.load(args.bootstrap_stats.with_name("held_out_scores.npz")) as held:
+        if not np.array_equal(held["enzyme_ids"], dataset.enzyme_ids):
+            raise ValueError("Enzyme IDs differ between the overlap and bootstrap panels")
+        for level, _, task in ENDPOINTS:
+            space = spaces[task]
+            columns = endpoint_columns(space.node_names, level)
+            if not np.array_equal(held[level + "_labels"], np.asarray(space.node_names)[columns]):
+                raise ValueError(f"{level} label sets differ between the overlap and bootstrap panels")
+            if not np.array_equal(held[level + "_truth"], space.Y[:, columns]):
+                raise ValueError(f"{level} annotations differ between the overlap and bootstrap panels")
     write_tsv(summary_path, summary_rows)
     write_tsv(arm_path, arm_rows)
     write_tsv(event_path, event_rows)
-    figure_paths = make_figure(summary_rows, args.figure_prefix, args.dpi)
-    write_caption(caption_path)
+    caption = caption_body(summary_rows, report)
+    figure_paths = make_figure(summary_rows, args.figure_prefix, args.dpi, caption, report)
+    markdown_caption = PANEL_REFERENCE.sub(r"**\1**", caption)
+    caption_path.write_text(f"**{CAPTION_TITLE}** {markdown_caption}\n", encoding="utf-8")
 
     metadata = {
-        "status": "descriptive_database_nearest_neighbor_label_overlap",
+        "status": "nearest_neighbor_label_overlap_and_held_out_annotation_transfer",
         "estimand": (
             "known enzyme-label associations shared with the single "
             "highest-identity eligible characterized neighbor"
         ),
         "primary_table_distinction": (
             "transfer_ladder_panel uses continuous labelwise nearest-positive "
-            "scores and macro-AUPR; this figure describes label concordance "
+            "scores and macro AP; the overlap diagrams describe label concordance "
             "with each entry's single nearest neighbor in the reference database"
         ),
         "venn_caveat": (
@@ -560,7 +540,10 @@ def run(args: argparse.Namespace) -> Dict[str, Any]:
         ),
         "display_area_transform": "square_root_of_region_count",
         "n_enzymes": dataset.n,
-        "identity_params": dict(similarity.PID_PARAMS),
+        "bootstrap_by_label_level": {"report": str(args.bootstrap_stats), "sha256": sha256(args.bootstrap_stats),
+                    "bootstrap": report["bootstrap"], "points": report["point_estimates"],
+                    "paired_differences": report["contrasts"]},
+        "identity_params": {**similarity.PID_PARAMS, "coverage": 0.0},
         "inputs": {
             "db": str(args.db),
             "db_sha256": sha256(args.db),

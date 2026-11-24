@@ -1,45 +1,51 @@
 #!/usr/bin/env python3
 """
-Plot per-species BAHD prediction coverage across the uncharacterized sequence set.
+Render Supplementary Figure 9 on US Letter with its caption.
 
-This mirrors the stage-3 species progression categories:
-    - Characterized
-    - OG & AI
-    - OG-only
-    - AI-only
-    - Unknown
+Run from the repository root in the fz environment.
 
-Unlike the earlier model-species figure, counts here are computed on deduplicated
-amino-acid sequences within each species so repeated FASTA records do not inflate
-coverage.
+python code/viz/plot_unchar_species_prediction_coverage.py
 
-Example:
-    python code/viz/plot_unchar_species_prediction_coverage.py \
-        --og-tsv data/funcpred/og/work/outputs/uncharBAHD_FP_OG.annotated.tsv \
-        --ai-sequence-summary data/ml/prediction/unchar_BAHD_predictions_all_species.sequence_summary.tsv \
-        --output-prefix results/figures/ml/06_results_webtool_and_proteomes/unchar_species_prediction_coverage \
-        --format pdf
+FuncPred-AI coverage uses the reference IDs scored by the corrected layer-33
+deployment used for the prospective assays. The OG input is the annotated
+all-species FuncPred-OG run used in the original figure.
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, Iterable, Mapping
+from typing import Iterable, Mapping
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from manuscript_style import OUT, PAGE, configure, draw_caption_body, plt
 
-FONT_FAMILY = ["Arial", "Helvetica", "DejaVu Sans"]
+OG_TSV = Path("data/funcpred/og/work/outputs/uncharBAHD_FP_OG.annotated.tsv")
+DEPLOYMENT_DIR = Path(
+    "data/ml/deployments/56f957c2c612_corrected_platt_42b4df69afe1"
+)
+AI_TASKS = ("donor", "acceptor")
+FIGURE_NUMBER = 9
+CAPTION_TITLE = (
+    f"Supplementary Figure {FIGURE_NUMBER}: "
+    "Coverage of uncharacterized BAHD predictions by species and FuncPred method."
+)
+CAPTION = (
+    "Amino acid sequences were deduplicated across characterized and uncharacterized BAHDs within each species, with characterized "
+    "sequences taking precedence. "
+    "Bars are ordered by total BAHD count per species and include "
+    "characterized sequences. FuncPred-AI scored every uncharacterized sequence using the ESMC-600M "
+    "layer 33 logistic regression model (C = 0.1) used to select predictions for experimental "
+    "validation. AI coverage counts all scored sequences regardless of score. Sequences with an "
+    "additional FuncPred-OG prediction are shown as OG & AI. The others are shown as AI-only."
+)
 CATEGORY_COLORS = {
     "Characterized": "#BDBDBD",
     "OG & AI": "#7E03A7",
@@ -55,17 +61,10 @@ CODE_COLUMNS = (
     "THREE_LETTER_NAME",
 )
 MISSING_TOKENS = {"", "NA", "N/A", "NONE", "NULL", "NAN"}
-PORTRAIT_FIGSIZE = (8.5, 11.0)
-LANDSCAPE_FIGSIZE = (14.0, 6.0)
-
-plt.rcParams.update(
-    {
-        "pdf.fonttype": 42,
-        "ps.fonttype": 42,
-        "font.family": "sans-serif",
-        "font.sans-serif": FONT_FAMILY,
-    }
-)
+SPECIES_ALIASES = {
+    "Physcomitrella patens": "Physcomitrium patens",
+    "Disocorea dumentorum": "Dioscorea dumetorum",
+}
 
 
 @dataclass(frozen=True)
@@ -83,24 +82,13 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--og-tsv",
-        default="data/funcpred/og/work/outputs/uncharBAHD_FP_OG.annotated.tsv",
+        default=OG_TSV,
         type=Path,
         help="Annotated FuncPred-OG TSV for the uncharacterized BAHD set.",
     )
     parser.add_argument(
-        "--ai-sequence-summary",
-        required=True,
-        type=Path,
-        help="AI per-sequence summary TSV covering the uncharacterized BAHD set.",
-    )
-    parser.add_argument(
-        "--ai-mode",
-        default="esm3_concat",
-        help="mode_alias to use from the AI sequence summary TSV.",
-    )
-    parser.add_argument(
         "--characterized-db",
-        default="data/database/BAHDv8.pfam.og.struct.json",
+        default="data/database/BAHDv8.pfam.og.json",
         type=Path,
         help="Characterized BAHD database JSON.",
     )
@@ -124,7 +112,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--output-prefix",
-        default="results/figures/ml/06_results_webtool_and_proteomes/unchar_species_prediction_coverage",
+        default=OUT / f"supplementary_figure{FIGURE_NUMBER}",
         type=Path,
         help="Output prefix for the figure and counts TSV.",
     )
@@ -140,6 +128,7 @@ def parse_args() -> argparse.Namespace:
         default=300,
         help="Raster DPI for png output.",
     )
+    parser.add_argument("--font-dir", type=Path, help="Directory containing Arial TTF files.")
     return parser.parse_args()
 
 
@@ -152,6 +141,11 @@ def clean_text(value: object) -> str:
         return ""
     text = str(value).strip()
     return "" if text.upper() in MISSING_TOKENS else text
+
+
+def canonical_species(value: object) -> str:
+    name = clean_text(value)
+    return SPECIES_ALIASES.get(name, name)
 
 
 def read_fasta(path: Path) -> dict[str, str]:
@@ -181,7 +175,7 @@ def load_species_mappings(path: Path) -> tuple[dict[str, str], dict[str, str]]:
     with path.open("r", encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle, delimiter="\t")
         for row in reader:
-            species = clean_text(row.get("BINOMIAL_NAME"))
+            species = canonical_species(row.get("BINOMIAL_NAME"))
             if not species:
                 continue
             four_letter = clean_text(row.get("FOUR_LETTER_NAME"))
@@ -209,14 +203,13 @@ def species_from_fasta_id(fasta_id: str, code_to_species: Mapping[str, str]) -> 
 def load_characterized_sequences(
     db_path: Path,
     fasta_path: Path,
-    species_to_four: Mapping[str, str],
 ) -> dict[str, set[str]]:
     with db_path.open("r", encoding="utf-8") as handle:
         db = json.load(handle)
     fasta_sequences = read_fasta(fasta_path)
     sequences_by_species: dict[str, set[str]] = defaultdict(set)
     for enzyme in (db.get("enzymes") or {}).values():
-        species = clean_text(enzyme.get("organism"))
+        species = canonical_species(enzyme.get("organism"))
         fasta_id = clean_text(enzyme.get("fasta_id"))
         if not species or not fasta_id or fasta_id == "NA":
             continue
@@ -228,17 +221,16 @@ def load_characterized_sequences(
 
 
 def load_unchar_sequences(
-    fasta_path: Path,
+    fasta_sequences: Mapping[str, str],
     code_to_species: Mapping[str, str],
 ) -> tuple[dict[str, set[str]], dict[str, str], dict[str, str]]:
-    fasta_sequences = read_fasta(fasta_path)
     sequences_by_species: dict[str, set[str]] = defaultdict(set)
     query_to_sequence: dict[str, str] = {}
     species_to_code: dict[str, str] = {}
     for fasta_id, sequence in fasta_sequences.items():
         species, prefix = species_from_fasta_id(fasta_id, code_to_species)
         if not species:
-            continue
+            raise ValueError(f"No species mapping for uncharacterized sequence {fasta_id}.")
         sequences_by_species[species].add(sequence)
         query_to_sequence[fasta_id] = sequence
         species_to_code.setdefault(species, prefix)
@@ -251,45 +243,65 @@ def load_og_hits(
     code_to_species: Mapping[str, str],
 ) -> dict[str, set[str]]:
     df = pd.read_csv(og_tsv, sep="\t", usecols=["Query", "Inference_Status"])
-    og_hits: dict[str, set[str]] = defaultdict(set)
-    for query_id, group in df.groupby("Query", sort=False):
-        if not (group["Inference_Status"].astype(str) == "ok").any():
-            continue
-        species, _ = species_from_fasta_id(str(query_id), code_to_species)
-        if not species:
-            continue
-        sequence = query_to_sequence.get(str(query_id))
-        if not sequence:
-            continue
-        og_hits[species].add(sequence)
-    return og_hits
+    missing = query_to_sequence.keys() - set(df["Query"])
+    if missing:
+        raise ValueError(f"{og_tsv} is missing FuncPred-OG results for {len(missing)} plotted queries.")
+    hit_ids = set(df.loc[df["Inference_Status"] == "ok", "Query"])
+    return group_hit_sequences(hit_ids, query_to_sequence, code_to_species)
 
 
-def load_ai_hits(
-    sequence_summary_tsv: Path,
-    mode_alias: str,
+def group_hit_sequences(
+    hit_ids: set[str],
     query_to_sequence: Mapping[str, str],
     code_to_species: Mapping[str, str],
 ) -> dict[str, set[str]]:
-    df = pd.read_csv(sequence_summary_tsv, sep="\t")
-    df = df[df["mode_alias"].astype(str) == str(mode_alias)].copy()
-    if df.empty:
-        raise ValueError(f"No rows found for --ai-mode {mode_alias!r} in {sequence_summary_tsv}")
+    hits_by_species: dict[str, set[str]] = defaultdict(set)
+    for fasta_id in hit_ids & query_to_sequence.keys():
+        species = code_to_species[fasta_id.split("_", 1)[0]]
+        hits_by_species[species].add(query_to_sequence[fasta_id])
+    return hits_by_species
 
-    donor_positive = pd.to_numeric(df["n_donor_predicted_positive"], errors="coerce").fillna(0)
-    acceptor_positive = pd.to_numeric(df["n_acceptor_class_predicted_positive"], errors="coerce").fillna(0)
-    hit_df = df[(donor_positive > 0) | (acceptor_positive > 0)].copy()
 
-    ai_hits: dict[str, set[str]] = defaultdict(set)
-    for fasta_id in hit_df["fasta_id"].astype(str):
-        species, _ = species_from_fasta_id(fasta_id, code_to_species)
-        if not species:
-            continue
-        sequence = query_to_sequence.get(fasta_id)
-        if not sequence:
-            continue
-        ai_hits[species].add(sequence)
-    return ai_hits
+def source_record(path: Path) -> dict[str, str]:
+    with path.open("rb") as handle:
+        return {"path": str(path), "sha256": hashlib.file_digest(handle, "sha256").hexdigest()}
+
+
+def load_deployment_hit_ids(
+    fasta_sequences: Mapping[str, str],
+    sources: dict[str, dict[str, str]],
+) -> set[str]:
+    manifest_path = DEPLOYMENT_DIR / "deployment_manifest.json"
+    sources["deployment_manifest"] = source_record(manifest_path)
+    manifest = json.loads(manifest_path.read_text())
+    calibration = manifest["calibration_run"]
+    if (
+        manifest["source_run"]["config_hash"] != "56f957c2c612"
+        or calibration["config_hash"] != "42b4df69afe1"
+        or calibration["model_fit_signature"]["clf__C"] != 0.1
+        or manifest["features"]["name"] != "esmc_600m"
+        or manifest["features"]["layer"] != 33
+    ):
+        raise ValueError(f"Unexpected model in {manifest_path}.")
+    reference = manifest["reference_scoring"]
+    expected_fasta = reference["cache_provenance"]["shared_shard_provenance"]["source_fasta_sha256"]
+    if sources["uncharacterized_fasta"]["sha256"] != expected_fasta:
+        raise ValueError("The uncharacterized FASTA differs from the scored deployment reference.")
+
+    hit_ids: set[str] = set()
+    for task in AI_TASKS:
+        prediction = reference["predictions"][task]
+        path = DEPLOYMENT_DIR / prediction["path"]
+        record = source_record(path)
+        sources[f"deployment_{task}_scores"] = record
+        if record["sha256"] != prediction["sha256"]:
+            raise ValueError(f"Deployment score checksum mismatch for {path}.")
+        with np.load(path, allow_pickle=False) as data:
+            ids = data["reference_ids"]
+            if len(ids) != len(fasta_sequences) or set(ids) != fasta_sequences.keys():
+                raise ValueError(f"Deployment score IDs do not match the reference FASTA in {path}.")
+            hit_ids.update(ids)
+    return hit_ids
 
 
 def compute_coverages(
@@ -303,7 +315,8 @@ def compute_coverages(
     species_names = set(unchar_by_species)
     coverages: list[SpeciesCoverage] = []
     for species in species_names:
-        novel = unchar_by_species.get(species, set())
+        characterized = characterized_by_species.get(species, set())
+        novel = unchar_by_species[species] - characterized
         og_hits = og_hits_by_species.get(species, set()) & novel
         ai_hits = ai_hits_by_species.get(species, set()) & novel
         preferred_code = species_to_four.get(species) or species_to_code.get(species, "")
@@ -311,7 +324,7 @@ def compute_coverages(
             SpeciesCoverage(
                 species=species,
                 species_code=preferred_code,
-                characterized=len(characterized_by_species.get(species, set())),
+                characterized=len(characterized),
                 novel_unique=len(novel),
                 og_count=len(og_hits),
                 ai_count=len(ai_hits),
@@ -368,131 +381,86 @@ def plot_coverages(
     output_path: Path,
     *,
     dpi: int,
-    figsize: tuple[float, float],
-    orientation: str = "portrait",
 ) -> None:
     if not coverages:
         raise ValueError("No species coverage rows were available to plot.")
-    if orientation not in {"portrait", "landscape"}:
-        raise ValueError(f"Unsupported orientation: {orientation}")
 
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    labels = [row.species for row in coverages]
-    bar_width = 0.72
-    fig, ax = plt.subplots(figsize=figsize)
-    indices = np.arange(len(labels))
-    cumulative = np.zeros(len(labels), dtype=float)
-    bars: dict[str, object] = {}
+    fig, ax = plt.subplots(figsize=PAGE)
+    fig.subplots_adjust(left=0.265, right=0.94, top=0.92, bottom=0.165)
+    indices = np.arange(len(coverages))
+    cumulative = np.zeros(len(coverages), dtype=int)
+    counts = [stage3_counts(row) for row in coverages]
+    bars = {}
     for category in STACK_SEQUENCE:
-        values = np.array([stage3_counts(row)[category] for row in coverages], dtype=float)
-        if orientation == "portrait":
-            bars[category] = ax.barh(
-                indices,
-                values,
-                height=bar_width,
-                left=cumulative,
-                color=CATEGORY_COLORS[category],
-                edgecolor="black",
-                linewidth=0.8,
-                label=category,
-            )
-        else:
-            bars[category] = ax.bar(
-                indices,
-                values,
-                width=bar_width,
-                bottom=cumulative,
-                color=CATEGORY_COLORS[category],
-                edgecolor="black",
-                linewidth=0.8,
-                label=category,
-            )
+        values = np.array([row[category] for row in counts])
+        if not values.any():
+            continue
+        bars[category] = ax.barh(
+            indices,
+            values,
+            height=0.72,
+            left=cumulative,
+            color=CATEGORY_COLORS[category],
+            edgecolor="black",
+            linewidth=0.5,
+            label=category,
+        )
         cumulative += values
 
-    max_total = int(max(cumulative)) if len(cumulative) else 0
-    axis_limit = int(np.ceil(max(max_total, 1) / 50.0) * 50)
-
-    if orientation == "portrait":
-        ax.set_xlabel("Count of Unique BAHDs")
-        ax.xaxis.set_label_position("top")
-        ax.xaxis.tick_top()
-        ax.tick_params(axis="x", which="both", top=True, labeltop=True, bottom=False, labelbottom=False)
-        ax.set_yticks(indices, labels)
-        for tick in ax.get_yticklabels():
-            tick.set_fontstyle("italic")
-        ax.invert_yaxis()
-        ax.set_xlim(0, axis_limit)
-        ax.set_xticks(np.arange(0, axis_limit + 1, 100))
-        ax.set_xticks(np.arange(0, axis_limit + 1, 50), minor=True)
-        ax.grid(axis="x", which="major", color="#BDBDBD", linewidth=0.8)
-        ax.grid(axis="x", which="minor", color="#BDBDBD", linewidth=0.8)
-        ax.spines["top"].set_visible(True)
-        ax.spines["right"].set_visible(False)
-        ax.spines["top"].set_color("black")
-        ax.spines["left"].set_color("black")
-        ax.spines["top"].set_linewidth(1.0)
-        ax.spines["left"].set_linewidth(1.0)
-        ax.margins(x=0.005, y=0.01)
-        legend_loc = "lower right"
-    else:
-        ax.set_ylabel("Count of Unique BAHDs")
-        ax.tick_params(axis="x", which="both", bottom=True, labelbottom=True, top=False, labeltop=False)
-        ax.set_xticks(indices, labels)
-        plt.setp(ax.get_xticklabels(), rotation=45, ha="right", rotation_mode="anchor")
-        for tick in ax.get_xticklabels():
-            tick.set_fontstyle("italic")
-        ax.set_ylim(0, axis_limit)
-        ax.set_yticks(np.arange(0, axis_limit + 1, 100))
-        ax.set_yticks(np.arange(0, axis_limit + 1, 50), minor=True)
-        ax.grid(axis="y", which="major", color="#BDBDBD", linewidth=0.8)
-        ax.grid(axis="y", which="minor", color="#BDBDBD", linewidth=0.8)
-        ax.spines["top"].set_visible(False)
-        ax.spines["right"].set_visible(False)
-        ax.spines["bottom"].set_color("black")
-        ax.spines["left"].set_color("black")
-        ax.spines["bottom"].set_linewidth(1.0)
-        ax.spines["left"].set_linewidth(1.0)
-        ax.margins(x=0.01, y=0.005)
-        legend_loc = "upper right"
-
+    axis_limit = int(np.ceil(max(cumulative.max(), 1) / 50.0) * 50)
+    ax.set_xlabel("Count of Unique BAHDs")
+    ax.xaxis.set_label_position("top")
+    ax.xaxis.tick_top()
+    ax.set_yticks(indices, [row.species for row in coverages], fontstyle="italic", fontsize=7)
+    ax.tick_params(axis="y", length=2, pad=3)
+    ax.set_ylim(len(coverages) - 0.5, -0.5)
+    ax.set_xlim(0, axis_limit)
+    ax.set_xticks(np.arange(0, axis_limit + 1, 100))
+    ax.set_xticks(np.arange(0, axis_limit + 1, 50), minor=True)
     ax.set_axisbelow(True)
+    ax.grid(axis="x", which="both", color="#BDBDBD", linewidth=0.5)
+    ax.spines["right"].set_visible(False)
 
-    handles = [bars[category][0] for category in LEGEND_SEQUENCE if category in bars]
+    legend_categories = [category for category in LEGEND_SEQUENCE if category in bars]
     legend = ax.legend(
-        handles,
-        [category for category in LEGEND_SEQUENCE if category in bars],
-        frameon=True,
-        loc=legend_loc,
-        borderaxespad=0.3,
+        [bars[category] for category in legend_categories],
+        legend_categories,
+        loc="lower right",
         title="FuncPred Method",
+        framealpha=1,
     )
     legend.get_frame().set_edgecolor("black")
-    legend.get_frame().set_linewidth(1.0)
+    legend.get_frame().set_linewidth(0.65)
 
-    fig.tight_layout(pad=0.4)
-    fig.savefig(output_path, dpi=dpi, format=output_path.suffix.lstrip("."))
+    fig.text(0.06, 0.136, CAPTION_TITLE, va="top", fontweight="bold")
+    draw_caption_body(fig, CAPTION, 0.06, 0.118, 0.88 * PAGE[0], linespacing=1.2)
+    fig.savefig(output_path, dpi=dpi)
+    if output_path.suffix == ".pdf":
+        fig.savefig(output_path.with_suffix(".svg"))
     plt.close(fig)
 
 
 def main() -> None:
     args = parse_args()
+    sources = {
+        "generator": source_record(Path(__file__).resolve().relative_to(Path.cwd())),
+        "uncharacterized_fasta": source_record(args.unchar_fasta),
+        "characterized_fasta": source_record(args.characterized_fasta),
+        "characterized_database": source_record(args.characterized_db),
+        "species_lineages": source_record(args.species_lineages),
+        "funcpred_og": source_record(args.og_tsv),
+    }
+    fasta_sequences = read_fasta(args.unchar_fasta)
+    ai_hit_ids = load_deployment_hit_ids(fasta_sequences, sources)
     code_to_species, species_to_four = load_species_mappings(args.species_lineages)
     characterized_by_species = load_characterized_sequences(
-        args.characterized_db,
-        args.characterized_fasta,
-        species_to_four,
+        args.characterized_db, args.characterized_fasta
     )
     unchar_by_species, query_to_sequence, species_to_code = load_unchar_sequences(
-        args.unchar_fasta,
-        code_to_species,
+        fasta_sequences, code_to_species
     )
     og_hits_by_species = load_og_hits(args.og_tsv, query_to_sequence, code_to_species)
-    ai_hits_by_species = load_ai_hits(
-        args.ai_sequence_summary,
-        args.ai_mode,
-        query_to_sequence,
-        code_to_species,
-    )
+    ai_hits_by_species = group_hit_sequences(ai_hit_ids, query_to_sequence, code_to_species)
     coverages = compute_coverages(
         characterized_by_species,
         unchar_by_species,
@@ -503,24 +471,25 @@ def main() -> None:
     )
 
     output_prefix = args.output_prefix
+    output_prefix.parent.mkdir(parents=True, exist_ok=True)
     counts_path = output_prefix.with_name(f"{output_prefix.name}_counts.tsv")
     figure_path = output_prefix.with_name(f"{output_prefix.name}.{args.format}")
-    landscape_figure_path = output_prefix.with_name(f"{output_prefix.name}_landscape.{args.format}")
-
-    counts_df = build_counts_table(coverages)
-    counts_df.to_csv(counts_path, sep="\t", index=False)
-    plot_coverages(coverages, figure_path, dpi=args.dpi, figsize=PORTRAIT_FIGSIZE, orientation="portrait")
-    plot_coverages(
-        coverages,
-        landscape_figure_path,
-        dpi=args.dpi,
-        figsize=LANDSCAPE_FIGSIZE,
-        orientation="landscape",
-    )
-
-    print(f"Wrote counts TSV to {counts_path}")
-    print(f"Wrote figure to {figure_path}")
-    print(f"Wrote landscape figure to {landscape_figure_path}")
+    provenance_path = output_prefix.with_name(f"{output_prefix.name}.provenance.json")
+    configure(args.font_dir)
+    plot_coverages(coverages, figure_path, dpi=args.dpi)
+    build_counts_table(coverages).to_csv(counts_path, sep="\t", index=False)
+    provenance = {
+        "sources": sources,
+        "deployment": str(DEPLOYMENT_DIR),
+        "population": "Species represented in the deployment reference FASTA",
+        "deduplication": "Exact normalized amino acid sequence across characterized and uncharacterized BAHDs within each species; characterized sequences take precedence",
+        "species_aliases": SPECIES_ALIASES,
+        "og_hit": "Any annotation row with Inference_Status = ok",
+        "ai_hit": "Presence in the persisted donor or acceptor deployment reference IDs",
+    }
+    provenance_path.write_text(json.dumps(provenance, indent=2) + "\n")
+    print(f"Wrote {figure_path}")
+    print(f"Wrote {counts_path} and {provenance_path}")
 
 
 if __name__ == "__main__":
