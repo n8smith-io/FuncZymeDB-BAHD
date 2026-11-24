@@ -17,9 +17,6 @@ before fold-local scaling and fitting.  ``layer__layer`` must not contain more
 than one value in a search grid: choosing depth independently for every label
 node and fold is too noisy to define a representative model.
 
-The reference notebook (code/ml/reference/esmc_layer_sweep.ipynb) selects the
-layer with a plain StratifiedKFold on the same folds it reports. Take its
-embedding call; do not take its evaluation loop.
 """
 
 from __future__ import annotations

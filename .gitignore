@@ -115,15 +115,10 @@ data/viz/*
 !data/viz/manuscript/
 data/viz/manuscript/*
 !data/viz/manuscript/README.md
-!data/viz/manuscript/figure[124]_reference.json
-!data/viz/manuscript/figure[24]_image[0-4].jpeg
-!data/viz/manuscript/figure[24]_image[01].png
 !data/viz/manuscript/figure2_original_ellipse_overlap.tsv
 !data/viz/manuscript/species_activation_phylogeny.json
 !data/viz/manuscript/figure3/
 data/viz/manuscript/figure3/*
-!data/viz/manuscript/figure3/BAHDv7_XYchar.itol.tree
-!data/viz/manuscript/figure3/BAHDv7_XYchar_*.itol.txt
 !data/viz/manuscript/figure3/assay_annotations.tsv
 !data/viz/manuscript/figure3/og_to_clade.tsv
 !data/viz/manuscript/figure3/published_tip_order.txt

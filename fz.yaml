@@ -54,9 +54,7 @@ dependencies:
   - blast
 
   - pip:
-      # Read HEIC reference sketches for manuscript figure composition.
-      - pillow-heif==1.8.1
-      # Recover original manuscript vector traces, plotted measurements, and labels.
+      # Compose the supplied vector assay artwork for Figure 4.
       - PyMuPDF==1.26.6
       # ESM / embedding stack from esm_lin
       - esm==3.2.0
