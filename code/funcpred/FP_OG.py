@@ -33,8 +33,9 @@ Arguments:
         exclusion is the same partition the ML folds used.
 
 Behavior:
-    1. Search the query against the full BAHD sequence set to assign an orthogroup.
-    2. If that orthogroup contains characterized enzymes, search against the characterized BAHD set.
+    Screen all queries with PF02458 --cut_ga and retain pass and fail queries.
+    1. Search the query against the BAHD reference proteomes to assign an orthogroup.
+    2. Search all characterized sequences and report eligible neighbors with their shared-OG flag.
     3. Write an annotated TSV with OG lineage, mean_percent_identity, bootstrap support,
        and compound PubChem/SMILES data.
 
@@ -52,10 +53,8 @@ Leave-one-OG-out (--per-query-holdout group):
     assignment as well would model a different and stranger world, one where the
     sequences do not exist at all.
 
-    The consequence is that `Inference_Status` becomes the coverage measurement:
-    a query whose orthogroup holds no characterized enzyme outside its own group
-    comes back `no_characterized_enzyme_in_og`. FuncPred-OG declining to answer is
-    the result, not an error, and must be reported as coverage rather than dropped.
+    Historical coverage counts use same-OG rows with Inference_Status=ok.
+    Annotated hits without a shared OG receive the status unrestricted_neighbor.
 
 Search parameters are not this script's to choose. They come from
 `code/orthology/og_assignment.py`, which pins them against
@@ -81,6 +80,8 @@ import json
 import sys
 import uuid
 from pathlib import Path
+
+from bahd_query import hit_warning, matching_og, pfam_check, select_characterized_hits
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -110,7 +111,7 @@ def parse_args():
     parser = argparse.ArgumentParser(
         description=(
             "Assign BAHD orthogroups by similarity search and annotate each query against "
-            "characterized enzymes in the mapped OG."
+            "the full characterized set, including ranked hits outside the mapped OG."
         )
     )
     parser.add_argument(
@@ -189,13 +190,6 @@ def ensure_parent(path):
     path.parent.mkdir(parents=True, exist_ok=True)
 
 
-def needs_refresh(output_path, input_paths):
-    if not output_path.exists():
-        return True
-    output_mtime = output_path.stat().st_mtime
-    return any(input_path.stat().st_mtime > output_mtime for input_path in input_paths)
-
-
 def load_json(path):
     with open(path) as handle:
         return json.load(handle)
@@ -212,20 +206,8 @@ def count_fasta_records(fasta_path):
 
 def write_text_input_fasta(sequence_text, output_path):
     with open(output_path, "w") as handle:
-        handle.write(">user_sequence\n")
-        handle.write(sequence_text.strip() + "\n")
-
-
-def ensure_combined_fasta(char_fasta, unchar_fasta):
-    combined_fasta = WORK_DIR / "cache" / "bahd_all_sequences.fa"
-    ensure_parent(combined_fasta)
-    if needs_refresh(combined_fasta, [char_fasta, unchar_fasta]):
-        with open(combined_fasta, "w") as out_handle:
-            for input_fasta in (char_fasta, unchar_fasta):
-                with open(input_fasta) as in_handle:
-                    for line in in_handle:
-                        out_handle.write(line)
-    return combined_fasta
+        text = sequence_text.strip()
+        handle.write((text if text.startswith(">") else ">user_sequence\n" + text) + "\n")
 
 
 def load_og_support(path):
@@ -566,6 +548,7 @@ def build_output_rows(
     exclusions = exclusions or Exclusions()
     og_support = og_support or {}
     rows = []
+    group_of = {key: entry.get("OG") for key, entry in og_json["og_map"].items()}
     for query_id, all_hit in all_hits.items():
         og_id = get_og_for_hit(all_hit["hit_id"], og_json)
         og_entry = og_json["orthogroups"].get(og_id, {}) if og_id else {}
@@ -593,6 +576,7 @@ def build_output_rows(
             "Characterized_Hit_Evalue": "",
             "Characterized_Hit_OG": "",
             "Characterized_Hit_OG_Match": "",
+            "Characterized_Hit_Warning": "",
             "Inference_Status": "",
             "Common_Name": "",
             "Full_Name": "",
@@ -601,56 +585,25 @@ def build_output_rows(
             "Compound_SMILES": "",
         }
 
-        if not og_id:
+        excluded = exclusions.for_query(query_id)
+        eligible = [h for h in char_hits_by_query.get(query_id, []) if h["hit_id"] not in excluded]
+        selected = select_characterized_hits(eligible, og_id, group_of)
+        if not selected:
             row = dict(base_row)
-            row["Inference_Status"] = "og_not_found_for_top_hit"
+            row["Inference_Status"] = ("og_not_found_for_top_hit" if not og_id else
+                                       "no_characterized_hit_found_in_og" if char_enzymes else
+                                       "no_characterized_enzyme_in_og")
             rows.append(row)
             continue
-
-        if not char_enzymes:
+        for char_hit in selected:
             row = dict(base_row)
-            row["Inference_Status"] = "no_characterized_enzyme_in_og"
-            rows.append(row)
-            continue
-
-        char_hits_for_query = char_hits_by_query.get(query_id, [])
-        char_hits_in_same_og = [
-            hit for hit in char_hits_for_query if hit["hit_id"] in char_enzymes
-        ]
-
-        if not char_hits_in_same_og:
-            row = dict(base_row)
-            row["Inference_Status"] = "no_characterized_hit_found_in_og"
-            rows.append(row)
-            continue
-
-        hit_index = {hit["hit_id"]: hit for hit in char_hits_in_same_og}
-        for char_enzyme_id in char_enzymes:
-            row = dict(base_row)
-            char_hit = hit_index.get(char_enzyme_id)
-            if not char_hit:
-                row["Characterized_Hit"] = char_enzyme_id
-                row["Characterized_Hit_OG"] = og_id
-                row["Characterized_Hit_OG_Match"] = "Yes"
-                row["Inference_Status"] = "characterized_enzyme_not_returned"
-                enzyme_info = annotation_json["enzymes"].get(char_enzyme_id)
-                if enzyme_info:
-                    compounds = enzyme_info.get("associated_compounds", [])
-                    compound_metadata = format_compound_metadata(compounds, annotation_json)
-                    row["Common_Name"] = enzyme_info.get("common_name", "")
-                    row["Full_Name"] = enzyme_info.get("full_name", "")
-                    row["Associated_Compounds"] = "; ".join(compounds)
-                    row["Compound_PubChem_IDs"] = compound_metadata["compound_pubchem_ids"]
-                    row["Compound_SMILES"] = compound_metadata["compound_smiles"]
-                rows.append(row)
-                continue
-
-            char_hit_og = get_og_for_hit(char_hit["hit_id"], og_json) or ""
+            char_hit_og = group_of.get(char_hit["hit_id"]) or ""
             row["Characterized_Hit"] = char_hit["hit_id"]
             row["Characterized_Hit_Pident"] = char_hit["pident"]
             row["Characterized_Hit_Evalue"] = char_hit["evalue"]
             row["Characterized_Hit_OG"] = char_hit_og
-            row["Characterized_Hit_OG_Match"] = "Yes" if char_hit_og == og_id else "No"
+            row["Characterized_Hit_OG_Match"] = int(matching_og(og_id, char_hit_og))
+            row["Characterized_Hit_Warning"] = hit_warning(og_id, char_hit_og)
 
             enzyme_info = annotation_json["enzymes"].get(char_hit["hit_id"])
             if not enzyme_info:
@@ -660,7 +613,7 @@ def build_output_rows(
 
             compounds = enzyme_info.get("associated_compounds", [])
             compound_metadata = format_compound_metadata(compounds, annotation_json)
-            row["Inference_Status"] = "ok"
+            row["Inference_Status"] = "ok" if row["Characterized_Hit_OG_Match"] else "unrestricted_neighbor"
             row["Common_Name"] = enzyme_info.get("common_name", "")
             row["Full_Name"] = enzyme_info.get("full_name", "")
             row["Associated_Compounds"] = "; ".join(compounds)
@@ -697,6 +650,9 @@ def write_tsv(rows, output_path):
         "Associated_Compounds",
         "Compound_PubChem_IDs",
         "Compound_SMILES",
+        "PF02458_Check",
+        "PF02458_Pvalue",
+        "Characterized_Hit_Warning",
     ]
     with open(output_path, "w") as handle:
         handle.write("\t".join(headers) + "\n")
@@ -762,7 +718,7 @@ def main():
         )
 
     config = FAMILY_CONFIG[family_name]
-    combined_fasta = ensure_combined_fasta(config["char_fasta"], config["unchar_fasta"])
+    reference_fasta = config["unchar_fasta"]
     og_json = load_json(config["og_json"])
     annotation_json = load_json(config["annotation_json"])
     test_set_ids = collect_test_set_ids(annotation_json)
@@ -809,24 +765,19 @@ def main():
         )
         ensure_parent(final_tsv_path)
 
-        all_search_max = count_fasta_records(combined_fasta) if exclude_test else 1
+        family_checks = pfam_check(input_path, REPO_ROOT / "data/prot_fam_membership/PF02458.20.hmm")
         run_search(
             input_path,
             temp_search_all,
-            combined_fasta,
+            reference_fasta,
             backend,
-            max_target_seqs=all_search_max,
+            max_target_seqs=1,
             threads=args.threads,
         )
         all_hits_by_query = parse_all_search_results(temp_search_all)
-        # Assignment sees every sequence bar the fixed test-set filter. Group
-        # exclusion is a rule about annotations, not about sequences existing.
-        all_hits = select_top_hits(all_hits_by_query, excluded_test_ids)
-        if not all_hits:
-            with open(final_tsv_path, "w") as handle:
-                handle.write("Query\tInference_Status\nNOHIT\tno_hits_found\n")
-            print(final_tsv_path)
-            return
+        placements = select_top_hits(all_hits_by_query)
+        all_hits = {qid: placements.get(qid, {"query_id": qid, "hit_id": "", "pident": "", "evalue": ""})
+                    for qid in family_checks}
 
         if args.per_query_holdout != "none":
             exclusions = build_query_exclusions(
@@ -847,32 +798,11 @@ def main():
         else:
             exclusions = Exclusions(excluded_test_ids)
 
-        eligible_queries = []
-        for hit in all_hits.values():
-            og_id = get_og_for_hit(hit["hit_id"], og_json)
-            og_entry = og_json["orthogroups"].get(og_id, {}) if og_id else {}
-            usable_char_enzymes = get_usable_char_enzymes(
-                og_entry, exclusions.for_query(hit["query_id"])
-            )
-            if usable_char_enzymes:
-                eligible_queries.append(hit["query_id"])
-
-        char_hits = {}
-        if eligible_queries:
-            max_target_seqs = len(annotation_json["enzymes"])
-            run_search(
-                input_path,
-                temp_search_char,
-                config["char_fasta"],
-                backend,
-                max_target_seqs=max_target_seqs,
-                threads=args.threads,
-            )
-            char_hits = filter_hits_by_query(
-                parse_all_search_results(temp_search_char),
-                exclusions,
-            )
-            char_hits = filter_hits_for_query_ids(char_hits, all_hits.keys())
+        run_search(
+            input_path, temp_search_char, config["char_fasta"], backend,
+            max_target_seqs=count_fasta_records(config["char_fasta"]), threads=args.threads,
+        )
+        char_hits = parse_all_search_results(temp_search_char)
 
         rows = build_output_rows(
             all_hits,
@@ -883,6 +813,10 @@ def main():
             exclusions=exclusions,
             og_support=load_og_support(config["og_support_tsv"]),
         )
+        for row in rows:
+            value = family_checks[row["Query"]]
+            row["PF02458_Check"] = "Pass" if value is not None else "Fail"
+            row["PF02458_Pvalue"] = value or ""
         write_tsv(rows, final_tsv_path)
         print(final_tsv_path)
     except Exception as exc:

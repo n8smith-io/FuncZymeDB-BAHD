@@ -63,6 +63,11 @@ data/orthology/*
 !data/orthology/BAHDv8_species_lineages.tsv
 !data/orthology/unchar_BAHD.fa
 
+# Pinned BAHD profile for per-query family checks.
+!data/prot_fam_membership/
+data/prot_fam_membership/*
+!data/prot_fam_membership/PF02458.20.hmm
+
 # phylo: curated XY-characterization assay set
 !data/phylo/
 data/phylo/*

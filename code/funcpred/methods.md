@@ -14,19 +14,25 @@ enzyme family must rebuild them from its own curated database and labels.
   writes sequence-summary, long-form, and ranked TSVs. Reuses cached
   per-sequence embeddings with `--skip-existing`.
 - `FP_OG.py` — FuncPred-OG. Assigns an orthogroup by similarity search (BLASTP
-  or MMseqs2), then, if that orthogroup contains characterized enzymes,
-  searches against the characterized set and reports OG lineage, mean percent
+  or MMseqs2), searches every query against the characterized set and reports OG lineage, mean percent
   identity, and compound PubChem/SMILES data. `--include-test-set` and
   `--test-set-only` control whether held-out test enzymes participate;
   `--per-query-holdout` controls what each individual query may copy from (see
   below).
 - `summarize_prediction_coverage.sh` — coverage summary over prediction outputs.
 
+Every input protein is checked against PF02458.20 with HMMER `hmmsearch --cut_ga -Z 1`.
+A reported domain passes the check. Passing queries receive a full-sequence P-value.
+Both outcomes proceed to the two similarity searches.
+
 The two searches in `FP_OG.py` have different roles and must not be collapsed.
 The first is **reference-anchored placement**: a query searches the 8,897
 reference-proteome BAHDs and inherits the OrthoFinder OG of its best assigned
-reference hit. The second is **annotation transfer**: characterized donors are
-ranked for the already placed query and only same-OG donors are eligible. The
+reference hit. The second is **annotation transfer**: characterized alignments are
+ranked by identity. All same-OG alignments are retained, along with other hits
+strictly above the weakest same-OG identity. With no same-OG alignment, the
+highest-identity characterized hit is reported, breaking ties by E-value.
+The binary `Characterized_Hit_OG_Match` is blank for a query without an alignment. The
 diagnostic characterized-relay route documented in `code/orthology/methods.md`
 (`query -> characterized -> reference-anchored OG`) is an evaluation comparator,
 not the deployed default.
@@ -56,11 +62,9 @@ holdout is the only exclusion:
 | `self` (leave-one-enzyme-out) | 314/337 (93.2%) |
 | `group` (leave-one-OG-out) | 0/337 (0.0%) |
 
-The 0% is structural, not a defect: FuncPred-OG's only mechanism is transfer
-from a characterized member of the query's own orthogroup, and that is precisely
-what the fold removes. It is a coverage statement — under the condition the ML
-arm is scored on, the orthology tool has nothing to answer with — and reporting
-it as a low accuracy, or omitting these queries, would both misread it. The 20
+These historical coverage counts use same-OG annotations. In the revised CLI,
+`ok` denotes an annotated same-OG hit and `unrestricted_neighbor` denotes an
+annotated hit without a shared OG. The 20
 queries that already fail under `self` are the `og_orphan` subset the ML run
 reports separately: sole characterized members of their orthogroup, where the
 two conditions coincide.

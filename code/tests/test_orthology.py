@@ -607,3 +607,55 @@ def test_self_holdout_keeps_the_orthogroup_neighbour_the_group_holdout_removes()
     )
     assert self_only.for_query("q") == frozenset({"q"})
     assert "sib" in grouped.for_query("q")
+
+
+def test_characterized_hit_threshold_uses_identity_and_retains_all_within_og_hits():
+    from bahd_query import select_characterized_hits
+
+    groups = {"a": "OG1", "b": "OG1", "c": "OG2", "d": "OG2", "e": "OG2"}
+    hits = [{"hit_id": key, "pident": pid, "bitscore": 100 - i, "evalue": 0}
+            for i, (key, pid) in enumerate(zip(groups, [90, 60, 80, 60, 95]))]
+    assert [h["hit_id"] for h in select_characterized_hits(hits, "OG1", groups)] == ["e", "a", "c", "b"]
+    assert [h["hit_id"] for h in select_characterized_hits(hits, None, groups)] == ["e"]
+    assert select_characterized_hits([], "OG1", groups) == []
+
+
+def test_unrestricted_fallback_breaks_identity_ties_by_evalue_then_id():
+    from bahd_query import select_characterized_hits
+
+    hits = [{"hit_id": target, "pident": pid, "bitscore": bits, "evalue": evalue}
+            for target, pid, bits, evalue in [("c", 79, 120, 0), ("b", 80, 110, 1e-20),
+                                              ("z", 80, 95, 1e-30), ("a", 80, 100, 1e-30)]]
+    selected = select_characterized_hits(hits, "OG1", {})
+    assert [hit["hit_id"] for hit in selected] == ["a"]
+
+
+def test_output_marks_only_neighbors_without_a_shared_mapped_og():
+    placement = {"hit_id": "u1", "pident": 1, "evalue": 0}
+    hits = [{"hit_id": target, "pident": pid, "bitscore": 90, "evalue": 0}
+            for target, pid in [("sib", .8), ("far", .9), ("unknown", .85)]]
+    annotations = {"enzymes": {h["hit_id"]: {"common_name": "enzyme"} for h in hits}}
+    rows = FP_OG.build_output_rows({"q": placement}, {"q": hits}, og_fixture(), annotations, "mmseqs")
+    by_hit = {r["Characterized_Hit"]: r for r in rows}
+    assert by_hit["sib"]["Characterized_Hit_Warning"] == ""
+    assert by_hit["far"]["Characterized_Hit_Warning"] == "⚠ Characterized hit is outside the query OG"
+    assert by_hit["unknown"]["Characterized_Hit_Warning"] == "⚠ Characterized hit has no mapped OG"
+    assert [by_hit[e]["Characterized_Hit_OG_Match"] for e in ("sib", "far", "unknown")] == [1, 0, 0]
+
+
+def test_figure4_masks_use_reference_placement_and_exclude_the_query():
+    from figure4_og_bootstrap import transfer_masks
+
+    ids = ["q", "within", "above", "equal", "unplaced"]
+    group_of = {"q": "other", "ref": "mapped", "within": "mapped", "above": "other"}
+    hits = {"q": [SimpleNamespace(target=t, fident=p, evalue=0, bits=100)
+                  for t, p in [("q", 1.), ("within", .6), ("above", .8), ("equal", .6)]],
+            "unplaced": [SimpleNamespace(target=t, fident=p, evalue=0, bits=100)
+                         for t, p in [("equal", .7), ("above", .8)]]}
+    identity, masks, queries, _ = transfer_masks(ids, hits, {"q": {"hit_id": "ref"}}, group_of)
+    assert np.all(identity.diagonal() == -1)
+    assert masks["OG-only transfer"][0].tolist() == [False, True, False, False, False]
+    assert masks["FuncPred-OG"][0].tolist() == [False, True, True, False, False]
+    assert masks["FuncPred-OG"][-1].tolist() == [False, False, True, False, False]
+    assert not masks["OG-only transfer"][-1].any()
+    assert queries[-1]["n_selected"] == 1
