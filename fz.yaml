@@ -13,6 +13,7 @@ dependencies:
   # Core scientific / plotting stack
   - numpy=1.26
   - pandas=2.2
+  - openpyxl=3.1
   - scipy=1.15
   - scikit-learn=1.6
   # Imported directly by code/ml/metrics.py to parallelize group-bootstrap
@@ -53,6 +54,10 @@ dependencies:
   - blast
 
   - pip:
+      # Read HEIC reference sketches for manuscript figure composition.
+      - pillow-heif==1.8.1
+      # Recover original manuscript vector traces, plotted measurements, and labels.
+      - PyMuPDF==1.26.6
       # ESM / embedding stack from esm_lin
       - esm==3.2.0
       - attrs==25.3.0
@@ -66,8 +71,10 @@ dependencies:
       - tenacity==9.1.2
       - tokenizers==0.21.1
       - transformers==4.48.1
+      # Assay structure/reaction figures (compatible with the NumPy 1.26 stack).
+      - pymol-open-source==3.1.0a0
+      - rdkit==2024.9.6
 
       # Keep these only if you need the reference / exploratory code paths
       # outside the main FuncZymeDB workflow:
-      # - rdkit
       # - drfp
