@@ -63,7 +63,7 @@ ENDPOINT_LABELS = {
     "class": "Acceptor class",
     "superclass": "Acceptor superclass",
     "pathway": "Acceptor pathway",
-    "donor": "Donor type",
+    "donor": "Donor-type",
 }
 BIN_EDGES = np.linspace(0.0, 1.0, 11)
 EPS = np.finfo(float).eps

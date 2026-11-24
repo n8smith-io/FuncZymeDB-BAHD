@@ -57,7 +57,7 @@ PCA_ALPHA = 0.75
 PCA_EDGECOLOR = "k"
 PCA_LINEWIDTHS = 0.3
 PCA_LEGEND_KWARGS = dict(
-    title="Donor Type",
+    title="Donor-type",
     bbox_to_anchor=(1.05, 1),
     loc="upper left",
     fontsize="small",
@@ -1408,7 +1408,7 @@ def plot_donor_type(
         ax.set_ylim(ymin - pad, ymax + pad)
     if xlim:
         ax.set_xlim(*xlim)
-    ax.set_title("Donor Type PCA of BAHD Function Embeddings")
+    ax.set_title("Donor-type PCA of BAHD Function Embeddings")
     xlabel = f"PC1 ({100 * explained_variance[0]:.1f}% var)"
     ylabel = f"PC2 ({100 * explained_variance[1]:.1f}% var)"
     ax.set_xlabel(xlabel)
@@ -1452,7 +1452,7 @@ def plot_og(
             edgecolor=PCA_EDGECOLOR,
             linewidths=PCA_LINEWIDTHS,
         )
-    ax.set_title("Donor Type PCA of BAHD Function Embeddings (color by OG)")
+    ax.set_title("Donor-type PCA of BAHD Function Embeddings (color by OG)")
     if xlim:
         ax.set_xlim(*xlim)
     if ylim:
@@ -1510,7 +1510,7 @@ def plot_donor_type_og(
         for label in shape_map
     ]
     ax.legend(handles=handles, **PCA_LEGEND_KWARGS)
-    ax.set_title("Donor Type PCA of BAHD Function Embeddings (color by OG)")
+    ax.set_title("Donor-type PCA of BAHD Function Embeddings (color by OG)")
     if xlim:
         ax.set_xlim(*xlim)
     if ylim:
@@ -1585,7 +1585,7 @@ def plot_combined(
     xlabel = f"PC1 ({100 * explained_variance[0]:.1f}% var)"
     ylabel = f"PC2 ({100 * explained_variance[1]:.1f}% var)"
     axes[0].set_title("PCA colored by OG")
-    axes[1].set_title("PCA colored by Donor Type")
+    axes[1].set_title("PCA colored by donor-type")
     for ax in axes:
         ax.set_xlabel(xlabel)
         ax.set_ylabel(ylabel)
@@ -1670,7 +1670,7 @@ def plot_multimode_combined_pdf(
             ax.set_ylabel(f"PC2 ({100 * explained[1]:.1f}% var)")
 
         ax_og.set_title(f"{mode_label} | OG")
-        ax_dt.set_title(f"{mode_label} | Donor Type")
+        ax_dt.set_title(f"{mode_label} | Donor-type")
 
     donor_handles = [
         Line2D(
@@ -1707,7 +1707,7 @@ def plot_multimode_combined_pdf(
             label="Singleton OG",
         ),
     ]
-    fig.legend(handles=donor_handles, title="Donor Type", loc="upper center", ncol=3, bbox_to_anchor=(0.38, 1.01))
+    fig.legend(handles=donor_handles, title="Donor-type", loc="upper center", ncol=3, bbox_to_anchor=(0.38, 1.01))
     fig.legend(handles=og_handles, title="OG Rules", loc="upper center", ncol=2, bbox_to_anchor=(0.77, 1.01))
     fig.tight_layout(rect=(0, 0, 1, 0.98))
     fig.savefig(out_path, format="pdf", dpi=300)
@@ -1799,9 +1799,9 @@ def plot_fdr_architecture_scatter(
                 alpha=0.9,
             )
 
-    ax.set_xlabel("Mean Unweighted FDR (Donor Type, one-vs-rest; full PC space)")
+    ax.set_xlabel("Mean Unweighted FDR (donor-type, one-vs-rest; full PC space)")
     ax.set_ylabel("Mean Unweighted FDR (OG, one-vs-rest; full PC space)")
-    ax.set_title("Architecture Separation: Donor Type vs OG")
+    ax.set_title("Architecture Separation: Donor-type vs OG")
     ax.grid(alpha=0.2, linewidth=0.5)
     ax.set_xlim(0.14, 0.61)
     ax.set_xticks(np.round(np.arange(0.15, 0.601, 0.05), 2))

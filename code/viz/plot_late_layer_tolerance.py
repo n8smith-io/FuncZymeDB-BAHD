@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plot paired late-layer macro-AUPR differences from each final layer."""
+"""Plot paired late-layer macro AP differences from each final layer."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ ENDPOINTS = (
     ("class", "Acceptor class"),
     ("superclass", "Acceptor superclass"),
     ("pathway", "Acceptor pathway"),
-    ("donor", "Donor type"),
+    ("donor", "Donor-type"),
 )
 COLORS = {
     "esmc_600m": P.plasma_middle_colors(3)[2],
@@ -97,7 +97,7 @@ def main() -> int:
         for side in ("top", "right"):
             ax.spines[side].set_visible(False)
 
-    axes[0].set_ylabel("macro-AUPR difference from same-head final layer", fontsize=8.5)
+    axes[0].set_ylabel("macro AP difference from same-head final layer", fontsize=8.5)
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower center", ncol=4, frameon=False, fontsize=8)
     fig.suptitle(

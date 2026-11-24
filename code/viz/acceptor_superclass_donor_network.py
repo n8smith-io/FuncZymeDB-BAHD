@@ -63,6 +63,7 @@ SUPPORTS_SPRING_METHOD = "method" in SPRING_LAYOUT_PARAMS
 SUPPORTS_SPRING_GRAVITY = "gravity" in SPRING_LAYOUT_PARAMS
 
 NA_VALUES = {"", "NA", "N/A", None}
+FREE_COA_NAMES = {"coa", "coash", "coa-sh", "hs-coa", "coenzyme a"}
 UNCLASSIFIED_SUPERCLASS = "Unclassified"
 UNCLASSIFIED_COLOR = "#f0f0f0"
 PATHWAY_SUFFIX = " (p)"
@@ -230,19 +231,24 @@ def build_donor_superclass_edges(
     excluded_compounds: Set[str],
     allowed_enzymes: Optional[Set[str]] = None,
     reaction_dois: Optional[Mapping[str, Set[str]]] = None,
+    allowed_donors: Optional[Set[str]] = None,
 ) -> Tuple[
     Dict[Tuple[str, str], Dict[str, Set[str]]],
     Dict[str, Set[str]],
     Dict[str, Set[str]],
 ]:
-    """Collect donor → superclass connections keyed by unique acceptor compounds."""
+    """Collect donor → category connections, optionally restricting canonical donor names."""
 
     def _normalize(name: str) -> str:
         if not name:
             return ""
-        if name.upper() in {"NA", "COA"}:
-            return ""
+        name = name.strip()
         primary = alias_to_primary.get(name, name)
+        # Free CoA sometimes appears on the input side of reverse reactions.
+        # Match the entire name so acyl-CoA and acyl-glucose names are kept.
+        if any(value.upper() in NA_VALUES or
+               value.strip("() ").casefold() in FREE_COA_NAMES for value in (name, primary)):
+            return ""
         return primary
 
     normalized_exclusions = {
@@ -273,6 +279,8 @@ def build_donor_superclass_edges(
         for donor in donors_raw:
             normalized = _normalize(donor)
             if not normalized or _is_excluded(normalized):
+                continue
+            if allowed_donors is not None and normalized not in allowed_donors:
                 continue
             donors.append(normalized)
         acceptors: List[Tuple[str, str]] = []
@@ -1341,8 +1349,8 @@ def parse_args(argv: Iterable[str] = None) -> argparse.Namespace:
     parser.add_argument(
         "--seed",
         type=int,
-        default=42,
-        help="Seed for reproducible layout initialization (default: 42).",
+        default=0,
+        help="Seed for reproducible layout initialization (default: 0).",
     )
     parser.add_argument(
         "--iterations",

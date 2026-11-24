@@ -20,7 +20,7 @@ Both read the dense screen in ``data/ml/eval/knn_grid_esmc_*.tsv`` (every layer
 x 12 k x 2 metrics x 3 scalings, out-of-fold on the persisted LOUGO@70 folds),
 restricted to the declared cosine + StandardScaler pipeline.
 
-**Panel A carries donor type only, and colour there is k.** Donor macro AUPR
+**Panel A carries donor type only, and colour there is k.** Donor macro AP
 runs near 0.9 and the acceptor levels near 0.15, so a panel holding all three
 either scales to donor and flattens the acceptor curves into lines, or goes
 logarithmic and asks a reader to compare depth profiles on a log axis. Donor
@@ -103,7 +103,7 @@ LEVEL_STYLE = {
     "class": ("Acceptor class", "-", 1.8),
     "superclass": ("Acceptor superclass", (0, (5, 2)), 1.4),
     "pathway": ("Acceptor pathway", (0, (4, 1.5, 1, 1.5)), 1.3),
-    "donor": ("Donor type", (0, (1, 1.8)), 1.2),
+    "donor": ("Donor-type", (0, (1, 1.8)), 1.2),
 }
 RESPONSE_LEVELS = ["class", "superclass", "pathway", "donor"]
 ESMC_CLAIMED_DEPTH = 0.75
@@ -127,7 +127,7 @@ def load(path: str) -> pd.DataFrame:
 
 
 def level_response(df: pd.DataFrame, level: str) -> pd.Series:
-    """Mean macro AUPR against k, over that level's three best layers.
+    """Mean macro AP against k, over that level's three best layers.
 
     Three layers rather than one because the screen's argmax layer is
     upward-biased; a k response read off a single cell inherits that bias.
@@ -143,7 +143,7 @@ def screen_optimum(frames: dict) -> int:
     """The k that costs the four levels least, pooled over models.
 
     Each level is scaled to its own best k before pooling, so the mean is a mean
-    of relative losses and donor's much larger absolute AUPR does not decide it.
+    of relative losses and donor's much larger absolute AP does not decide it.
     """
     rel = []
     for df in frames.values():
@@ -223,7 +223,7 @@ def draw_response(bx, df, colour, label: str, best_k: int) -> None:
     bx.set_title(f"{label}\nk response at its three best layers", fontsize=9)
     bx.set_xlabel("k (neighbourhood size; evenly spaced, not to scale)",
                   fontsize=8.5)
-    bx.set_ylabel("% of that level's own best macro AUPR", fontsize=8.5)
+    bx.set_ylabel("% of that level's own best macro AP", fontsize=8.5)
     bx.set_xticks(range(len(KS)))
     bx.set_xticklabels([str(k) for k in KS])
     bx.set_xlim(-0.4, len(KS) - 0.6)
@@ -273,7 +273,7 @@ def main() -> None:
             ax.tick_params(labelleft=False)
             ax.set_ylabel("")
         else:
-            ax.set_ylabel("macro AUPR", fontsize=8.5)
+            ax.set_ylabel("macro AP", fontsize=8.5)
         donor_axes.append(ax)
 
     donor_axes[0].annotate("ESMC: ~3/4 depth", xy=(ESMC_CLAIMED_DEPTH, 0.02),

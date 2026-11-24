@@ -63,7 +63,7 @@ MODEL_COLORS = {"esmc_600m": P.plasma_middle_colors(3)[2],
 MODEL_LABELS = {"esmc_600m": "ESMC-600M (36 layers)",
                 "esmc_6b": "ESMC-6B (80 layers)"}
 PINNED = {"esmc_600m": 35, "esmc_6b": 79}
-LEVELS = [("donor", "Donor type"), ("class", "Acceptor class"),
+LEVELS = [("donor", "Donor-type"), ("class", "Acceptor class"),
           ("superclass", "Acceptor superclass"), ("pathway", "Acceptor pathway")]
 # Fixed y-limits, so no panel is scaled to its own observed spread. Donor is a
 # two-class problem whose prevalence baseline sits near 0.53: on autoscale the
@@ -160,7 +160,7 @@ def main() -> None:
         first_of_scale = (idx == 0
                           or LEVEL_YLIM.get(level) != LEVEL_YLIM.get(levels[idx - 1][0]))
         if first_of_scale:
-            ax.set_ylabel("macro AUPR" if metric == "macro_aupr" else metric,
+            ax.set_ylabel(metric.replace("_aupr", " AP"),
                           fontsize=8.5)
         ax.set_xlim(-0.02, 1.02)
         if level in LEVEL_YLIM:

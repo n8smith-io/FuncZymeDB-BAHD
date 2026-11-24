@@ -151,8 +151,24 @@ explicitly in `.gitignore`:
 - `data/database/BAHDv8_{activity,compound}_data.tsv`, `BAHDv8_manual_seqs.fa`,
   and `data/database/templates/`
 - `data/orthology/BAHD_orthogroups.tsv`, `BAHDv8_species_lineages.tsv`
+- `data/prot_fam_membership/PF02458.20.hmm` for per-query family checks
 - `data/phylo/BAHDv8_XYchar/`
 - `data/ml/test_set.fa`, `prediction_species.txt`, `ids.txt`
 - `data/reference/`
+- The figure palette, manuscript reference assets, tree annotations, and assay
+  illustrations listed under `data/viz/` in `.gitignore`
 
-Everything else under `data/` is regenerable from `code/`.
+## Manuscript figures
+
+Once the database, trees, and model evaluations are available, render all six
+main figures or pass a subset such as `--figures 1 3`.
+
+```bash
+conda run -n fz python code/viz/generate_manuscript_figures.py
+```
+
+The runner writes to `results/manuscript_figures/`. Figure 6 also reads
+locally supplied assay evidence and artwork under `results/assay/`. Packaging
+the supplementary tables requires the original and revised workbooks under
+`scratch/`. See the [visualization methods](code/viz/methods.md) for input
+paths and the [phylogeny methods](code/phylo/methods.md) for tree preparation.

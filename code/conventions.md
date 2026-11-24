@@ -15,6 +15,27 @@
   tool supports it. Use `.pdf` as an additional print copy for multi-page or
   complex layouts. Never output `.png` as the primary publication artifact;
   PNGs are previews only.
+- Manuscript supplementary figures use portrait US Letter pages (8.5 × 11
+  inches). Put panel titles and explanatory/statistical annotations in the
+  caption; retain panel letters, axis labels, and legends needed to read plots.
+
+## Plotting data and calculations
+
+- **Never hardcode scientific measurements, statistics, or plotted data in
+  plotting code.** Calculate them from the underlying scientific inputs using
+  reproducible analysis code. Constants specifying methods (such as a declared
+  layer or support threshold), labels, colors, and layout are permitted.
+- **Never retrieve data from an existing figure.** Do not digitize raster
+  images, recover marker/bar coordinates from PDF or SVG paths, or use drawing
+  geometry, screenshots, or figure-derived tables as numerical inputs. A
+  previous figure can guide styling, never supply measurements.
+- Plot-generation scripts must calculate the displayed statistics from the
+  source data, or invoke the documented analysis that calculates them. Cached
+  scientific inputs such as sequence embeddings are valid inputs; a table
+  recovered from a figure is not. Record source paths, content hashes,
+  preprocessing, population, and calculation parameters in provenance outputs.
+- If a required scientific input is missing, report the missing input and
+  obtain or regenerate it. Do not substitute values recovered from a figure.
 
 ## Paths
 

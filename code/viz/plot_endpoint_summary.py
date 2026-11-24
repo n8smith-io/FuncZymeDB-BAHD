@@ -46,7 +46,7 @@ Two jobs, two encodings:
     surface, hue spread under 40 degrees). The full ramp does not: its yellow
     end reads at 1.46:1 on white.
 
-Panels B and C answer a question the aggregate cannot. Macro AUPR falls with
+Panels B and C answer a question the aggregate cannot. Macro AP falls with
 prevalence by construction, so a rare node drags the aggregate down even where
 the model beats chance by a wide margin; and the deployment regime is defined
 by distance from the characterized set, not by the average over it.
@@ -82,8 +82,8 @@ import palette as P  # noqa: E402  (import applies the project print rcParams)
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 METRICS: Sequence[tuple] = (
-    ("macro_aupr", "Macro AUPR", True),
-    ("micro_aupr", "Micro AUPR", True),
+    ("macro_aupr", "Macro AP", True),
+    ("micro_aupr", "Micro AP", True),
     ("precision_at_1", "Precision@1", False),
     ("precision_at_3", "Precision@3", False),
     ("hit_rate_at_3", "Hit rate@3", False),
@@ -423,7 +423,7 @@ def main() -> None:
                    markeredgecolor="white", markeredgewidth=RING,
                    label="Mean over 10 declared seeds"),
         plt.Line2D([], [], color=P.UNCLASSIFIED_GREY, lw=1.0, ls=(0, (3, 2)),
-                   label="Panel A prevalence baseline (AUPR columns only)"),
+                   label="Panel A prevalence baseline (AP columns only)"),
     ])
     # Panel B is one model, so its fill is an ordered magnitude rather than an
     # identity. Keyed explicitly: its light end would otherwise read as the
@@ -442,7 +442,7 @@ def main() -> None:
                fontsize=8.5, bbox_to_anchor=(0.5, 0.008),
                columnspacing=1.1, handletextpad=0.5)
 
-    endpoint = f"{task.capitalize()} {level}" if task == "acceptor" else "Donor type"
+    endpoint = f"{task.capitalize()} {level}" if task == "acceptor" else "Donor-type"
     counts = stats.get("presentation_counts", {})
     n_selected = int(counts.get(
         SELECTION_ELIGIBLE,
@@ -485,7 +485,7 @@ def _display_label(panel: str, label: str, sub: pd.DataFrame) -> str:
     """Row label carrying its own denominator, so no cell needs a footnote.
 
     Read from the whole panel rather than one metric column: a stratum can be
-    single-class for macro AUPR -- which drops that cell -- while still
+    single-class for macro AP -- which drops that cell -- while still
     carrying the ranking metrics, and its label must not silently revert.
     """
     match = sub[sub["row_label"] == label]

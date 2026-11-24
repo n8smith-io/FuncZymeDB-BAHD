@@ -210,7 +210,7 @@ def _draw_parameters(ax, stages: List[CalibrationStage], norm) -> None:
                    label="acceptor node"),
             Line2D([], [], ls="", marker="D", markerfacecolor=P.NEUTRAL_GREY,
                    markeredgecolor=P.INK, markeredgewidth=0.45, markersize=5,
-                   label="donor node"),
+                   label="donor-type node"),
             Line2D([], [], ls="", marker="X", markerfacecolor=P.NEUTRAL_GREY,
                    markeredgecolor=P.INK, markeredgewidth=0.45, markersize=6.5,
                    label="negative slope"),
@@ -289,7 +289,7 @@ def _draw_ece(ax, stages: List[CalibrationStage]) -> None:
                    linewidth=0.7, zorder=3,
                    label=f"Acceptor ({len(stage.node_names)} nodes)"
                    if stage.task == "acceptor" else
-                   f"Donor ({len(stage.node_names)} nodes)")
+                   f"Donor-type ({len(stage.node_names)} nodes)")
         for y, x in zip(ys, xs):
             ax.annotate(f"{x:.4f}", xy=(x, y + offset), xytext=(6, 0),
                         textcoords="offset points", fontsize=7, color=P.INK,

@@ -1,0 +1,150 @@
+donor	acceptor	acetyl_start	acetyl_end	phenolic_start	phenolic_end
+2-(methylsulfanyl)Acetyl-CoA	Fatty acyls	0.6858	1		
+2-Fluorocinnamoyl-CoA	Small peptides			0.8805	1
+2-Trifluoromethylcinnamoyl-CoA	Small peptides			0.8821	1
+2-methylbutanoyl-CoA	Fatty acyls	0.7521	1		
+3-(methylsulfanyl)Propionyl-CoA	Fatty acyls	0.5842	1		
+4-Bromocinnamoyl-CoA	Small peptides			0.7877	1
+4-Fluorocinnamoyl-CoA	Pseudoalkaloids			0.5306	0.9252
+4-Fluorocinnamoyl-CoA	Small peptides			0.5986	1
+4-hydroxydecanoyl-CoA	Fatty acyls	0.5663	1		
+4-hydroxydecanoyl-CoA	Shikimates and Phenylpropanoids (p)			0.753	1
+8-Methyl-6-nonenoyl-CoA	Tyrosine alkaloids			0.9489	1
+8-Nonenoyl-CoA	Tyrosine alkaloids			0.9442	1
+Acetyl-CoA	Cyclic polyketides	0	0.2095		
+Acetyl-CoA	Diterpenoids	0	0.2768		
+Acetyl-CoA	Fatty acids (p)	0	0.2249		
+Acetyl-CoA	Fatty acyls	0	1		
+Acetyl-CoA	Flavonoids	0	0.4141	0.4696	1
+Acetyl-CoA	Lignans	0	0.2248		
+Acetyl-CoA	Lysine alkaloids	0	0.1928		
+Acetyl-CoA	Monoterpenoids	0	1		
+Acetyl-CoA	Naphthalenes	0	0.3431		
+Acetyl-CoA	Phenanthrenoids	0	0.176		
+Acetyl-CoA	Phenylethanoids (C6-C2)	0	0.8228		
+Acetyl-CoA	Phenylpropanoids (C6-C3)	0	1		
+Acetyl-CoA	Pseudoalkaloids	0	0.3167		
+Acetyl-CoA	Saccharides	0	0.2394		
+Acetyl-CoA	Sesquiterpenoids	0	0.1687		
+Acetyl-CoA	Shikimates and Phenylpropanoids (p)	0	0.6179	0.5993	1
+Acetyl-CoA	Small peptides	0	0.3312	0.3169	1
+Acetyl-CoA	Steroids	0	0.3255		
+Acetyl-CoA	Terpenoids (p)	0	0.1975		
+Acetyl-CoA	Triterpenoids	0	1		
+Acetyl-CoA	Tryptophan alkaloids	0	0.7122	0.7166	1
+Acetyl-CoA	Tyrosine alkaloids	0	0.2678	0.3427	1
+Acetyl-CoA	Unclassified	0	0.4306		
+Anthraniloyl-CoA	Fatty acyls	0.4001	1		
+Anthraniloyl-CoA	Shikimates and Phenylpropanoids (p)	0.2547	0.7417	0.7541	1
+Benzoyl-CoA	Fatty acyls	0.1891	1		
+Benzoyl-CoA	Monoterpenoids	0.1518	1		
+Benzoyl-CoA	Ornithine alkaloids			0.0517	0.8079
+Benzoyl-CoA	Phenylethanoids (C6-C2)	0.1529	0.8127		
+Benzoyl-CoA	Phenylpropanoids (C6-C3)	0.2959	1		
+Benzoyl-CoA	Shikimates and Phenylpropanoids (p)			0.2091	1
+Benzoyl-CoA	Small peptides			0.0746	1
+Benzoyl-CoA	Tryptophan alkaloids			0.3141	1
+Benzoyl-CoA	Unclassified	0.0685	0.6123		
+Butyryl-CoA	Fatty acyls	0.3194	1		
+Butyryl-CoA	Phenylpropanoids (C6-C3)	0.3338	1		
+Butyryl-CoA	Shikimates and Phenylpropanoids (p)			0.5347	1
+Caffeoyl-CoA	Fatty Acids and Conjugates			0	1
+Caffeoyl-CoA	Fatty acyls	0.5439	1	0	0.5477
+Caffeoyl-CoA	Flavonoids			0	1
+Caffeoyl-CoA	Ornithine alkaloids			0	0.7078
+Caffeoyl-CoA	Phenolic acids (C6-C1)			0	1
+Caffeoyl-CoA	Phenylethanoids (C6-C2)			0	0.5595
+Caffeoyl-CoA	Phenylpropanoids (C6-C3)	0.8388	1	0	0.8186
+Caffeoyl-CoA	Polyketides (p)			0	0.4139
+Caffeoyl-CoA	Pseudoalkaloids			0	0.9357
+Caffeoyl-CoA	Shikimates and Phenylpropanoids (p)			0	1
+Caffeoyl-CoA	Small peptides			0	1
+Caffeoyl-CoA	Tryptophan alkaloids			0	1
+Caffeoyl-CoA	Tyrosine alkaloids			0	1
+Caffeoyl-CoA	Unclassified	0.3311	0.6354	0	0.2556
+Caffeoyl-d-glucose (CoA)	Phenolic acids (C6-C1)			0.9178	1
+Cinnamoyl-CoA	Ornithine alkaloids			0	0.5565
+Cinnamoyl-CoA	Phenolic acids (C6-C1)			0	1
+Cinnamoyl-CoA	Pseudoalkaloids			0	0.9366
+Cinnamoyl-CoA	Shikimates and Phenylpropanoids (p)			0	1
+Cinnamoyl-CoA	Small peptides			0	1
+Cinnamoyl-CoA	Tryptophan alkaloids			0	1
+Cinnamoyl-CoA	Tyrosine alkaloids			0	1
+Dihydrocinnamoyl-CoA	Small peptides			0.8716	1
+Feruloyl-CoA	Fatty Acids and Conjugates			0	1
+Feruloyl-CoA	Fatty acyls	0.5153	1	0	0.5349
+Feruloyl-CoA	Flavonoids			0	1
+Feruloyl-CoA	Isoflavonoids			0	0.6632
+Feruloyl-CoA	Monoterpenoids	0.5307	1	0	0.5116
+Feruloyl-CoA	Ornithine alkaloids			0	0.7225
+Feruloyl-CoA	Phenolic acids (C6-C1)			0	1
+Feruloyl-CoA	Phenylpropanoids (C6-C3)	0.8183	1	0	0.8138
+Feruloyl-CoA	Pseudoalkaloids			0	0.9251
+Feruloyl-CoA	Shikimates and Phenylpropanoids (p)			0	1
+Feruloyl-CoA	Small peptides			0	1
+Feruloyl-CoA	Triterpenoids	0.4096	1	0	0.4149
+Feruloyl-CoA	Tryptophan alkaloids			0	1
+Feruloyl-CoA	Tyrosine alkaloids			0	1
+Feruloyl-CoA	Unclassified	0.2811	0.6539	0	0.2569
+Glutaryl-CoA	Small peptides			0.8775	1
+Hexanoyl-CoA	Fatty acyls	0.3337	1		
+Hexanoyl-CoA	Phenylethanoids (C6-C2)	0.2621	0.8412		
+Hexanoyl-CoA	Phenylpropanoids (C6-C3)	0.4519	1		
+Hexanoyl-CoA	Shikimates and Phenylpropanoids (p)			0.2885	1
+Hexanoyl-CoA	Tyrosine alkaloids			0.1911	1
+Isobutyryl-CoA	Fatty acyls	0.5439	1		
+Isobutyryl-CoA	Phenylethanoids (C6-C2)	0.4618	0.8596		
+Isoferuloyl-CoA	Phenolic acids (C6-C1)			0.4613	1
+Isoferuloyl-CoA	Tyrosine alkaloids			0.8296	1
+Malonyl-CoA	Amino acid glycosides			0	0.0415
+Malonyl-CoA	Coumarins			0	0.0709
+Malonyl-CoA	Fatty esters			0	0.0468
+Malonyl-CoA	Flavonoids			0	1
+Malonyl-CoA	Isoflavonoids			0	0.1682
+Malonyl-CoA	Naphthalenes			0	0.2017
+Malonyl-CoA	Phenanthrenoids			0	0.0909
+Malonyl-CoA	Phenolic acids (C6-C1)			0	1
+Malonyl-CoA	Phenylpropanoids (C6-C3)	0.8634	1	0	0.8859
+Malonyl-CoA	Shikimates and Phenylpropanoids (p)			0	1
+Malonyl-CoA	Small peptides			0	1
+Malonyl-CoA	Steroids			0	0.3062
+Malonyl-CoA	Tryptophan alkaloids			0	1
+Malonyl-CoA	Tyrosine alkaloids			0	1
+Malonyl-CoA	Unclassified	0.3871	0.7502	0	0.3536
+Methylmalonyl-CoA	Flavonoids			0.2687	1
+Methylmalonyl-CoA	Shikimates and Phenylpropanoids (p)			0.1885	1
+Nonanoyl-CoA	Tyrosine alkaloids			0.9394	1
+Octanoyl-CoA	Fatty acyls	0.4152	1		
+Oxalyl-CoA	Small peptides			0.8129	1
+Propionyl-CoA	Fatty acyls	0.2189	1		
+Propionyl-CoA	Phenylethanoids (C6-C2)	0.1082	0.8823		
+Sinapoyl-CoA	Fatty Acids and Conjugates			0	1
+Sinapoyl-CoA	Flavonoids			0	1
+Sinapoyl-CoA	Ornithine alkaloids			0	0.4214
+Sinapoyl-CoA	Phenolic acids (C6-C1)			0	1
+Sinapoyl-CoA	Pseudoalkaloids			0	0.9341
+Sinapoyl-CoA	Shikimates and Phenylpropanoids (p)			0	1
+Sinapoyl-CoA	Small peptides			0	1
+Sinapoyl-CoA	Tryptophan alkaloids			0	1
+Sinapoyl-CoA	Tyrosine alkaloids			0	1
+Succinyl-CoA	Flavonoids			0.1688	1
+Succinyl-CoA	Shikimates and Phenylpropanoids (p)			0.1105	1
+p-Coumaroyl-CoA	Fatty Acids and Conjugates			0	1
+p-Coumaroyl-CoA	Fatty acyls	0.4781	1	0	0.4681
+p-Coumaroyl-CoA	Flavonoids			0	1
+p-Coumaroyl-CoA	Monoterpenoids	0.5151	1	0	0.4316
+p-Coumaroyl-CoA	Ornithine alkaloids			0	0.7367
+p-Coumaroyl-CoA	Phenolic acids (C6-C1)			0	1
+p-Coumaroyl-CoA	Phenylethanoids (C6-C2)			0	0.4759
+p-Coumaroyl-CoA	Phenylpropanoids (C6-C3)	0.8011	1	0	0.7653
+p-Coumaroyl-CoA	Pseudoalkaloids			0	0.9347
+p-Coumaroyl-CoA	Saccharides	0.1773	0.4938	0	0.1488
+p-Coumaroyl-CoA	Shikimates and Phenylpropanoids (p)			0	1
+p-Coumaroyl-CoA	Small peptides			0	1
+p-Coumaroyl-CoA	Stilbenoids			0	0.1862
+p-Coumaroyl-CoA	Triterpenoids	0.3849	1	0	0.3446
+p-Coumaroyl-CoA	Tryptophan alkaloids			0	1
+p-Coumaroyl-CoA	Tyrosine alkaloids			0	1
+p-Coumaroyl-CoA	Unclassified	0.2829	0.6047	0	0.1963
+p-Hydroxybenzoyl-CoA	Phenylpropanoids (C6-C3)	0.7973	1		
+p-coumaroyl D-glucose (CoA)	Phenolic acids (C6-C1)			0.9232	1

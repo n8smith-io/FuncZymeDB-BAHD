@@ -1,0 +1,34 @@
+{
+  "asset": "figure4_assays.pdf",
+  "purpose": "Supplied assay illustrations only; no computational data",
+  "asset_sha256": "6e25dc71da26a1f36d31159e1706e7df53893bdbe82613f717669f6ededf7277",
+  "original_supplied_document_sha256": "d8740a6fe4e53742ae4eea35ec8d7bf172e3ed6afee217c80c55511612b1d1a8",
+  "source_page_1_based": 29,
+  "source_rectangles_pt": [
+    [
+      83,
+      332,
+      283,
+      454
+    ],
+    [
+      310,
+      328,
+      509,
+      449
+    ],
+    [
+      86,
+      459,
+      286,
+      582
+    ],
+    [
+      310,
+      459,
+      510,
+      582
+    ]
+  ],
+  "processing": "Vector crop per assay; text outlined through Poppler/librsvg; no scientific data digitized"
+}

@@ -46,7 +46,7 @@ PLM_LABELS = {"esmc_600m": "ESMC-600M", "esmc_6b": "ESMC-6B"}
 PLM_ORDER = ["esmc_600m", "esmc_6b"]
 
 TASKS = ["donor", "acceptor"]
-TASK_TITLES = {"donor": "Acyl donor type", "acceptor": "Acceptor class"}
+TASK_TITLES = {"donor": "Acyl donor-type", "acceptor": "Acceptor class"}
 
 GRID_COLOR = "#BDBDBD"
 MUTED_INK = "#4d4d4d"
@@ -173,7 +173,7 @@ def plot_task(ax: plt.Axes, df: pd.DataFrame, task: str, metric: str, panel: str
             arrowprops={"arrowstyle": "-", "color": color, "lw": 0.8, "alpha": 0.6},
         )
 
-    # The number the metric has to beat to mean anything. For AUPR that is class
+    # The number the metric has to beat to mean anything. For AP that is class
     # prevalence; for MCC it is 0 at every prevalence, which is the whole reason
     # MCC is carried alongside.
     baseline: float | None = None
@@ -201,9 +201,9 @@ def plot_task(ax: plt.Axes, df: pd.DataFrame, task: str, metric: str, panel: str
             ax.axhline(
                 baseline, color=BASELINE_INK, linestyle=":", linewidth=1.6, zorder=2
             )
-            # A derived column with no baseline of its own borrows macro AUPR's
+            # A derived column with no baseline of its own borrows macro AP's
             # -- say so rather than implying a matched baseline.
-            baseline_note = " for macro AUPR" if is_fallback else ""
+            baseline_note = " for macro AP" if is_fallback else ""
             ax.annotate(
                 f"class-prevalence baseline{baseline_note} ({baseline:.3f})",
                 xy=(0.01, baseline),
@@ -225,8 +225,8 @@ def plot_task(ax: plt.Axes, df: pd.DataFrame, task: str, metric: str, panel: str
     ax.set_xlabel("Relative transformer depth (embedding layer / final layer)")
     ax.set_ylabel(
         metric.replace("_", " ")
-        .replace("macro aupr", "Macro AUPR")
-        .replace("micro aupr", "Micro AUPR")
+        .replace("macro aupr", "Macro AP")
+        .replace("micro aupr", "Micro AP")
         .replace("macro mcc", "Macro MCC @0.5")
         .replace("micro mcc", "Micro MCC @0.5")
     )

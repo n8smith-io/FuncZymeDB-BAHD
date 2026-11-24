@@ -43,7 +43,7 @@ ENDPOINTS: Sequence[tuple] = (
     ("acceptor", "class", "Class"),
     ("acceptor", "superclass", "Superclass"),
     ("acceptor", "pathway", "Pathway"),
-    ("donor", "donor", "Donor"),
+    ("donor", "donor", "Donor-type"),
 )
 
 # ReLU and tanh form two compact, readable blocks. The shared-trunk row is a
@@ -207,7 +207,7 @@ def draw(rows: Sequence[Dict[str, Any]], output: Path, dpi: int) -> None:
         ax.axhline(3.5, color="#D4D4D4", lw=0.7)
         ax.axhline(7.5, color="#909090", lw=0.9)
         ax.set_title(endpoint_label, fontsize=10, fontweight="bold")
-        ax.set_xlabel("Macro AUPR", fontsize=9)
+        ax.set_xlabel("Macro AP", fontsize=9)
         ax.xaxis.set_major_locator(MaxNLocator(nbins=5))
         ax.tick_params(axis="x", labelsize=8)
         ax.tick_params(axis="y", length=0)

@@ -11,7 +11,7 @@ evidence of fold noise. So this plots the whole surface, not the argmax.
 Two things every panel here depends on:
 
   * Every cell is re-aggregated over the *intersection* of the common node sets
-    of all loaded runs, not over each run's own set. A macro-AUPR is only
+    of all loaded runs, not over each run's own set. A macro AP is only
     comparable across cells if the labels going into the mean are the same
     labels, and a node that fails to return a score in one cell would otherwise
     silently change the denominator.
@@ -63,8 +63,8 @@ from sensitivity_map import cell_scores_path  # noqa: E402
 #: Metrics the surface can be drawn in. macro_aupr is the only one available for
 #: maps written before scores were stored, so it stays the default.
 METRIC_LABELS = {
-    "macro_aupr": "Macro AUPR",
-    "micro_aupr": "Micro AUPR",
+    "macro_aupr": "Macro AP",
+    "micro_aupr": "Micro AP",
     "macro_mcc": "Macro MCC @0.5",
     "micro_mcc": "Micro MCC @0.5",
 }
@@ -77,7 +77,7 @@ PLM_COLORS = {"esmc_600m": "#1668b0", "esmc_6b": "#d95f02"}
 PLM_LABELS = {"esmc_600m": "ESMC-600M", "esmc_6b": "ESMC-6B"}
 PLM_ORDER = ["esmc_600m", "esmc_6b"]
 
-TASK_TITLES = {"donor": "Acyl donor type", "acceptor": "Acceptor class"}
+TASK_TITLES = {"donor": "Acyl donor-type", "acceptor": "Acceptor class"}
 
 GRID_COLOR = "#BDBDBD"
 MUTED_INK = "#4d4d4d"
@@ -188,7 +188,7 @@ def cell_metric(
 ) -> float | None:
     """One cell's value of `metric` over `nodes`.
 
-    Macro AUPR is averaged from the per-node summaries in the JSON, which every
+    Macro AP is averaged from the per-node summaries in the JSON, which every
     map has. Anything else needs the score matrix, so a map written before
     ``<out>_scores/`` existed cannot supply it and says so rather than dropping
     the cell silently and leaving a hole in the surface.
@@ -245,9 +245,9 @@ def surfaces(
 def prevalence_baseline(
     runs: list[tuple[str, Path, dict]], task: str, nodes: list[str]
 ) -> float:
-    """Macro class-prevalence baseline over `nodes`, the number AUPR must beat.
+    """Macro class-prevalence baseline over `nodes`, the number AP must beat.
 
-    AUPR's null is prevalence, not 0.5, so a bare 0.91 on a two-label task and a
+    AP's null is prevalence, not 0.5, so a bare 0.91 on a two-label task and a
     bare 0.23 on a 46-label task are not on the same scale and cannot be read
     off the same axis without this line. Every cell of every map carries the
     same baseline by construction; a disagreement means the maps are not on the
@@ -295,7 +295,7 @@ def plot_profile(
     plms += [p for p in sorted(log_surf) if p not in PLM_ORDER]
 
     # MCC's null is 0 at every prevalence, so the line it must beat is not the
-    # class-prevalence line an AUPR axis carries.
+    # class-prevalence line an AP axis carries.
     is_mcc = "mcc" in metric
     baseline_label = (
         "no-skill MCC (0.000)" if is_mcc
@@ -389,7 +389,7 @@ def plot_profile(
     ax.set_ylabel(f"{METRIC_LABELS[metric]} (best over shared grid)")
     ax.set_xlim(0.0, 1.02)
 
-    # The baseline sets the floor -- an AUPR axis that starts above its own null
+    # The baseline sets the floor -- an AP axis that starts above its own null
     # exaggerates every difference on it. Headroom at the top is for the stacked
     # peak callouts, which otherwise run off the axes.
     curves = [

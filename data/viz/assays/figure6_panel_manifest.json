@@ -1,0 +1,134 @@
+{
+  "ASSAYS": [
+    [
+      "D",
+      2,
+      "Flavonoids",
+      "aliphatic",
+      "Isoquercitin",
+      "Acetyl-CoA",
+      [
+        0,
+        78,
+        296,
+        265
+      ]
+    ],
+    [
+      "E",
+      4,
+      "Isoflavonoids",
+      "aliphatic",
+      "Daidzin",
+      "Isobutyryl-CoA",
+      [
+        0,
+        278,
+        296,
+        462
+      ]
+    ],
+    [
+      "F",
+      6,
+      "Isoflavonoids",
+      "aromatic",
+      "Daidzin",
+      "Benzoyl-CoA",
+      [
+        0,
+        476,
+        296,
+        659
+      ]
+    ],
+    [
+      "G",
+      7,
+      "Steroids",
+      "aliphatic",
+      "Desoxycortone",
+      "Isobutyryl-CoA",
+      [
+        288,
+        78,
+        584,
+        265
+      ]
+    ],
+    [
+      "H",
+      8,
+      "Small peptides",
+      "aliphatic",
+      "Glycine",
+      "Palmitoyl-CoA",
+      [
+        288,
+        278,
+        584,
+        462
+      ]
+    ],
+    [
+      "I",
+      8,
+      "Ornithine alkaloids",
+      "aliphatic",
+      "Spermidine",
+      "Acetyl-CoA",
+      [
+        288,
+        476,
+        584,
+        659
+      ]
+    ]
+  ],
+  "ASSAY_QUANTIFIERS": {
+    "D": [
+      "Zm00001eb095790_T001",
+      300.0269
+    ],
+    "E": [
+      "Potri.009G063500.1",
+      531.1491
+    ],
+    "F": [
+      "Ciclev10004836m",
+      252.042
+    ],
+    "G": [
+      "AT3G29680.1",
+      97.0645
+    ],
+    "H": [
+      "MELO3C006929.2.1",
+      76.0394
+    ],
+    "I": [
+      "MELO3C006929.2.1",
+      230.1853
+    ]
+  },
+  "FOLLOW_UP_ASSAYS": {
+    "E": {
+      "reason": "G4 isoflavonoid assay added after a suggestive flavonoid product signal"
+    },
+    "H": {
+      "reason": "G8 glycine was not explicitly included in the original panel; followed up after product formation above vector controls"
+    }
+  },
+  "POINT_NOTES": {
+    "*": "G8 glycine activity (panel H) maps to the NPClassifier Small peptides superclass. The marked point shows G8's actual calibrated Small peptides prediction outside its frozen top three; glycine was followed up after product formation above vector controls.",
+    "\u2020": "G4 isoflavonoid testing was added after a suggestive flavonoid product signal; the marked isoflavonoid score lies outside its original top three predictions."
+  },
+  "donor_support_corrections": [
+    {
+      "enzyme_number": 6,
+      "donor_type": "aliphatic",
+      "supported": false,
+      "evidence": "User correction: G6 has no aliphatic activity"
+    }
+  ]
+}

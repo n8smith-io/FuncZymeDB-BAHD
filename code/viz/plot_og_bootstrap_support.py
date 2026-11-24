@@ -43,7 +43,7 @@ FONT_FAMILY = ["Arial", "Helvetica", "DejaVu Sans"]
 # Validated as a categorical pair on a light surface (CVD dE 23.1, normal 32.5).
 TASKS = ["donor", "acceptor"]
 TASK_COLORS = {"donor": "#1668b0", "acceptor": "#d95f02"}
-TASK_LABELS = {"donor": "Acyl donor", "acceptor": "Acceptor class"}
+TASK_LABELS = {"donor": "Acyl donor-type", "acceptor": "Acceptor class"}
 
 # Bucket keys as written by code/orthology/bootstrap_support.py, in reading order.
 BUCKET_ORDER = ["0", "1", "2", "3-4", "5-9", "10+"]
