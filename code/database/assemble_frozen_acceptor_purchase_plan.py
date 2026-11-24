@@ -6,6 +6,10 @@ panel prioritizes acceptors actually documented for characterized enzymes in
 that candidate's orthogroup.  The small curated target panel then fills gaps
 with distinct, database-supported representatives rather than enumerating
 every absent FuncZymeDB compound.
+
+Inventory matching is only a comparison to the supplied inventory crosswalk.
+The separate lab-custody mapping records the completed physical shelf audit;
+label photographs remain necessary to verify exact form and usable amount.
 """
 
 from __future__ import annotations
@@ -67,22 +71,54 @@ CURATED_ASSAY_PANEL = {
         "Quinic acid",
         "2,3-Dihydroxybenzoic acid",
     ),
-    "Pseudoalkaloids": ("Putrescine", "Benzylamine"),
-    "Ornithine alkaloids": ("Putrescine", "Spermidine"),
-    # Both selected compounds are already stocked and are documented for the
-    # characterized enzymes in Ccle_Ciclev10004836m's OG.
+    "Pseudoalkaloids": ("Putrescine", "Benzylamine", "Cadaverine"),
+    "Ornithine alkaloids": ("Putrescine", "Spermidine", "Agmatine"),
+    # The available compounds span flavonol, flavanone, and anthocyanin
+    # glycosides. Isoquercitin and naringin are documented for characterized
+    # enzymes in Ccle_Ciclev10004836m's OG.
     "Flavonoids": (
         "Isoquercitin",
-        "Kaempferol 3-O-glucoside",
+        "Naringin",
+        "Cyanidin 3-O-glucoside",
     ),
     # All three occur with characterized enzymes in Ccle_Ciclev10004836m's OG.
     "Isoflavonoids": ("Daidzin", "Genistin", "Formononetin 7-O-glucoside"),
     "Fatty acyls": ("Ethanol", "Isoamyl alcohol", "1-Heptanol"),
     # Coniferyl alcohol is the exact documented acceptor for the characterized
     # member of Cmel_MELO3C006929.2.1's OG.
-    "Phenylpropanoids (C6-C3)": ("Coniferyl alcohol", "Sinapyl alcohol"),
+    "Phenylpropanoids (C6-C3)": (
+        "Coniferyl alcohol",
+        "Cinnamyl alcohol",
+        "Sinapyl alcohol",
+    ),
     # A pregnane and a plant brassinosteroid provide scaffold diversity.
-    "Steroids": ("Desoxycortone", "24-epi-Brassinolide"),
+    "Steroids": ("Desoxycortone", "24-epi-Brassinolide", "Castasterone"),
+}
+
+
+# Physical stocks reported during the 2026-09-03 lab audit. Label photographs
+# remain the authority for formulation, hydration, counterion, amount, and
+# condition. Only compounds used by the revised generated panels are required
+# here; the full human shelf-search record remains in the Markdown checklist.
+LAB_CUSTODY_NAMES_BY_COMPOUND = {
+    "Shikimic acid": ("Shikimic acid",),
+    "Quinic acid": ("Quinic acid",),
+    "2,3-Dihydroxybenzoic acid": ("2,3-Dihydroxybenzoic acid",),
+    "Putrescine": ("Putrescine", "Putrescine dihydrochloride"),
+    "Spermidine": ("Spermidine",),
+    "Agmatine": ("Agmatine",),
+    "Isoquercitin": ("Isoquercitin / quercetin 3-O-glucoside",),
+    "Naringin": ("Naringin hydrate",),
+    "Cyanidin 3-O-glucoside": ("Cyanidin 3-O-glucoside",),
+    "Genistin": ("Genistin",),
+    "Ethanol": ("Ethanol",),
+    "Isoamyl alcohol": ("Isoamyl alcohol / 3-methyl-1-butanol",),
+    "1-Heptanol": ("1-Heptanol",),
+    "Coniferyl alcohol": ("Coniferyl alcohol",),
+    "Cinnamyl alcohol": ("Cinnamyl alcohol",),
+    "Malonyl-CoA": ("Malonyl-CoA",),
+    "Succinyl-CoA": ("Succinyl-CoA",),
+    "Isobutyryl-CoA": ("Isobutyryl-CoA",),
 }
 
 
@@ -90,6 +126,7 @@ CURATED_ASSAY_PANEL = {
 CAS_BY_PUBCHEM_CID = {
     "19": "303-38-8",  # 2,3-Dihydroxybenzoic acid
     "7504": "100-46-9",  # Benzylamine
+    "273": "462-94-2",  # Cadaverine
     "1102": "124-20-9",  # Spermidine
     "107971": "552-66-9",  # Daidzin
     "5281377": "529-59-9",  # Genistin
@@ -97,6 +134,7 @@ CAS_BY_PUBCHEM_CID = {
     "5280507": "537-33-7",  # Sinapyl alcohol
     "6166": "64-85-7",  # Desoxycortone / 11-deoxycorticosterone
     "443055": "78821-43-9",  # 24-epi-Brassinolide
+    "133534": "80736-41-0",  # Castasterone
 }
 
 ORDERING_NAME_BY_COMPOUND = {
@@ -111,9 +149,45 @@ PURCHASE_NOTE_BY_COMPOUND = {
         "the quinic acid already in inventory."
     ),
     "Genistin": "Order the 7-O-glucoside genistin, not the aglycone genistein.",
+    "Benzylamine": (
+        "Needed as the second pseudoalkaloid representative; benzyl alcohol in lab "
+        "custody is not an equivalent substitute."
+    ),
+    "Cadaverine": (
+        "Third pseudoalkaloid representative; order the free base unless a salt is "
+        "deliberately selected and accounted for in solution preparation."
+    ),
+    "Daidzin": "Highest same-OG support among the isoflavonoid acceptors.",
     "Formononetin 7-O-glucoside": "Common supplier name: ononin.",
     "Desoxycortone": "Order free 11-deoxycorticosterone, not its acetate ester.",
     "24-epi-Brassinolide": "Adds a plant-brassinosteroid scaffold distinct from desoxycortone.",
+    "Castasterone": (
+        "Third steroid representative; steroid-class coverage only, with no same-OG "
+        "or nearest-analogue match."
+    ),
+}
+
+ORDER_PLAN_BY_COMPOUND = {
+    "Daidzin": (1, "same_og_panel_completion", "order_recommended"),
+    "Formononetin 7-O-glucoside": (
+        2,
+        "same_og_panel_completion",
+        "order_recommended",
+    ),
+    "Sinapyl alcohol": (3, "high_support_panel_completion", "order_recommended"),
+    "Benzylamine": (4, "class_panel_completion", "order_recommended"),
+    "Cadaverine": (5, "class_panel_completion", "order_recommended"),
+    "Desoxycortone": (6, "later_stage_steroid_panel", "order_recommended_later_stage"),
+    "24-epi-Brassinolide": (
+        7,
+        "later_stage_steroid_panel",
+        "order_recommended_later_stage",
+    ),
+    "Castasterone": (
+        8,
+        "later_stage_steroid_panel",
+        "order_recommended_later_stage",
+    ),
 }
 
 
@@ -387,7 +461,11 @@ def main() -> None:
         superclass_panel_rows: list[dict[str, object]] = []
         seen_panel_identities: set[tuple[str, str]] = set()
         for panel_rank, requested_name in enumerate(CURATED_ASSAY_PANEL[superclass], start=1):
-            database_name = lookup.get(("name", normalized(requested_name)))
+            # Prefer an exact canonical key before the alias lookup. Some
+            # anthocyanin aliases map to multiple stereochemical DB records.
+            database_name = requested_name if requested_name in compounds else lookup.get(
+                ("name", normalized(requested_name))
+            )
             if not database_name:
                 raise ValueError(f"Curated compound is absent from FuncZymeDB: {requested_name}")
             compound = compounds[database_name]
@@ -401,7 +479,13 @@ def main() -> None:
                 raise ValueError(f"{requested_name} is not classified as {superclass}")
 
             stock_rows = inventory_by_identity.get(identity, [])
-            source = "inventory" if stock_rows else "purchase"
+            custody_names = LAB_CUSTODY_NAMES_BY_COMPOUND.get(database_name, ())
+            source = "lab_custody" if custody_names else "purchase"
+            sourcing_status = (
+                "use_after_label_photo_verification"
+                if custody_names
+                else "order_recommended_verify_vendor_and_form"
+            )
             og_record = og_known_support.get(superclass, {}).get(identity)
             nearest_record = nearest_charless_support.get(superclass, {}).get(identity)
             global_record = reaction_support[identity]
@@ -415,16 +499,28 @@ def main() -> None:
                     "documented acceptor for the nearest characterized analogue of the "
                     "indicated charless candidate; not same-OG evidence"
                 )
-            elif source == "inventory":
-                reason = "database-documented representative already present in inventory"
+            elif source == "lab_custody":
+                reason = (
+                    "database-documented representative reported in physical lab custody"
+                )
             else:
-                reason = "selective database-supported fill for 2-3 representatives"
+                reason = (
+                    "selective database-supported fill needed to complete the revised panel"
+                )
 
             panel_row = {
                 "acceptor_superclass": superclass,
                 "panel_rank": panel_rank,
                 "compound": database_name,
                 "inventory_or_purchase": source,
+                "formal_inventory_match": int(bool(stock_rows)),
+                "custody_status": (
+                    "reported_found_photo_pending"
+                    if custody_names
+                    else "not_found_in_lab_audit"
+                ),
+                "sourcing_status": sourcing_status,
+                "custody_names": pipe(custody_names),
                 "inventory_names": pipe([row["inventory_name"] for row in stock_rows]),
                 "cas": pipe([row.get("cas", "") for row in stock_rows])
                 or CAS_BY_PUBCHEM_CID.get(clean(compound.get("pubchem_id")), ""),
@@ -454,9 +550,18 @@ def main() -> None:
             panel_rows.append(panel_row)
 
             if source == "purchase":
+                order_priority, order_tier, order_status = ORDER_PLAN_BY_COMPOUND.get(
+                    database_name,
+                    (len(ORDER_PLAN_BY_COMPOUND) + len(purchase_rows) + 1, "unranked", "review"),
+                )
                 purchase_rows.append(
                     {
-                        "priority": len(purchase_rows) + 1,
+                        "priority": order_priority,
+                        "order_tier": order_tier,
+                        "order_status": order_status,
+                        "formal_inventory_match": 0,
+                        "custody_status": "not_found_in_lab_audit",
+                        "sourcing_status": "order_recommended_verify_vendor_and_form",
                         "acceptor_superclass": superclass,
                         "compound": database_name,
                         "ordering_name": ORDERING_NAME_BY_COMPOUND.get(
@@ -507,16 +612,30 @@ def main() -> None:
                 "n_db_unique_compounds": len(database_by_identity),
                 "n_db_compounds_not_in_inventory": len(missing_by_identity),
                 "db_compounds_not_in_inventory": pipe(set(missing_by_identity.values())),
-                "purchase_required_for_minimal_class_coverage": int(not inventory_names),
+                "no_formal_inventory_match_for_class": int(not inventory_names),
                 "target_panel_representatives": len(superclass_panel_rows),
-                "n_target_representatives_in_inventory": sum(
-                    row["inventory_or_purchase"] == "inventory" for row in superclass_panel_rows
+                "n_target_representatives_in_formal_inventory": sum(
+                    bool(row["formal_inventory_match"]) for row in superclass_panel_rows
                 ),
-                "n_purchases_for_target_panel": sum(
-                    row["inventory_or_purchase"] == "purchase" for row in superclass_panel_rows
+                "n_target_representatives_not_in_formal_inventory": sum(
+                    not bool(row["formal_inventory_match"]) for row in superclass_panel_rows
+                ),
+                "n_target_representatives_in_lab_custody": sum(
+                    row["inventory_or_purchase"] == "lab_custody"
+                    for row in superclass_panel_rows
+                ),
+                "n_target_representatives_to_order": sum(
+                    row["inventory_or_purchase"] == "purchase"
+                    for row in superclass_panel_rows
+                ),
+                "sourcing_interpretation": (
+                    "Lab-custody status incorporates the completed shelf audit; verify label "
+                    "photos, identity, amount, and condition before use or ordering."
                 ),
             }
         )
+
+    purchase_rows.sort(key=lambda row: int(row["priority"]))
 
     coverage_fields = (
         "acceptor_superclass",
@@ -530,16 +649,23 @@ def main() -> None:
         "n_db_unique_compounds",
         "n_db_compounds_not_in_inventory",
         "db_compounds_not_in_inventory",
-        "purchase_required_for_minimal_class_coverage",
+        "no_formal_inventory_match_for_class",
         "target_panel_representatives",
-        "n_target_representatives_in_inventory",
-        "n_purchases_for_target_panel",
+        "n_target_representatives_in_formal_inventory",
+        "n_target_representatives_not_in_formal_inventory",
+        "n_target_representatives_in_lab_custody",
+        "n_target_representatives_to_order",
+        "sourcing_interpretation",
     )
     panel_fields = (
         "acceptor_superclass",
         "panel_rank",
         "compound",
         "inventory_or_purchase",
+        "formal_inventory_match",
+        "custody_status",
+        "sourcing_status",
+        "custody_names",
         "inventory_names",
         "cas",
         "pubchem_cid",
@@ -560,6 +686,11 @@ def main() -> None:
     )
     purchase_fields = (
         "priority",
+        "order_tier",
+        "order_status",
+        "formal_inventory_match",
+        "custody_status",
+        "sourcing_status",
         "acceptor_superclass",
         "compound",
         "ordering_name",
@@ -587,7 +718,7 @@ def main() -> None:
     print(
         f"Compared {n_frozen} candidates across {len(coverage_rows)} superclasses; "
         f"selected {len(panel_rows)} superclass representatives and wrote "
-        f"{len(purchase_rows)} purchases to {args.purchase_output}"
+        f"{len(purchase_rows)} order recommendations to {args.purchase_output}"
     )
 
 

@@ -19,6 +19,7 @@ from assemble_charless_inventory_coverage import (
 from assemble_frozen_acceptor_purchase_plan import (
     CANDIDATE_DIR,
     DEFAULT_PANELS,
+    LAB_CUSTODY_NAMES_BY_COMPOUND,
     ROOT,
     read_rows,
 )
@@ -29,7 +30,7 @@ DONOR_PANEL = (
         "donor_type": "aromatic",
         "donor": "p-Coumaroyl-CoA",
         "screen_tier": "core",
-        "acquisition": "make_with_4CL",
+        "acquisition": "order_precursor_then_make_with_4CL",
         "precursor": "trans-p-Coumaric acid",
         "precursor_cas": "501-98-4",
     },
@@ -37,7 +38,7 @@ DONOR_PANEL = (
         "donor_type": "aromatic",
         "donor": "Cinnamoyl-CoA",
         "screen_tier": "core",
-        "acquisition": "make_with_4CL_if_supported",
+        "acquisition": "make_with_4CL_from_lab_precursor_if_supported",
         "precursor": "trans-Cinnamic acid",
         "precursor_cas": "140-10-3",
     },
@@ -45,7 +46,7 @@ DONOR_PANEL = (
         "donor_type": "aromatic",
         "donor": "Benzoyl-CoA",
         "screen_tier": "core",
-        "acquisition": "purchase_or_make_with_benzoate_or_broad_aromatic_acid_CoA_ligase",
+        "acquisition": "make_from_lab_precursor_with_broad_aromatic_acid_CoA_ligase",
         "precursor": "Benzoic acid",
         "precursor_cas": "65-85-0",
     },
@@ -53,7 +54,7 @@ DONOR_PANEL = (
         "donor_type": "aromatic",
         "donor": "Feruloyl-CoA",
         "screen_tier": "targeted_og_control",
-        "acquisition": "make_with_4CL_if_supported",
+        "acquisition": "make_with_4CL_from_lab_precursor_if_supported",
         "precursor": "trans-Ferulic acid",
         "precursor_cas": "537-98-4",
     },
@@ -61,7 +62,7 @@ DONOR_PANEL = (
         "donor_type": "aliphatic",
         "donor": "Acetyl-CoA",
         "screen_tier": "core",
-        "acquisition": "check_stock_or_purchase",
+        "acquisition": "order_unless_found_elsewhere",
         "precursor": "",
         "precursor_cas": "",
     },
@@ -69,7 +70,23 @@ DONOR_PANEL = (
         "donor_type": "aliphatic",
         "donor": "Malonyl-CoA",
         "screen_tier": "core",
-        "acquisition": "check_stock_or_purchase",
+        "acquisition": "use_lab_custody_after_label_verification",
+        "precursor": "",
+        "precursor_cas": "",
+    },
+    {
+        "donor_type": "aliphatic",
+        "donor": "Succinyl-CoA",
+        "screen_tier": "targeted_nearest_analogue_control",
+        "acquisition": "use_lab_custody_after_label_verification",
+        "precursor": "",
+        "precursor_cas": "",
+    },
+    {
+        "donor_type": "aliphatic",
+        "donor": "Isobutyryl-CoA",
+        "screen_tier": "optional_diversity",
+        "acquisition": "use_lab_custody_after_label_verification",
         "precursor": "",
         "precursor_cas": "",
     },
@@ -82,6 +99,13 @@ DONOR_PANEL = (
         "precursor_cas": "",
     },
 )
+
+
+LAB_CUSTODY_PRECURSORS_BY_DONOR = {
+    "Cinnamoyl-CoA": ("trans-Cinnamic acid",),
+    "Benzoyl-CoA": ("Benzoic acid",),
+    "Feruloyl-CoA": ("Ferulic acid",),
+}
 
 
 def selected_candidates() -> list[tuple[str, dict[str, str]]]:
@@ -271,10 +295,23 @@ def main() -> None:
                 nearest_enzyme_matches.update(nearest_record["enzymes"])
                 nearest_reaction_matches.update(nearest_record["reactions"])
         evidence = global_support[identity]
+        custody_names = LAB_CUSTODY_NAMES_BY_COMPOUND.get(database_name, ())
+        precursor_custody_names = LAB_CUSTODY_PRECURSORS_BY_DONOR.get(
+            specification["donor"], ()
+        )
+        if custody_names:
+            custody_status = "direct_donor_reported_found_photo_pending"
+        elif precursor_custody_names:
+            custody_status = "precursor_reported_found_photo_pending"
+        else:
+            custody_status = "not_found_in_lab_audit"
         donor_rows.append(
             {
                 "panel_rank": panel_rank,
                 **specification,
+                "custody_status": custody_status,
+                "custody_names": pipe(custody_names),
+                "precursor_custody_names": pipe(precursor_custody_names),
                 "pubchem_cid": clean(compound.get("pubchem_id")),
                 "inchi_key": clean(compound.get("inchi_key")),
                 "og_known_candidates": pipe(candidate_matches),
@@ -286,9 +323,13 @@ def main() -> None:
                 "n_funczymedb_enzymes": len(evidence["enzymes"]),
                 "n_funczymedb_reactions": len(evidence["reactions"]),
                 "note": (
-                    "Ligase substrate scope must be confirmed by product LC-MS before BAHD screening."
-                    if "make_with" in specification["acquisition"]
-                    else "The supplied inventory crosswalk does not track donor-role compounds."
+                    "Direct donor stock was reported in the lab audit; verify its label and condition."
+                    if custody_names
+                    else (
+                        "Precursor stock was reported in the lab audit; confirm ligase product by LC-MS before BAHD screening."
+                        if precursor_custody_names
+                        else "Not found in the lab audit; follow the stated acquisition path."
+                    )
                 ),
             }
         )
@@ -381,16 +422,17 @@ def main() -> None:
                 "expanded_n_donors": len(stage_1_donors),
                 "expanded_n_substrate_pairs": len(all_acceptors) * len(stage_1_donors),
                 "acceptor_selection_boundary": (
-                    "database/inventory representatives; OG matching is impossible because the OG has no characterized member"
+                    "database/lab-custody representatives; OG matching is impossible because the OG has no characterized member"
                     if panel_label == "charless_og"
-                    else "OG-known hypotheses use documented same-OG acceptors when available; OG-new hypotheses use database/inventory representatives"
+                    else "OG-known hypotheses use documented same-OG acceptors when available; OG-new hypotheses use database/lab-custody representatives"
                 ),
             }
         )
 
     donor_fields = (
         "panel_rank", "donor_type", "donor", "screen_tier", "acquisition", "precursor",
-        "precursor_cas", "pubchem_cid", "inchi_key", "og_known_candidates",
+        "precursor_cas", "custody_status", "custody_names", "precursor_custody_names",
+        "pubchem_cid", "inchi_key", "og_known_candidates",
         "og_characterized_enzymes", "n_og_reactions", "nearest_charless_candidates",
         "nearest_characterized_analogues", "n_nearest_analogue_reactions", "n_funczymedb_enzymes",
         "n_funczymedb_reactions", "note",
