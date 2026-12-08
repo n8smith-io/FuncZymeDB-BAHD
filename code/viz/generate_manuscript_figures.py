@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Regenerate manuscript Figures 1–6 with one command.
+"""Regenerate manuscript Figures 1–7 with one command.
 
 conda run -n fz python code/viz/generate_manuscript_figures.py
 conda run -n fz python code/viz/generate_manuscript_figures.py --figures 1 2 3 4
 
 Uses database calculations for 1/2/4, rooted tree annotations for 3, and
-persisted numerical model inputs for 5/6. Supplied assay artwork is incorporated
-into Figures 4 and 6.
+persisted numerical model inputs for 5/6/7. Supplied assay artwork is incorporated
+into Figures 4 and 7.
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
-NUMBERS = (1, 2, 3, 4, 5, 6)
+NUMBERS = (1, 2, 3, 4, 5, 6, 7)
 
 
 def main():

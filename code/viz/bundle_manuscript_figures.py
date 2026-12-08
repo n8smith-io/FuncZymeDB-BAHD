@@ -24,8 +24,9 @@ MAIN = {
     2: "BAHD_reactions",
     3: "BAHD_tree",
     4: "BAHD_OGs",
-    5: "model_eval",
-    6: "FP-AI",
+    5: "homology_guard",
+    6: "model_eval",
+    7: "FP-AI",
 }
 SUPP = {
     1: "shared_labels",
@@ -34,7 +35,7 @@ SUPP = {
     4: "kNN_neighborhood_sensitivity",
     5: "donor_type_model_comparison",
     6: "acceptor_superclass_model_comparison",
-    7: "leave_one_enzyme_out_eval",
+    7: "lougo70_superclass_scores",
     8: "label_support_vs_performance",
     9: "embedding_layer_and_regularization",
     10: "prediction_coverage_by_species",

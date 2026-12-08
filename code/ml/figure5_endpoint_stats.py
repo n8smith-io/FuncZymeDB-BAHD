@@ -28,7 +28,8 @@ from summary_figure_stats import (
 
 OUT = ROOT / 'data/ml/eval/figure5_current_endpoints'
 METHOD_KEYS = ['lr', 'sequence', 'structure', 'cosine', 'euclidean']
-METHOD_LABELS = ['ESMC-600M LR', 'Sequence NN', 'Structure NN', 'Cosine kNN (k=5)', 'Euclidean kNN (k=5)']
+METHOD_LABELS = ['ESMC-600M logistic regression', 'MMseqs2 NN', 'Foldseek NN',
+                 'ESMC-600M cosine kNN', 'ESMC-600M Euclidean kNN']
 REGIMES = ['LOUGO@70', 'LOOCV (no homology guard)']
 
 

@@ -18,7 +18,7 @@ The run writes fold assignments, out-of-fold predictions, metrics and a manifest
 | --- | --- |
 | Sequence and structure transfer | `transfer_baseline.py` accepts the saved evaluation groups via `--groups-run`. The manuscript sequence-neighbor search uses `--alignment-coverage 0`. `structure_transfer_baseline.py` reads a Foldseek matrix and group assignments. |
 | Model selection and uncertainty | `global_configuration_lr.py` runs and assembles grouped configuration selection. `manuscript_bootstrap.py` supplies the common group draws for paired contrasts. |
-| Figure 5 | `rebuild_figure5.py` prepares LOOCV predictions, computes the endpoint and late-layer bootstrap statistics, renders the figure and validates it. It requires the persisted reference evaluation and comparison scores, embedding caches and applicability summaries. See the [figure input guide](../viz/README.md). |
+| Figures 5, 6 and S7 | `rebuild_figure5.py` prepares LOOCV predictions, computes the endpoint and late-layer bootstrap statistics, renders the figures and validates them. It requires the persisted reference evaluation and comparison scores, embedding caches and applicability summaries. See the [figure input guide](../viz/README.md). |
 | Assay interpretation | `build_assay_ranked_activity_table.py` joins the frozen panel, scored reference predictions and assay workbook. `assay_residue_contributions.py` decomposes linear predictions across contextual residue embeddings. |
 | Other prediction interfaces | [Batch prediction with pickled models](prediction/README.md) and [out-of-family controls](eval/README.md). |
 

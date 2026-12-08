@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Held-out superclass score heatmaps for Figure 5 and Supplementary Figure 7."""
+"""Held-out superclass score heatmaps for Figure 6 and Supplementary Figure 7."""
 from __future__ import annotations
 
 import hashlib
@@ -121,3 +121,21 @@ def draw_superclass_heatmap(fig, frame, rect, colorbar_x, evaluation):
     cb.set_label(f"Mean {evaluation} score", fontsize=6.2, labelpad=4)
     cb.outline.set_linewidth(.4)
     return ax
+
+
+def add_heatmap(fig, output, report, rect, colorbar_x, *, guarded, compact=False):
+    import manuscript_style as MS
+
+    frame, cells, metadata, source = superclass_heatmap(report, guarded=guarded)
+    ax = draw_superclass_heatmap(fig, frame, rect, colorbar_x, metadata["evaluation"])
+    if compact:
+        for tick in ax.get_xticklabels():
+            tick.set_gid(f"embedded-superclass-{tick.get_text()}")
+            tick.set_fontsize(6.2)
+    stem = output.stem + ("_lougo_heatmap" if guarded else "_loocv_heatmap")
+    table = output.with_name(stem + ".tsv")
+    table.parent.mkdir(parents=True, exist_ok=True)
+    frame.to_csv(table, sep="\t", index_label="true_acceptor_superclass")
+    cells.to_csv(output.with_name(stem + "_cells.tsv"), sep="\t", index=False)
+    metadata["table"] = MS.source_name(table)
+    return metadata, [source]

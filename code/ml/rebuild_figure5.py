@@ -46,8 +46,9 @@ def main():
     subprocess.run([sys.executable, 'code/ml/late_layer_bootstrap.py', '--n-jobs', str(args.fit_jobs)],
                    cwd=ROOT, env=env, check=True)
     subprocess.run([sys.executable, 'code/viz/plot_main_figure5.py'], cwd=ROOT, env=env, check=True)
+    subprocess.run([sys.executable, 'code/viz/plot_main_figure6.py'], cwd=ROOT, env=env, check=True)
     subprocess.run([sys.executable, 'code/viz/validate_figure5.py'], cwd=ROOT, env=env, check=True)
-    print('Figure 5 rebuild complete.', flush=True)
+    print('Figures 5, 6 and S7 rebuilt.', flush=True)
 
 
 if __name__ == '__main__':

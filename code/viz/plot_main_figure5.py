@@ -28,7 +28,7 @@ from matplotlib.ticker import MultipleLocator
 import numpy as np
 import pandas as pd
 from scipy.special import expit, logit
-from scipy.stats import spearmanr, theilslopes
+from plot_loocv_heatmap import add_heatmap
 
 import palette as P
 import manuscript_style as MS
@@ -40,14 +40,8 @@ EVAL = ROOT / "data/ml/eval"
 FONT_SIZE = MS.FONT_SIZE
 PURPLE, PINK, ORANGE = P.plasma_middle_colors(3)
 YELLOW = P.plasma_colors(1, lo=0.90, hi=0.90)[0]
-HEATMAP_RECT = (4.85, 0.40, 2.70, 2.65)
-DEPTH_DIR = EVAL / "late_layer_bootstrap_current"
-DEPTH_VALUES = DEPTH_DIR / "depth_profile.tsv"
-DEPTH_MANIFEST = DEPTH_DIR / "manifest.json"
 sys.path.insert(0, str(ROOT / "code/ml"))
-from figure5_endpoint_stats import METHOD_KEYS, METHOD_LABELS, REGIMES
 from manuscript_bootstrap import N_BOOT
-from summary_figure_stats import REFERENCE, RES, SEQUENCE_NN_CAPTION
 
 
 def configure_fonts(font_dir):
@@ -257,123 +251,6 @@ def evaluation_flow(fig, n_groups):
             ha="center", va="center")
 
 
-def endpoint(fig, level, metric, report, regime, rect, panel, *, show_labels):
-    """Compare LR with four baselines in two CV regimes."""
-    methods, labels = METHOD_KEYS, METHOD_LABELS
-    if regime == REGIMES[1]:
-        labels = ["Logistic regression\nESMC-600M layer 35", "Sequence NN", "Structure NN",
-                  "Cosine kNN (k=5)\nESMC-600M layer 35", "Euclidean kNN (k=5)\nESMC-600M layer 35"]
-    ax = axes(fig, *rect)
-    rows = [r for r in report["point_estimates"]
-            if r["endpoint"] == level and r["metric"] == metric and r["evaluation"] == regime]
-    rows.sort(key=lambda row: methods.index(row["model"]))
-    if [r["model"] for r in rows] != list(methods) or any(r["metric"] != metric for r in rows):
-        raise ValueError(f"Incomplete {level} results for {regime}")
-    ax.set_ylim(4.5, -.5)
-    for y, row in enumerate(rows):
-        method = row["model"]
-        color = PURPLE if method == "lr" else YELLOW
-        low, point, high = [row[k] for k in ("lower", "point", "upper")]
-        if not (0 <= low <= point <= high <= 1):
-            raise ValueError(f"Invalid interval: {row}")
-        MS.draw_interval(ax, low, point, high, y, color, f"{level}-{method}-{panel}")
-    ax.set_yticks(range(len(methods)), labels)
-    ax.tick_params(axis="y", labelleft=show_labels, length=0, pad=5)
-    guarded = regime == REGIMES[0]
-    xmax = max(.4 if guarded else .8, min(1., np.ceil(max(r["upper"] for r in rows) * 10) / 10))
-    ax.set_xlim((.5, 1.) if level == "donor" else (0, xmax))
-    ax.set_xticks([.5, .6, .7, .8, .9, 1.] if level == "donor" else np.arange(0, xmax + .001, .1 if guarded else .2))
-    if level == "donor":
-        ax.set_xlabel("Donor-type macro AP")
-    else:
-        separator = " " if guarded else "\n"
-        ax.set_xlabel(f"Acceptor-superclass{separator}{metric.removesuffix('_aupr')} AP")
-    ax.axvline(report["endpoints"][level]["prevalence"], color="black", lw=.9, ls=(0, (3, 2)))
-    MS.style_axes(ax, "x")
-    comparisons = [r for r in report["contrasts"]
-                   if (r["endpoint"], r["metric"], r["evaluation"]) == (level, metric, regime)]
-    if any(row["n_boot"] != N_BOOT for row in rows + comparisons):
-        raise ValueError(f"{level} results must use the shared {N_BOOT:,} draws")
-    comparisons.sort(key=lambda r: methods.index(r["model_b"]))
-    transform = ax.get_yaxis_transform()
-    for comparison in comparisons:
-        for model_key, point_key in (("model_a", "point_a"), ("model_b", "point_b")):
-            row = next(r for r in rows if r["model"] == comparison[model_key]
-                       and r["evaluation"] == comparison["evaluation"])
-            if not np.isclose(row["point"], comparison[point_key], rtol=0, atol=1e-12):
-                raise ValueError("Paired contrast differs from plotted estimand")
-    visible = [(index, row) for index, row in enumerate(comparisons) if row["ci_excludes_zero"]]
-    for lane, (index, comparison) in enumerate(visible):
-        y0, y1 = sorted(methods.index(comparison[k]) for k in ("model_a", "model_b"))
-        # Keep shorter brackets farther right so each interval label can sit
-        # beside its baseline cap without crossing another bracket.
-        bx = 1.035 + (len(visible) - 1 - lane) * .038
-        ax.plot([bx-.018, bx, bx, bx-.018], [y0, y0, y1, y1], color=P.INK,
-                lw=.65, transform=transform, clip_on=False, zorder=5, gid=f"{panel}-paired-{index}")
-        ax.annotate(MS.paired_ci_label(comparison["lower"], comparison["upper"]),
-                    xy=(bx, y1), xycoords=transform, xytext=(2, 0) if guarded else (4, 2),
-                    textcoords="offset points", va="center", ha="left",
-                    rotation=0 if guarded else 45, rotation_mode="anchor",
-                    annotation_clip=False, gid=f"{panel}-paired-{index}-label")
-    return dict(endpoint=level, metric=metric, evaluation=regime, values=rows, paired=comparisons,
-                bootstrap_provenance=report["endpoints"][level]["bootstrap_provenance"],
-                x_limits=list(ax.get_xlim()))
-
-
-def depth_profile(fig, report):
-    manifest = json.loads(DEPTH_MANIFEST.read_text())
-    if (ROOT / manifest["reference_run"] != RES / REFERENCE
-            or hashlib.sha256(DEPTH_VALUES.read_bytes()).hexdigest() != manifest["depth_profile_sha256"]
-            or manifest["bootstrap_provenance"] != report["endpoints"]["superclass"]["bootstrap_provenance"]
-            or manifest["n_boot"] != N_BOOT):
-        raise ValueError("Run code/ml/late_layer_bootstrap.py for the current benchmark and draw matrix")
-    df = pd.read_csv(DEPTH_VALUES, sep="\t")
-    ax = axes(fig, .86, .78, 1.77, 1.99)
-    layers = np.arange(36)
-    plotted = []
-    trends = {}
-    for level, label, color in (("donor", "Donor type", YELLOW),
-                                 ("superclass", "Acceptor superclass", PURPLE)):
-        sub = df[df.endpoint == level].sort_values("layer")
-        if (not np.array_equal(sub.layer, layers) or not sub.C.eq(0.1).all()
-                or not np.isfinite(sub.macro_aupr).all()):
-            raise ValueError(f"Incomplete 600M {level} sweep")
-        row, = [r for r in report["point_estimates"]
-                if (r["endpoint"], r["metric"], r["model"], r["evaluation"])
-                == (level, "macro_aupr", "lr", REGIMES[0])]
-        if not np.allclose(sub.iloc[-1][["macro_aupr", "lower", "upper"]].to_numpy(dtype=float),
-                           [row["point"], row["lower"], row["upper"]], rtol=0, atol=1e-12):
-            raise ValueError(f"Layer-35 {level} results differ from the comparison")
-        ax.fill_between(sub.layer, sub.lower, sub.upper,
-                        color=color, alpha=0.18, lw=0)
-        fit = theilslopes(sub.macro_aupr, layers, alpha=0.95)
-        rho, p = spearmanr(layers, sub.macro_aupr, alternative="two-sided")
-        trends[level] = dict(slope=fit.slope, intercept=fit.intercept,
-                             slope_low_95=fit.low_slope, slope_high_95=fit.high_slope,
-                             spearman_rho=rho, p_value=p)
-        ax.plot(layers, sub.macro_aupr, color=color, lw=1.5,
-                label=f"{label}\nρ = {rho:.2f}")
-        ax.plot(layers, fit.intercept + fit.slope * layers, color=P.INK, lw=.9,
-                ls=(0, (3, 2)), gid=f"theil-sen-{level}")
-        peak = sub.loc[sub.macro_aupr.idxmax()]
-        layer, aupr = int(peak.layer), peak.macro_aupr
-        ax.plot(layer, aupr, "D", ms=5.5, mfc=color, mec="white", mew=.65,
-                clip_on=False, zorder=5, gid=f"layer-peak-{level}")
-        above = level == "donor"
-        ax.annotate(f"Layer {layer}", (layer, aupr), xytext=(-6, 3 if above else -6),
-                    textcoords="offset points", ha="right", va="bottom" if above else "top",
-                    zorder=6, gid=f"layer-peak-label-{level}")
-        plotted.extend(sub.to_dict(orient="records"))
-    ax.set(xlim=(layers[0], layers[-1]), ylim=(0, 1.02),
-           xlabel="ESMC-600M layer", ylabel="Macro AP")
-    ax.set_xticks([0, 8, 17, 26, 35])
-    ax.yaxis.set_major_locator(MultipleLocator(0.2))
-    MS.style_axes(ax)
-    ax.legend(frameon=False, loc="center left", bbox_to_anchor=(-.02, 0.52),
-              handlelength=1.6, labelspacing=0.5)
-    return plotted, trends
-
-
 SCORE_TICKS = np.linspace(0, 1, 6)
 SCORE_TICK_LABELS = [f"{score:.1f}" for score in SCORE_TICKS]
 SIGMOID_SCORE_LABEL = "Sigmoid of the out-of-fold LR decision score"
@@ -479,63 +356,32 @@ def calibration(fig, rect=(4.73, 0.92, 2.73, 1.82), colorbar_x=7.67,
     return sub.to_dict(orient="records")
 
 
-def write_panel_tables(output, panels):
-    for key, suffix in (("values", "_endpoint_values.tsv"), ("paired", "_paired_differences.tsv")):
-        rows = [row for panel in panels.values() for row in panel[key]]
-        pd.DataFrame(rows).to_csv(output.with_name(output.stem + suffix), sep="\t", index=False)
+def place_print_panels(fig, *, offset):
+    """Keep the original printed panel heights and place the block vertically (inches)."""
+    for ax in fig.axes:
+        pos = ax.get_position()
+        ax.set_position([pos.x0, (offset + 0.86 * pos.y0 * 11) / 11,
+                         pos.width, pos.height * 0.86])
+    for artist in list(fig.texts) + list(fig.legends):
+        if isinstance(artist, Text):
+            x, y = artist.get_position()
+            artist.set_position((x, (offset + 0.86 * y * 11) / 11))
+        else:
+            anchor = artist.get_bbox_to_anchor().transformed(fig.transFigure.inverted())
+            artist.set_bbox_to_anchor((anchor.x0, (offset + 0.86 * anchor.y0 * 11) / 11))
 
 
-def add_heatmap(fig, output, report, rect, colorbar_x, *, guarded):
-    from plot_loocv_heatmap import superclass_heatmap, draw_superclass_heatmap
-
-    frame, cells, metadata, source = superclass_heatmap(report, guarded=guarded)
-    ax = draw_superclass_heatmap(fig, frame, rect, colorbar_x, metadata["evaluation"])
-    if guarded:
-        for tick in ax.get_xticklabels():
-            tick.set_gid(f"embedded-superclass-{tick.get_text()}")
-            tick.set_fontsize(6.2)
-    stem = output.stem + ("_lougo_heatmap" if guarded else "_loocv_heatmap")
-    table = output.with_name(stem + ".tsv")
-    frame.to_csv(table, sep="\t", index_label="true_acceptor_superclass")
-    cells.to_csv(output.with_name(stem + "_cells.tsv"), sep="\t", index=False)
-    metadata["table"] = MS.source_name(table)
-    return metadata, [source]
-
-
-def supplementary_loocv(output, report, sources, dpi):
+def supplementary_heatmap(output, report, sources, dpi):
     fig = plt.figure(figsize=MS.PAGE)
-    panels = {}
-    for panel, level, metric, x, letter_x in (
-        ("A", "donor", "macro_aupr", 1.57, .44),
-        ("B", "superclass", "macro_aupr", 3.89, 3.75),
-        ("C", "superclass", "micro_aupr", 6.00, 5.86),
-    ):
-        letter(fig, panel, letter_x, 10.25)
-        panels[panel] = endpoint(fig, level, metric, report, REGIMES[1],
-                                 (x, 7.62, 1.38, 2.26), panel, show_labels=panel == "A")
-    letter(fig, "D", .44, 6.85)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    heatmap, heatmap_sources = add_heatmap(fig, output, report, (2.55, 2.18, 4.78, 4.4), 7.55,
-                                          guarded=False)
-    sequence_note = (
-        f"{SEQUENCE_NN_CAPTION} "
-        if report.get("sequence_nn_pid_params", {}).get("coverage") == 0 else ""
-    )
-    caption = MS.caption(fig, "S7", "BAHD function prediction under leave-one-enzyme-out evaluation",
-                         "(A-C) Donor-type macro average precision (AP), acceptor-superclass macro AP, and acceptor-superclass "
-                         "micro AP for ESMC-600M logistic regression "
-                         "and four baselines. LR and both embedding kNN methods use ESMC-600M layer 35. Each of 337 enzymes was held out individually without homology exclusions. Points and bands show observed "
-                         "performance and marginal 95% CIs. Dashed lines mark prevalence. Brackets give paired 95% percentile intervals for "
-                         "LR minus baseline AP when the interval excludes zero (unadjusted for multiple comparisons). "
-                         f"All differences use the same {N_BOOT:,} resamples of the "
-                         f"{report['endpoints']['superclass']['n_groups']} union groups. "
-                         f"{sequence_note}(D) Mean "
-                         "held-out layer-35 logistic regression scores for each column superclass among "
-                         "enzymes positive for each row label. Bold indices link row and column classes. "
-                         "Circles mark row maxima and are filled on the diagonal.", top=1.47)
-    MS.save(fig, output, {**panels, "D": heatmap}, caption,
-            sources=[*sources, *heatmap_sources], dpi=dpi)
-    write_panel_tables(output, panels)
+    heatmap, heatmap_sources = add_heatmap(fig, output, report, (2.55, 3.40, 4.78, 4.40), 7.55,
+                                          guarded=True)
+    caption = MS.caption(fig, "S7", "Acceptor-superclass scores under LOUGO@70",
+                         "Each cell shows the mean held-out score from layer-35 ESMC-600M logistic "
+                         "regression for the predicted superclass (column) among enzymes annotated with "
+                         "the true superclass (row). Each union group was held out in turn. Bold indices "
+                         "link row and column classes. Circles mark row maxima and are filled on the diagonal.",
+                         top=2.60)
+    MS.save(fig, output, {"heatmap": heatmap}, caption, sources=[*sources, *heatmap_sources], dpi=dpi)
 
 
 def main():
@@ -561,18 +407,15 @@ def main():
     app_path = ROOT / "data/ml/applicability_stats.json"
     structure_path = ROOT / "data/ml/applicability_foldseek.json"
     if not structure_path.exists():
-        raise SystemExit("Run code/ml/applicability_foldseek.py to cache Figure 5B similarities first.")
+        raise SystemExit("Run code/ml/applicability_foldseek.py to cache Figure 5C similarities first.")
     structure = json.loads(structure_path.read_text())
     euclidean_path = ROOT / "data/ml/applicability_euclidean.json"
     euclidean = json.loads(euclidean_path.read_text())
     stats = json.loads(union_path.read_text())
     payload = json.loads(app_path.read_text())
     fig = plt.figure(figsize=(8.5, 11))
-    panel_g_x = 4.08
     for name, x, y in (("A", 0.32, 10.82), ("B", 2.43, 10.82), ("C", 4.38, 10.82),
-                       ("D", 6.32, 10.82), ("E", .08, 7.70), ("F", .32, 5.78),
-                       ("G", panel_g_x - .03, 5.78), ("H", 5.88, 5.78),
-                       ("I", .32, 3.26), ("J", 3.00, 3.26)):
+                       ("D", 6.32, 10.82), ("E", .32, 7.70)):
         letter(fig, name, x, y)
     a_data = union_example(fig, stats)
     identity_medians = retrieval(fig, payload, "identity", 2.83)
@@ -588,30 +431,7 @@ def main():
     endpoint_stats_path = args.endpoint_stats.resolve()
     endpoint_report = json.loads(endpoint_stats_path.read_text())
     evaluation_flow(fig, endpoint_report["endpoints"]["donor"]["n_groups"])
-    panel_data = {}
-    for panel, level, metric, x in (
-        ("F", "donor", "macro_aupr", 1.50),
-        ("G", "superclass", "macro_aupr", panel_g_x),
-        ("H", "superclass", "micro_aupr", 5.91),
-    ):
-        panel_data[panel] = endpoint(fig, level, metric, endpoint_report, REGIMES[0],
-                                     (x, 3.76, 1.43, 1.65), panel, show_labels=panel == "F")
-    depth, trends = depth_profile(fig, endpoint_report)
-    heatmap_metadata, heatmap_sources = add_heatmap(fig, args.output, endpoint_report, HEATMAP_RECT, 7.65,
-                                                    guarded=True)
-    # Reserve the bottom of the Letter page for the manuscript-style caption.
-    # Transform axes and figure-level labels together; keep type at 8 pt.
-    for ax in fig.axes:
-        pos = ax.get_position()
-        ax.set_position([pos.x0, (1.45 + 0.86 * pos.y0 * 11) / 11,
-                         pos.width, pos.height * 0.86])
-    for artist in list(fig.texts) + list(fig.legends):
-        if isinstance(artist, Text):
-            x, y = artist.get_position()
-            artist.set_position((x, (1.45 + 0.86 * y * 11) / 11))
-        else:
-            anchor = artist.get_bbox_to_anchor().transformed(fig.transFigure.inverted())
-            artist.set_bbox_to_anchor((anchor.x0, (1.45 + 0.86 * anchor.y0 * 11) / 11))
+    place_print_panels(fig, offset=-1.68)
     caption_title = "Figure 5: Homology-guarded evaluation of BAHD function prediction."
     missing_structure = structure["n_deployment"] - structure["n_aligned_deployment"]
     caption = (
@@ -620,18 +440,11 @@ def main():
         "Dots mark medians for leave-one-union-group-out (LOUGO@70), unrestricted and uncharacterized queries. "
         f"Identity and lDDT exclude 2,095 and {missing_structure} uncharacterized queries without alignments, respectively. "
         "Smaller Euclidean distances indicate greater similarity after feature standardization. "
-        "(E) Each union group is held out in turn. (F-H) Donor-type macro, acceptor-superclass macro and acceptor-superclass micro average precision (AP) for 337 enzymes. "
-        "Yellow marks nearest-neighbor baselines. Dashed lines mark prevalence. Bands in F–I give marginal 95% intervals "
-        f"from {N_BOOT:,} resamples of 52 union groups. Brackets show unadjusted paired 95% intervals for logistic regression (LR) minus baseline AP when they exclude zero. "
-        "(I) Across ESMC-600M layers 0–35 (C = 0.1), "
-        f"dashed Theil–Sen fits rise by {trends['donor']['slope']:.4f} macro AP per layer for donor type "
-        f"and {trends['superclass']['slope']:.4f} for acceptor superclass. "
-        f"Two-sided Spearman tests give nominal p = {trends['donor']['p_value']:.2g} and "
-        f"{trends['superclass']['p_value']:.2g}, respectively. All layers share the same held-out enzymes. "
-        "(J) Mean held-out layer-35 LR score for each column superclass among enzymes annotated with the row superclass. Circles mark row maxima and are filled on the diagonal."
+        "(E) Each union group is held out in turn. Paired bootstrap draws resample the held-out union groups "
+        "to estimate uncertainty in macro and micro average precision."
     )
     print_caption = MS.caption(fig, 5, "Homology-guarded evaluation of BAHD function prediction",
-                               caption, top=1.48)
+                               caption, top=3.00)
     MS.normalize(fig)
     # Catch accidental titles, fallback fonts, and inconsistent label sizing.
     for ax in fig.axes:
@@ -657,10 +470,10 @@ def main():
     shared_sources = [endpoint_stats_path, ROOT / "code/viz/plot_loocv_heatmap.py",
                       Path(__file__), Path(MS.__file__)]
     shared_sources += [ROOT / path for path in endpoint_report["source_sha256"]]
-    sources = [*shared_sources, *heatmap_sources, union_path, app_path, structure_path,
-               euclidean_path, DEPTH_VALUES, DEPTH_MANIFEST]
+    sources = [endpoint_stats_path, Path(__file__), Path(MS.__file__), union_path, app_path,
+               structure_path, euclidean_path]
     manifest = {
-        "page_inches": [8.5, 11], "layout": ["A-D", "E", "F-H", "I-J"],
+        "page_inches": [8.5, 11], "layout": ["A-D", "E"],
         "font_family": "Arial", "font_size_pt": FONT_SIZE, "panel_letter_size_pt": 16,
         "font_files": fonts,
         "caption": caption_title + " " + caption,
@@ -676,12 +489,11 @@ def main():
         "D": {"medians": euclidean_medians, "metric": "Euclidean distance", "source": str(euclidean_path.relative_to(ROOT)),
               "transform": euclidean["transform"], "layer": 35, "x_limits": [80, 0], "bin_width": 5, "line_bin_width": 2.5,
               "tick_spacing": 10, "tick_label_spacing": 20},
-        **panel_data, "I": depth, "I_trends": trends, "J": heatmap_metadata,
+        "E": {"n_groups": endpoint_report["endpoints"]["donor"]["n_groups"], "n_boot": N_BOOT},
     }
     args.output.with_suffix(".json").write_text(json.dumps(manifest, indent=2) + "\n")
     args.output.with_suffix(".caption.txt").write_text(caption_title + " " + caption + "\n")
-    write_panel_tables(args.output, panel_data)
-    supplementary_loocv(supplement, endpoint_report, shared_sources, args.dpi)
+    supplementary_heatmap(supplement, endpoint_report, shared_sources, args.dpi)
 
 
 if __name__ == "__main__":

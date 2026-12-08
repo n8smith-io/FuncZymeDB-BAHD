@@ -26,7 +26,7 @@ conda activate fz
 | Train and evaluate classifiers | [Model benchmarks and selected deployment](code/ml/README.md) |
 | Render figures and assemble supplementary workbooks | [Figure inputs, scripts and bundle contents](code/viz/README.md) |
 
-The checkout includes curated sequences, the Pfam profile, reference orthogroups and figure annotations. Database builds can fetch missing records from external services. Model evaluation additionally requires embedding caches and, for structural comparisons, folded structures. Fitted model bundles, assay workbooks, supplied Figure 6 artwork and the completed manuscript bundle are outside Git. Each guide identifies the inputs its commands expect. Optional executable and cache overrides are listed in [.env.example](.env.example).
+The checkout includes curated sequences, the Pfam profile, reference orthogroups and figure annotations. Database builds can fetch missing records from external services. Model evaluation additionally requires embedding caches and, for structural comparisons, folded structures. Fitted model bundles, assay workbooks, supplied Figure 7 artwork and the completed manuscript bundle are outside Git. Each guide identifies the inputs its commands expect. Optional executable and cache overrides are listed in [.env.example](.env.example).
 
 ## Verify a checkout
 

@@ -1,11 +1,11 @@
 id_in_tree	plot_label	orthogroup	donor_type	acceptor_superclass	source
 Slyc_Solyc12g010980.2.1	SlSpmHT	OG0000281	aromatic	Ornithine alkaloids	Figure 4D–E (spermine and spermidine)
 Zmay_GRMZM2G095327	ZmPHT	OG0000007	aromatic	Ornithine alkaloids|Pseudoalkaloids	Figure 4F–G (agmatine and putrescine)
-Zmay_Zm00001eb057000_T001	G1 (Zmay_Zm00001eb057000_T001)	OG0000076			Figure 6 validation panel
-Zmay_Zm00001eb095790_T001	G2	OG0000042	aliphatic	Flavonoids	Figure 6D
-Taes_TraesCS7A03G0351000.1	G3 (Taes_TraesCS7A03G0351000.1)	OG0000049			Figure 6 validation panel
-Ptri_Potri.009G063500.1	G4	OG0000030	aliphatic	Isoflavonoids	Figure 6E
-Ptri_Potri.005G230900.1	G5 (Ptri_Potri.005G230900.1)	OG0000015			Figure 6 validation panel
-Ccle_Ciclev10004836m	G6	OG0000006	aromatic	Isoflavonoids	Figure 6F and donor correction
-Atha_AT3G29680.1	G7	OG0000058	aliphatic	Steroids	Figure 6G
-Cmel_MELO3C006929.2.1	G8	OG0000017	aliphatic	Small peptides|Ornithine alkaloids	Figure 6H–I
+Zmay_Zm00001eb057000_T001	G1 (Zmay_Zm00001eb057000_T001)	OG0000076			Figure 7 validation panel
+Zmay_Zm00001eb095790_T001	G2	OG0000042	aliphatic	Flavonoids	Figure 7D
+Taes_TraesCS7A03G0351000.1	G3 (Taes_TraesCS7A03G0351000.1)	OG0000049			Figure 7 validation panel
+Ptri_Potri.009G063500.1	G4	OG0000030	aliphatic	Isoflavonoids	Figure 7E
+Ptri_Potri.005G230900.1	G5 (Ptri_Potri.005G230900.1)	OG0000015			Figure 7 validation panel
+Ccle_Ciclev10004836m	G6	OG0000006	aromatic	Isoflavonoids	Figure 7F and donor correction
+Atha_AT3G29680.1	G7	OG0000058	aliphatic	Steroids	Figure 7G
+Cmel_MELO3C006929.2.1	G8	OG0000017	aliphatic	Small peptides|Ornithine alkaloids	Figure 7H–I

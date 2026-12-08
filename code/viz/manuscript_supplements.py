@@ -127,7 +127,7 @@ CAPTIONS = {
         "(E) Donor-type outcomes. (F) Acceptor-superclass outcomes, including follow-up assays. "
         "Calibrated scores rank substrate labels; supported activity and prior occurrence in the OG "
         "are recorded separately. Earlier evidence calls are retained for provenance. "
-        "(G) Substrates and ions for the Figure 6 chromatograms. (H) Evidence supporting the assay calls. "
+        "(G) Substrates and ions for the Figure 7 chromatograms. (H) Evidence supporting the assay calls. "
         "(I) Label-specific Platt calibration parameters. (J) Coverage by species in Supplementary Figure 10. "
         "Identical protein sequences count once per species. The stage3 columns give the final, mutually "
         "exclusive counts: characterized sequences take precedence (stage3_characterized). Among the remaining "
@@ -393,6 +393,10 @@ def finish_analysis_book(book, number):
         format_benchmarks(book)
     if number == 8:
         restore_selection_sheets(book)
+        if "8F_Acceptor_outcomes" in book:
+            update_column_labels(book["8F_Acceptor_outcomes"], {"evidence_source"},
+                                 {f"Fig_EnzyAssay.pdf, Figure 6{p}": f"Fig_EnzyAssay.pdf, Figure 7{p}"
+                                  for p in "DEFGHI"})
         align_supplement_language(book, number)
     for sheet in book:
         if sheet.title != "Legend" and sheet.title not in REVIEW_BOOKS:

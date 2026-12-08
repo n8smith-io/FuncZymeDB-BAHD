@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Figure 5 endpoint exports and refresh its entry in build_manifest."""
+"""Validate Figures 5, 6 and S7 and refresh the main figure build manifest."""
 import argparse
 from collections import Counter
 import hashlib
@@ -33,15 +33,16 @@ def main():
         raise ValueError('Incorrect Euclidean histogram settings')
     supplement = json.loads((out / 'supplementary_figure7.json').read_text())
     guarded, unguarded = 'LOUGO@70', 'LOOCV (no homology guard)'
-    main_panels = {'F': ('donor', 'macro_aupr', guarded),
-                   'G': ('superclass', 'macro_aupr', guarded),
-                   'H': ('superclass', 'micro_aupr', guarded)}
-    supplement_panels = {'A': ('donor', 'macro_aupr', unguarded),
-                         'B': ('superclass', 'macro_aupr', unguarded),
-                         'C': ('superclass', 'micro_aupr', unguarded)}
-    if metadata['J']['evaluation'] != guarded or supplement['D']['evaluation'] != 'LOOCV':
+    evaluation = json.loads((out / 'figure6.json').read_text())
+    panels = {'A': ('donor', 'macro_aupr', guarded),
+              'B': ('superclass', 'macro_aupr', guarded),
+              'C': ('superclass', 'micro_aupr', guarded),
+              'D': ('donor', 'macro_aupr', unguarded),
+              'E': ('superclass', 'macro_aupr', unguarded),
+              'F': ('superclass', 'micro_aupr', unguarded)}
+    if supplement['heatmap']['evaluation'] != guarded or evaluation['H']['evaluation'] != 'LOOCV':
         raise ValueError('Incorrect heatmap evaluation')
-    for heatmap, regime in ((metadata['J'], guarded), (supplement['D'], unguarded)):
+    for heatmap, regime in ((supplement['heatmap'], guarded), (evaluation['H'], unguarded)):
         source, = [row['source'] for row in stats['validation']
                    if (row['endpoint'], row['metric'], row['evaluation'], row['model'])
                    == ('superclass', 'macro_aupr', regime, 'lr')]
@@ -51,24 +52,27 @@ def main():
                 or {'superclass::' + label for label in heatmap['rows']}
                 != set(stats['endpoints']['superclass']['node_names'])):
             raise ValueError(f'{regime} heatmap does not match the current benchmark')
-    if (metadata['J']['rows'] != supplement['D']['rows']
-            or metadata['J']['positive_enzymes_per_row'] != supplement['D']['positive_enzymes_per_row']):
-        raise ValueError('Figure 5 and Supplementary Figure 7 heatmap labels differ')
-    fonts = validate_panels('figure5', metadata, main_panels, 'ABCDEFGHIJ', out)
-    validate_panels('supplementary_figure7', supplement, supplement_panels, 'ABCD', out)
+    for key in ('rows', 'positive_enzymes_per_row'):
+        if evaluation['H'][key] != supplement['heatmap'][key]:
+            raise ValueError('Figure 6 and Supplementary Figure 7 heatmap labels differ')
+    fonts = {5: validate_panels('figure5', metadata, {}, 'ABCDE', out),
+             6: validate_panels('figure6', evaluation, panels, 'ABCDEFGH', out)}
+    validate_panels('supplementary_figure7', supplement, {}, '', out)
     build_path = out / 'build_manifest.json'
     build = json.loads(build_path.read_text()) if build_path.exists() else {'figures': []}
-    entry = dict(figure=5, embedded_pdf_fonts=fonts, page_points=[612, 792],
-                 artifacts_sha256={f'figure5{suffix}': hashlib.sha256((out / f'figure5{suffix}').read_bytes()).hexdigest()
-                                   for suffix in ['.pdf', '.svg', '.png', '.json', '.caption.txt']})
-    build['figures'] = sorted([e for e in build['figures'] if e['figure'] != 5] + [entry], key=lambda e: e['figure'])
+    entries = [e for e in build['figures'] if e['figure'] not in fonts]
+    for number, embedded_fonts in fonts.items():
+        files = [out / f'figure{number}{suffix}' for suffix in ('.pdf', '.svg', '.png', '.json', '.caption.txt')]
+        entries.append(dict(figure=number, embedded_pdf_fonts=embedded_fonts, page_points=[612, 792],
+                            artifacts_sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}))
+    build['figures'] = sorted(entries, key=lambda e: e['figure'])
     verified_figures = ', '.join(str(entry['figure']) for entry in build['figures'])
     build['scope'] = f'Validated current builds for Figures {verified_figures}.'
     if 'pending' in build:
-        build['pending'] = [e for e in build['pending'] if e['figure'] != 5]
+        build['pending'] = [e for e in build['pending'] if e['figure'] not in fonts]
     build_path.write_text(json.dumps(build, indent=2) + '\n')
-    n_contrasts = 4 * (len(main_panels) + len(supplement_panels))
-    print(f'Verified Figure 5 and Supplementary Figure 7 panel mappings, {n_contrasts} paired contrasts, '
+    n_contrasts = 4 * len(panels)
+    print(f'Verified Figures 5, 6 and S7 panel mappings, {n_contrasts} paired contrasts, '
           'unclipped CIs, and PDF/SVG exports.')
 
 

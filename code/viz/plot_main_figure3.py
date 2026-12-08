@@ -238,8 +238,8 @@ def main():
     if args.assayed:
         title = 'BAHD phylogeny with assayed enzymes'
         intro = (f'The maximum-likelihood tree includes {len(tips) - len(assay_labels)} database BAHDs '
-                 'and the ten enzymes assayed in Figures 4 and 6. Bold labels mark SlSpmHT and ZmPHT from '
-                 'Figure 4 and G1–G8 from Figure 6. Parentheses give sequence IDs for entries without '
+                 'and the ten enzymes assayed in Figures 4 and 7. Bold labels mark SlSpmHT and ZmPHT from '
+                 'Figure 4 and G1–G8 from Figure 7. Parentheses give sequence IDs for entries without '
                  'a supported activity.')
     elif inference:
         title = 'BAHD phylogeny and substrate annotations'

@@ -17,7 +17,7 @@ enzyme/superclass calls, not automatic target-match calls or donor validation.
 The --production layout uses black markers for supported calls
 and light-gray markers for all remaining calls. Detailed evidence is retained
 in the points table and manifest; the review layout remains the default.
-Eligible production delegates to plot_main_figure6.py: a letter-size page
+Eligible production delegates to plot_main_figure7.py: a letter-size page
 with Platt calibration maps in A, donor panel B, and acceptor panel C,
 plus a complete page incorporating the six
 successful assays supplied in Fig_EnzyAssay.pdf. Its support markers combine
@@ -584,8 +584,8 @@ def main():
     args = parse_args()
     data = load_data(args)
     if args.production and args.background == "eligible":
-        from plot_main_figure6 import build_figure6
-        build_figure6(args, data)
+        from plot_main_figure7 import build_figure7
+        build_figure7(args, data)
         return
     ids, train_ids, matrix, stats, panel, points, audit, background = data
     if args.production:
