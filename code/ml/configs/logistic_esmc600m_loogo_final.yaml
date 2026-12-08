@@ -1,37 +1,6 @@
-# FuncPred-AI: logistic regression on ESMC embeddings, leave-one-OG-out.
-#
-# This is the pinned ESMC-600M candidate on the common LOUGO@70 benchmark. Every
-# enzyme is scored by a model that saw neither its union group nor a sequence
-# linked at >=70% PID. It is one candidate for FuncPred-AI, not a winner fixed
-# before the matched model and baseline comparison.
-#
-# It is a cross-validation scheme rather than a carved-out test set on purpose.
-# At n=337 the binding constraint is dataset scale, so nothing is spent on a
-# holdout: all 337 train and all 337 are evaluated, each in the OG-unseen regime.
-#
-# Compare against logistic_esmc.yaml (leave-one-cluster-out) -- same data, same
-# model, strictly weaker holdout. The gap between the two is itself a reported
-# result: it is how much of the signal is orthology-shaped.
-#
-# OPERATING POINT: pre-declared, not selected here.
-#
-# C=0.1 and the final layer come from the published ESMC pipeline, which is also
-# StandardScaler + lbfgs with no class weighting. Nothing about this point was
-# chosen from the folds this run reports on, which makes it an unbiased estimate
-# for this fixed candidate before any cross-candidate deployment selection.
-#
-# sensitivity_map.py is the justification for pinning rather than searching: the
-# inner search over (layer, C) was unstable -- a typical acceptor node used five
-# of six C values across its 52 folds, and 43.5% of picks landed on a grid
-# boundary -- while the surface itself is broad. Pinning costs 0.004 macro AUPR
-# against the surface maximum and 1/216 of the compute.
-#
-# Run alongside logistic_esmc600m_loogo_max.yaml, which pins our own surface
-# maximum instead. The latter is a sensitivity ceiling and is not eligible for
-# deployment selection.
-#
-# Run:
-# python code/ml/run.py evaluate --config code/ml/configs/logistic_esmc600m_loogo_final.yaml
+# Fixed ESMC-600M logistic candidate for the shared LOUGO@70 benchmark.
+# The final-layer representation and regularization are fixed before the
+# grouped comparison. This is a benchmark candidate, not the selected deployment.
 
 evaluation:
   regime: lougo_70_pid

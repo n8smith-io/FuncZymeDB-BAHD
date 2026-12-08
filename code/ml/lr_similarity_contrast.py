@@ -18,9 +18,8 @@ Two reporting rules are enforced here rather than left to the reader:
 
 * `coverage` is dropped.  Its threshold-based definition compares an LR
   probability with an MMseqs2 or Foldseek similarity at a common 0.5 cut, and
-  those score semantics are not commensurate.  The charter permits a
-  thresholded comparison only where the operating rule is predeclared and
-  commensurate, which it is not across these families.
+  those score semantics are not commensurate. A thresholded comparison
+  requires an equivalent operating rule across the compared methods.
 * `hit_rate_at_1` is emitted but flagged as identical to `precision_at_1` by
   construction, so the two are never counted as independent evidence.
 

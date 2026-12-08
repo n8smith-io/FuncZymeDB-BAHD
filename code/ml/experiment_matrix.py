@@ -1,3 +1,10 @@
+"""Resolve feature-variant combinations for the pickle-based benchmark workflow.
+
+Parse lists and aliases, enumerate compatible training/test variants, and
+construct stable run identifiers. Used by train_function_classifier.py;
+the configuration-driven harness uses the YAML files in configs/ instead.
+"""
+
 from __future__ import annotations
 
 import re

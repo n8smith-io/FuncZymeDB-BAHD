@@ -1,32 +1,9 @@
 #!/usr/bin/env python3
-"""
-01_generate_features.py
+"""Generate the feature cache required by the batch pickle inference workflow.
 
-Generate the raw ESM artifacts needed by selected battery-stage model bundles and
-write a shared pooled-feature cache for downstream prediction.
-
-Usage:
-    # sequence-only ESMC path:
-    python code/ml/prediction/01_generate_features.py \
-        --fasta data/orthology/unchar_BAHD.fa \
-        --battery_modes esmc_seq_embed \
-        --feature_cache data/ml/prediction/unchar_BAHD_features.pt \
-        --person NS
-
-    # Optional mixed-coverage path:
-    #   ESMC is generated for all FASTA sequences, while structure-dependent
-    #   ESM3 features are generated only for sequences present in the structure dir.
-
-    python code/ml/prediction/01_generate_features.py \
-        --fasta data/orthology/unchar_BAHD.fa \
-        --funcpred_structures_dir data/structure/unchar_structures \
-        --pickled_models_dir data/ml/results/v12/20260307_185909/pickled_models \
-        --feature_cache data/ml/prediction/unchar_BAHD_features.pt \
-        --timing_tsv data/ml/prediction/unchar_BAHD_feature_timing.tsv \
-        --structure_parse_workers 8 \
-        --inference_workers 2 \
-        --device cpu \
-        --person NS
+Produce pooled ESMC sequence features and, where structure inputs are
+available, the requested ESM3 features. Cache entries retain their identifiers
+and variant names for the downstream bundle-scoring step.
 """
 
 from __future__ import annotations

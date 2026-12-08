@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-cache_struc_embeddings.py
-
-Assemble per-enzyme structure-derived embedding tensors and supervised labels.
+"""Assemble per-enzyme structure-derived embedding tensors and supervised labels.
 
 Usage:
 python code/ml/cache_struc_embeddings.py \

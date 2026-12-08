@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""When global-configuration LR and a similarity baseline disagree, which is right?
+"""Summarize disagreements between logistic regression and similarity baselines.
 
 This is the retrospective, truth-anchored form of the question the prospective
 assay is meant to settle.  It runs on the matched LOUGO@70 out-of-fold scores,
@@ -26,7 +26,7 @@ null two ways:
 * an exact two-sided binomial (sign) test, which treats enzymes as independent
   and is therefore anti-conservative here; and
 * a union-group bootstrap that resamples the 52 LOUGO@70 groups, which is the
-  charter's declared resampling unit and is the interval that should be quoted.
+  independent resampling unit for the grouped evaluation.
 
 Both are emitted because the assay panel is small enough that the difference
 between them matters for design.

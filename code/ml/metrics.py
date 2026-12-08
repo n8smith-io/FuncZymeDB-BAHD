@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-metrics.py
-
-Metrics for the two declared tasks.
+"""Metrics for the two declared tasks.
 
 Report AUPR with class prevalence as its baseline.
 
@@ -224,13 +221,10 @@ def node_metrics(
 ) -> Dict[str, Any]:
     """AUPR (with its prevalence baseline), AUROC, MCC and support for one node.
 
-    ``threshold_metrics=False`` omits the MCC fields.  The charter's 2026-08-08
-    amendment splits the score branches: rank-based and threshold-free metrics
-    are computed from direct out-of-fold scores, while MCC at the declared
-    operating threshold belongs to the cross-fitted calibrated, hierarchy-
-    consistent branch.  Comparing a fixed 0.5 threshold against an uncalibrated
-    decision function is not a meaningful statistic, so callers passing raw
-    scores must turn these off rather than emit a number nobody may use.
+    Set ``threshold_metrics=False`` when passing direct out-of-fold scores.
+    Rank-based metrics use those scores. MCC at a declared operating threshold
+    uses the independently calibrated scores; a fixed probability threshold
+    does not have the same meaning for raw decision scores.
     """
     y_true = np.asarray(y_true, dtype=int)
     y_score = np.asarray(y_score, dtype=float)
@@ -433,10 +427,9 @@ def precision_recall_at_k(
     satisfy that condition.  Keep the metric for diagnostics, but label the
     estimand explicitly in reporting built from incompletely observed labels.
 
-    Hit-rate@k -- did any of the top k match -- is the metric the manuscript
-    reported. It is the most forgiving of the three and says nothing about how
-    many true labels were recovered, so all three are reported together
-    (R2/R3 minor comment 8).
+    Hit-rate@k records whether any of the top k labels match. It does not
+    measure how many recorded positives were recovered, so it is reported
+    alongside precision and recorded-label recall.
     """
     Y_true = np.asarray(Y_true, dtype=int)
     Y_score = np.asarray(Y_score, dtype=float)
@@ -563,7 +556,7 @@ def bootstrap_ci(
     """Legacy percentile bootstrap CI, resampling enzymes rather than folds.
 
     Retained for exploratory single-arm utilities. It is not the frozen final
-    uncertainty procedure: charter results resample the independent evaluation
+    uncertainty procedure: grouped benchmarks resample the independent evaluation
     group and include both macro- and micro-AUPR and hierarchy/ranking metrics.
     """
     rng = np.random.default_rng(random_state)
@@ -767,7 +760,7 @@ def score_matrix_metric_suite(
     include_resolution_metrics: bool = True,
     include_hierarchical: bool = False,
 ) -> Dict[str, float]:
-    """Compute the charter metric family on one fixed set of rows and nodes.
+    """Compute the evaluation metrics on a fixed set of rows and labels.
 
     This is deliberately a pure aggregation function.  It does not fit a model,
     choose a threshold, or modify the score matrix, which lets the exact same

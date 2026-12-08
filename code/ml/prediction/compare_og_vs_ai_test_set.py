@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""
-compare_og_vs_ai_test_set.py
+"""Compare saved OG and AI inference results for a held-out test set.
 
 Compare OG-based and AI-based BAHD predictions on the held-out test set.
 

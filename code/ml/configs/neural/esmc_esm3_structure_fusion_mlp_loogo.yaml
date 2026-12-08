@@ -1,3 +1,5 @@
+# Neural cross-model feature-fusion sensitivity; not selection-eligible.
+
 evaluation:
   regime: lougo_70_pid
   role: sensitivity

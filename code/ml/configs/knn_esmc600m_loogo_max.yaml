@@ -1,27 +1,5 @@
-# Embedding kNN at our own surface maximum, ESMC-600M, leave-one-OG-out.
-#
-# A selection-ineligible sensitivity ceiling, the neighbour-arm counterpart of
-# logistic_esmc600m_loogo_max.yaml. The operating point was located on the same
-# folds this run reports on, so the number is optimistically biased and must be
-# labelled as such wherever it appears. It is a ceiling, not an estimate.
-#
-# OPERATING POINT: layer 34, k=10, cosine. This is the best cell of the late
-# plateau in data/ml/eval/knn_grid_esmc_600m.tsv on the mean of the two
-# co-primary levels (0.158, against 0.147 at the declared layer 35 with k=5).
-#
-# One cell scores higher -- layer 3 with k=5, at 0.160 -- and it is deliberately
-# not used. It is an isolated spike: layers 2 and 4 fall to 0.132 and 0.126 at
-# the same k, and k=3 at layer 3 is an unremarkable 0.132. The maximum over
-# 2,592 cells of a noisy surface is upward-biased, and picking that cell would
-# make this ceiling a measurement of the noise rather than of the surface.
-#
-# The gap between this run and knn_esmc600m_loogo.yaml is the price of pinning
-# the final layer for the neighbour arm on this representation. It is small,
-# which is the point: the pre-declared 600M point is already near the top.
-# ESMC-6B behaves quite differently -- see knn_esmc6b_loogo_max.yaml.
-#
-# Run:
-# python code/ml/run.py evaluate --config code/ml/configs/knn_esmc600m_loogo_max.yaml
+# ESMC-600M neighbor sensitivity configuration from the response surface.
+# Descriptive only: the operating point is not a selection-eligible result.
 
 evaluation:
   regime: lougo_70_pid

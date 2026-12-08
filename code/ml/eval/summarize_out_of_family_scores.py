@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""
-summarize_out_of_family_scores.py
+"""Describe score distributions for the verified out-of-family controls.
 
 Characterize FuncPred-AI score distributions on out-of-family input.
 

@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""
-model_species_prediction_progression.py
+"""Render species-level coverage from the saved prediction tables.
 
 Generate the selected-species stacked bar figure series showing how functional
 coverage grows from characterized BAHDs to FuncPred-OG hits and then to

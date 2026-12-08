@@ -1,3 +1,10 @@
+"""Shared input, feature and output utilities for pickle-based inference.
+
+The batch workflow and FuncPred-AI CLI use these helpers to read model bundles,
+pool features and align prediction records. Load pickle bundles only from
+trusted sources. The selected numeric deployment uses a separate format.
+"""
+
 from __future__ import annotations
 
 import csv
@@ -98,6 +105,7 @@ class _BundleUnpickler(pickle.Unpickler):
 
 
 def residue_mean_pool_embedding(logits: torch.Tensor) -> torch.Tensor:
+    """Average the residue axis and flatten the remaining feature dimensions."""
     if not isinstance(logits, torch.Tensor):
         raise TypeError(f"Expected tensor, got {type(logits)}")
     if logits.ndim == 4:
@@ -114,6 +122,7 @@ def residue_mean_pool_embedding(logits: torch.Tensor) -> torch.Tensor:
 
 
 def append_prediction_log(log_path: str, section: str, payload: Mapping[str, object]) -> None:
+    """Append a record to the named section of the prediction log."""
     os.makedirs(os.path.dirname(log_path) or ".", exist_ok=True)
     try:
         with open(log_path, "r", encoding="utf-8") as handle:
@@ -128,6 +137,7 @@ def append_prediction_log(log_path: str, section: str, payload: Mapping[str, obj
 
 
 def select_structure_file(struct_folder: str) -> Optional[str]:
+    """Select the preferred available PDB file in a structure directory."""
     if not os.path.isdir(struct_folder):
         return None
     candidates = [name for name in os.listdir(struct_folder) if name.lower().endswith(".pdb")]
@@ -147,6 +157,7 @@ def select_structure_file(struct_folder: str) -> Optional[str]:
 
 
 def iter_fasta_directories(structures_root: str) -> Iterator[Tuple[str, str, Optional[str]]]:
+    """Yield sequence IDs and directories from the supported structure layouts."""
     root = Path(structures_root)
     if not root.exists():
         return
@@ -183,6 +194,7 @@ def iter_fasta_directories(structures_root: str) -> Iterator[Tuple[str, str, Opt
 
 
 def resolve_mode_alias(mode_name: str) -> str:
+    """Normalize a requested feature-mode name to the bundle's feature representation."""
     key = str(mode_name).strip()
     return MODE_ALIAS_MAP.get(key, key)
 
@@ -197,6 +209,7 @@ def feature_matrix_from_variant_vectors(
     structure_vectors_by_variant: Mapping[str, torch.Tensor],
     structure_fasta_ids_by_variant: Mapping[str, Sequence[str]],
 ) -> Tuple[List[str], torch.Tensor]:
+    """Align the requested cached feature variants and return their common feature rows."""
     def _resolve_variant(
         variant: str,
         source_vectors: Mapping[str, torch.Tensor],
@@ -265,6 +278,7 @@ def feature_matrix_from_variant_vectors(
 
 
 def pool_feature_tensor(raw_tensor: torch.Tensor) -> torch.Tensor:
+    """Convert a raw model tensor into a pooled feature vector."""
     if not isinstance(raw_tensor, torch.Tensor):
         raise TypeError(f"Expected tensor, got {type(raw_tensor)}")
     tensor = raw_tensor.detach().cpu().float()
@@ -293,6 +307,7 @@ def parse_boolish(value: object) -> bool:
 
 
 def load_species_code_to_name(species_lineages: Optional[str]) -> Dict[str, str]:
+    """Read the species-code lookup used by prediction exports."""
     if not species_lineages:
         return {}
     mapping: Dict[str, str] = {}
@@ -307,6 +322,7 @@ def load_species_code_to_name(species_lineages: Optional[str]) -> Dict[str, str]
 
 
 def load_selected_species(species_file: Optional[str]) -> List[str]:
+    """Read the ordered species selection from an optional list file."""
     if not species_file:
         return []
     selected: List[str] = []
@@ -319,6 +335,7 @@ def load_selected_species(species_file: Optional[str]) -> List[str]:
 
 
 def discover_model_bundle_paths(items: Sequence[str]) -> List[str]:
+    """Collect matching model-bundle paths from the provided files and directories."""
     discovered: List[str] = []
     seen: set[str] = set()
     for item in items:
@@ -339,6 +356,7 @@ def discover_model_bundle_paths(items: Sequence[str]) -> List[str]:
 
 
 def load_model_bundle(path: str) -> Dict[str, object]:
+    """Deserialize a bundle from a trusted source and validate its payload."""
     with open(path, "rb") as handle:
         payload = _BundleUnpickler(handle).load()
     if not isinstance(payload, dict):
@@ -347,6 +365,7 @@ def load_model_bundle(path: str) -> Dict[str, object]:
 
 
 def summarize_selected_model_bundles(paths: Sequence[str]) -> List[Dict[str, str]]:
+    """Return a summary of the selected bundle identities and metadata."""
     summary: List[Dict[str, str]] = []
     for path in paths:
         payload = load_model_bundle(path)
@@ -362,4 +381,5 @@ def summarize_selected_model_bundles(paths: Sequence[str]) -> List[Dict[str, str
 
 
 def tensor_matrix_to_numpy(matrix: torch.Tensor) -> np.ndarray:
+    """Convert a pooled Torch matrix to a CPU float32 NumPy array."""
     return matrix.detach().cpu().numpy().astype(np.float32, copy=False)

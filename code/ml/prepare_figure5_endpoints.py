@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Current-label Figure 5 endpoint LOOCV predictions, checkpointed by fold block.
+"""Prepare leave-one-enzyme-out scores for the manuscript endpoint comparison.
 
-Uses the canonical model factory and outer-fold fitter with pinned LOUGO
-hyperparameters. Only current donor/superclass heads are fitted; these artifacts
-are scoped to Figure 5 and are not complete model-selection evaluations.
-
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
-  conda run -n fz python code/ml/prepare_figure5_endpoints.py --jobs 40
+Reuse the benchmark configurations and recorded donor/superclass labels with
+the canonical fold fitter. Cache completed fold blocks and record the input
+signature so partially completed work can be resumed. These are Figure 6
+inputs, not complete model-selection evaluations; the historical cache name
+is retained for compatibility.
 """
 from __future__ import annotations
 import argparse

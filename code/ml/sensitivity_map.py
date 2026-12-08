@@ -1,78 +1,14 @@
 #!/usr/bin/env python3
-"""
-sensitivity_map.py
+"""Evaluate fixed representation and regularization settings on shared folds.
 
-The (layer, C) response surface at fixed hyperparameters, on the reported folds.
+Each cell represents one declared layer and regularization value evaluated
+without inner tuning. Compare cells on the common set of fully evaluable
+labels, and persist both per-label metrics and out-of-fold scores so that
+aggregates can be recomputed without refitting.
 
-Why this exists instead of a wider search
------------------------------------------
-
-The headline LOOGO run tuned ``layer`` and ``C`` inside every inner fold: 36 x 6
-combinations, five inner splits, per node, per outer fold -- about 3.0M logistic
-fits and 22 hours. The selections it recorded say that search was not measuring
-much. Leave-one-group-out folds share ~98% of their training rows, so an
-informative inner objective would pick nearly the same hyperparameters every
-time. Instead a typical acceptor node used **five of the six** C values across
-its 52 folds, its modal C held in 46% of them and its modal layer in 34%, and
-43.5% of all picks landed on a grid boundary -- a U-shaped distribution, which
-is what an argmax over noise looks like when ties break toward the extremes.
-
-A search that unstable buys variance, not accuracy, and it costs 216x the
-compute of a single fit. So this module asks the prior question directly: **how
-much does (layer, C) actually matter here?** One fit per node per fold per cell,
-no inner CV, on the same folds the paper reports:
-
-    nested search   ~3.0M fits    22 h
-    full 36 x 7 map  ~708k fits   ~2.5 h on 80 cores
-    one fixed cell    ~2.8k fits   about a minute
-
-That last line is the point. If the surface is flat, the headline evaluation
-stops being an overnight job and every downstream arm -- the paired bootstrap,
-the RF/SVM/MLP/kNN comparison, the six union thresholds, the ESM3 variants --
-becomes affordable.
-
-Using the result honestly
--------------------------
-
-**Do not read the maximum of this map as a performance estimate, and do not pick
-the operating point from it.** Both are selection on the same folds the number
-is reported from, which is exactly the bias the group-aware folds exist to
-prevent. The intended use is the opposite: declare the operating point *in
-advance* from the published ESMC work -- ``C=0.1``, final layer, which is
-directly comparable because the reference pipeline is also
-``StandardScaler`` + ``lbfgs`` with no class weighting -- and use this map only
-to show that the declared point sits on a plateau. A flat surface makes the
-pre-declaration unimpeachable. A surface with a real peak elsewhere is a
-finding to handle explicitly, not a value to quietly adopt.
-
-Comparability across cells
---------------------------
-
-Cells are aggregated over the nodes evaluable in **every** cell, not over each
-cell's own evaluable set. A node whose folds fail at one C and not another
-would otherwise move the denominator between cells and confound the surface
-with a shifting node set -- the same trap ``viability.curve`` avoids for the
-identity curve. Per-node AUPRs are written out so the common set can be
-recomputed without refitting.
-
-Per-node summaries are enough to re-derive a *macro* average but not a micro one
-or an MCC, both of which need the scores themselves. Each cell therefore also
-writes its out-of-fold score matrix to ``<out>_scores/``, and every aggregate on
-the common node set is computed from those arrays. It costs about 70 KB per cell
-and it means the next metric someone wants is a re-read of this directory rather
-than another pass over the surface.
-
-Usage::
-
-    # coarse first pass (every 3rd layer, 7 C values)
-    python code/ml/sensitivity_map.py --layer-stride 3
-
-    # full surface
-    python code/ml/sensitivity_map.py --layer-stride 1 --out data/ml/eval/sens_full
-
-Long runs must be launched detached -- see CLAUDE.md::
-
-    code/utils/run_detached.sh sensmap python code/ml/sensitivity_map.py --layer-stride 3
+This is a descriptive sensitivity analysis. The maximum held-out score is
+not an unbiased estimate of a selected operating point; primary model
+selection uses the separate registered evaluation procedures.
 """
 
 from __future__ import annotations

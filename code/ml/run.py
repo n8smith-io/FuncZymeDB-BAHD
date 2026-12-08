@@ -1,30 +1,14 @@
 #!/usr/bin/env python3
-"""
-run.py
+"""Command-line entry point for configuration-driven FuncPred-AI evaluation.
 
-Single entry point for the FuncPred-AI classifier. One config in, one
-hash-keyed results directory out.
+Use `scan` to inspect sequence-cluster sizes, `labels` to inspect the label
+space, and `evaluate` to run a declared configuration. The evaluation writes
+its manifest, fold assignments, predictions and metrics to a hash-keyed
+results directory.
 
-Usage examples:
-
-1) Cluster-threshold scan -- run this first. It can invalidate the whole
-group-aware approach, and it is cheap:
-python code/ml/run.py scan \
---db data/database/BAHDv8.pfam.json \
---fasta data/database/BAHDv8.pfam.fa
-
-2) Report the label space that the >=5 floor produces, per ontology level:
-python code/ml/run.py labels \
---db data/database/BAHDv8.pfam.json \
---fasta data/database/BAHDv8.pfam.fa
-
-3) Full evaluation from a config file:
-python code/ml/run.py evaluate --config code/ml/configs/logistic_esmc600m.yaml
-
-Both declared tasks are run and reported separately. There is no option to
-aggregate them: donor type is a binary problem with a ~0.54 prevalence baseline
-and acceptor class is a multi-label problem reaching ~0.11, so a combined
-headline number would say nothing.
+Donor and acceptor tasks are reported separately. Ranking metrics use direct
+out-of-fold scores; calibration metrics use the calibrated branch. The README
+in this directory describes the primary workflow and its input files.
 """
 
 from __future__ import annotations
@@ -97,6 +81,7 @@ TASKS = ("donor", "acceptor")
 
 
 def load_config(path: Path | str) -> Dict[str, Any]:
+    """Load a YAML or JSON evaluation configuration."""
     path = Path(path)
     text = path.read_text(encoding="utf-8")
     if path.suffix in (".yaml", ".yml"):
@@ -252,6 +237,7 @@ def validate_evaluation_contract(config: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def cmd_scan(args: argparse.Namespace) -> int:
+    """Inspect the cluster-size distribution across the requested identity thresholds."""
     dataset = load_dataset(args.db, args.fasta, apply_floor=False)
     thresholds = [float(t) for t in args.thresholds.split(",")]
     rows = threshold_scan(dataset.sequences, thresholds)
@@ -270,6 +256,7 @@ def cmd_scan(args: argparse.Namespace) -> int:
 
 
 def cmd_labels(args: argparse.Namespace) -> int:
+    """Report the observed label space and positive-count filter outcomes."""
     dataset = load_dataset(
         args.db, args.fasta, min_positives=args.min_positives, apply_floor=True
     )
@@ -726,7 +713,7 @@ def _evaluate_config(config: Dict[str, Any], args: argparse.Namespace) -> Dict[s
             complete_mask=complete,
         )
 
-        # Charter reporting order is fixed: direct OOF scores -> cross-fitted
+        # Reporting order: direct OOF scores -> cross-fitted
         # per-node Platt maps -> independent decision metrics. Hierarchy score
         # ordering is measured as a diagnostic, not enforced by score editing.
         # Partial columns remain in the raw artifact as diagnostics but never
@@ -937,7 +924,7 @@ def _evaluate_config(config: Dict[str, Any], args: argparse.Namespace) -> Dict[s
                 if not local_columns:
                     continue
                 original_columns = [report_columns[j] for j in local_columns]
-                # Charter amendment 2026-08-08: every rank-based and
+                # Every rank-based and
                 # threshold-free endpoint metric is computed from the direct
                 # out-of-fold scores. Fold-local Platt intercepts are fitted
                 # inside each of the 52 outer training partitions, so calibrated
@@ -1460,7 +1447,7 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
     ``splits.min_seq_id`` may be a list. Each value is a separate, independently
     hashed run -- the threshold changes the partition, so the results are not
     comparable within a single manifest and must not share a directory. The list
-    form exists so the identity-sensitivity curve (R2/R3 #2) is produced by the
+    form exists so the identity-sensitivity curve is produced by the
     same code path as the single-threshold run rather than by a wrapper script
     that could drift from it.
     """
@@ -1524,18 +1511,10 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
 
 
 def cmd_sweep(args: argparse.Namespace) -> int:
-    """Layer-depth profile: performance vs transformer layer, per task.
+    """Generate a per-layer performance profile using the shared evaluation.
 
-    This is a **reported artifact**, not a selection step (plan 2.11b). It is the
-    most direct rebuttal available to the claim that the classifier "may be doing
-    little more than similarity-based transfer": if performance tracked sequence
-    similarity alone, layer depth would be largely irrelevant. A structured depth
-    profile that peaks at intermediate layers is positive evidence that the model
-    exploits learned representational features rather than nearest-neighbour
-    structure.
-
-    Comparing depths is a separate sensitivity analysis. `evaluate` requires one
-    fixed representation per config and never selects a layer per node or fold.
+    This is a descriptive sensitivity analysis, not an operating-point
+    selection step. Each evaluated configuration fixes its representation.
     """
     dataset = load_dataset(args.db, args.fasta, min_positives=args.min_positives)
     cache = EmbeddingCache.load(args.cache)
@@ -1723,10 +1702,10 @@ def cmd_sweep(args: argparse.Namespace) -> int:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.split("\n")[3])
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
 
-    scan = sub.add_parser("scan", help="cluster threshold scan (plan 2.1)")
+    scan = sub.add_parser("scan", help="inspect sequence-cluster sizes across identity thresholds")
     scan.add_argument("--db", required=True)
     scan.add_argument("--fasta", required=True)
     scan.add_argument("--thresholds", default="0.9,0.8,0.7,0.6,0.5")
@@ -1763,7 +1742,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     )
     ev.set_defaults(func=cmd_evaluate)
 
-    sw = sub.add_parser("sweep", help="layer-depth profile (plan 2.11b, reported)")
+    sw = sub.add_parser("sweep", help="generate a descriptive layer-depth profile")
     sw.add_argument("--db", required=True)
     sw.add_argument("--fasta", required=True)
     sw.add_argument("--cache", required=True, help="all-layer embedding cache")

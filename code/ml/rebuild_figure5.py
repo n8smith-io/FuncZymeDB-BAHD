@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Generate current Figure 5 endpoint LOOCV fits, statistics, and figure exports.
+"""Rebuild manuscript Figures 5, 6 and S7 from the evaluation inputs.
 
-For an already-running preparation job, --wait-for-pid waits for that process
-and checks its completed manifest before computing statistics and rendering.
+Orchestrate the LOOCV score preparation, paired endpoint statistics, depth
+statistics, renderers and export validator. If --wait-for-pid is supplied,
+wait for an existing preparation job and check its completion manifest
+before running the remaining steps.
 """
 import argparse
 import json

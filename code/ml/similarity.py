@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-similarity.py
-
-Shared MMseqs2 search and clustering settings. The default coverage floor
+"""Shared MMseqs2 search and clustering settings. The default coverage floor
 is 0.8 for grouping. Callers can specify a different floor for descriptive
 identity summaries and nearest-neighbor comparisons.
 """
@@ -62,6 +59,7 @@ PID_PARAMS: Dict[str, Any] = {
 
 
 class MMseqsNotFound(RuntimeError):
+    """Raised when an MMseqs2 executable cannot be resolved."""
     pass
 
 
@@ -107,6 +105,7 @@ def resolve_mmseqs_binary() -> str:
 
 
 def mmseqs_version(binary: Optional[str] = None) -> str:
+    """Return the version reported by the resolved MMseqs2 executable."""
     binary = binary or resolve_mmseqs_binary()
     try:
         out = subprocess.run(
@@ -118,6 +117,7 @@ def mmseqs_version(binary: Optional[str] = None) -> str:
 
 
 def write_fasta(sequences: Dict[str, str], path: Path | str) -> Path:
+    """Write the identifier-to-sequence mapping as a FASTA file."""
     path = Path(path)
     with open(path, "w", encoding="utf-8") as handle:
         for name, seq in sequences.items():
@@ -246,10 +246,9 @@ def threshold_scan(
     *,
     workdir: Optional[Path | str] = None,
 ) -> List[Dict[str, Any]]:
-    """Report component count and size distribution across thresholds (plan 2.1).
+    """Report the number and size of sequence clusters at several thresholds.
 
-    Run before building the harness: this is the check that can invalidate the
-    whole group-aware approach, and it is cheap.
+    Inspect how the partition changes before choosing a grouping regime.
     """
     binary = resolve_mmseqs_binary()
     rows: List[Dict[str, Any]] = []

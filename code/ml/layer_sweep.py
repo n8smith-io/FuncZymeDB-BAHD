@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-layer_sweep.py
-
-One transformer layer and one complete classifier operating point per config.
+"""One transformer layer and one complete classifier operating point per config.
 Each config trains the full model -- every node, every one of the 52 LOUGO@70
 outer folds -- and returns one aggregate per endpoint.
 

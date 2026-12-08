@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""
-layer_depth_test.py
+"""Compare late-layer groups in the saved fixed-layer evaluations.
 
 Is the late-layer advantage real, or is it the maximum of a noisy profile?
 

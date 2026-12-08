@@ -1,18 +1,8 @@
 #!/usr/bin/env python3
-"""
-02_run_pickled_models.py
+"""Apply existing model bundles to the batch prediction feature cache.
 
-Apply selected battery-stage pickle bundles to a pooled uncharacterized-feature
-cache and emit long-form prediction TSVs plus a species summary TSV.
-
-Usage:
-    python code/ml/prediction/02_run_pickled_models.py \
-        --feature_cache data/ml/prediction/unchar_BAHD_features.pt \
-        --pickled_models_dir data/ml/results/v12/20260318_174804/pickled_models \
-        --output_tsv data/ml/prediction/unchar_BAHD_predictions.tsv \
-        --species_summary_tsv data/ml/prediction/unchar_BAHD_predictions.species_summary.tsv \
-        --species_file data/ml/prediction_species.txt \
-        --person NS
+Read the pooled features and compatible trusted pickle bundles, then write
+long-form prediction and species-summary tables. No classifier is trained.
 """
 
 from __future__ import annotations

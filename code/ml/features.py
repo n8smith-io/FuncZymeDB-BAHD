@@ -1,22 +1,14 @@
 #!/usr/bin/env python3
-"""
-features.py
+"""Load feature caches and select the representation used by an estimator.
 
-Embedding cache I/O, the layer selector, and the feature-set registry.
+Layer-wise caches store an array of shape (enzymes, layers, features), with
+identifiers and metadata. Feature builders align rows to the requested enzyme
+order; a feature set may also contain a two-dimensional matrix with no layer
+axis.
 
-The layer cache stores **all layers, mean-pooled**: an array of shape
-``(n_enzymes, n_layers, d)`` per PLM. This is cheap because
-``LogitsConfig(return_mean_hidden_states=True)`` returns ``(n_layers, d)``
-already pooled from a single forward pass -- the 334 characterized enzymes at
-ESMC-600M is 334 x 37 x 1152 float32, about 57 MB. There is no per-residue
-tensor to store, so the all-layer cache covers the characterized set and the
-full proteome set gets a single pass at the selected layer afterwards.
-
-:class:`LayerSelector` is pipeline step 0 so a config can pin one representation
-before fold-local scaling and fitting.  ``layer__layer`` must not contain more
-than one value in a search grid: choosing depth independently for every label
-node and fold is too noisy to define a representative model.
-
+LayerSelector is the first step of the model pipeline. Evaluation fixes the
+representation before fold-local scaling and model fitting. See models.py for
+the estimator registry and embed_esmc.py for cache generation.
 """
 
 from __future__ import annotations

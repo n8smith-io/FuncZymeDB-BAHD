@@ -1,71 +1,15 @@
 #!/usr/bin/env python3
-"""Label viability accounting, and aggregates restricted to the viable set.
+"""Report label eligibility and metrics on complete prediction columns.
 
-Spec E8 requires that labels falling below the positive floor *inside* the folds
-be recorded and reported rather than silently dropped. The harness already
-records them: every fit that produced no prediction lands in ``result.skipped``
-and is summarised by ``evaluation.skip_report``. What was missing is the other
-half -- the reported aggregates do not respect that accounting.
+Distinguish labels with predictions for every row from partially evaluated
+and unevaluable labels. Restrict comparable macro and micro aggregates to the
+fully evaluated set; incomplete predictions are not interpreted as negative
+calls.
 
-The problem this module fixes
------------------------------
-
-``metrics.aggregate_node_metrics`` averages every node that produced *any*
-AUPR value. Under leave-one-OG-out that mixes three different kinds of node:
-
-``evaluable``     every fold produced a prediction; the node is scored on all n
-``partial``       some folds were skipped; the node is scored on a subset of
-                  rows, and which subset depends on the fold scheme
-``unevaluable``   every fold was skipped; the node contributes nothing
-
-A macro average over the union is not an average of comparable quantities. On
-the LOOGO acceptor run (``580e73c8dd95``) it reports 0.1635 over the 44 nodes
-that returned a value; over the 37 fully-evaluated nodes it is 0.1898 against a
-0.0927 prevalence baseline. Neither is wrong as arithmetic, but only the second
-is an estimate of the same thing for every node in it, and only the second comes
-with a defensible statement of what was excluded and why.
-
-Unevaluable nodes also silently destroy micro aggregation. ``micro_metrics``
-pools over enzymes with a prediction at *every* node, so a single node that all
-folds skipped drops the complete set to zero rows and micro AUPR to ``null``.
-That is what happened on the LOOGO acceptor run. Restricting to the viable node
-set restores it.
-
-Why nodes go unevaluable here
------------------------------
-
-Almost always ``inner_fold_single_class``: a node at the >=5 floor has its
-positives spread across groups, so an inner group-aware fold ends up with none
-of them and cannot be tuned. Trainability depends on the grouping scheme and is reported per label.
-
-Comparing runs (the identity curve)
------------------------------------
-
-Viability is not constant across a threshold sweep: lower ``min_seq_id`` means
-fewer, larger groups, so more inner folds lose the positive class. A macro AUPR
-that falls as the threshold drops would then confound the effect the curve is
-meant to measure with a shrinking, shifting denominator -- and that curve is the
-answer to R2/R3 #2, so the confound is not survivable.
-
-``curve`` mode therefore reports every threshold over the **intersection** of
-nodes viable at all of them, alongside the per-threshold viability counts. The
-common set is the comparable series; the counts are the caveat that goes with it.
-
-Usage
------
-
-One run::
-
-    python code/ml/viability.py report data/ml/results/580e73c8dd95
-
-Several, as a comparable series (the identity curve)::
-
-    python code/ml/viability.py curve data/ml/results/<hash> ... --out curve.tsv
-
-Reads ``metrics_<task>.json``; also reads ``predictions_<task>.npz`` when it is
-present, which is what allows micro to be recomputed on the restricted set.
-Nothing is refit, so this cannot become a second selection step, and it can be
-run against a job that is still writing other thresholds.
+The curve mode compares multiple evaluation runs on their common eligible
+label set and also reports each run's coverage. The report mode summarizes
+one run. Both read the saved metrics and prediction archives without
+refitting models.
 """
 
 from __future__ import annotations

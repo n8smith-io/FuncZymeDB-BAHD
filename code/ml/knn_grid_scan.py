@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-knn_grid_scan.py
-
-Out-of-fold kNN scan over layer x k x metric x scaling, on the persisted
+"""Out-of-fold kNN scan over layer x k x metric x scaling, on the persisted
 LOUGO@70 folds. kNN has no fit, so the whole grid costs what one harness run
 costs; this is a screen, not a reportable arm. Points worth reporting get
 promoted to real `run.py evaluate` configs afterwards, so that the numbers in

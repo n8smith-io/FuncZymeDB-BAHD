@@ -1,4 +1,11 @@
 #!/usr/bin/env python3
+"""Calculate deterministic dummy-classifier scores for the older benchmark format.
+
+Read a saved v12 metrics record and its label cache, and export baseline AP
+summaries for the recorded training and test partitions. This compatibility
+utility is separate from the grouped benchmark's prevalence baselines.
+"""
+
 from __future__ import annotations
 
 import argparse

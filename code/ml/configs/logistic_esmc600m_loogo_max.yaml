@@ -1,31 +1,6 @@
-# FuncPred-AI: logistic regression on ESMC embeddings, leave-one-OG-out.
-#
-# This is a selection-ineligible sensitivity ceiling on the common LOUGO@70
-# benchmark. Every enzyme is scored by a model that saw no member of its union
-# group, but the operating point was located from the same response surface and
-# cannot be promoted as FuncPred-AI.
-#
-# It is a cross-validation scheme rather than a carved-out test set on purpose.
-# At n=337 the binding constraint is dataset scale, so nothing is spent on a
-# holdout: all 337 train and all 337 are evaluated, each in the OG-unseen regime.
-#
-# Compare against logistic_esmc.yaml (leave-one-cluster-out) -- same data, same
-# model, strictly weaker holdout. The gap between the two is itself a reported
-# result: it is how much of the signal is orthology-shaped.
-#
-# OPERATING POINT: the maximum of our own response surface.
-#
-# Layer 33 with C=0.1 is where sensitivity_map.py peaks on the acceptor task
-# (0.2222 over the historical 46-node set). That maximum was found on the same folds
-# this run reports on, so this number is optimistically biased and must be
-# labelled as such wherever it appears -- it is a ceiling, not an estimate.
-#
-# It is run because the honest comparison needs both ends: the pre-declared
-# point in logistic_esmc600m_loogo_final.yaml owes nothing to these folds, and
-# the gap between the two is the price of the pre-declaration.
-#
-# Run:
-# python code/ml/run.py evaluate --config code/ml/configs/logistic_esmc600m_loogo_max.yaml
+# Fixed logistic sensitivity configuration at the observed response-surface maximum.
+# It uses the benchmark folds but is not selection-eligible because the
+# operating point was identified from the same response surface.
 
 evaluation:
   regime: lougo_70_pid

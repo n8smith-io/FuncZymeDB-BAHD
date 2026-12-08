@@ -1,3 +1,10 @@
+"""Write the tabular reports used by the pickle-based training workflow.
+
+Keep training/test, task and label identifiers explicit in per-label metrics
+and predictions. The configuration-driven harness has its own manifest and
+prediction archive format.
+"""
+
 from __future__ import annotations
 
 import json

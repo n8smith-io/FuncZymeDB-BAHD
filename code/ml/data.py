@@ -1,29 +1,16 @@
 #!/usr/bin/env python3
-"""
-data.py
+"""Load pinned database snapshots and build the FuncPred-AI label matrices.
 
-Database load and label-space construction for the FuncPred-AI classifier.
+Donor type and acceptor function are separate tasks. Acceptor labels retain
+their NPClassifier pathway, superclass and class identifiers in one aligned
+indicator matrix; labels are neither merged nor silently expanded. The
+ontology validates unambiguous ancestor relationships.
 
-Design points that the evaluation depends on (documented in
-``code/ml/README.md``):
-
-- D1  The DB is loaded from a pinned, versioned snapshot and its content hash is
-      recorded. An unpinned load is refused.
-- D2  No label merging. The label space comes from NPClassifier directly.
-- D3  One multi-label indicator matrix spanning all three ontology levels at
-      once, not three per-level matrices.
-- D7  Two declared tasks -- donor type and acceptor class -- built separately and
-      never aggregated.
-
-The acceptor label space is ancestor-closed: an enzyme positive for a node is
-positive for every ancestor of that node. On v8 this holds already in the source
-annotations, so it is enforced as an assertion rather than applied as a
-transform (see hierarchy.py).
-
-The configurable positive-count floor remains for legacy and exploratory paths.
-Primary grouped evaluation builds the complete observed label space and instead
-applies the minimum trainability rule in :func:`apply_group_support_floor`:
-positive and negative examples must each span at least two evaluation groups.
+Primary grouped evaluation uses the group-support filter instead of a fixed
+positive-count cutoff: labels must have positive and negative observations
+across at least two evaluation groups each. The older count-based filter
+is retained for other analysis paths. The database hash and sequence identifiers are
+recorded so that prediction matrices can be matched to their source data.
 """
 
 from __future__ import annotations
@@ -56,6 +43,7 @@ DONOR_LABELS = ("aromatic", "aliphatic")
 
 
 def sha256_file(path: Path | str) -> str:
+    """Return the SHA-256 digest of a file's contents."""
     digest = hashlib.sha256()
     with open(path, "rb") as handle:
         for chunk in iter(lambda: handle.read(1 << 20), b""):
@@ -294,6 +282,7 @@ def load_database(path: Path | str) -> Tuple[Dict[str, Any], str]:
 
 
 def parse_db_version(path: Path | str) -> str:
+    """Extract the database version token from its filename."""
     stem = Path(path).stem
     token = stem.split(".")[0]
     return token

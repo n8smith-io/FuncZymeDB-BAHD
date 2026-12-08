@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""Audit that the closed model comparison and candidate freeze share one ground.
+"""Audit consistency between model-selection artifacts and saved candidate records.
 
-This is intentionally a provenance audit, not another selection procedure.  It
-checks that current comparison arms use the same database, rows, eligible label
-space, and persisted LOUGO@70 folds; that every logistic arm has the corrected
-decision-score Platt sidecar; and that the already ordered charless-OG panel is
-still byte-for-byte identical to its freeze record.
+This is a manuscript-specific provenance check. It verifies that the input
+records and evaluation artifacts refer to the same selected deployment before
+they are used for reporting.
 """
 
 from __future__ import annotations

@@ -1,23 +1,7 @@
-# FuncPred-AI: logistic regression on ESMC embeddings, leave-one-OG-out.
-#
-# This historical fixed-point run uses the common union-group folds, but its
-# older label-floor contract does not match the final comparison matrix. It is
-# retained as an optimization sensitivity and cannot select FuncPred-AI.
-#
-# It is a cross-validation scheme rather than a carved-out test set on purpose.
-# At n=337 the binding constraint is dataset scale, so nothing is spent on a
-# holdout: all 337 train and all 337 are evaluated, each in the OG-unseen regime.
-#
-# Compare against logistic_esmc.yaml (leave-one-cluster-out) -- same data, same
-# model, strictly weaker holdout. The gap between the two is itself a reported
-# result: it is how much of the signal is orthology-shaped.
-#
-# Run:
-# python code/ml/run.py evaluate --config code/ml/configs/logistic_esmc600m_loogo.yaml
+# Earlier fixed ESMC-600M logistic configuration on union-group folds.
+# Its label eligibility contract differs from the final benchmark; retain it
+# for sensitivity analysis rather than model selection.
 
-# Historical fixed-point LOUGO run. It remains an optimization sensitivity,
-# not a selection-eligible candidate, because its older label-floor contract is
-# not matched to the final comparison matrix.
 evaluation:
   regime: lougo_70_pid
   role: sensitivity

@@ -1,26 +1,14 @@
 #!/usr/bin/env python3
-"""
-evaluation.py
+"""Fit and evaluate estimators on materialized train/test partitions.
 
-THE evaluation harness. One entry point, and every model and baseline goes
-through it on identical folds.
+Primary comparisons use a fixed estimator configuration and shared group-aware
+outer folds. Learned preprocessing is fitted on each training split; optional
+nested tuning uses inner folds drawn only from that split.
 
-The configuration space is (feature set x model family x outer splitter).
-Primary comparisons use a frozen operating point and one shared outer fold set;
-nested tuning remains available for explicitly supplementary analyses.
-
-Two properties are enforced structurally rather than by convention:
-
-1. **No fold-dependent quantity is computed outside a fold.** Scaling is fitted
-   inside each outer fold. Primary layer and classifier parameters are frozen in
-   the config; supplementary tuning uses materialised group-aware inner folds.
-2. **Primary score matrices are complete.** Nodes without enough independent
-   group support are declared not estimable before fitting. A primary run fails
-   if any remaining enzyme-node prediction is missing. Supplementary runs keep
-   skip diagnostics, but partial nodes never enter reported aggregates.
-
-Held-out evaluation is a separate single-shot path (:func:`evaluate_holdout`)
-that takes an already-frozen configuration. It cannot tune, by construction.
+Evaluation records skipped fits explicitly. A primary run requires complete
+predictions for the eligible labels, whereas supplementary paths can retain
+skip diagnostics. The separate evaluate_holdout function evaluates an already
+fixed configuration on a held-out partition without tuning.
 """
 
 from __future__ import annotations
@@ -601,9 +589,8 @@ def evaluate_holdout(
 ) -> EvaluationResult:
     """Single-shot held-out evaluation against already-fitted models.
 
-    Deliberately unable to tune: it takes fitted estimators and returns numbers.
-    Any selection against the held-out set would be the same test-set-informed
-    selection the revision exists to remove, so there is no code path for it.
+    Accept already-fitted estimators and score the held-out population.
+    No tuning or model selection is performed on this partition.
     """
     node_names = list(label_space.node_names)
     Y = label_space.Y

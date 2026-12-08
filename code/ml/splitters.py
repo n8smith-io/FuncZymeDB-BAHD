@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-splitters.py
-
-Group construction and materialised cross-validation folds.
+"""Group construction and materialised cross-validation folds.
 
 Every model, every baseline and every calibration step runs on the *same* folds.
 A baseline evaluated on different folds proves nothing, so folds are built once,
@@ -224,6 +221,7 @@ def build_groups(
     cluster_of: Optional[Dict[str, str]] = None,
     orthogroups: Optional[Sequence[str]] = None,
 ) -> np.ndarray:
+    """Construct row-aligned group IDs for the requested evaluation mode."""
     if mode == "cluster":
         if cluster_of is None:
             raise ValueError("mode='cluster' requires cluster_of.")

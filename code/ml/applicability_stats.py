@@ -1,77 +1,21 @@
 #!/usr/bin/env python3
-"""
-Is the LOUGO@70 test condition as hard as deployment, and harder than a random
-split? Compute the distances, test the four distributions against each other,
-and cache both for the figure.
+"""Compare distance distributions for benchmark and reference populations.
 
-The applicability-domain figure asks one question -- does a benchmark number
-transfer to the 8,897 uncharacterized BAHDs -- and it has two halves that are
-easy to conflate:
+The four conditions use the nearest other characterized sequence, the
+nearest outside the orthogroup, the nearest outside the union group, or
+the nearest characterized match for each uncharacterized reference sequence.
+Compute and cache measurements for the applicability-domain analyses.
 
-  1. The benchmark must not be *easier* than deployment. If the characterized
-     enzymes sat closer to their nearest training neighbour than the
-     uncharacterized ones do, every reported number would be flattered.
-  2. The benchmark must not be trivially easy in the first place. A random CV
-     split over a family with 40%-identical paralogues across species leaves a
-     near-twin of nearly every test enzyme in training, and reports retrieval,
-     not generalisation.
+Pairwise comparisons report Cliff's delta with bootstrap intervals, plus
+Holm-adjusted distribution tests. Equivalence requires the entire effect
+interval to fall within the stated negligible-effect margin; a nonsignificant
+difference alone is not evidence of equivalence. Sequence-level resampling
+does not account for shared targets or phylogenetic dependence, so these
+intervals are approximate.
 
-Four conditions answer both at once. Three are the same 337 characterized
-enzymes under progressively stricter removal, and are nested by construction --
-a union group contains the orthogroup, which contains the enzyme -- so distances
-can only rise along the ladder:
-
-  random  nearest other characterized enzyme, nothing removed (a random split)
-  loogo   nearest outside the enzyme's orthogroup
-  lougo   nearest outside the enzyme's union group -- the pinned LOUGO@70
-  deploy  each uncharacterized BAHD to its nearest characterized enzyme
-
-The claim the figure needs is a *conjunction*: lougo indistinguishable from
-deploy, and both clearly harder than random. Only the second half is a
-conventional difference test. The first half is an equivalence claim, and a
-large p-value does not establish it -- with n=337 against n=8,897 a null result
-could equally mean the benchmark is too small to resolve a real gap. So each
-pair carries an effect size with a bootstrap interval, and the equivalence
-verdict is read off that interval rather than off a p-value:
-
-  Cliff's delta, d = P(a > b) - P(a < b), the rank-based probability that a
-  draw from one population is more distant than a draw from the other. It is
-  invariant to the metric's units, which matters because cosine distance and
-  1 - identity are not on the same scale, and it needs no distributional
-  assumption. Magnitude bands follow Romano et al. (2006): |d| < 0.147
-  negligible, < 0.33 small, < 0.474 medium, else large.
-
-  Equivalence is declared only when the whole 95% interval for d falls inside
-  the negligible band -- a two-one-sided-test reading with the margin fixed at
-  the conventional 0.147 rather than chosen after seeing the data. "Different"
-  requires the interval to exclude zero *and* the point estimate to leave the
-  negligible band; anything else is reported inconclusive.
-
-Mann-Whitney and Kolmogorov-Smirnov p-values are reported alongside, Holm
-corrected across the six pairs within each metric. The KS statistic is the one
-that answers "same shape", not just "same centre", which is the form of the
-question here. Read the p-values as secondary: at n=8,897 against n=337, any
-comparison against the deployment set has enough power to resolve differences
-far smaller than the ones that would change a conclusion.
-
-Two caveats travel with the numbers and are printed with them.
-
-  Dependence. Nearest-neighbour distances are not independent draws: the 337
-  characterized enzymes share targets, and both sets carry phylogenetic
-  structure. The bootstrap resamples sequences independently, so its intervals
-  are approximate and, if anything, narrower than the truth. The intervals are
-  used to bound an effect, not to certify a p-value.
-
-  Censoring. Under the pinned coverage rule, 2,095 of 8,897 uncharacterized
-  sequences clear no alignment to any characterized enzyme, so their identity is
-  undefined -- and undefined here means *more* distant than anything plotted,
-  not less. The identity tests therefore run twice: over the sequences with a
-  defined identity, and again with every undefined one imputed to the worst
-  possible value. The second is the conservative reading of the deployment
-  comparison, and if a conclusion flips between them it is not a conclusion.
-
-    python code/ml/applicability_pid.py         # identity, all four conditions
-    python code/ml/applicability_stats.py       # cosine + the tests
+Identity comparisons report both available alignments and a conservative
+missing-alignment sensitivity analysis. Missing alignments remain distinct
+from measured identity scores in the source cache.
 """
 from __future__ import annotations
 

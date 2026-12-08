@@ -1,3 +1,6 @@
+# Independent-head MLP candidate on structure-conditioned ESM3 features.
+# Compare the declared seed aggregate on matched union groups.
+
 evaluation:
   regime: lougo_70_pid
   role: candidate

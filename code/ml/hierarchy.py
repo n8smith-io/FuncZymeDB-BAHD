@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-hierarchy.py
-
-The NPClassifier ontology as a DAG, plus the ancestor-closure invariant that the
+"""The NPClassifier ontology as a DAG, plus the ancestor-closure invariant that the
 acceptor label space depends on.
 
 NPClassifier is a DAG, not a tree. In data/reference/npclassifier_schema.json,

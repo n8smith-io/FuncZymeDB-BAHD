@@ -1,10 +1,5 @@
-# Exploratory shared-trunk MLP requested after the independent-head MLP panel
-# was inspected. It cannot retroactively enter the frozen classifier panel.
-#
-# Controlled contrast: the input, outer folds, optimizer, width, activation,
-# and ten seeds match the existing d1/w256/ReLU independent-head cell. The only
-# intended change is fitting one multi-label model per task/fold so all label
-# losses update the same hidden layer.
+# Shared-trunk MLP sensitivity on the matched seed and union-group panel.
+# This descriptive comparison is not selection-eligible.
 
 evaluation:
   regime: lougo_70_pid

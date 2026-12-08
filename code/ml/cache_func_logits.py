@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-cache_func_logits.py
-
-Assemble per-enzyme function logits tensors and supervised labels for downstream models.
+"""Assemble per-enzyme function logits tensors and supervised labels for downstream models.
 
 Usage:
 python code/ml/cache_func_logits.py \

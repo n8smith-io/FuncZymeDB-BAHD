@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Paired current-label Figure 5 macro/micro endpoint estimates for five methods.
+"""Summarize guarded and unguarded endpoint evaluations for Figure 6.
 
-All regimes and methods share 20,000 seed-0 draws of the 52 persisted union groups.
+Align the fixed prediction archives by enzyme and label, check the recorded
+truth and score completeness, then calculate AP estimates and paired
+intervals. All methods and regimes use the same persisted group-bootstrap
+draws. The historical output directory name also serves Figures 5 and S7.
 """
 from __future__ import annotations
 import argparse
@@ -34,6 +37,7 @@ REGIMES = ['LOUGO@70', 'LOOCV (no homology guard)']
 
 
 def score_seed(truth, scores, weights, metric):
+    """Calculate weighted AP draws and check selected draws against the canonical metric suite."""
     if metric == 'macro_aupr':
         values, _ = macro_draws(truth, scores, weights)
     else:
@@ -49,6 +53,7 @@ def score_seed(truth, scores, weights, metric):
 
 
 def align(path, ids, names, truth):
+    """Align a saved score matrix by enzyme and label, rejecting mismatched truth or invalid scores."""
     with np.load(path, allow_pickle=True) as saved:
         src_ids, src_names = list(saved['enzyme_ids'].astype(str)), list(saved['node_names'].astype(str))
         if len(src_ids) != len(ids) or set(src_ids) != set(ids):

@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-transfer_baseline.py
-
-Evaluate MMseqs2 label transfer with each query enzyme excluded, then with
+"""Evaluate MMseqs2 label transfer with each query enzyme excluded, then with
 its evaluation group excluded. For each query, best-hit transfer copies the
 labels of the eligible neighbor with the highest identity. The nearest-positive
 score for each label uses the highest identity to any eligible positive donor.

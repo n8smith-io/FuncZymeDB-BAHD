@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""
-verify_out_of_family.py
+"""Verify an out-of-family control panel against the BAHD profile.
 
 Confirm by HMM that an out-of-family panel contains no BAHDs, and drop anything
 that does.

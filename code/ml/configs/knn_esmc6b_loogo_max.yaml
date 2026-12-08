@@ -1,23 +1,5 @@
-# Embedding kNN at our own surface maximum, ESMC-6B, leave-one-OG-out.
-#
-# A selection-ineligible sensitivity ceiling; see knn_esmc600m_loogo_max.yaml
-# for why a point read off these folds can never be promoted.
-#
-# OPERATING POINT: layer 75, k=10, cosine, which is the co-primary maximum of
-# data/ml/eval/knn_grid_esmc_6b.tsv (0.196). Unlike the 600M case this is not a
-# lone cell -- layer 75 holds the top four cells in the table across k=3, 5, 10
-# and 15, so the peak is a property of the layer rather than of a k.
-#
-# This run exists because the gap it measures is large. The pinned final layer
-# 79 scores 0.118, so pre-declaring the final layer costs the ESMC-6B neighbour
-# arm about 0.08 macro AUPR on the co-primary levels -- an order of magnitude
-# more than the 0.004 the same pre-declaration costs the logistic arm. The last
-# few layers of ESMC-6B are specialised in a way that a distance-based method
-# cannot absorb and a fitted linear probe can. That asymmetry is a result about
-# the representation, and it is the reason both ends have to be run.
-#
-# Run:
-# python code/ml/run.py evaluate --config code/ml/configs/knn_esmc6b_loogo_max.yaml
+# ESMC-6B neighbor sensitivity configuration from the response surface.
+# Descriptive only: the operating point is not a selection-eligible result.
 
 evaluation:
   regime: lougo_70_pid

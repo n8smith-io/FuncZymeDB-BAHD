@@ -1,35 +1,13 @@
 #!/usr/bin/env python3
-"""
-00_fetch_structures.py
+"""Prepare the per-sequence structure directories used by batch pickle inference.
 
-Replacement for archive_ML/prediction_results/FP_1_get_struc.py.
-This revision reads separate FASTA files for the characterized/deduplicated DB
-sequences and the uncharacterized BAHD sequences, selects sequences by
-BINOMIAL_NAME, copies characterized structures, de-duplicates uncharacterized
-sequences against characterized ones, and fetches structures for only the novel
-sequences. All outputs are organized under species-specific folders in a
-dedicated prediction structures directory.
+Read characterized and uncharacterized FASTA inputs and the annotated database,
+select species, reuse available structures, and retrieve missing records. The
+result is a species-organized directory for the subsequent feature step.
 
-For sequence-hash keyed ESMFold2 structures see code/structure/README.md.
-
-Usage:
-    python code/ml/prediction/00_fetch_structures.py \
-        --char_fasta data/database/BAHDv8.pfam.fa \
-        --unchar_fasta data/orthology/unchar_BAHD.fa \
-        --enzyme_db data/database/BAHDv8.pfam.og.struct.json \
-        --species_lineages data/orthology/BAHDv8_species_lineages.tsv \
-        --structures_dir data/structure/BAHDv8_struct \
-        --funcpred_structures_dir data/structure/unchar_structures \
-        --fetch_structures_log data/ml/prediction/fetch_unchar_structures.log \
-        --species_file data/ml/prediction_species.txt \
-        --retrieval_scope selected \
-        --resolution_order uniprot_first \
-        --ncbi_email you@example.org \
-        --person NS
-    # Optional:
-    #   --retrieval_scope selected  # only retrieve structures for --species/--species_file entries
-    #   --species_file data/ml/prediction_species.txt  # focus species list for downstream summaries/figures
-    #   --species_summary_only  # skip fetching for novel sequences; only copy characterized structures
+This is the compatibility workflow for existing pickled bundles. The
+sequence-keyed structure benchmark uses the manifests and stores described in
+code/structure/README.md.
 """
 
 from __future__ import annotations

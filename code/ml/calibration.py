@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-calibration.py
-
-Per-node probability calibration, reliability, and hierarchy diagnostics.
+"""Per-node probability calibration, reliability, and hierarchy diagnostics.
 
 Per-label calibration measures reliability against reported activities. A map
 fitted for one label does not establish a common scale across biochemical functions.
@@ -590,8 +587,8 @@ def deployment_calibration(
     node.  Only the full-data map can be applied to a new candidate, and it is
     the one the deployment bundle must carry.
 
-    The two are not interchangeable, and the difference is the reason the
-    charter's 2026-08-08 amendment moved rank metrics off the calibrated branch.
+    The two maps serve different purposes. Rank metrics use the direct
+    out-of-fold scores rather than scores transformed by fold-specific maps.
     A single map with a positive fitted coefficient is strictly increasing in
     the raw score, so it preserves per-node AUPR and AUROC. A negative fitted
     coefficient is instead strictly decreasing and reverses that node's raw

@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-provenance.py
-
-Run manifests and config hashing.
+"""Run manifests and config hashing.
 
 The manifest records the configuration and code revision used for a run.
 
@@ -25,16 +22,15 @@ DEFAULT_RESULTS_DIR = REPO_ROOT / "data" / "ml" / "results"
 
 
 def canonical_json(payload: Any) -> str:
+    """Serialize a payload deterministically for hashing."""
     return json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str)
 
 
 #: Config keys that schedule the work without changing its result, as
 #: ``(section, key)``. They are recorded in the manifest but excluded from the
-#: hash: ``n_jobs`` is a core count, so leaving it in the identity means the
-#: same science lands in a different results directory whenever the machine's
-#: load changes, and two runs that should be one cannot be compared or resumed
-#: by hash. Determinism is unaffected -- parallelism here is across label nodes,
-#: which are independent (spec H1).
+#: hash: ``n_jobs`` controls worker count, not the evaluation itself.
+#: Excluding it lets the same analysis be resumed with a different allocation.
+#: Parallel work is divided over independent label nodes.
 #:
 #: Legacy note: result directories written before 2026-08-04 by a config that
 #: set ``n_jobs`` carry a hash that included it, so recomputing their hash from
@@ -56,12 +52,14 @@ def scientific_config(config: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def config_hash(config: Dict[str, Any], length: int = 12) -> str:
+    """Return the shortened hash of settings that identify an evaluation."""
     payload = canonical_json(scientific_config(config))
     digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
     return digest[:length]
 
 
 def git_sha(repo_root: Path = REPO_ROOT) -> str:
+    """Return the checkout revision, or a fallback when Git is unavailable."""
     try:
         out = subprocess.run(
             ["git", "-C", str(repo_root), "rev-parse", "HEAD"],
@@ -87,6 +85,7 @@ def git_sha(repo_root: Path = REPO_ROOT) -> str:
 
 
 def library_versions() -> Dict[str, str]:
+    """Collect available Python and numerical-library versions for the run manifest."""
     versions: Dict[str, str] = {"python": platform.python_version()}
     for name in ("numpy", "sklearn", "scipy", "torch", "pandas"):
         try:
@@ -136,6 +135,7 @@ class Manifest:
 
 
 def write_json(payload: Any, path: Path | str) -> Path:
+    """Write a JSON artifact, creating its parent directory if needed."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as handle:

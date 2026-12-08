@@ -1,41 +1,6 @@
-# Identity-sensitivity curve: nested leave-one-cluster-out at six thresholds.
-#
-# This is the direct answer to R2/R3 #2 -- "it was not described how the training
-# data was split ... which should ideally be done with respect to a sequence
-# similarity threshold". Rather than defend one threshold, report the whole
-# range: performance as a function of how much sequence similarity the fold is
-# allowed to leave in training.
-#
-# Grouping is `cluster`, not `cluster+orthogroup`, and that is the point. The
-# union used by logistic_esmc600m_loogo.yaml is orthogroup-dominated -- across
-# 0.95 -> 0.50 it moves the partition by five groups (54 -> 49) and never changes
-# the largest component -- so a curve on those folds would be flat because the
-# folds do not respond to the threshold, which is not the same claim. LOOGO
-# answers "no characterized ortholog"; this config answers "no close homolog",
-# and the two are reported separately.
-#
-# Every threshold is an independently hashed run with its own results directory;
-# `identity_curve.tsv` in the results root indexes them. Nothing is selected on
-# the curve; layer and classifier parameters stay fixed in every run.
-#
-# Component structure at each threshold, on the n=337 population this config
-# actually evaluates (data/ml/eval/cluster_threshold_scan_n337.json):
-# 0.95 -> 294 groups, largest 6 (1.8%); 0.90 -> 269, 8 (2.4%);
-# 0.80 -> 217, 17 (5.0%); 0.70 -> 176, 21 (6.2%); 0.60 -> 137, 53 (15.7%);
-# 0.50 -> 89, 65 (19.3%). No threshold trips the max_component_fraction guard.
-#
-# Note `run.py scan` reports a *different* table: it calls load_dataset without a
-# holdout argument, so it takes the default 'exclude' and scans 309 sequences.
-# Use the n337 file above for anything describing this curve.
-#
-# Read the low end with care: at 0.50 only 89 groups remain and 42 are
-# singletons, so per-fold sd is noisy and more labels fall below the positive
-# floor inside folds. Those are recorded per run (spec E8), not silently dropped.
-#
-# Run detached -- six nested LOCO runs is many hours:
-# code/utils/run_detached.sh pid_curve \
-#   python code/ml/run.py evaluate \
-#   --config code/ml/configs/logistic_esmc600m_loco_pid_curve.yaml
+# Sequence-identity sensitivity with fixed estimator parameters.
+# Each identity threshold has an independent cluster partition and run hash;
+# the curve is descriptive and does not select the estimator.
 
 data:
   db: data/database/BAHDv8.pfam.og.json

@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""
-train_function_classifier.py
+"""Train and export classifiers using the earlier pickle-based workflow.
 
 Streamlined v12 classifier training script.
 

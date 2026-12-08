@@ -1,23 +1,5 @@
-# Embedding kNN baseline, leave-one-OG-out.
-#
-# Identical to logistic_esmc600m_loogo.yaml in every respect except the model
-# family. That is the point: the nearest-neighbour baseline has to run on the
-# same enzymes, the same embeddings and the same folds as the classifier, or the
-# comparison R2/R3 #3 asks for is not a comparison. The fold hash in the two
-# manifests must match; if it does not, something drifted and neither number is
-# usable.
-#
-# This is the *embedding* neighbour arm. The *sequence* neighbour arm is
-# code/ml/transfer_baseline.py (MMseqs2 identity), which needs no training and
-# is not run through this harness. Both are needed: if only sequence-NN is
-# competitive the story is about homology specifically, whereas if embedding-kNN
-# is competitive too the story is about nearest-neighbour methods in general.
-#
-# The representation and neighbour rule are fixed before this comparison:
-# layer 35, five cosine neighbours, distance weighting. No inner fold is needed.
-#
-# Run:
-# python code/ml/run.py evaluate --config code/ml/configs/knn_esmc600m_loogo.yaml
+# Fixed ESMC-600M cosine-neighbor baseline on the shared LOUGO@70 folds.
+# Compare on the same population, features and folds as the logistic arm.
 
 evaluation:
   regime: lougo_70_pid

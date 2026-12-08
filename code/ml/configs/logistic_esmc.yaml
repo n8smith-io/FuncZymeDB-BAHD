@@ -1,10 +1,5 @@
-# FuncPred-AI: logistic regression on ESMC embeddings, leave-one-cluster-out.
-#
-# One config file per reported result. The config hash names the results
-# directory, so every figure and table traces to exactly one run.
-#
-# Run:
-# python code/ml/run.py evaluate --config code/ml/configs/logistic_esmc.yaml
+# Fixed ESMC logistic benchmark with sequence-cluster holdout.
+# Earlier configuration without a primary model-selection role.
 
 data:
   db: data/database/BAHDv8.pfam.og.json

@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""
-Ad hoc high-confidence FuncPred-AI test-set hit-rate summary.
+"""Summarize high-confidence calls in the saved FuncPred-AI test-set results.
 
-This is a narrow copy/adaptation of compare_og_vs_ai_test_set.py for the
-manuscript text asking how the acceptor-class top3 hit rate changes when
-FuncPred-AI predictions are filtered by a top1 probability threshold.
+This is an optional descriptive analysis of earlier prediction tables, not a
+primary grouped benchmark or a model selection procedure.
 """
 
 from __future__ import annotations

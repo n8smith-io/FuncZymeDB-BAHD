@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-summary_figure_stats.py
-
-Assemble the endpoint-summary numbers, one row per reported arm in the endpoint
+"""Assemble the endpoint-summary numbers, one row per reported arm in the endpoint
 panel: five metrics per arm, the pinned reference broken out by empirical
 label-support quantiles, and a label-distance breakout by empirical percent-
 identity quantiles.
@@ -26,8 +23,8 @@ ten and averages within the draw. The sample SD across seeds is reported
 separately, per metric, as `seed_sd` -- the stability number the acceptance
 gate bounds, not an interval, and never plotted as one.
 
-All metrics read the direct out-of-fold score field, per the charter's
-2026-08-08 amendment. The resampling unit is the persisted union group
+All rank metrics read the direct out-of-fold score field. The resampling unit
+is the persisted union group
 (`groups.tsv`), so every interval and every paired difference resamples the 52
 LOUGO@70 groups, not the 337 enzymes -- enzymes inside one group are not
 independent.

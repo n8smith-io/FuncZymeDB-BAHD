@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-generate_function_and_residue_logits.py
-
-Generate function and residue logits for all structures in a directory. Expects each FASTA ID subdirectory to contain a
+"""Generate function and residue logits for all structures in a directory. Expects each FASTA ID subdirectory to contain a
 `structure_file/` folder with one PDB file and writes function tokens, logits,
 and summary statistics into an `esm_out/` folder alongside a run log.
 

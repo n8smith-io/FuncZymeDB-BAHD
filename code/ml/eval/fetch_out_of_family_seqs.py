@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""
-fetch_out_of_family_seqs.py
+"""Retrieve and record a new out-of-family control panel.
 
 Assemble an out-of-family (OOF) evaluation panel for FuncPred-AI from UniProt,
 plus a composition-matched shuffled null.

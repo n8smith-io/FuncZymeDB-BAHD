@@ -1,6 +1,5 @@
-# Leave-one-cluster-out, ESMC-600M, at one fixed operating point.
-#
-# python code/ml/run.py evaluate --config code/ml/configs/logistic_esmc600m_loco.yaml
+# Fixed ESMC-600M logistic benchmark with sequence-cluster holdout.
+# Uses sequence clusters without the additional orthogroup union.
 
 data:
   db: data/database/BAHDv8.pfam.og.json

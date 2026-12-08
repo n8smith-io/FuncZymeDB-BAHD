@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-generate_structure_embeddings.py
-
-Generate ESM feature objects from structure files.
+"""Generate ESM feature objects from structure files.
 For each FASTA ID folder under --structures_dir, this script reads one PDB from
 `structure_file/` and saves per-residue embedding features under
 `esm_out_embeddings/`.

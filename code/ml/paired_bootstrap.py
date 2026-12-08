@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-paired_bootstrap.py
-
-Paired group-bootstrap intervals for a method difference, computed from saved
+"""Paired group-bootstrap intervals for a method difference, computed from saved
 out-of-fold score matrices.
 
 Nothing is refit here. Both arms already exist on disk as full score matrices
@@ -68,7 +65,7 @@ def load_scores(path: Path, score_field: str = "auto") -> Dict[str, Any]:
     if missing:
         raise SystemExit(f"{path} is missing arrays: {sorted(missing)}")
     if score_field == "auto":
-        # Charter amendment 2026-08-08: paired comparisons are rank-based, so
+        # Paired comparisons are rank-based, so
         # they read the direct out-of-fold scores. ``y_report`` carries
         # fold-local Platt intercepts that are not on one scale across the 52
         # outer folds, which reorders rows from different folds. Ask for it

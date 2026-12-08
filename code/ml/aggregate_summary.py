@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""
-aggregate_summary.py
+"""Summarize the older pickle-based benchmark and render its comparison panels.
 
 Produce:
 1) one condensed TSV focused on train vs test donor/acceptor AP+AUROC

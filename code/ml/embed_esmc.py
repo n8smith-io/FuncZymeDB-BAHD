@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-embed_esmc.py
-
-Generate the all-layer, mean-pooled ESMC embedding cache the layer sweep needs.
+"""Generate the all-layer, mean-pooled ESMC embedding cache the layer sweep needs.
 
 Writes an `features.EmbeddingCache` npz of shape (n_sequences, n_layers, d).
 Mean pooling happens **here**, not in the model call: the local OSS
@@ -308,7 +305,7 @@ def select_shard(
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.split("\n")[3])
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--fasta", required=True)
     parser.add_argument("--out", required=True)
     parser.add_argument(

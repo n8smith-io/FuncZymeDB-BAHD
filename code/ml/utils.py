@@ -1,3 +1,10 @@
+"""Shared data, feature and evaluation helpers for the pickle-based workflow.
+
+These utilities support the earlier cache and training formats. For the
+configuration-driven grouped benchmark, use data.py, features.py, models.py
+and evaluation.py.
+"""
+
 from __future__ import annotations
 
 import concurrent.futures

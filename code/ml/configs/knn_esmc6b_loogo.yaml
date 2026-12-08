@@ -1,30 +1,4 @@
-# Embedding kNN baseline on ESMC-6B, leave-one-OG-out.
-#
-# The ESMC-6B counterpart of knn_esmc600m_loogo.yaml, and a gap in the required
-# comparison set: charter section 7 names kNN as a required arm, and the
-# logistic family is evaluated on both representations, so the neighbour
-# baseline has to be available on both as well. Without this run, any
-# 600M-vs-6B statement about the neighbour arm rests on one representation.
-#
-# Identical to the 600M kNN config in every respect except the cache and the
-# pinned layer. Same 337 enzymes, same label nodes, same 52 persisted union
-# groups; the fold hash in the two manifests must match.
-#
-# LAYER: index 79, the final cached layer, which is what charter section 7
-# requires of every arm in the comparison set that does not search the layer.
-# It comes from the published ESMC pipeline and predates any LOUGO@70 result.
-#
-# Expect this arm to look weak, and do not repair it here. The dense scan in
-# data/ml/eval/knn_grid_esmc_6b.tsv puts the co-primary (class + superclass)
-# mean at 0.118 for this pinned point against 0.196 at layer 75 with k=10 --
-# ESMC-6B's last few layers fall off a cliff that ESMC-600M's do not. That gap
-# is the price of the pre-declaration, it is a reportable result, and
-# knn_esmc6b_loogo_max.yaml is the selection-ineligible ceiling that measures
-# it. Reading layer 75 into *this* config would be selection on the reported
-# folds and is forbidden.
-#
-# Run:
-# python code/ml/run.py evaluate --config code/ml/configs/knn_esmc6b_loogo.yaml
+# Fixed ESMC-6B cosine-neighbor baseline on the shared LOUGO@70 folds.
 
 evaluation:
   regime: lougo_70_pid

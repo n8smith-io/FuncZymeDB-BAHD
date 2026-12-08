@@ -1,20 +1,14 @@
 #!/usr/bin/env python3
-"""
-models.py
+"""Build the estimator pipelines used by the grouped evaluation harness.
 
-Pipeline factory and hyperparameter grids, one registry entry per model family.
+Each registry entry defines a model family, a pipeline with feature selection
+and standardization, and a parameter grid. Fold-local fitting keeps learned
+preprocessing separate from test data. Layer selection identifies a fixed
+representation, rather than an independently tuned choice for every label.
 
-Every estimator is a Pipeline of ``[LayerSelector, StandardScaler, clf]``. The
-selector keeps a representation fixed while scaling and fitting happen inside
-each fold.  Transformer depth is deliberately *not* an inner-CV parameter: one
-evaluation config represents one layer (or one declared concatenation).
-
-``class_weight='balanced'`` is deliberately absent and not searchable (spec M4).
-Balanced weighting pushes predicted probabilities away from the prior, which
-calibration then partially undoes -- the two mechanisms fight. Corrected
-conventional Platt is the selected LR deployment's calibration procedure;
-non-LR calibration remains a family-specific diagnostic. Ranking metrics (AUPR) use direct OOF scores and are
-threshold-free and unaffected.
+The benchmark does not use class-balanced estimator weights. Direct scores are
+used for rank metrics; calibration and its diagnostics are handled separately
+in calibration.py.
 """
 
 from __future__ import annotations
@@ -140,6 +134,7 @@ def knn(**_: Any) -> ModelSpec:
 
 
 def random_forest(random_state: int = DEFAULT_RANDOM_STATE) -> ModelSpec:
+    """Build the random-forest pipeline and its declared parameter grid."""
     return ModelSpec(
         name="random_forest",
         pipeline=_pipeline(
@@ -153,6 +148,7 @@ def random_forest(random_state: int = DEFAULT_RANDOM_STATE) -> ModelSpec:
 
 
 def svm(random_state: int = DEFAULT_RANDOM_STATE) -> ModelSpec:
+    """Build the probabilistic RBF support-vector classifier and search grid."""
     return ModelSpec(
         name="svm",
         pipeline=_pipeline(
@@ -163,6 +159,7 @@ def svm(random_state: int = DEFAULT_RANDOM_STATE) -> ModelSpec:
 
 
 def mlp(random_state: int = DEFAULT_RANDOM_STATE) -> ModelSpec:
+    """Build an independent-head neural-network classifier specification."""
     return ModelSpec(
         name="mlp",
         pipeline=_pipeline(
@@ -201,6 +198,7 @@ REGISTRY = {
 
 
 def build_model(name: str, *, random_state: int = DEFAULT_RANDOM_STATE) -> ModelSpec:
+    """Create a fresh model specification from the registry by family name."""
     if name not in REGISTRY:
         raise KeyError(
             f"Unknown model family {name!r}. Registered: {sorted(REGISTRY)}"
@@ -209,6 +207,7 @@ def build_model(name: str, *, random_state: int = DEFAULT_RANDOM_STATE) -> Model
 
 
 def available() -> List[str]:
+    """Return the registered model-family names in sorted order."""
     return sorted(REGISTRY)
 
 

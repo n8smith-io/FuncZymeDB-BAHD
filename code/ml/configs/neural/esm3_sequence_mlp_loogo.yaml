@@ -1,3 +1,5 @@
+# Sequence-only ESM3 neural representation sensitivity; not selection-eligible.
+
 evaluation:
   regime: lougo_70_pid
   role: sensitivity

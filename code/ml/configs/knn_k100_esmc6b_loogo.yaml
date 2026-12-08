@@ -1,15 +1,5 @@
-# Embedding kNN at the published ESMC protocol's k, ESMC-6B, leave-one-OG-out.
-#
-# The ESMC-6B counterpart of knn_k100_esmc600m_loogo.yaml. Read the two
-# together: the depth claim in the ESMC report is about the representation, so
-# replicating their k on only one of the two representations would leave open
-# the possibility that the disagreement is a model-size artifact.
-#
-# Same reasoning and same selection-ineligible marking as the 600M config. The
-# pinned layer is 79, the final cached layer, per charter section 7.
-#
-# Run:
-# python code/ml/run.py evaluate --config code/ml/configs/knn_k100_esmc6b_loogo.yaml
+# ESMC-6B cosine-neighbor sensitivity using the reference protocol neighborhood size.
+# Reported as a non-selection-eligible baseline on the shared folds.
 
 evaluation:
   regime: lougo_70_pid

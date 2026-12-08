@@ -1,30 +1,5 @@
-# Embedding kNN at the published ESMC protocol's k, ESMC-600M, leave-one-OG-out.
-#
-# The ESMC report profiles representation depth by k-nearest-neighbour accuracy
-# on EC class at k=100. Our declared neighbour arm uses k=5. This config runs
-# their k on our benchmark so the comparison to their figure is a measurement
-# rather than an argument, and so the cost of the difference is quoted with a
-# group-bootstrap interval like every other arm.
-#
-# k=100 is external to these folds -- it comes from the published protocol, not
-# from our response surface -- so nothing here is selection on the evaluation
-# data. It is nevertheless marked selection-ineligible, because its purpose is
-# comparability with the ESMC report and not candidacy for deployment. That is
-# a statement about intent, declared before the run, not a verdict on the
-# result.
-#
-# WHAT TO EXPECT, AND WHY IT IS NOT A CRITICISM OF THE ESMC REPORT. k does not
-# transfer across reference-set sizes; the neighbourhood *fraction* is what
-# matters. Their k=100 is a small local neighbourhood of a large reference
-# database. Here the training partition holds 261-336 enzymes, so k=100 is
-# roughly a third of it, and for an acceptor node carrying 5-30 positives the
-# vote is swamped by negatives and the score collapses toward the prior. The
-# dense scan (data/ml/eval/knn_grid_esmc_600m.tsv) measures the damage as -31%
-# class, -22% superclass, -23% pathway and only -1% donor -- the exception
-# being the one endpoint that is close to balanced.
-#
-# Run:
-# python code/ml/run.py evaluate --config code/ml/configs/knn_k100_esmc600m_loogo.yaml
+# ESMC-600M cosine-neighbor sensitivity using the reference protocol neighborhood size.
+# Reported as a non-selection-eligible baseline on the shared folds.
 
 evaluation:
   regime: lougo_70_pid

@@ -1,38 +1,10 @@
 #!/usr/bin/env python3
-"""Would unbounded similarity transfer have made the same calls on the
-previously validated enzymes?
+"""Review the saved FuncPred-OG validation results against unrestricted neighbors.
 
-The published FuncPred-OG validation selected its candidates under the
-orthogroup bound: a query was mapped to a reference-anchored OG, and the
-characterized enzymes *in that OG* were returned as the ranked evidence.  The
-revision's matched contrast finds that the bound does not improve transfer, so a
-fair question is whether demoting it would have changed those published calls.
-
-This script answers that question retrospectively.  It does **not** revisit how
-the candidates were chosen -- they were chosen under the prior study's
-assumption, which is a fact about the timeline and is not editable.  It asks the
-narrow question: for each already-validated query, is the globally nearest
-characterized donor the same enzyme (or does it carry the same labels) as the
-nearest *same-OG* characterized donor?
-
-Two readouts, matching the two the charter declares for transfer:
-
-* **best-enzyme** -- the single highest-identity eligible donor and its labels.
-  This is the readout the deployed FuncPred-OG page actually shows.
-* **labelwise nearest-positive** -- per label, the highest identity among
-  eligible donors carrying it; the top-scoring label per level is reported.
-  This is the continuous rule the charter uses for the matched comparison.
-
-An arm abstains when no eligible donor clears the pinned coverage floor.
-Abstention is a coverage outcome, not a wrong label.
-
-Outputs
--------
-data/ml/eval/prior_validation_recheck.tsv
-    One row per query and arm.
-data/ml/eval/prior_validation_recheck.json
-    Per-query detail, the observed activity each call is checked against, and
-    full provenance.
+This retrospective analysis compares the previously validated queries with
+their recorded orthogroup-restricted and unrestricted transfer predictions.
+It does not change the historical candidate records or rerun the experimental
+validation. Report one row per query and arm plus the detailed provenance.
 """
 
 from __future__ import annotations

@@ -1,37 +1,15 @@
 #!/usr/bin/env python3
-"""
-reaggregate.py
+"""Recompute previously saved evaluation reports without refitting models.
 
-Rebuild ``charter_report`` in existing result directories from the stored
-prediction artifacts, without refitting anything.
+Read the stored predictions, reportable-label masks and group assignments in
+a run directory. Direct out-of-fold scores supply discrimination and ranking
+metrics; independently calibrated scores supply the calibration and threshold
+diagnostics. Hierarchical metrics expand thresholded sets only for scoring.
 
-Why this exists. The charter's 2026-08-08 amendment assigns every rank-based
-and threshold-free endpoint metric (per-node AP, macro/micro/weighted AUPR,
-AUROC, ranking at k) to the *direct* out-of-fold scores, and keeps the
-cross-fitted calibrated branch for Brier, ECE and reliability,
-threshold/coverage/selective-performance curves, and declared-threshold MCC.
-Hierarchical PRF uses metric-only ancestor expansion after thresholding. Runs
-completed before ``run.py`` was
-brought in line computed their endpoints from ``y_report``. Under LOUGO@70 the
-52 fold-local Platt intercepts are not on a common scale, so pooling them
-reorders rows across folds and can invert discrimination the raw scores have --
-on the frozen ESMC-600M arm, class-level macro AUROC reads 0.715 from
-``y_score`` and 0.139 from ``y_report``.
-
-Every input this needs is already persisted: ``predictions_<task>.npz`` holds
-truth, raw scores, calibrated scores and the reportable-node mask, and
-``groups.tsv`` holds the bootstrap resampling unit. Nothing is refit, so the
-rebuilt numbers describe exactly the models that were already evaluated.
-
-The calibrated-branch calibration summary, observed hierarchy-violation
-diagnostic, and metric-only hierarchical PRF are recomputed from those saved
-arrays. A bootstrap interval requires running this utility with the declared
-number of bootstrap draws; it is not reconstructed from a point estimate.
-
-Usage:
-  python code/ml/reaggregate.py --all
-  python code/ml/reaggregate.py --run-dir data/ml/results/3c69acd2cc96
-  python code/ml/reaggregate.py --all --no-bootstrap        # fast preview
+The report retains the existing `charter_report` field name for compatibility.
+Bootstrap intervals must be calculated from the saved predictions and groups,
+not inferred from point estimates. The --no-bootstrap option gives a point
+estimate preview.
 """
 from __future__ import annotations
 
