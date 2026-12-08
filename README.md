@@ -2,6 +2,8 @@
 
 FuncZymeDB-BAHD links experimentally characterized BAHD acyltransferases to their substrates, protein sequences and source publications. It includes the curated database, two approaches to function prediction (FuncPred-OG and FuncPred-AI), and the analyses that support the accompanying manuscript.
 
+The profile, reference sequences, labels and fitted models here are specific to BAHDs. To build a database for another enzyme family, start with the blank tables and workflow guides in the [FuncZymeDB template](https://github.com/n8smith-io/FuncZymeDB).
+
 ## Start here
 
 | If you want to… | Start with… |
@@ -13,8 +15,6 @@ FuncZymeDB-BAHD links experimentally characterized BAHD acyltransferases to thei
 | Reproduce the manuscript figures and tables | [Manuscript reproduction](code/viz/README.md) |
 
 The activity table contains publication-specific records, so several entries may describe the same enzyme or sequence. Compounds are reconciled across records and can serve as donors, acceptors or products in different reactions. See the database guide for the record identifiers and sequence links.
-
-For another enzyme family, use the [FuncZymeDB template](https://github.com/n8smith-io/FuncZymeDB) and [starter tables](data/database/templates/FZ-YourEnz/README.md). The family profile, reference sequences, labels and fitted models in this repository are specific to BAHDs.
 
 ## Repository layout
 
