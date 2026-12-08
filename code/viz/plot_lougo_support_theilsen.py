@@ -166,6 +166,9 @@ def draw_panel(ax, points, n_bootstrap):
                        marker=marker, facecolors=color if filled else 'none',
                        edgecolors=color, linewidths=.8, alpha=.8, zorder=3)
         trend = _model_class_size_trend(points, method)
+        # Labels share enzymes and can co-occur; report descriptive estimates.
+        trend = {key: trend[key] for key in
+                 ('test', 'x_transform', 'n', 'rho', 'slope_test', 'slope', 'intercept')}
         stats.append(dict(evaluation=points.evaluation.iloc[0], method=method,
                           endpoints='superclass + donor', **trend))
         x = np.log10(sub.class_size.to_numpy())
@@ -180,9 +183,7 @@ def draw_panel(ax, points, n_bootstrap):
         ax.plot(x_line, lo, color=color, ls=LINE_STYLES[index], lw=.5, alpha=.4)
         ax.plot(x_line, hi, color=color, ls=LINE_STYLES[index], lw=.5, alpha=.4)
         annotations.append(
-            f"{name}: slope={trend['slope']:.2f} "
-            f"[{trend['slope_low_95']:.2f}, {trend['slope_high_95']:.2f}], "
-            f"ρ={trend['rho']:.2f}, p={trend['p_value']:.3g}")
+            f"{name}: slope = {trend['slope']:.2f}, ρ = {trend['rho']:.2f}")
     ax.text(.02, .97, '\n'.join(annotations), transform=ax.transAxes,
             ha='left', va='top', linespacing=1.35,
             bbox=dict(facecolor='white', edgecolor='none', alpha=.9, pad=3), zorder=5)
@@ -286,10 +287,9 @@ def main():
         f'{SEQUENCE_NN_CAPTION} '
         'Lines are Theil–Sen fits pooled across both endpoints. All five methods have 95% '
         f'pointwise percentile trend bands from {args.n_bootstrap:,} paired label-bootstrap draws'
-        '. These are fitted-trend '
-        'intervals, rather than union-group performance intervals. Annotations give slopes '
-        '(AP per tenfold increase in positives), analytical 95% slope intervals in brackets, '
-        'Spearman ρ, and unadjusted Spearman p values. Label frequency, endpoint and '
+        '. Annotations give slopes (AP per tenfold increase in positives). '
+        'Spearman’s ρ describes the rank correlation between positive enzyme count and per-label AP. '
+        'Label frequency, endpoint and '
         'prevalence vary together.'
 
     )
@@ -311,8 +311,6 @@ def main():
         fit_population='Pooled donor and acceptor superclass labels; descriptive association',
         endpoint_label_counts=points.groupby('endpoint').label.nunique().to_dict(),
         interval='95% pointwise percentile label-bootstrap fitted-trend intervals for all five methods; not group-bootstrap performance CIs',
-        slope_interval='Analytical 95% Theil–Sen slope interval from scipy.stats.theilslopes',
-        p_value='Two-sided unadjusted Spearman correlation test, not a slope test',
         n_bootstrap=args.n_bootstrap, seed=0, styles=SUPPORT_STYLES,
         sequence_nn_pid_params=nn_parameters)
     MS.save(fig, out, metadata, caption, sources=sorted(sources))

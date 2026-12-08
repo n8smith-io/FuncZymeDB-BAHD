@@ -67,7 +67,6 @@ ALIASES = {
     "5A_Clades": PID, "5B_Orthogroups": PID, "6B_tested_substrates": {"Protein": "Proten"},
 }
 
-# File 4 retains its original rich-text caption.
 CAPTIONS = {
     1: ("BAHD activities, compounds, and reactions. (A) Fully curated dataset of BAHD activities. "
         "(B) Reconciled BAHD compounds with synonyms, substrate and product roles, PubChem CID, InChIKey, "
@@ -83,31 +82,39 @@ CAPTIONS = {
         "identifier chosen for their identical protein sequence before filtering. Rows marked "
         "‘Passed’ contribute one redundant entry each to (A)."),
     3: ("Unique acceptors associated exclusively with Phytozome 14 BAHD entries lacking a retained "
-        "BAHD sequence, with corresponding enzyme-entry counts, IDs, and species."),
+        "BAHD sequence, with corresponding enzyme-entry counts, IDs, and species. Entries without a "
+        "retained BAHD sequence include entries without a linked protein and those whose protein did "
+        "not pass the PF02458 filter."),
+    4: ("Species used for orthogroup inference and species represented in the curated activity data, "
+        "with taxonomic lineages. (A) Reference proteomes used for orthogroup inference. "
+        "(B) Species represented in the reference proteomes or the curated FZ-BAHD activity data."),
     5: ("Pairwise sequence identity and functional overlap of BAHD clades (A) and orthologous groups (B). "
         "Mean identity is the fraction of identical aligned residues, averaged over unordered pairs with "
         "a reported MMseqs2 alignment. The higher identity was used when both directions were reported. "
-        "Contributing and possible pair counts are given separately. Acceptor and donor overlap are mean "
-        "pairwise Jaccard similarities among characterized enzymes, from 0 (no shared annotations) to "
+        "Contributing and possible pair counts are given separately. Acceptor-category and donor-type overlap are mean "
+        "pairwise Jaccard similarities based on the 337 unique characterized BAHD sequences and their Figure 3 annotations, from 0 (no shared annotations) to "
         "1 (identical sets). The scatterplots show characterized-enzyme identity and acceptor overlap "
-        "with a linear fit and Pearson correlation. (C) Orthogroups plotted in Figure 4C. "
+        "with one point per group. P is from the two-sided t test of zero regression slope. (C) Orthogroups plotted in Figure 4C. "
         "(D) Orthogroups without a measured identity."),
-    6: ("Information on tested enzymes. (A) Gene identifiers, coding sequences, and cloning primer names. "
+    6: ("OG-guided validation: tested enzymes, primers, substrate combinations and orthology-based predictions. "
+        "(A) Gene identifiers, coding sequences, and cloning primer names. "
         "(B) Tested substrate combinations, retention times, precursor and quantifier ions, and ionization "
         "modes. N.D., not detected. (C) Orthology-based substrate prediction for Solyc12g010980. "
         "(D) Solyc02g093180. (E) GRMZM2G095327. (F) OS10G35950. Predictions report FuncPred-OG "
         "MMseqs2 assignments and characterized hits for the translated coding sequences."),
     7: ("Benchmark performance and the relationship between label frequency and average precision. "
-        "(A) Differences in held-out average precision (AP) between methods, with paired 95% intervals "
-        "from resampling the held-out union groups. (B) Performance estimates and intervals for the "
-        "donor-type and acceptor-superclass benchmarks in Supplementary Figures 4 and 5. "
+        "(A) Model-minus-baseline differences in held-out macro-AP and acceptor-superclass micro-AP "
+        "under LOUGO@70, with unadjusted paired 95% percentile intervals. "
+        "(B) Donor-type macro-AP and acceptor-superclass macro-AP and micro-AP estimates with marginal "
+        "95% percentile intervals for Supplementary Figures 4 and 5. Both tables use 20,000 "
+        "bootstrap resamples of the 52 union groups. "
         "(C) Number and fraction of bootstrap draws in which each label had both positive and negative "
-        "enzymes and contributed to macro AP. (D) Points in Supplementary Figure 7. Each row gives "
+        "enzymes and contributed to macro-AP. (D) Points in Supplementary Figure 7. Each row gives "
         "the positive enzyme count and held-out AP for one label and method under leave-one-union-group-out "
-        "evaluation at 70% identity or leave-one-enzyme-out evaluation. (E) Theil–Sen slopes and 95% slope "
-        "intervals for AP per tenfold increase in positive count, with Spearman correlations and unadjusted "
-        "P values. Fits pool donor types and acceptor superclasses within each method and evaluation. "
-        "(F) Numerical checks of bootstrap estimates against direct recalculation. "
+        "evaluation (LOUGO@70) or leave-one-enzyme-out cross-validation (LOOCV). (E) Theil–Sen slopes for AP per "
+        "tenfold increase in positive count, with Spearman rank correlations between positive enzyme count "
+        "and per-label AP. Fits pool donor types and acceptor superclasses within each method and evaluation. "
+        "(F) Numerical checks of the bootstrap implementation against direct recalculation. "
         "(G) Definitions of benchmark metrics, paired differences and intervals."),
     8: ("FuncPred-AI predictions, enzyme selection and assay results. (A) Original candidate review for "
         "orthogroups (OGs) without characterized members. The saved view applies sequence and structure "
@@ -118,6 +125,8 @@ CAPTIONS = {
         "(C) Calibrated donor and acceptor scores for reference proteins and eligibility for review. "
         "(D) The eight selected enzymes and the donor and acceptor panels chosen for testing. "
         "(E) Donor-type outcomes. (F) Acceptor-superclass outcomes, including follow-up assays. "
+        "Calibrated scores rank substrate labels; supported activity and prior occurrence in the OG "
+        "are recorded separately. Earlier evidence calls are retained for provenance. "
         "(G) Substrates and ions for the Figure 6 chromatograms. (H) Evidence supporting the assay calls. "
         "(I) Label-specific Platt calibration parameters. (J) Coverage by species in Supplementary Figure 9. "
         "Identical protein sequences count once per species. The stage3 columns give the final, mutually "
@@ -193,6 +202,124 @@ def style_new_sheet(sheet):
             sheet.row_dimensions[cell.row].height = min(409, 16 * max(1, len(wrap(str(cell.value), 90))))
 
 
+def update_column_labels(sheet, columns, labels):
+    for header in sheet[1]:
+        if header.value in columns:
+            for (cell,) in sheet.iter_rows(min_row=2, min_col=header.column, max_col=header.column):
+                if cell.value in labels:
+                    cell.value = labels[cell.value]
+
+
+def rename_headers(sheet, names):
+    for cell in sheet[1]:
+        if cell.value in names:
+            cell.value = names[cell.value]
+            dim = sheet.column_dimensions[cell.column_letter]
+            dim.width = max(dim.width, min(65, len(cell.value) + 2))
+
+
+BENCHMARK_METRICS = {"macro_aupr": "macro-AP", "micro_aupr": "micro-AP",
+                     "macro-AP": "macro-AP", "micro-AP": "micro-AP"}
+BENCHMARK_CALCULATIONS = (
+    ("AP", "Non-interpolated average precision (sklearn.metrics.average_precision_score) "
+           "calculated from pooled held-out predictions."),
+    ("macro-AP", "Unweighted mean of per-label AP for donor types or acceptor superclasses. "
+                 "Within each bootstrap draw, include only labels with both positive and negative "
+                 "enzymes; use the same labels for every method."),
+    ("micro-AP", "Pool all evaluated enzyme–label pairs for acceptor superclasses within the "
+                 "same resampled groups."),
+    ("prevalence", "Positive enzyme fraction for a label; mean positive fraction across evaluable "
+                   "labels for macro-AP, or positive fraction across pooled pairs for micro-AP."),
+    ("group bootstrap", "20,000 resamples of 52 union groups with replacement. Each enzyme receives "
+                        "a weight equal to the number of times its group is sampled. The same draws "
+                        "are used for all methods and endpoints."),
+    ("difference", "Model AP minus baseline AP within the same bootstrap draw, metric and endpoint."),
+    ("marginal 95% interval", "2.5th and 97.5th percentiles of the metric's bootstrap distribution."),
+    ("paired 95% interval", "2.5th and 97.5th percentiles of finite within-draw AP differences "
+                           "(linear quantiles); unadjusted for multiple comparisons."),
+    ("ci_excludes_zero", "ci_lower > 0 or ci_upper < 0."),
+    ("macro-AP comparisons", "Eight models against four similarity baselines for donor type and "
+                             "acceptor superclass."),
+    ("micro-AP comparisons", "Eight models against four similarity baselines for acceptor superclass."),
+    ("ten seeds", "For random forests and MLPs, average seed-specific AP within each draw "
+                  "before subtracting baseline AP."),
+    ("label support", "Number of positive enzymes per label. Theil–Sen fits use the log10 of this "
+                      "count; Spearman rank correlations describe the association with per-label AP. "
+                      "Fits pool both endpoints within each method and evaluation scheme. "
+                      "Figure trend bands use 2,000 paired label-bootstrap draws."),
+    ("method identifiers", "Method and baseline columns use display names. The method_id and "
+                           "baseline_id columns preserve the original analysis registry identifiers."),
+)
+
+
+def align_benchmark_language(book):
+    """Limit the manuscript workbook to reported AP metrics, leaving analysis TSVs intact."""
+    for name in ("7A_Paired_AP", "7B_Benchmark_estimates"):
+        sheet = book[name]
+        metric_col = next(c.column for c in sheet[1] if c.value == "metric")
+        for row in range(sheet.max_row, 1, -1):
+            metric = sheet.cell(row, metric_col)
+            if metric.value not in BENCHMARK_METRICS:
+                sheet.delete_rows(row)
+            else:
+                metric.value = BENCHMARK_METRICS[metric.value]
+        rename_headers(sheet, {"n_nodes": "n_labels", "mean_nodes_per_draw": "mean_labels_per_draw"})
+    rename_headers(book["7C_Label_retention"], {"node": "label"})
+    rename_headers(book["7D_Label_support_AP"], {"aupr": "ap", "class_size": "positive_enzymes",
+                                                "mode": "method"})
+    for name in ("7D_Label_support_AP", "7E_Label_support_trends"):
+        update_column_labels(book[name], {"method"}, {
+            "ESMC-600M logistic (L35, C=0.1)": "ESMC-600M layer 35 LR (C=0.1)",
+            "ESMC-600M kNN (cosine, k=5)": "ESMC-600M layer 35 cosine kNN (k=5)",
+            "ESMC-600M kNN (Euclidean, k=5)": "ESMC-600M layer 35 Euclidean kNN (k=5)",
+            "Foldseek NN (lDDT)": "Foldseek NN (lDDT)",
+            "Foldseek structure NN (lDDT)": "Foldseek NN (lDDT)",
+            "MMseqs2 sequence NN": "MMseqs2 NN",
+        })
+    update_column_labels(book["7E_Label_support_trends"], {"x_transform"},
+                         {"log10(class_size)": "log10(positive_enzymes)"})
+    update_column_labels(book["7E_Label_support_trends"], {"endpoints"},
+                         {"superclass + donor": "acceptor superclass + donor type"})
+    for sheet in book:
+        update_column_labels(sheet, {"endpoint"}, {"superclass": "acceptor superclass", "donor": "donor type"})
+    calc = book["7G_Calculations"]
+    calc.delete_rows(2, calc.max_row - 1)
+    for row in BENCHMARK_CALCULATIONS:
+        calc.append(row)
+
+
+def align_supplement_language(book, number):
+    """Apply manuscript-facing terminology without changing source IDs or measurements."""
+    if number == 3:
+        sheet = book.worksheets[1]
+        rename_headers(sheet, {
+            "Phytozome14_NoSequence_Enzyme_Entry_Count": "Phytozome14_No_Retained_BAHD_Sequence_Entry_Count",
+            "Phytozome14_NoSequence_Enzyme_Entry_IDs": "Phytozome14_No_Retained_BAHD_Sequence_Entry_IDs",
+            "Phytozome14_NoSequence_Species_Count": "Phytozome14_No_Retained_BAHD_Sequence_Species_Count",
+            "Phytozome14_NoSequence_Species": "Phytozome14_No_Retained_BAHD_Sequence_Species",
+            "Exclusive_To_Phytozome14_NoSequence_Entries": "Exclusive_To_Phytozome14_No_Retained_BAHD_Sequence_Entries",
+        })
+    elif number == 5 and "5C_Fig4C_measured" in book:
+        rename_headers(book["5C_Fig4C_measured"], {"y": "plot_y_position"})
+    elif number == 6:
+        rename_headers(book["6B_tested_substrates"], {"Proten": "Protein"})
+    elif number == 7:
+        align_benchmark_language(book)
+    elif number == 8:
+        for name in ("8D_Selected_panel", "8E_Donor_outcomes", "8F_Acceptor_outcomes"):
+            sheet = book[name]
+            update_column_labels(sheet, {"candidate_panel"},
+                                 {"charless_og": "uncharacterized OG", "characterized_og": "characterized OG"})
+            rename_headers(sheet, {"platt_probability": "calibrated_score",
+                                   "counts_as_confirmed_or_probable": "supported_activity"})
+        rename_headers(book["8E_Donor_outcomes"], {"superclass": "donor_type"})
+        rename_headers(book["8I_Calibration"], {"node": "label"})
+        update_column_labels(book["8D_Selected_panel"],
+                             {f"acceptor_superclass_{i}_evidence" for i in (1, 2, 3)},
+                             {"charless_OG_no_characterized_member": "uncharacterized OG",
+                              "OG-known": "recorded in OG", "OG-new": "new to OG"})
+
+
 def format_benchmarks(book):
     import pandas as pd
 
@@ -214,6 +341,13 @@ def format_benchmarks(book):
         sheet.append(list(frame.columns))
         for row in frame.itertuples(index=False, name=None):
             sheet.append(row)
+
+    # Already-formatted workbooks can be bundled again. Keep registry IDs intact.
+    labels = {"MMseqs2 sequence NN": "MMseqs2 NN", "MMseqs2 sequence NN (identity)": "MMseqs2 NN (identity)",
+              "Foldseek structure NN (lDDT)": "Foldseek NN (lDDT)"}
+    for sheet in book:
+        update_column_labels(sheet, {"method", "baseline", "mode", "method_label", "baseline_label"}, labels)
+    align_supplement_language(book, 7)
 
 
 REVIEW_BOOKS = {
@@ -259,6 +393,7 @@ def finish_analysis_book(book, number):
         format_benchmarks(book)
     if number == 8:
         restore_selection_sheets(book)
+        align_supplement_language(book, number)
     for sheet in book:
         if sheet.title != "Legend" and sheet.title not in REVIEW_BOOKS:
             style_new_sheet(sheet)
@@ -377,8 +512,12 @@ def identity_scatterplot(sheet, template, records, key):
         ax.margins(x=.12, y=.16)
         ax.axline((xs[0], fit.intercept + fit.slope * xs[0]), slope=fit.slope, color="orangered",
                   linestyle="--", linewidth=1)
-        ax.text(.025, .98, f"R = {fit.rvalue:.4f}, R² = {fit.rvalue**2:.4f}, p = {fit.pvalue:.4g}",
-                transform=ax.transAxes, ha="left", va="top", fontsize=7.5)
+        summary = f"n = {len(xs)}, R = {fit.rvalue:.4f}, R² = {fit.rvalue**2:.4f}"
+        if fit.stderr > 0:
+            summary += f"\nt({len(xs) - 2}) = {fit.slope / fit.stderr:.3f}, P = {fit.pvalue:.4g}"
+        else:
+            summary += f", P = {fit.pvalue:.4g}"
+        ax.text(.025, .98, summary, transform=ax.transAxes, ha="left", va="top", fontsize=7.5)
     stream = BytesIO()
     fig.savefig(stream, format="png", dpi=150)
     image = Image(stream)
@@ -510,6 +649,7 @@ def format_supplement(number, source, destination):
                 for row in source_tab.values:
                     sheet.append(row)
                 style_new_sheet(sheet)
+            align_supplement_language(book, number)
             set_caption(book, number)
         finally:
             source_book.close()

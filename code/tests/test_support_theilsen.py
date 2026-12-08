@@ -105,8 +105,9 @@ def test_completed_figure_has_two_panels_on_letter_page(tmp_path, monkeypatch):
         assert all(ax.get_title() == '' and len(ax.texts) == 1 for ax in fig.axes)
         from matplotlib.collections import PolyCollection
         for ax in fig.axes:
-            assert ax.texts[0].get_text().count('slope=') == 5
-            assert ax.texts[0].get_text().count('p=') == 5
+            assert ax.texts[0].get_text().count('slope =') == 5
+            assert ax.texts[0].get_text().count('ρ =') == 5
+            assert 'p=' not in ax.texts[0].get_text()
             assert sum(isinstance(c, PolyCollection) for c in ax.collections) == 5
         assert {t.get_text() for t in fig.texts if (t.get_gid() or '').startswith('panel-')} == {'A', 'B'}
         assert metadata['status'] == 'complete' and 'pending completed' not in caption

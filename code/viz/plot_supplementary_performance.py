@@ -50,7 +50,6 @@ METRIC_LABELS = {
     'recall_at_3': 'Recall@3',
     'hit_rate_at_3': 'Hit rate@3',
 }
-TOP3_METRICS = ('precision_at_3', 'recall_at_3', 'hit_rate_at_3')
 RECALL_DESCRIPTION = ('Recall@3 averages the fraction of recorded positive labels recovered in the top three '
                       'predictions for each enzyme with at least one recorded label. ')
 LR = 'ESMC-600M logistic (L35, C=0.1)'
@@ -66,8 +65,8 @@ SHORT = {
     'ESM3 structure embedding LR': 'ESM3 final embedding LR (C=0.1)',
     'ESM3 function-logit LR': 'ESM3 function-logit LR (C=0.1)',
     'ESM3 E + FL logistic': 'ESM3 embedding + logits LR (C=0.1)',
-    'MMseqs2 sequence NN': 'MMseqs2 sequence NN (identity)',
-    'Foldseek structure NN (lDDT)': 'Foldseek structure NN (lDDT)',
+    'MMseqs2 sequence NN': 'MMseqs2 NN (identity)',
+    'Foldseek structure NN (lDDT)': 'Foldseek NN (lDDT)',
 }
 BASELINES = ['MMseqs2 sequence NN', 'Foldseek structure NN (lDDT)', *KNN_OPTIONS]
 # Keep baseline arms together in the displayed method order.
@@ -370,15 +369,12 @@ def render(labels, points, comparisons, metadata, *, combined_pdf=False):
         ax.set_facecolor('none')
         ax.set_ylim(n-.5, -.5)
         ax.set_yticks([])
-        is_ap = metric in ('macro_aupr', 'micro_aupr')
         prevalence = metadata['endpoints'][level]['prevalence']
-        # Donor AP and Precision@1 share a scale. Include prevalence on the AP
-        # axis and round outwards so that every method's full interval fits.
         xmin = np.floor(min(sub.lower.min(), prevalence) * 10) / 10 if level == 'donor' else 0
-        step = .2 if metric in ('recall_at_3', 'hit_rate_at_3') else .1
-        highest = max(sub.upper.max(), prevalence if is_ap else 0)
+        step = .1
+        highest = max(sub.upper.max(), prevalence)
         xmax = min(1., np.ceil(highest / step) * step)
-        if level == 'superclass' and is_ap:
+        if level == 'superclass':
             xmax = max(.4, xmax)
         ax.set_xticks(np.arange(xmin, xmax + .001, step))
         ax.set_xlim(xmin, xmax)
@@ -386,8 +382,7 @@ def render(labels, points, comparisons, metadata, *, combined_pdf=False):
         ax.tick_params(labelsize=8)
         MS.style_axes(ax, 'x')
         ax.axhline(baseline_start-.5, color='#bbbbbb', lw=.6)
-        if is_ap:
-            ax.axvline(prevalence, color='black', lw=.9, ls=(0, (3, 2)))
+        ax.axvline(prevalence, color='black', lw=.9, ls=(0, (3, 2)))
         for y, label in enumerate(labels):
             row = sub[sub.method == label].iloc[0]
             MS.draw_interval(ax, row.lower, row.point, row.upper, y, method_color(label),
@@ -432,51 +427,33 @@ def render(labels, points, comparisons, metadata, *, combined_pdf=False):
             path = OUT.with_name(f'supplementary_figure{number}')
             fig = plt.figure(figsize=(8.5, 11))
             if level == 'superclass':
-                height = 2.20
-                macro_bottom, micro_bottom, ranking_bottom = 7.70, 4.91, 2.12
-                for bottom in (macro_bottom, micro_bottom, ranking_bottom):
+                height = 3.25
+                for letter, metric, bottom in (('A', 'macro_aupr', 6.82), ('B', 'micro_aupr', 2.55)):
+                    fig.text(.45/8.5, (bottom + height + .15)/11, letter, gid=f'panel-{letter}',
+                             fontsize=16, weight='bold', fontstyle='italic')
                     labels_at(fig, bottom, height)
-                fig.text(.45/8.5, 10.11/11, 'A', fontsize=16, weight='bold', fontstyle='italic', gid='panel-A')
-                metric_axis(fig, level, 'macro_aupr', (3.45, macro_bottom, 1.75, height))
-                brackets(fig, level, 'macro_aupr', (5.5, macro_bottom, 2.5, height))
-                fig.text(.45/8.5, 7.32/11, 'B', fontsize=16, weight='bold', fontstyle='italic', gid='panel-B')
-                metric_axis(fig, level, 'micro_aupr', (3.45, micro_bottom, 1.75, height))
-                brackets(fig, level, 'micro_aupr', (5.5, micro_bottom, 2.5, height))
-                for letter, metric, left in zip('CDE', TOP3_METRICS, (3.45, 5.08, 6.71)):
-                    fig.text(left/8.5, 4.53/11, letter, fontsize=16, weight='bold', fontstyle='italic', gid=f'panel-{letter}')
-                    metric_axis(fig, level, metric, (left, ranking_bottom, 1.3, height))
+                    metric_axis(fig, level, metric, (3.45, bottom, 1.75, height))
+                    brackets(fig, level, metric, (5.5, bottom, 2.5, height))
                 footer_top = 1.90
+                panel_description = '(A) Macro average precision (AP). (B) Micro AP. '
             else:
-                labels_at(fig, 6.35, 3.12, wrap_mlp=True)
-                labels_at(fig, 2.2, 3.4)
-                fig.text(.45/8.5, 10.02/11, 'A', fontsize=16, weight='bold', fontstyle='italic', gid='panel-A')
-                metric_axis(fig, level, 'macro_aupr', (2.84, 6.35, 1.25, 3.12))
-                brackets(fig, level, 'macro_aupr', (4.15, 6.35, 3.67, 3.12))
-                fig.text(.45/8.5, 5.82/11, 'B', fontsize=16, weight='bold', fontstyle='italic', gid='panel-B')
-                metric_axis(fig, level, 'precision_at_1', (3.45, 2.2, 4.55, 3.4))
-                footer_top = 1.65
-            # Reserve a bottom caption and align the panel block with primary figures.
-            for ax in fig.axes:
-                pos = ax.get_position()
-                ax.set_position([pos.x0, (0.65 + .985 * pos.y0 * 11) / 11,
-                                 pos.width, .985 * pos.height])
-            for artist in fig.texts:
-                x, y = artist.get_position()
-                artist.set_position((x, (0.65 + .985 * y * 11) / 11))
-            panel_description = (
-                '(A) Macro average precision (AP). (B) Micro AP. (C) Precision@3. (D) Recall@3. (E) Hit rate@3. '
-                + RECALL_DESCRIPTION
-                if level == 'superclass' else '(A) Macro average precision (AP). (B) Precision@1. '
-            )
+                bottom, height = 4.65, 4.2
+                fig.text(.45/8.5, (bottom + height + .55)/11, 'A', gid='panel-A',
+                         fontsize=16, weight='bold', fontstyle='italic')
+                labels_at(fig, bottom, height, wrap_mlp=True)
+                metric_axis(fig, level, 'macro_aupr', (2.84, bottom, 1.25, height))
+                brackets(fig, level, 'macro_aupr', (4.15, bottom, 3.67, height))
+                footer_top = bottom - .65
+                panel_description = '(A) Macro average precision (AP). '
             short_caption = (
                 panel_description + 'All 12 methods were evaluated on 337 enzymes by holding out one union group at a time (52 groups, 70% identity threshold). '
                 f'{SEQUENCE_NN_CAPTION} '
                 'Purple marks ESMC-600M classifiers and rose the ESMC-6B classifier. Orange marks ESM3 classifiers using the final structure-conditioned embedding, function-head logits, or both. Yellow marks nearest-neighbor baselines. '
-                f'Points show estimates and capped bands give marginal 95% intervals from {metadata["n_boot"]:,} group bootstrap samples. Dashed lines mark prevalence in the AP panels. '
+                f'Points show estimates and capped bands give marginal 95% intervals from {metadata["n_boot"]:,} group bootstrap samples. The dashed line in each plot marks prevalence. '
                 'Squares denote means across ten random seeds. Brackets give paired 95% percentile intervals for model minus baseline AP when the interval excludes zero (unadjusted for multiple comparisons).'
             )
             caption = MS.caption(fig, f'S{number}',
-                                 f'Comparison of 12 methods for {endpoint} prediction',
+                                 f'Comparison of models and baselines for {endpoint} prediction',
                                  short_caption, top=footer_top)
             MS.normalize(fig)
             MS.validate(fig)
@@ -518,9 +495,6 @@ def main():
             parser.error('Saved estimates use different bootstrap draws. Run without --render-only.')
         labels = list(SHORT)
         points = pd.read_csv(OUT.with_name(OUT.name+'_values.tsv'), sep='\t')
-        superclass_metrics = set(points.loc[points.endpoint == 'superclass', 'metric'])
-        if not superclass_metrics.issuperset(TOP3_METRICS):
-            parser.error('Saved S5 values lack a top-three metric. Run without --render-only to rebuild them.')
         comparisons = pd.read_csv(OUT.with_name(OUT.name+'_bootstrap_differences.tsv'), sep='\t')
         if 'ci_excludes_zero' not in comparisons:
             parser.error('Saved comparisons use an older format. Run without --render-only to rebuild them.')
