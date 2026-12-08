@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-update_database_with_structures.py
-
-Copy existing structure annotations from a previously structure-annotated
+"""Copy existing structure annotations from a previously structure-annotated
 enzyme database into a newly rebuilt enzyme database. This is an offline bridge
 for propagating OG/database updates while retaining already fetched structures.
 

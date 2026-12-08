@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-pid_annotate_og_db.py
-
-Update an OG JSON database with mean percent identity values from a TSV file.
+"""Update an OG JSON database with mean percent identity values from a TSV file.
 
 Usage:
 python code/orthology/pid_annotate_og_db.py \

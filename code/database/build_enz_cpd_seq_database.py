@@ -1,36 +1,16 @@
 #!/usr/bin/env python3
-"""
-build_enz_cpd_seq_database.py
+"""Build the linked enzyme, reaction and compound database from curated tables.
 
-Builds an enzyme, compound, and sequence database with optional sequence handling.
+Import activity and compound TSVs, validate species lineages, and join records
+by their curated identifiers. The optional sequence stages reuse cache and
+manual FASTA inputs, retrieve missing accessions, and reconcile duplicate
+sequences to a retained representative. Record manual representative choices
+in the merge log and write the resulting JSON and FASTA.
 
-This script performs the following steps:
-  1. Read a standardized compound TSV file (with COMPOUND_TYPE for donor, acceptor, product).
-  2. Read an enzyme activity TSV file (with SUBSTRATE, DONOR, ACCEPTOR, PRODUCT columns).
-  3. Validate each record's declared KINGDOM against the species lineage table
-     (--species_lineages); mismatches abort the build unless --skip_kingdom_check.
-  4. Build or update a JSON database of enzymes, reactions, and compounds.
-  5. Initialize the output FASTA, load any manually curated FASTA sequences, and track them by enzyme.
-  6. Optionally resolve manual sequences via BLASTP (--resolve_manual_accessions) to identify 100% identity matches
-     for sequences lacking GENBANK_PROT accessions, confirm organism matches, and update enzyme entries while retaining
-     the prior identifier as alt_enzyme_id.
-  7. Reuse sequences from a previous build's FASTA (--seq_cache), matched by enzyme_id or GENBANK_PROT
-     accession, so that only genuinely new records cost an NCBI round-trip.
-  8. Fetch sequences from NCBI using updated GENBANK_PROT accessions (--fetch_seqs) and write them to the FASTA.
-  9. Append any remaining manual sequences, ensuring fasta_id fields are populated for unresolved accessions.
- 10. Optionally merge duplicate sequences in-place in the final FASTA file using seqkit (--merge_seqs).
- 11. Output a final JSON file (--output_file) and a final FASTA file (--output_fasta).
-
-Usage example:
-python code/database/build_enz_cpd_seq_database.py \
-  --compound_file data/database/BAHDv8_compound_data.tsv \
-  --activity_file data/database/BAHDv8_activity_data.tsv \
-  --output_db data/database/BAHDv8.json \
-  --output_fasta data/database/BAHDv8.fa \
-  --person NS \
-  --fetch_seqs --ncbi_email you@example.org --seq_db protein \
-  --manual_fasta data/database/BAHDv8_manual_seqs.fa \
-  --merge_seqs --merge_log BAHDv8_seq_merge.log
+The activity row remains a source record even when several entries share the
+same sequence. Use the database README for input schemas, stage ordering and
+the complete command-line example. Family membership and orthogroup
+annotations are added by separate workflows.
 """
 
 import argparse
@@ -689,6 +669,7 @@ def ingest_enzyme_record(record: Dict[str, str],
                            compound_registry: Dict[str, Compound],
                            name_lookup: Dict[str, Compound],
                            nonmatch_logs: Dict[str, Set[str]]):
+    """Convert one curated activity row into linked enzyme, compound and reaction records."""
     row_index = get_sanitized_value(record, "INDEX")
     common_name = get_sanitized_value(record, "ENZYME_COMMON_NAME")
     full_name = get_sanitized_value(record, "ENZYME_FULL_NAME")
@@ -1396,6 +1377,7 @@ def parse_merge_log(log_file: str) -> Dict[str, str]:
     return manual
 
 def process_lines(lines: List[str], manual_merge_dict: Dict[str, str] = None):
+    """Group identical FASTA sequences and map their headers to a retained representative."""
     header_mapping = {}  # mapping from original header to chosen header
     seq_dict = defaultdict(lambda: defaultdict(list))
 
@@ -1432,6 +1414,7 @@ def process_lines(lines: List[str], manual_merge_dict: Dict[str, str] = None):
     return merged, log_entries, header_mapping
 
 def merge_duplicate_seqs(input_fasta: str, output_fasta: str, log_file: str, manual_merge_dict: Dict[str, str] = None) -> Dict[str, str]:
+    """Deduplicate the FASTA and record the representative-header mapping in the merge log."""
     lines = get_fasta_tab(input_fasta)
     merged, log_entries, header_mapping = process_lines(lines, manual_merge_dict)
     write_output(merged, output_fasta)

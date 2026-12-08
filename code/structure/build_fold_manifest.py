@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-build_fold_manifest.py
-
-Collapse every sequence that needs a structure into the unique set to fold, and
+"""Collapse every sequence that needs a structure into the unique set to fold, and
 record which `fasta_id`s map onto each folded structure.
 
 This is the cache-first, delta-only step: sequences already present in the

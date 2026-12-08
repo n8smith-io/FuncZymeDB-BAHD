@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Normalize a FASTA to one sequence line per record; write to standard output.
 set -euo pipefail
 
 if [[ $# -lt 1 ]]; then

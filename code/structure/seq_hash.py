@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-seq_hash.py
-
-Content-addressing for the structure store.
+"""Content-addressing for the structure store.
 
 A structure is a function of the sequence, not of the `fasta_id`. Keying the
 store on `fasta_id` -- as `build_structure_database.py` and
@@ -56,10 +53,12 @@ def store_path(store_dir: Path | str, seq_hash: str) -> Path:
 
 
 def structure_file(store_dir: Path | str, seq_hash: str) -> Path:
+    """Return the PDB path for an existing or planned structure-store entry."""
     return store_path(store_dir, seq_hash) / "structure.pdb"
 
 
 def confidence_file(store_dir: Path | str, seq_hash: str) -> Path:
+    """Return the confidence-record path for a structure-store entry."""
     return store_path(store_dir, seq_hash) / "confidence.json"
 
 
@@ -99,6 +98,7 @@ def read_fasta(path: Path | str) -> Iterator[Tuple[str, str]]:
 
 
 def write_fasta(path: Path | str, records: Iterable[Tuple[str, str]], width: int = 60) -> int:
+    """Write wrapped FASTA records and return the number written."""
     n = 0
     with open(path, "w") as handle:
         for name, seq in records:
@@ -110,6 +110,7 @@ def write_fasta(path: Path | str, records: Iterable[Tuple[str, str]], width: int
 
 
 def load_manifest(path: Path | str) -> Dict:
+    """Read a manifest only if it uses the current sequence-hash scheme."""
     with open(path, "r") as handle:
         manifest = json.load(handle)
     scheme = manifest.get("hash_scheme")
@@ -123,6 +124,7 @@ def load_manifest(path: Path | str) -> Dict:
 
 
 def write_manifest(path: Path | str, manifest: Dict) -> None:
+    """Write the manifest through a temporary file and replace the destination on success."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")

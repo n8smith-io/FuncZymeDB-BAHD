@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Split a FASTA into smaller files for independent structure-processing jobs.
 set -euo pipefail
 
 usage() {

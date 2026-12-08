@@ -1,23 +1,9 @@
 #!/usr/bin/env python3
-"""
-itol_tree_annotation.py
+"""Prepare iTOL annotations for the inferred BAHD phylogeny.
 
-Usage:
-python code/phylo/itol_tree_annotation.py \
-  --tree data/phylo/BAHDv8_XYchar/BAHDv8_XYchar.pfam.msa.fa.contree \
-  --output-tree data/phylo/iTOL_tree_annotation/BAHDv8_XYchar.itol.tree \
-  --json_db data/database/BAHDv8.pfam.og.struct.json \
-  --extra-seq-tsv data/phylo/BAHDv8_XYchar/BAHDv8_XYchar.tsv \
-  --donor-type-out data/phylo/iTOL_tree_annotation/BAHDv8_XYchar_donor_type.itol.txt \
-  --acceptor-superclass-out data/phylo/iTOL_tree_annotation/BAHDv8_XYchar_acceptor_categories.itol.txt \
-  --color-choices data/reference/color/color_choices.json \
-  --og-range-out data/phylo/iTOL_tree_annotation/BAHDv8_XYchar_og_ranges.itol.txt \
-  --og-to-clade data/phylo/iTOL_tree_annotation/BAHDv8_og_to_clade_labels.tsv \
-  --clade-label-out data/phylo/iTOL_tree_annotation/BAHDv8_XYchar_clade_labels.itol.txt \
-  --clade-no-subclade-range-out data/phylo/iTOL_tree_annotation/BAHDv8_XYchar_clade_only_labels.itol.txt \
-  --og-to-clade-out data/phylo/iTOL_tree_annotation/BAHDv8_XYchar_og_clade_map.tsv \
-  --og-range-lighten 0.3 \
-  --og-report
+Read the annotated database and input Newick tree, root the tree and export
+orthogroup ranges, donor and acceptor annotation tracks and clade labels for
+display. The manuscript workflow calls this module after tree inference.
 """
 
 import argparse

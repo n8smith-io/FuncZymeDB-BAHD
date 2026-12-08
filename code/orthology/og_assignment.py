@@ -1,37 +1,16 @@
 #!/usr/bin/env python3
-"""
-og_assignment.py
+"""Shared reference-proteome placement for database builds and FuncPred-OG.
 
-Best-hit orthogroup transfer -- the one place a sequence gets mapped onto an
-OrthoFinder orthogroup.
+OrthoFinder groups are supplied as a fixed reference table. Map a query to a
+reference orthogroup through its best-supported matching reference sequence,
+rather than re-running orthogroup inference. Both the database builder and
+query interface use this module so the assignment rules remain consistent.
 
-OrthoFinder assigns orthogroups over the 85 proteomes offline. Nothing in this
-repo re-runs it. What this module does is the *other* half: taking a sequence
-that is not in those proteomes (a characterized enzyme, or a user query) and
-deciding which orthogroup it belongs to, by searching it against the proteome
-set and inheriting the orthogroup of its best hit. That single step is what
-FuncPred-OG rests on, so it is factored out here and shared by the database
-build, the BLAST/MMseqs2 concordance check (plan 0.5), the bootstrap support
-analysis (plan 6.1), and FuncPred-OG itself.
-
-Two backends, deliberately, and for one revision cycle only. BLAST is what the
-submitted manuscript used; MMseqs2 is what the revision moves to so that every
-percent identity in the paper comes from one tool (plan 0.6). They coexist
-solely so `concordance.py` can measure the difference before the switch is made
--- plan 0.5 gates the change on that measurement rather than assuming it.
-
-Search parameters come from `code/ml/similarity.py`, which owns the pinned
-identity definition. This module does not define its own.
-
-The coverage floor is exposed rather than hardcoded because it does something
-different here than it does in clustering. For an identity *measurement* a
-coverage floor is protective: without it a short local match at 70% identity can
-hide a protein that is a close homolog over the catalytic core. For an
-*assignment* the same floor is a rejection criterion -- a query that aligns to
-its true orthogroup over only half its length gets no orthogroup at all rather
-than a slightly-wrong one. Both behaviours are defensible; which one is wanted
-depends on whether coverage-failing assignments are more costly than missing
-ones. `concordance.py` runs it both ways so the choice is made on numbers.
+MMseqs2 is the default backend; BLASTP is retained for comparison with earlier
+assignments. Search parameters use the shared definition in similarity.py.
+The coverage filter is configurable because assignment and sequence-cluster
+construction have distinct eligibility requirements. Return assignment
+evidence and search provenance alongside the group call.
 """
 
 from __future__ import annotations
@@ -62,6 +41,7 @@ NA = "NA"
 
 
 class BackendNotFound(RuntimeError):
+    """Raised when the requested sequence-search backend is unavailable."""
     pass
 
 
@@ -72,10 +52,8 @@ class BackendNotFound(RuntimeError):
 class SearchParams:
     """Parameters for a best-hit search, defaulting to the pinned definition.
 
-    ``sensitivity`` is not a default worth inheriting from the tool: MMseqs2
-    ships speed-tuned defaults that under-recover relative to BLAST, which would
-    manufacture disagreement in the concordance check that is an artifact of
-    tuning rather than of the tool (plan 0.5).
+    The explicit sensitivity setting makes assignment consistent across callers
+    and separates search-backend differences from differences in defaults.
     """
 
     backend: str = "mmseqs"
@@ -104,6 +82,7 @@ class SearchParams:
 
 @dataclass
 class Hit:
+    """One alignment from the reference search, with its identity and optional coverage evidence."""
     query: str
     target: str
     fident: float
@@ -269,14 +248,9 @@ def _run_blast_search(
     out_tsv: Path,
     params: SearchParams,
 ) -> None:
-    # BLAST is resolved from PATH, unlike MMseqs2 which `similarity.py` pins by
-    # absolute path for exactly this reason: PATH resolution depends on which
-    # environment is active. This host carries blastp 2.2.29 (2013) in
-    # ~/.local/bin and 2.17.0 in the `fz` env, and running the concordance
-    # check against the former rather than the latter moved the measured
-    # BLAST/MMseqs2 agreement from 98.5% to 88%. Nothing in the output looked
-    # wrong -- it was simply a different tool. The version is captured in
-    # `provenance()` and must be read off the manifest, not assumed.
+    # Resolve BLAST from PATH and record the version with the search evidence.
+    # Different environments can expose different releases of the executable;
+    # compare backend results using the recorded versions and parameters.
     blastp = shutil.which("blastp")
     makeblastdb = shutil.which("makeblastdb")
     if not blastp or not makeblastdb:
@@ -462,6 +436,7 @@ def assign_orthogroups(
 
 
 def assignment_summary(assignments: Dict[str, Assignment]) -> Dict[str, Any]:
+    """Count assignment outcomes and summarize the available alignment evidence."""
     by_status: Dict[str, int] = {}
     margins: List[float] = []
     for assignment in assignments.values():

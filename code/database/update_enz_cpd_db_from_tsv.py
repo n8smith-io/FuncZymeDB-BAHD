@@ -82,6 +82,7 @@ def load_json(path: Path) -> Dict[str, Any]:
 
 
 def write_json_atomic(path: Path, payload: Dict[str, Any]) -> None:
+    """Write the replacement JSON via a temporary file to avoid a partial update."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(
         "w",
@@ -149,6 +150,7 @@ def default_compound_record(canonical_name: str) -> Dict[str, Any]:
 
 
 def parse_compound_templates(path: Path) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, str]]:
+    """Read compound templates and build a normalized name-to-canonical-name lookup."""
     templates: Dict[str, Dict[str, Any]] = {}
     alias_lookup: Dict[str, str] = {}
     with path.open("r", newline="", encoding="utf-8-sig", errors="replace") as handle:
@@ -191,6 +193,7 @@ def parse_compound_templates(path: Path) -> Tuple[Dict[str, Dict[str, Any]], Dic
 
 
 def build_db_compound_alias_lookup(compounds: Dict[str, Dict[str, Any]]) -> Dict[str, str]:
+    """Index canonical names and existing aliases from the database."""
     alias_lookup: Dict[str, str] = {}
     for key, record in compounds.items():
         names = set(record.get("alternative_names") or [])
@@ -204,6 +207,7 @@ def build_db_compound_alias_lookup(compounds: Dict[str, Dict[str, Any]]) -> Dict
 
 
 def parse_activity_tokens(raw_value: str) -> List[str]:
+    """Split a curated activity field into nonempty compound tokens."""
     cleaned = sanitize_string(raw_value, default="")
     if not cleaned:
         return []
@@ -264,6 +268,7 @@ def resolve_token_template(
     db_alias_lookup: Dict[str, str],
     db_compounds: Dict[str, Dict[str, Any]],
 ) -> Tuple[Optional[str], Optional[Dict[str, Any]], Optional[str]]:
+    """Resolve a compound token against the curated tables, including annotated tokens."""
     if token == NA:
         return NA, None, None
 
@@ -295,6 +300,7 @@ def resolve_token_template(
 
 
 def diff_fields(before: Optional[Dict[str, Any]], after: Optional[Dict[str, Any]], fields: Sequence[str]) -> Dict[str, Dict[str, Any]]:
+    """Return the changed fields with their before and after values."""
     before_obj = before or {}
     after_obj = after or {}
     out: Dict[str, Dict[str, Any]] = {}
@@ -323,6 +329,7 @@ def compound_before_after(
     template: Dict[str, Any],
     extra_row_indices: Optional[Iterable[str]] = None,
 ) -> Tuple[Optional[str], Optional[Dict[str, Any]], Dict[str, Any]]:
+    """Construct the proposed compound record without applying the update."""
     compounds = db["compounds"]
     db_alias_lookup = build_db_compound_alias_lookup(compounds)
     matched_keys = ordered_unique(
@@ -393,6 +400,7 @@ def build_reaction_change(
     candidate_names: Set[str],
     replacement_names: Set[str],
 ) -> Tuple[Optional[Dict[str, Any]], Set[str], List[str]]:
+    """Prepare a reaction update for one affected activity row."""
     row_index = get_sanitized_value(activity_row, "INDEX")
     current = db["reactions"].get(row_index)
     if current is None:
@@ -454,6 +462,7 @@ def build_reaction_change(
 
 
 def recompute_associated_compounds(db: Dict[str, Any], enzyme_id: str) -> List[str]:
+    """Collect the compounds linked to an enzyme through its database reactions."""
     compounds: List[str] = []
     for reaction_id in db["enzymes"][enzyme_id].get("reactions") or []:
         reaction = db["reactions"].get(reaction_id)
@@ -470,6 +479,7 @@ def build_enzyme_change(
     canonical: str,
     replacement_names: Set[str],
 ) -> Optional[Dict[str, Any]]:
+    """Prepare the enzyme update associated with the proposed reaction changes."""
     current = db["enzymes"].get(enzyme_id)
     if current is None:
         return None
@@ -508,6 +518,7 @@ def print_compound_preview(
     npclassifier_needed: bool,
     unresolved_tokens: List[str],
 ) -> None:
+    """Display one proposed package before requesting approval."""
     action = "create" if compound_change["before"] is None else "update"
     rename_note = ""
     if compound_change["existing_key"] and compound_change["existing_key"] != canonical:
@@ -551,6 +562,7 @@ def print_compound_preview(
 
 
 def prompt_for_approval(canonical: str) -> str:
+    """Ask the curator whether to apply, skip or stop reviewing change packages."""
     while True:
         choice = input(f"Apply package for {canonical}? [y]es/[n]o/[a]ll/[q]uit: ").strip().lower()
         if choice in {"y", "n", "a", "q"}:
@@ -563,6 +575,7 @@ def apply_compound_change(
     canonical: str,
     compound_change: Dict[str, Any],
 ) -> None:
+    """Apply an approved compound change to the in-memory database."""
     compounds = db["compounds"]
     existing_key = compound_change["existing_key"]
     after = copy.deepcopy(compound_change["after"])
@@ -575,6 +588,7 @@ def apply_reaction_change(
     db: Dict[str, Any],
     reaction_change: Dict[str, Any],
 ) -> None:
+    """Replace the affected reaction with its approved record."""
     db["reactions"][reaction_change["row_index"]] = copy.deepcopy(reaction_change["after"])
 
 
@@ -582,6 +596,7 @@ def apply_enzyme_change(
     db: Dict[str, Any],
     enzyme_change: Dict[str, Any],
 ) -> None:
+    """Replace the affected enzyme with its approved record."""
     db["enzymes"][enzyme_change["enzyme_id"]] = copy.deepcopy(enzyme_change["after"])
 
 
@@ -597,6 +612,7 @@ def find_candidate_compounds(
     compound_templates: Dict[str, Dict[str, Any]],
     update_alias_lookup: Dict[str, str],
 ) -> Dict[str, List[Dict[str, str]]]:
+    """Identify compounds referenced by activity rows for the change review."""
     candidates: Dict[str, List[Dict[str, str]]] = defaultdict(list)
     with activity_path.open("r", newline="", encoding="utf-8-sig", errors="replace") as handle:
         reader = csv.DictReader(handle, delimiter="\t")
@@ -644,6 +660,7 @@ def append_log_entry(
     approved_logs: List[Dict[str, Any]],
     skipped: List[str],
 ) -> None:
+    """Record the applied changes, source files and curator in the database log."""
     log_entry = {
         "time": datetime.now().isoformat(),
         "person": args.person,

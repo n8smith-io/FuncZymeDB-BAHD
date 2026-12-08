@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Assemble inventory and FuncZymeDB chemistry coverage for charlessOG assays."""
+"""Summarize inventory coverage for the manuscript's uncharacterized-OG study.
+
+This is a study-specific reporting utility, not part of database construction.
+Its inventory and review inputs are supplied separately.
+"""
 
 from __future__ import annotations
 

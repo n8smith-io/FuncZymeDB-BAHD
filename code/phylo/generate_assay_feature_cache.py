@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""
-Generate a one-off pooled feature cache for the XY assay set.
+"""Prepare the feature cache associated with the separate XYchar study.
 
-This reuses the existing Slyc data/structure/embedding folder and stages the Zmay
-AlphaFold PDB locally so the standard prediction feature generator can build a
-small cache that is only used by the assay comparison.
+This is a manuscript-specific supporting utility using the shared prediction
+workflow, not a required query or database-build step.
 """
 
 from __future__ import annotations

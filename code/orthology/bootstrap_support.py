@@ -1,63 +1,15 @@
 #!/usr/bin/env python3
-"""
-bootstrap_support.py
+"""Estimate annotation-masking support for the earlier FuncPred-OG interface.
 
-Per-prediction confidence for FuncPred-OG by resampling its evidence.
+Reuse a fixed search hit table and resample masks of characterized
+annotations. Report recovery and coverage separately: a query with no
+remaining characterized member cannot supply a transfer prediction. Summaries
+are stratified by the number of surviving characterized members and include
+both best-hit and orthogroup-union interpretations.
 
-LEGACY IMPLEMENTATION NOTICE (2026-08-07): this module regenerates the existing
-web-tool support table. It evaluates only reference-anchored, OG-bounded
-transfer under a global random mask and pools acceptor ontology levels in one
-label set. Its outputs are not charter endpoints. The final matched analysis is
-implemented in `sparsity_evaluation.py`.
-
-Annotation transfer accuracy
-depends on how many characterized enzymes happen to populate the orthogroup a
-query lands in, and that varies enormously -- 46.7% of BAHDs map to an
-orthogroup with no characterized member at all. A single reported hit rate
-averages over a regime that ranges from "twelve characterized members" to "one",
-and the user is given no way to tell which one their prediction came from.
-
-Their suggested remedy, implemented here in its initial form: mask the annotations of a random
-subset of characterized enzymes, re-run the transfer on the remainder, measure
-whether the masked enzymes' substrate classes are recovered, and resample. The
-analogy they draw is to phylogenetic bootstrapping (Felsenstein 1985; the
-citation they give is Efron, Halloran & Holmes 1996, PNAS 93:13429) -- resampling
-to put support values on an inference, applied to orthogroup-based annotation
-rather than to tree branches.
-
-Three design choices that decide what the number means:
-
-**Abstention is not error.** Mask the only characterized member of an orthogroup
-and the transfer returns nothing. That is a coverage failure, not a wrong
-answer, and pooling the two would understate accuracy while overstating
-coverage. They are counted separately, which is the same coverage/accuracy
-distinction the rest of the revision turns on (R2/R3 #6).
-
-**Support is reported against the number of surviving characterized members.**
-That is the axis the comment is actually about -- "how confident the approach is
-when annotations are sparse" -- and it is what makes the resulting number
-useful downstream: an uncharacterized query inherits the support value for its
-orthogroup's occupancy, so the web tool can show per-prediction confidence
-rather than a bare label (plan 6.3).
-
-**Both transfer readings are scored.** The tool displays every characterized
-member of the assigned orthogroup, so the union of their labels is what a user
-sees; the single best-matching member is the stricter top-1 reading. Reporting
-only the union would flatter the method, and reporting only top-1 would not
-describe the tool. Identity for the best-hit reading comes from
-`code/ml/similarity.py`, the one pinned definition (plan 0.6).
-
-The search runs once. Replicates resample the mask over a fixed hit table, so
-several hundred replicates cost no more search than one.
-
-Usage:
-python code/orthology/bootstrap_support.py \
-  --enz_db data/database/BAHDv8.pfam.json \
-  --fasta data/database/BAHDv8.pfam.fa \
-  --target_fasta data/orthology/unchar_BAHD.fa \
-  --orthogroups data/orthology/BAHD_orthogroups.tsv \
-  --output_dir results/orthology/bootstrap \
-  --n_replicates 500 --mask_fraction 0.2 --person NS
+This compatibility analysis supplies the optional OG support table exposed
+by FuncPred-OG. It pools acceptor ontology levels and is not the matched
+sparsity evaluation implemented in sparsity_evaluation.py.
 """
 
 from __future__ import annotations
@@ -283,10 +235,9 @@ def _mean(values) -> Optional[float]:
 def og_support_table(rows: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Collapse per-enzyme support onto orthogroups.
 
-    This is the table the web tool consumes (plan 6.3): an uncharacterized query
-    maps to an orthogroup, and this is the confidence attached to any annotation
-    transferred out of it. Orthogroups whose members were never scorable carry a
-    null support and must be shown as unsupported rather than as zero.
+    The query interface reads this table as optional masking-based support
+    for an orthogroup. Groups with no scorable members have null support,
+    which must remain distinguishable from a measured value of zero.
     """
     by_og: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
     for row in rows:

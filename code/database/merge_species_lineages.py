@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""
-merge_species_lineages.py
+"""Extend the curated species-lineage table with new species names.
 
-Append any species from a one‐per‐line text file into the species_lineages.tsv
-if they don’t already appear there, leaving the other columns blank for manual curation.
+Read a one-name-per-line list, append only names not already in the TSV, and
+leave the remaining fields blank for manual annotation.
 """
 
 import argparse

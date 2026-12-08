@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Report coverage across matched FASTA, AI summary and OG annotation records.
+# Pass all three input paths explicitly for a checkout; the defaults refer
+# to the earlier output layout. This is an optional reporting utility.
 set -euo pipefail
 
 FASTA_PATH="${1:-BLAST_DB_all_BAHD/unchar_BAHD.fa}"

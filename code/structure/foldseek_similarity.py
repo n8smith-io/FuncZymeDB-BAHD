@@ -43,6 +43,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def resolve_foldseek(explicit: str | None = None) -> Path:
+    """Resolve the Foldseek executable from the explicit path, environment or installed tools."""
     candidates = [explicit, os.environ.get("FZ_FOLDSEEK_BIN"), str(DEFAULT_FOLDSEEK),
                   shutil.which("foldseek")]
     for candidate in candidates:
@@ -55,6 +56,7 @@ def resolve_foldseek(explicit: str | None = None) -> Path:
 
 
 def load_qc(path: Path) -> List[Dict[str, str]]:
+    """Load the complete QC population and reject inconsistent or unusable rows."""
     with path.open(newline="") as handle:
         rows = list(csv.DictReader(handle, delimiter="\t"))
     if not rows:
@@ -72,6 +74,7 @@ def load_qc(path: Path) -> List[Dict[str, str]]:
 
 
 def parse_matrix(path: Path, n: int) -> Dict[str, np.ndarray]:
+    """Read ordered-pair scores into square matrices and mark self-comparisons with -1."""
     matrices = {
         field: np.full((n, n), -1.0, dtype=np.float32)
         for field in FIELDS[2:]

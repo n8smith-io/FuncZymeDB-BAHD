@@ -1,26 +1,9 @@
 #!/usr/bin/env python3
-"""
-env.py
+"""Load optional repository-local environment settings.
 
-One way to load the project's `.env`, for every script that needs it.
-
-Scripts previously each did their own thing -- some called `load_dotenv()` with
-no path (which resolves against the *current working directory*, so it silently
-found nothing when a script was run from elsewhere), some hand-parsed the file.
-This module is the single mechanism: it always resolves `.env` from the repo
-root, so it behaves the same regardless of where the process was started.
-
-`.env` is optional. Nothing in the repo requires a secret to run: the ESMC and
-ESM3 weights are public on HuggingFace and download without a token. `.env`
-carries local overrides -- tool paths and cache locations that differ between
-hosts -- and is git-ignored, so host-specific settings never end up in a commit.
-
-Usage:
-
-    from env import load_project_env  # after inserting code/utils on sys.path
-    load_project_env()
-
-See `.env.example` for the recognised variables.
+Resolve .env relative to the checkout rather than the caller's working
+directory. Exported environment variables take precedence unless explicitly
+overridden. See .env.example for the supported tool and cache settings.
 """
 
 from __future__ import annotations

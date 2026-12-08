@@ -1,76 +1,21 @@
-"""
-Functional inference for BAHD orthogroups (FuncPred-OG).
+"""Assign BAHD query sequences to reference orthogroups and report label evidence.
 
-Usage:
-    python code/funcpred/FP_OG.py --family bahd --input-type file --input data/orthology/unchar_BAHD.fa
-    python code/funcpred/FP_OG.py --family bahd --input-type file --input data/database/BAHDv8.pfam.fa
-    python code/funcpred/FP_OG.py --family bahd --input-type file --input data/database/BAHDv8.pfam.fa --include-test-set
-    python code/funcpred/FP_OG.py --family bahd --input-type file --input data/database/BAHDv8.pfam.fa --test-set-only
-    python code/funcpred/FP_OG.py --family bahd --input-type file --input data/database/BAHDv8.pfam.fa \
-        --include-test-set --per-query-holdout group --group-map data/ml/results/<hash>/groups.tsv
+Accept a protein sequence or FASTA, screen for family membership, map queries
+to the reference proteome set, and search the characterized annotations. The
+output distinguishes within-orthogroup transfer from unrestricted neighbors;
+a failed Pfam threshold does not suppress the search evidence.
 
-Arguments:
-    --family
-        Currently supported: bahd
-    --input-type
-        Either "text" for a raw protein sequence or "file" for a FASTA file path
-    --input
-        Protein sequence string when inputType=text, or FASTA file path when inputType=file
-    --backend
-        Optional. "mmseqs" by default. "blast" reproduces the pre-revision behaviour.
-    --include-test-set
-        Optional. Include held-out test enzymes in hit selection. By default, held-out test
-        enzymes are excluded to simulate an OG database where the test set was not present.
-    --test-set-only
-        Optional. For file inputs, pre-filter the query FASTA down to held-out test enzymes only.
-    --per-query-holdout
-        Optional, one of none (default), self, group. What each query may not copy an
-        annotation from: nothing, itself, or every characterized enzyme in its own
-        group. 'group' is the leave-one-OG-out condition; 'self' is leave-one-enzyme-out.
-    --group-map
-        Optional. TSV of enzyme_id<TAB>group written by `code/ml/run.py` next to
-        folds.json. With --per-query-holdout group, groups come from this file so the
-        exclusion is the same partition the ML folds used.
+The database builder and this interface share the search implementation in
+`code/orthology/og_assignment.py`. Reference placement is distinct from label
+transfer: holdout exclusions restrict which characterized records can supply
+annotations, without removing sequences from reference placement. Group-aware
+evaluation therefore uses the same assignment procedure as ordinary inference.
 
-Behavior:
-    Screen all queries with PF02458 --cut_ga and retain pass and fail queries.
-    1. Search the query against the BAHD reference proteomes to assign an orthogroup.
-    2. Search all characterized sequences and report eligible neighbors with their shared-OG flag.
-    3. Write an annotated TSV with OG lineage, mean_percent_identity, bootstrap support,
-       and compound PubChem/SMILES data.
+Optional masking-based support values are loaded from the orthology analysis
+when available. A missing support estimate is not zero confidence.
 
-Leave-one-OG-out (--per-query-holdout group):
-    The default --include-test-set filter holds out one fixed set of enzymes for
-    every query, which is not what the ML leave-one-OG-out folds evaluate: there,
-    each query is scored by a model that never saw *its own* orthogroup. Comparing
-    the two arms without this flag compares different conditions.
-
-    Exclusion applies to annotation transfer only -- the characterized enzymes a
-    query may copy a label from -- and not to orthogroup assignment. Under the
-    counterfactual the fold represents, the group's members were never
-    characterized; their sequences still exist in the unannotated set, so they
-    still legitimately place the query into its orthogroup. Removing them from
-    assignment as well would model a different and stranger world, one where the
-    sequences do not exist at all.
-
-    Historical coverage counts use same-OG rows with Inference_Status=ok.
-    Annotated hits without a shared OG receive the status unrestricted_neighbor.
-
-Search parameters are not this script's to choose. They come from
-`code/orthology/og_assignment.py`, which pins them against
-`code/ml/similarity.py`. Before the revision this script called `mmseqs search`
-with stock defaults while the database build used BLAST -- so the tool could
-assign a query to a different orthogroup than the one the same sequence held in
-the database it was querying. Both now run the same search at the same settings.
-
-`Bootstrap_Support_*` columns come from `code/orthology/bootstrap_support.py`
-and report masking-based support for the assigned orthogroup. They are blank when the analysis has not been run,
-and null for an orthogroup whose annotation was never recoverable under masking
--- which must be displayed as "unsupported", never as zero.
-
-Output location:
-    All runtime files, cached databases, and output TSV files are written under:
-        data/funcpred/og/work/
+Runtime files and default outputs are written to `data/funcpred/og/work/`.
+See the FuncPred README for the required database snapshots and CLI examples.
 """
 
 import argparse
@@ -260,6 +205,7 @@ def run_search(input_path, output_path, fasta_path, backend, max_target_seqs=1, 
 
 
 def parse_search_results(output_path):
+    """Read the first returned alignment per query from the search TSV."""
     top_hits = {}
     with open(output_path) as handle:
         for line in handle:
@@ -280,6 +226,7 @@ def parse_search_results(output_path):
 
 
 def parse_all_search_results(output_path):
+    """Read every returned alignment, grouped by query identifier."""
     hits_by_query = {}
     with open(output_path) as handle:
         for line in handle:
@@ -326,6 +273,7 @@ def collect_test_set_ids(annotation_json):
 
 
 def select_top_hits(hits_by_query, excluded_hit_ids=None):
+    """Select the first eligible hit for each query after removing excluded targets."""
     excluded_hit_ids = excluded_hit_ids or set()
     top_hits = {}
     for query_id, hits in hits_by_query.items():
@@ -340,10 +288,10 @@ def select_top_hits(hits_by_query, excluded_hit_ids=None):
 class Exclusions:
     """Characterized enzymes a given query may not copy an annotation from.
 
-    Two conditions stack. `global_ids` is the fixed held-out test set, the same
-    for every query (--include-test-set). `per_query` is the query's own group
-    under --per-query-holdout, which differs per query and is the condition the ML
-    leave-one-OG-out folds score under.
+    The global exclusion set normally contains the fixed temporal holdout
+    unless --include-test-set is supplied. Per-query exclusions add either
+    the query alone or its evaluation group under --per-query-holdout.
+    The sets are combined whenever characterized evidence is selected.
 
     Consulted only on the characterized side. Orthogroup assignment sees the
     whole sequence set; see the module docstring for why.
@@ -392,6 +340,7 @@ def load_group_map(path):
 
 
 def members_by_group(group_map):
+    """Invert an enzyme-to-group lookup into sets of group members."""
     members = {}
     for enzyme_id, group in group_map.items():
         members.setdefault(group, set()).add(enzyme_id)
@@ -456,6 +405,7 @@ def build_query_exclusions(all_hits, og_json, group_map, base_excluded_ids, scop
 
 
 def filter_hits_by_query(hits_by_query, exclusions):
+    """Restrict each query's characterized hit list to its eligible targets."""
     filtered = {}
     for query_id, hits in hits_by_query.items():
         excluded = exclusions.for_query(query_id)
@@ -466,6 +416,7 @@ def filter_hits_by_query(hits_by_query, exclusions):
 
 
 def filter_hits_for_query_ids(hits_by_query, allowed_query_ids):
+    """Retain search results only for the requested query identifiers."""
     allowed_query_ids = set(allowed_query_ids)
     return {
         query_id: hits
@@ -475,6 +426,7 @@ def filter_hits_for_query_ids(hits_by_query, allowed_query_ids):
 
 
 def parse_fasta_records(fasta_path):
+    """Read FASTA headers and joined sequences in file order."""
     records = []
     header = None
     seq_lines = []
@@ -493,6 +445,7 @@ def parse_fasta_records(fasta_path):
 
 
 def write_filtered_fasta(input_path, output_path, allowed_ids):
+    """Write records with identifiers in the selected set, preserving their headers."""
     allowed_ids = set(allowed_ids)
     records = parse_fasta_records(input_path)
     with open(output_path, "w") as handle:
@@ -507,6 +460,7 @@ def write_filtered_fasta(input_path, output_path, allowed_ids):
 
 
 def get_og_for_hit(hit_id, og_json):
+    """Look up the reference orthogroup of a hit, returning None if absent."""
     entry = og_json["og_map"].get(hit_id)
     if not entry:
         return None
@@ -514,6 +468,7 @@ def get_og_for_hit(hit_id, og_json):
 
 
 def get_usable_char_enzymes(og_entry, excluded_ids=None):
+    """Return annotated group members that are not excluded for transfer."""
     excluded_ids = excluded_ids or set()
     return [
         enzyme_id
@@ -523,6 +478,7 @@ def get_usable_char_enzymes(og_entry, excluded_ids=None):
 
 
 def format_compound_metadata(compound_names, annotation_json):
+    """Format compound identifiers and SMILES in the requested compound order."""
     compound_ids = []
     compound_smiles = []
     for compound_name in compound_names:
@@ -544,6 +500,7 @@ def build_output_rows(
     exclusions=None,
     og_support=None,
 ):
+    """Combine reference placement, characterized hits and annotation evidence into TSV records."""
     exclusions = exclusions or Exclusions()
     og_support = og_support or {}
     rows = []
@@ -624,6 +581,7 @@ def build_output_rows(
 
 
 def write_tsv(rows, output_path):
+    """Export prediction rows using the fixed FuncPred-OG column order."""
     headers = [
         "Query",
         "Search_Backend",

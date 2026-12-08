@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-og_clade_analysis.py
-
-Compute mean pairwise % identity within orthologous groups (OGs) and clades
+"""Compute mean pairwise % identity within orthologous groups (OGs) and clades
 using the OG-to-clade sequence map plus OG membership and sequence FASTAs.
 
 MMseqs2 computes identity within each group. The default coverage floor for

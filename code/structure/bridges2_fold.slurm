@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Run one resumable sequence-keyed structure-folding job on Bridges-2.
 #SBATCH --job-name=esmfold2
 #SBATCH --partition=GPU-shared
 #SBATCH --gres=gpu:h100-80:1

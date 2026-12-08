@@ -34,10 +34,12 @@ def pfam_check(fasta, profile, cpu=2):
 
 
 def matching_og(query_og, hit_og):
+    """Return whether both IDs denote the same known orthogroup."""
     return query_og not in (None, "", "NA") and query_og == hit_og
 
 
 def hit_warning(query_og, hit_og):
+    """Explain why a hit cannot be presented as a within-orthogroup match."""
     if matching_og(query_og, hit_og):
         return ""
     if query_og in (None, "", "NA"):

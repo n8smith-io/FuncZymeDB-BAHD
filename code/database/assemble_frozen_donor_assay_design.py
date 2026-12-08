@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Build donor and candidate-specific assay designs for the frozen eight enzymes."""
+"""Assemble a study-specific donor review table from the fixed assay inputs.
+
+The script is retained for manuscript provenance. It is separate from the
+database builder and query-facing inference workflows.
+"""
 
 from __future__ import annotations
 

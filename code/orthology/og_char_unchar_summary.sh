@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Summarize characterized and uncharacterized group counts from a PID table
+# and OG database JSON. Pass both paths explicitly for the current layout.
 set -euo pipefail
 
 TSV_PATH="${1:-phylogeny/iTOL_tree_annotation/BAHDv8_og_pid.jaccard.tsv}"

@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-ingest_folded_structures.py
-
-Merge a returned fold bundle into the structure store and annotate the enzyme
+"""Merge a returned fold bundle into the structure store and annotate the enzyme
 database with `structure_files`.
 
 This is the return leg of the GPU round trip and the replacement for

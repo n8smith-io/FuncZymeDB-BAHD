@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-build_orthology_database.py
-
-Builds the orthology database: maps characterized enzymes onto OrthoFinder
+"""Builds the orthology database: maps characterized enzymes onto OrthoFinder
 orthogroups, enriches each orthogroup with species and lineage information, and
 propagates orthogroup membership onto the enzyme database.
 

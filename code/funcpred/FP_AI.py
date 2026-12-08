@@ -1,33 +1,14 @@
-"""
-Functional inference for BAHD sequences using FuncPred-AI.
+"""Score BAHD query sequences using a compatible pickled FuncPred-AI bundle.
 
-Usage:
-    python code/funcpred/FP_AI.py --family bahd --input data/orthology/unchar_BAHD.fa
-    python code/funcpred/FP_AI.py --family bahd --input data/database/BAHDv8.pfam.fa --device cuda
-    python code/funcpred/FP_AI.py --family bahd --input data/database/BAHDv8.pfam.fa --output data/funcpred/ai/work/outputs/predictions.sequence_summary.tsv
+Read a protein FASTA, generate or reuse pooled ESMC sequence features, apply
+the bundle's donor and acceptor classifiers, and write sequence-summary,
+long-form and ranked TSVs. Default outputs and caches live under
+`data/funcpred/ai/work/`.
 
-Arguments:
-    --family
-        Currently supported: bahd
-    --input
-        FASTA file path containing protein sequences
-    --output
-        Optional. Sequence-summary TSV path. By default, an input-named TSV is
-        written under data/funcpred/ai/work/outputs/
-    --device
-        Optional. Torch device for ESMC inference. Default: cuda when available, otherwise cpu
-    --skip-existing
-        Optional. Reuse cached per-sequence ESMC embeddings when available.
-
-Behavior:
-    1. Read the query FASTA.
-    2. Generate pooled ESMC sequence embeddings for each protein.
-    3. Run the FuncPred-AI donor and acceptor-class models.
-    4. Write sequence-summary, long-form, and ranked TSV files.
-
-Output location:
-    All runtime files, cached embeddings, and default output TSV files are written under:
-        data/funcpred/ai/work/
+Use only model bundles from trusted sources. This interface is for the
+pickle-based model format; the manuscript's numeric logistic deployment is
+implemented separately in `code/ml/deploy_logistic.py`. See the FuncPred guide
+for usage and run this script with `--help` for its options.
 """
 
 import argparse
@@ -130,6 +111,7 @@ def safe_name(raw_name):
 
 
 def parse_fasta_records(fasta_path):
+    """Read query IDs and concatenated sequence lines in FASTA order."""
     records = []
     header = None
     seq_lines = []
@@ -151,6 +133,7 @@ def parse_fasta_records(fasta_path):
 
 
 def resolve_device(requested_device):
+    """Resolve the requested Torch device, falling back to CPU if unavailable."""
     device = str(requested_device).strip().lower()
     if device == "cuda" and not torch.cuda.is_available():
         print("[WARNING] CUDA requested but not available; falling back to cpu.")
@@ -181,6 +164,7 @@ def initialize_esmc(device):
 
 
 def load_existing_tensor(path):
+    """Read a cached tensor on CPU, or return None if unavailable or incompatible."""
     if not path.is_file():
         return None
     payload = torch.load(path, map_location="cpu")
@@ -219,6 +203,7 @@ def infer_esmc_embedding(fasta_id, sequence, model, device, skip_existing):
 
 
 def validate_model_bundle(bundle_path):
+    """Load a trusted bundle and check that its representation is ESMC sequence embeddings."""
     payload = load_model_bundle(str(bundle_path))
     bundle_name = str(payload.get("mode_alias") or payload.get("mode") or "")
     if bundle_name != "esmc_seq_embed":
@@ -229,6 +214,7 @@ def validate_model_bundle(bundle_path):
 
 
 def build_feature_matrix(records, model, device, skip_existing):
+    """Return aligned IDs, feature rows and explicit per-record failures."""
     fasta_ids = []
     vectors = []
     failures = []
@@ -259,6 +245,7 @@ def build_feature_matrix(records, model, device, skip_existing):
 
 
 def score_models(feature_matrix, fasta_ids, payload):
+    """Produce one prediction record per query, task and model label."""
     X = tensor_matrix_to_numpy(feature_matrix)
     rows = []
 
@@ -293,6 +280,7 @@ def score_models(feature_matrix, fasta_ids, payload):
 
 
 def build_ranked_predictions(df):
+    """Rank each query's labels within its task and compute adjacent-score gaps."""
     group_cols = ["Task", "Query"]
     ranked = df.sort_values(
         by=group_cols + ["Probability", "Raw_Score", "Label"],
@@ -319,6 +307,7 @@ def round_sigfig(value, sigfigs=4):
 
 
 def build_sequence_summary(ranked_df):
+    """Summarize ranked labels and positive-call counts as one row per query."""
     summary_rows = []
     for query_id, group in ranked_df.groupby("Query", dropna=False, sort=False):
         row = {"Query": query_id}
@@ -356,6 +345,7 @@ def build_sequence_summary(ranked_df):
 
 
 def write_failures_json(failures, output_path):
+    """Persist failed query records when feature generation is incomplete."""
     if not failures:
         return
     ensure_parent(output_path)
@@ -364,6 +354,7 @@ def write_failures_json(failures, output_path):
 
 
 def resolve_output_paths(output_arg, input_path):
+    """Derive the companion prediction, feature and failure paths from the summary path."""
     if output_arg:
         summary_path = Path(output_arg)
     else:

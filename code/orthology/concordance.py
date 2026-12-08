@@ -1,44 +1,12 @@
 #!/usr/bin/env python3
-"""
-concordance.py
+"""Compare BLASTP and MMseqs2 reference orthogroup assignments.
 
-BLAST vs MMseqs2 agreement on orthogroup assignment (plan 0.5).
+Run both backends on matched query and target sets and summarize agreement,
+with and without the MMseqs2 coverage filter. The optional self-map check
+compares reference assignments against their recorded OrthoFinder groups.
+This is a diagnostic of search-backend agreement, not the database builder.
 
-The revision moves every sequence-identity computation in the paper onto
-MMseqs2, so that the clustering threshold, the wet-lab identity ceiling, the
-held-out-vs-training distribution, the identity/agreement curve and the
-similarity baseline are all on one definition (plan 0.6). FuncPred-OG's
-orthogroup mapping is the one place that change touches a *published result*
-rather than a new analysis: the submitted manuscript's orthogroup assignments
-came from BLAST.
-
-So the switch is measured, not assumed. This runs both backends over the same
-queries against the same target set and reports the fraction that land in the
-same orthogroup. Plan 0.5 sets the bar at 99%: above it, the switch carries a
-one-line Methods justification; below it, the disagreement is resolved before
-anything downstream is rebuilt.
-
-Both are run at `-s 7.5`. MMseqs2's defaults are tuned for speed and
-under-recover relative to BLAST, and disagreement caused by leaving them in
-place would be an artifact of tuning rather than a property of either tool.
-
-The coverage floor is reported as a separate arm rather than folded in. It is
-the one parameter with no BLAST equivalent, so running MMseqs2 both with and
-without it separates "the tools disagree" from "the coverage floor rejected an
-assignment BLAST was willing to make" -- two findings with different remedies.
-
-Usage:
-python code/orthology/concordance.py \
-  --query_fasta data/database/BAHDv8.pfam.fa \
-  --target_fasta data/orthology/unchar_BAHD.fa \
-  --orthogroups data/orthology/BAHD_orthogroups.tsv \
-  --output_dir results/orthology/concordance \
-  --person NS
-
-Add --self_map to run the harder check: map all 8,897 reference proteins back
-onto themselves and compare each backend's call against OrthoFinder's own
-assignment. That measures the mapping step against ground truth rather than
-measuring two backends against each other, and it is the number worth quoting.
+See og_assignment.py for the shared search and assignment rules.
 """
 
 from __future__ import annotations
@@ -257,8 +225,7 @@ def stratify_truth_recovery(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=(
-            "Measure BLAST/MMseqs2 agreement on orthogroup assignment before "
-            "switching FuncPred-OG onto MMseqs2 (plan 0.5)."
+            "Compare BLASTP and MMseqs2 orthogroup assignments on matched reference inputs."
         )
     )
     parser.add_argument("--query_fasta", required=True,

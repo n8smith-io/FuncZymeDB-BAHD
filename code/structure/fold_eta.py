@@ -1,39 +1,13 @@
 #!/usr/bin/env python3
-"""
-fold_eta.py
+"""Report folding progress and remaining time from a live fold store.
 
-"Is the fold working, how far through is it, and when should I come back?"
+Read the structure files and run records written by fold_esmfold2.py.
+Count completed outputs from the store, report failures explicitly, and
+mark unrecognized or stale statuses rather than treating them as successful.
+A nonzero exit status indicates that the run needs attention.
 
-Run this from a Bridges-2 login node while a fold job is live. It reads the
-store and the run records that `fold_esmfold2.py` refreshes every couple of
-minutes.
-
-This tool is written to be incapable of showing a healthy report over a failing
-run. The version it replaces was not, and the cost was real: an array in which
-every single fold threw an exception displayed as "19 finished", because
-`complete_with_failures` starts with the word `complete`, the summary counted
-statuses rather than structures, and no failure count was printed anywhere.
-Hours passed before anyone read the store.
-
-The rules here follow from that:
-
-1. Structures are counted from the store, never from a job's opinion of itself.
-2. Failures are printed at the top whenever there are any -- not buried in a
-   table, and not deferred to `summarize_fold_runs.py`.
-3. Every terminal status is named explicitly. An unrecognised status is shown
-   verbatim as UNKNOWN rather than bucketed into a friendly-sounding one.
-4. A record not touched recently is STALE regardless of how far into its run it
-   got. The staleness check runs before the "warming up" case, because a job
-   that died during model load is exactly the one that never wrote a projection.
-5. The exit status is nonzero when the run needs attention, so this can be used
-   in a watch loop or a hook.
-
-Deliberately read-only and stdlib-only: safe to run repeatedly against a live
-store from a second session, and needs no environment beyond python.
-
-Usage:
-    python fold_eta.py --store_dir folded_esmfold2 --queue_size 9055
-    watch -n 300 python fold_eta.py --store_dir folded_esmfold2 --queue_size 9055
+The utility is read-only and uses only Python's standard library. It can
+be run repeatedly while the fold job is active.
 """
 
 from __future__ import annotations

@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-place_structures_in_directory.py
-
-Integrate AlphaFold-predicted structures into the existing structures directory
+"""Integrate AlphaFold-predicted structures into the existing structures directory
 and enzyme database. The script expects a directory containing split FASTA
 files (named like `1.fa`, `2.fa`, ...), an `alphafold_out/` directory with
 subdirectories matching those numeric indices, and a JSON enzyme database that

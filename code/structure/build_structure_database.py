@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-build_structure_database.py
-
-Script for downloading structure files (PDB or AlphaFold) for each enzyme
+"""Script for downloading structure files (PDB or AlphaFold) for each enzyme
 in a given JSON database that has a `fasta_id`.  It creates a `structures/`
 directory, then a subfolder per `fasta_id`, and writes downloaded .pdb files
 inside.  Finally, it annotates each enzyme entry with a new "structure_files"

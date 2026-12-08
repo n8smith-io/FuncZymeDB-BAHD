@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-fold_esmfold2.py
-
-Fold a queue of sequences with ESMFold2 into the content-addressed store, on one
+"""Fold a queue of sequences with ESMFold2 into the content-addressed store, on one
 GPU, serially.
 
 Runs in the `esmfold2` env, not `fz` -- see `code/structure/esmfold2.yaml` for

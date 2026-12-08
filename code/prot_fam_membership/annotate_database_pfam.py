@@ -1,24 +1,9 @@
 #!/usr/bin/env python3
-"""
-annotate_database_pfam.py
+"""Add BAHD family membership from a HMMER target table.
 
-BAHD/Pfam reference implementation for the protein-family-membership stage.
-Given a tabular output of hmmsearch (--hmm), a JSON enzyme database (--enz_db),
-and an optional FASTA file (--fasta), update each enzyme's additional_metadata
-["PFAM_DOMAIN"] based on whether its sequence passed the gathering (GA) cutoff,
-filter the FASTA accordingly, and record process metadata. Other FuncZymeDB
-families may replace this adapter with a documented family-boundary method that
-produces the same filtered database and FASTA interface.
-
-Usage example:
-python code/prot_fam_membership/annotate_database_pfam.py \
-  --hmm data/prot_fam_membership/BAHDv8_PF02458_hits.cut_ga.tbl \
-  --enz_db data/database/BAHDv8.json \
-  --output_db data/database/BAHDv8.pfam.json \
-  --fasta data/database/BAHDv8.fa \
-  --output_fasta data/database/BAHDv8.pfam.fa \
-  --person NS
-
+Resolve hit identifiers against the database's retained sequence aliases,
+annotate enzyme records, and export the membership-filtered FASTA. The
+required HMMER search is described in the family-membership README.
 """
 
 import argparse
@@ -65,6 +50,7 @@ def parse_args():
 
 
 def read_tblout(tbl_path):
+    """Read passing target identifiers and the profile accession from HMMER's target table."""
     passed = set()
     pfam_id = None
     with open(tbl_path) as tbl:
@@ -127,6 +113,7 @@ def build_alias_map(data):
 
 
 def normalize_id(seq_id, alias_map):
+    """Resolve a sequence alias to the retained identifier, preserving missing IDs as None."""
     if not seq_id or seq_id == "NA":
         return None
     return alias_map.get(seq_id, seq_id)

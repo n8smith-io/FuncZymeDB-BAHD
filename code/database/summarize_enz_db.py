@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
-"""
-summarize_enz_db.py
+"""Summarize database coverage and annotation counts.
 
-Usage:
-    python code/database/summarize_enz_db.py data/database/BAHDv8.pfam.og.struct.json \
-      --orthology-db data/orthology/BAHDv8_OG.json \
-      --phytozome14-list data/reference/phytozome_14_genomes.txt \
-      --species-coverage-tsv results/BAHDv8_species_coverage_summary.tsv \
-      --fig-dir figures
+Read the generated enzyme JSON, optionally with orthogroup and reference-species
+inputs. Export species and compound summaries used by the database analyses.
+The database itself is not modified.
 """
 import argparse
 import json

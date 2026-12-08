@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""
-summarize_fold_runs.py
+"""Summarize recorded folding runs and execution metadata.
 
 Turn the fold run records into a table that can be cited.
 
