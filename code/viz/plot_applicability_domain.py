@@ -1,104 +1,17 @@
 #!/usr/bin/env python3
-"""
-Applicability domain: is the LOUGO@70 test condition as hard as deployment, and
-harder than a random split?
+"""Render the standalone applicability-domain distance diagnostic.
 
-Two transfer populations are drawn, both measured to the nearest
-*characterized* enzyme:
+Compare the benchmark and reference retrieval distributions using persisted
+identity and embedding-distance measurements from the corresponding ML
+analysis. Display histograms and empirical cumulative distributions, with
+reference sequences grouped by the availability of characterized OG members.
 
-  LOUGO@70 test condition -- each of the 337 characterized enzymes to its
-    nearest characterized neighbour **outside its own union group**. This is
-    exactly what the kNN arm sees at test time, because the fold construction
-    removes the group.
-  Deployment -- each of the 8,897 uncharacterized BAHDs to its nearest
-    characterized enzyme, with nothing removed, because at deployment nothing is.
+Missing alignments are not equivalent to zero identity. Retain the full
+reference population as the denominator and disclose missing coverage.
+Read the effect estimates and uncertainty from the saved analysis rather
+than recomputing them for display.
 
-The question the figure answers is whether a reported LOUGO@70 number transfers,
-and it has two halves that are easy to conflate. The benchmark must not be
-*easier* than deployment: if the deployment distances were systematically
-larger, the evaluation would be flattering the method and every predicted
-annotation on the uncharacterized set would rest on neighbours more distant than
-any the benchmark ever tested. They are not larger. And the benchmark must not
-be trivially easy to begin with: this family carries close paralogues across
-species, so an ungrouped split leaves a near-twin of most test enzymes in
-training -- median nearest neighbour 81% identical, against 39.5% under
-LOUGO@70 -- and would measure retrieval rather than generalisation.
-
-That second condition is shown directly on both rows as a dashed mid-palette
-distribution: every characterized enzyme to its nearest other characterized
-enzyme, with nothing removed. The leave-one-orthogroup-out curve
-lands within 0.006 of the benchmark's median cosine distance, where it can only
-be drawn as a texture on the curve it is being compared to, so it remains a
-reported effect size rather than another line.
-
-The deployment bars in both histograms split every distance bucket by whether
-the sequence shares an orthogroup with a characterized enzyme, which is the
-relation the fold construction removes. 53% do: their OG-mate is available at
-deployment and is exactly what LOUGO@70 withholds. The other 47% have no
-characterized OG-mate. Between them the two regimes cover the whole deployment
-set, and the bucket-level stacks show where each regime lies on both retrieval
-axes.
-
-The pairwise tests behind those statements are computed in
-code/ml/applicability_stats.py and read from its cache, so the panel text and
-the numbers in the record cannot drift apart. Each panel reports Cliff's delta
-against LOUGO@70 with a bootstrap interval, because the deployment comparison is
-an *equivalence* claim and a large p-value does not establish one; the module
-docstring carries the margin, the bands and the dependence caveat.
-
-Two rows, two metrics, because they answer to different objections:
-
-  Top, embedding cosine -- the quantity kNN actually ranks on, so a sequence's
-    position is its true retrieval difficulty. This is the operationally correct
-    axis and the one the transfer claim rests on.
-  Bottom, sequence identity -- the quantity the *split* was built on, under the
-    identical pinned rule (similarity.PID_PARAMS: --cov-mode 0, -c 0.8, -s 7.5).
-    It is the axis a reader who distrusts embedding geometry will ask for, and
-    it independently confirms the split's own guarantee: no characterized enzyme
-    sees an out-of-group neighbour above 0.70, so the LOUGO curve is hard-bounded
-    at 1 - PID = 0.30 by construction and visibly stops there.
-
-The two rows disagree in an informative way, and the disagreement is the reason
-both are drawn. Cosine distance is defined for every pair; identity is not. Under
-the pinned 80% coverage rule 2,095 of the 8,897 uncharacterized sequences clear
-no alignment to any characterized enzyme at all. They are not plotted inside the
-distribution -- "no detectable homolog at 80% coverage" and "a 0%-identical
-homolog" are different statements and only the first is true of them -- but they
-are not hidden either: the deployment ECDF is normalised by the full 8,897, so it
-terminates at 0.765 rather than 1.0, and the shortfall is the no-hit fraction,
-labelled directly. Those sequences are overwhelmingly fragmentary gene models
-(median 231 aa against 449 for the rest and 442 for the characterized set), so
-the bar is mostly a sequence-completeness artefact of the reference proteomes
-rather than a biological hole in the applicability domain. The figure says so, in
-the panel, because a reader who is not told will assume the harder reading.
-
-The two histogram panels deliberately share the same fixed 0--1 distance scale
-and per-bin probability normalization. Both use bins anchored at zero with width 0.025, so
-bar widths and positions are comparable across metrics rather than being tuned
-to the observed range. At the available benchmark size, the apparent two peaks
-in the identity histogram disappear after a small change in bin width or KDE
-bandwidth; the histogram is therefore a distribution display, not evidence of
-two biological populations. The adjacent ECDF supplies the bin-independent
-view.
-
-Read both rows as axes, not projections. A UMAP of the same embeddings would
-invite the reader to infer neighbourhood from 2D proximity, which in 1152
-dimensions it does not track.
-
-Both rows run left-to-right from easy to hard. That is why the bottom row plots
-1 - identity rather than identity: it keeps the direction, the mean markers and
-the "within benchmark pQ" readout meaning the same thing in every panel. The
-familiar units are not lost -- the mirrored top axis is ticked in %ID.
-
-Colour: LOUGO@70 is the dark plasma step. In both histograms, deployment bars
-are stacked orange for sequences with a characterized OG-mate and off-ramp grey
-for those without one; the all-characterized reference is the middle plasma
-step and dashed. Means are dots on the axis rather than vertical rules.
-
-    python code/ml/applicability_pid.py            # builds the identity cache
-    python code/ml/applicability_stats.py          # cosine vectors + the tests
-    python code/viz/plot_applicability_domain.py \
-        --output results/figures/ml/03_results_funcpred_ai_homology_guarded/applicability_domain.pdf
+This older diagnostic is retained alongside the final Figure 5 renderer.
 """
 from __future__ import annotations
 

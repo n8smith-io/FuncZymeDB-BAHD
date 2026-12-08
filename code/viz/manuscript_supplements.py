@@ -144,6 +144,7 @@ CAPTIONS = {
 
 
 def set_caption(book, number):
+    """Update the Legend sheet with the caption for the supplementary file."""
     if "Legend" not in book:
         legend = book.create_sheet("Legend", 0)
         legend.sheet_format.defaultColWidth = 8.85546875
@@ -187,6 +188,7 @@ def size_columns(sheet, columns):
 
 
 def style_new_sheet(sheet):
+    """Apply the workbook's publication formatting to a generated sheet."""
     if sheet.freeze_panes:
         sheet.freeze_panes = None
         sheet.sheet_view.selection = [Selection()]
@@ -203,6 +205,7 @@ def style_new_sheet(sheet):
 
 
 def update_column_labels(sheet, columns, labels):
+    """Replace mapped display values in selected columns without changing other cells."""
     for header in sheet[1]:
         if header.value in columns:
             for (cell,) in sheet.iter_rows(min_row=2, min_col=header.column, max_col=header.column):
@@ -211,6 +214,7 @@ def update_column_labels(sheet, columns, labels):
 
 
 def rename_headers(sheet, names):
+    """Rename mapped headers and widen those columns if necessary."""
     for cell in sheet[1]:
         if cell.value in names:
             cell.value = names[cell.value]
@@ -321,6 +325,7 @@ def align_supplement_language(book, number):
 
 
 def format_benchmarks(book):
+    """Refresh the benchmark sheets and align their terminology with the manuscript."""
     import pandas as pd
 
     for name in ("Support quartiles", "Support nodes"):
@@ -357,6 +362,7 @@ REVIEW_BOOKS = {
 
 
 def restore_selection_sheets(book):
+    """Restore the saved candidate-review sheets used in the published workbook."""
     directory = ORIGINALS.parent / "results/candidate_sets/characterized_og_donor_superclass_expansion"
     for title, filename in REVIEW_BOOKS.items():
         source = load_workbook(directory / filename)
@@ -425,6 +431,7 @@ def add_compound_fields(records, curation):
 
 
 def prepare_rows(key, header, rows):
+    """Map input headers and prepare data rows for the original worksheet layout."""
     names = [ALIASES.get(key, {}).get(name, name) for name in header]
     records = [dict(zip(names, row, strict=True)) for row in rows]
     if key == "1B_Compounds":
@@ -540,6 +547,7 @@ def identity_scatterplot(sheet, template, records, key):
 
 
 def fill_original_tab(book, template, source_book, incoming, key):
+    """Populate a template worksheet with the curated values."""
     old_header = [c.value for c in template[1]]
     rows = iter(source_book[incoming].values)
     names, records = prepare_rows(key, next(rows), rows)
@@ -604,6 +612,7 @@ def fill_original_tab(book, template, source_book, incoming, key):
 
 
 def add_representative_choices(book):
+    """Append representative-sequence records from the database to the workbook."""
     with (DATABASE / "BAHDv8.json").open() as stream:
         entries = json.load(stream)["enzymes"]
     with (DATABASE / "BAHDv8.pfam.og.json").open() as stream:
@@ -627,6 +636,7 @@ def add_representative_choices(book):
 
 
 def format_supplement(number, source, destination):
+    """Format one source workbook and save the result to the requested destination."""
     if number >= 7:
         book = load_workbook(source, rich_text=True)
         finish_analysis_book(book, number)

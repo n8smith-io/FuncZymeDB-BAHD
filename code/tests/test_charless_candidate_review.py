@@ -1,3 +1,5 @@
+"""Verify the uncharacterized-OG review table and its recorded QC fields."""
+
 from pathlib import Path
 import sys
 

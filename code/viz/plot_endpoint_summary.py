@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Endpoint summary: the method-result panel on one set of axes, with the
+Standalone endpoint summary of matched methods on one set of axes, with the
 pinned reference arm broken out by empirical label-support and
 nearest-training-identity quantiles. The reference is described as the selected
 hypothesis-release model, not as an experimentally validated annotator.

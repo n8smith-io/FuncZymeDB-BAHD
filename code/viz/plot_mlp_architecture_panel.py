@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supplementary breakout of the complete ESMC-600M MLP experiment.
+"""Standalone architecture and seed-stability diagnostic for ESMC-600M MLPs.
 
 The primary endpoint figures show one fixed independent-head architecture,
 d1/w256/ReLU. This figure retains the particulars: all eight registered

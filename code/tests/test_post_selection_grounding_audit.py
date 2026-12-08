@@ -1,3 +1,5 @@
+"""Verify consistency of the saved model and candidate-review provenance."""
+
 from __future__ import annotations
 
 import sys

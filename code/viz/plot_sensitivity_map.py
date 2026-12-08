@@ -1,37 +1,9 @@
 #!/usr/bin/env python3
-"""
-Plot the layer x regularisation response surface written by sensitivity_map.py.
+"""Plot the fixed layer and regularization response surface.
 
-The nested sweep asks "which layer wins?" and reports one number. That hides
-whether the winner sits on a broad plateau or a single lucky cell, which is
-exactly the question R2/R3 #1 turns on: a structured, reproducible depth profile
-is evidence the classifier uses learned representation, whereas a lone spike is
-evidence of fold noise. So this plots the whole surface, not the argmax.
-
-Two things every panel here depends on:
-
-  * Every cell is re-aggregated over the *intersection* of the common node sets
-    of all loaded runs, not over each run's own set. A macro AP is only
-    comparable across cells if the labels going into the mean are the same
-    labels, and a node that fails to return a score in one cell would otherwise
-    silently change the denominator.
-  * Per-layer maxima are taken over the C values *shared* by all sources for
-    that model. The coarse probes carry a wider C grid than the concentrated
-    runs; letting coarse-sampled layers maximise over extra columns would hand
-    them an advantage that is an artifact of the grid, not the embedding.
-
-Donor is excluded from the default figure. It has 2 common nodes, which makes it
-a sanity check rather than evidence; --task donor renders it anyway, labelled.
-
-Example:
-    python code/viz/plot_sensitivity_map.py \
-        --logistic esmc_600m=data/ml/eval/sensmap_600m_coarse.json \
-        --logistic esmc_600m=data/ml/eval/sensmap_600m_late.json \
-        --logistic esmc_6b=data/ml/eval/sensmap_6b_coarse.json \
-        --logistic esmc_6b=data/ml/eval/sensmap_6b_late.json \
-        --knn esmc_600m=data/ml/eval/knnprofile_600m_coarse.json \
-        --knn esmc_6b=data/ml/eval/knnprofile_6b_coarse.json \
-        --output results/figures/ml/04_results_deployment_and_close_homologs/plm_sensitivity_map.pdf
+Read the saved results produced by sensitivity_map.py and compare cells on a
+common eligible label set. The plot shows the parameter landscape rather than
+choosing the maximum held-out score as a model-selection result.
 """
 
 from __future__ import annotations

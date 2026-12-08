@@ -1,76 +1,14 @@
 #!/usr/bin/env python3
-"""
-Characterization coverage painted onto the taxonomy itself, branch by branch.
+"""Visualize characterization coverage across nested taxonomic branches.
 
-`plot_taxonomy_enzyme_distribution.py` makes the concentration argument as a
-distribution: one row per clade, ranked. That flattening buys a readable bar
-chart at the cost of information about where on
-the plant tree the evidence sits. A clade only appears there if it happens to be
-the deepest resolved rank of some lineage, so Angiosperms is a row (two species
-stop there) while the 193 species below it are scattered across six other rows,
-and the nesting that makes "Angiosperms" a meaningful statement is gone.
+Build a display tree from the species lineage table with node positions
+determined by taxonomic rank. Color branches by the chosen subtree measure
+(share of characterized entries, species coverage or entry density). Gray
+marks subtrees without characterized entries. Order and family views use
+the same aggregated counts at shared nodes.
 
-This figure keeps the nesting. Every rank of the constructed taxonomy is drawn
-as a node, so Angiosperms, Dicots, Monocots, Asterids and Rosids are branch
-points with subtrees hanging off them, and each branch is coloured by a
-continuous measure of how well characterized its subtree is.
-
-Layout. The constructed taxonomy is rank-consistent -- every clade name occupies
-exactly one CLADE column across all 219 species (the sole exception is
-Bryophytes, padded across CLADE5 and CLADE4) -- so a taxon's horizontal position
-is its *rank*, not its depth in the tree. Angiosperms therefore sits at one x
-whichever lineage reached it, ranks read as columns, and a lineage that
-terminates above the eudicot sub-clade ranks shows that as a visibly long
-branch rather than as a silently promoted tip.
-
-Tips. Orders by default (`--tip-rank`): 51 rows, which is a figure, where the
-84 families are a table. Nothing else changes between the two -- the order tree
-is the family tree with its last rank removed, every family rolls up into
-exactly one order, and all 93 shared nodes carry identical totals -- so the
-family version (`--tip-rank family`) is the same figure at more detail, not a
-different claim. Where an order is one family (`Boraginales`/Boraginaceae,
-`Fabales`/Fabaceae) the two are interchangeable anyway; where it is not, the
-concentration inside it is what the bar hides, and the script prints the split.
-
-Colour. `--value share` (default) is the fraction of all characterized entries
-carried by that subtree. It begins at one at the root and dissipates as the tree
-splits, so a one-entry clade receives one entry's visual weight rather than a
-saturated colour merely because it is 1/1 characterized. `--value coverage` is
-the fraction of that subtree's dataset species carrying at least one
-characterized entry.
-`--value density` is characterized entries per dataset species, which separates
-"many species, one entry each" from "one species mined repeatedly"; its tail is
-long (Brassicaceae is 31 entries from 2 species) so it is drawn on a square-root
-norm. Subtree *entry count* is deliberately not offered as a colour: it is a
-nested sum, so it can only decrease away from the root, and a tree coloured by
-it says little more than "the root contains everything".
-
-Branches with no characterized entry anywhere in their subtree are held off the
-ramp in grey, per `palette.py` -- "none characterized" is a different statement
-from "the smallest value measured", and here it is the statement the figure
-exists to make.
-
-Flows, not sectors. Every branch blends from its parent's support to its own,
-and forks interpolate between child supports without borders. This removes the
-hard taxonomic tiling while preserving the constructed tree. Flow thickness is
-held in inches and converted per axis so it does not drift between the order and
-family versions.
-
-Bar track. Colour carries the fraction; the bars carry the count; the species
-panel carries how many species stand behind it. Three quantities, no redundant
-encoding, matching the distribution figure.
-
-Example:
-    python code/viz/plot_taxonomy_branch_coverage.py \
-        --output results/figures/database/01_results_database_analysis/taxonomic_branch_coverage.svg
-
-Restrict to the 337 entries that carry a sequence and are therefore evaluated:
-    python code/viz/plot_taxonomy_branch_coverage.py \
-        --fasta data/database/BAHDv8.pfam.fa
-
-Expand to the family tips behind those orders:
-    python code/viz/plot_taxonomy_branch_coverage.py \
-        --tip-rank family
+This standalone diagnostic complements the distribution and coverage plots;
+it is not an inferred protein phylogeny or a submission-bundle requirement.
 """
 
 from __future__ import annotations

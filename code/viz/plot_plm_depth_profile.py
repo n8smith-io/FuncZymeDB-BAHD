@@ -1,27 +1,10 @@
 #!/usr/bin/env python3
-"""
-Plot the PLM transformer-layer depth profile from the nested layer sweep.
+"""Plot the transformer-layer profile from the nested layer sweep.
 
-Answers R2/R3 major comment #1: if FuncPred-AI were doing little more than
-similarity-based transfer, the transformer layer the embedding is taken from
-would be largely irrelevant. A structured depth profile -- and a peak at
-intermediate rather than final layers -- is positive evidence that the
-classifier exploits learned representational features. The same figure carries
-the ESMC-6B vs. ESMC-600M comparison, since both arms run the identical
-group-aware harness.
-
-Models differ in depth (ESMC-600M has 36 layers, ESMC-6B has 80), so the shared
-x-axis is relative depth and the absolute layer index is annotated at each peak.
-
-The annotated peak is descriptive. Layer selection for the reported models
-happens on inner cross-validation folds only; nothing here selects on held-out
-data.
-
-Example:
-    python code/viz/plot_plm_depth_profile.py \
-        --sweep data/ml/results/sweeps/esmc_600m_depth.tsv \
-        --sweep data/ml/results/sweeps/esmc_6b_depth.tsv \
-        --output results/figures/ml/04_results_deployment_and_close_homologs/plm_depth_profile.pdf
+Compare the representation depth of ESMC-600M and ESMC-6B on a shared relative
+layer axis, with the absolute layer at each observed peak. The peaks are
+descriptive results, not selection decisions on held-out data. This is a
+standalone diagnostic rather than the final configuration-selection figure.
 """
 
 from __future__ import annotations

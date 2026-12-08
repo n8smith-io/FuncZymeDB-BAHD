@@ -1,68 +1,10 @@
 #!/usr/bin/env python3
-"""
-The kNN depth x neighbourhood surface, and what the published protocol costs.
+"""Plot the kNN layer-depth and neighborhood-size sensitivity results.
 
-Two questions in one figure, both about choices the neighbour arm inherited
-rather than measured:
-
-  A  Where in the stack does neighbour structure carry function, and does that
-     answer depend on the neighbourhood used to probe it? The ESMC report puts
-     functional information at roughly three-quarters depth and profiles it with
-     kNN, so that claim is drawn as a rule rather than described. One depth
-     profile per k, overlaid, so a reader can see whether the profile is a
-     property of the representation or of the k.
-  B  How much does k matter, and what does the report's k=100 cost here? Their
-     k is a small neighbourhood of a large reference database. Our training
-     partitions hold 261-336 enzymes, so k=100 is about a third of the data and
-     an acceptor node carrying 5-30 positives cannot outvote it.
-
-Both read the dense screen in ``data/ml/eval/knn_grid_esmc_*.tsv`` (every layer
-x 12 k x 2 metrics x 3 scalings, out-of-fold on the persisted LOUGO@70 folds),
-restricted to the declared cosine + StandardScaler pipeline.
-
-**Panel A carries donor type only, and colour there is k.** Donor macro AP
-runs near 0.9 and the acceptor levels near 0.15, so a panel holding all three
-either scales to donor and flattens the acceptor curves into lines, or goes
-logarithmic and asks a reader to compare depth profiles on a log axis. Donor
-alone on a linear axis is the honest version of the same panel: it is the level
-where the depth effect is largest and the only one whose spread survives being
-drawn against a shared scale. The acceptor levels are not dropped from the
-figure -- they carry panels B and C, where colour is free again.
-
-Ten k values need ten colours, which is past the four-step identity ceiling in
-``palette.py``. That ceiling governs *categories*; k is an ordered magnitude, so
-it takes the continuous ramp and a colourbar, and a reader decodes a line by its
-position on the ramp rather than by telling two steps apart.
-
-In B and C the encoding returns to **line style is the hierarchy level**, with
-the levels drawn separately rather than averaged: a co-primary mean hid the fact
-that class and superclass do not always peak together. Solid is acceptor class,
-dashed superclass, dash-dot pathway, dotted donor.
-
-No log axes anywhere, including k. k is spaced categorically in B and C -- the
-sampled values are 1..100 and a linear axis would crowd the informative half of
-the sweep into the left fifth of the panel, which is the problem a log axis was
-solving and not a reason to make a reader read one.
-
-Read the profile, not the argmax. The screen holds 2,592 cells per model, so its
-maximum is upward-biased and individual spikes are noise -- ESMC-600M has a
-conspicuous one at layer 3 that neighbouring layers and adjacent k both
-contradict. Every layer is drawn, so a reader can see whether a peak is a
-plateau or a spike, and each marked peak is taken from a three-layer rolling
-mean so a single cell cannot claim it. Nothing here is selection-eligible: the
-k marked in B and C is the *screen optimum*, the k at which the four levels
-together give up least against their own bests, and like any layer or k read off
-these folds it stays a sensitivity result under charter section 7. It is drawn
-because the comparison the panel is for -- what the inherited k=100 costs -- is
-only legible against the best this screen can do.
-
-k stops at 100. Beyond it the neighbourhood is more than a third of the training
-partition and the arm is closer to a prior than to a retrieval, and 100 is also
-the published protocol's value, so it is the last k a reader has any reason to
-weigh.
-
-    python code/viz/plot_knn_depth_k.py \
-        --output results/figures/ml/04_results_deployment_and_close_homologs/knn_depth_k.pdf
+Read the saved grid scan, compare depth profiles and neighborhood sizes, and
+export the plotted values. This is a descriptive analysis rather than an
+estimator selection procedure; the supplementary kNN renderer also uses its
+data-loading helpers.
 """
 from __future__ import annotations
 

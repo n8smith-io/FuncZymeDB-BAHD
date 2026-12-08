@@ -1,38 +1,10 @@
 #!/usr/bin/env python3
-"""
-Logistic-regression depth profile: one fixed layer per config, each trained on
-the full model across all 52 LOUGO@70 folds.
+"""Plot fixed-layer logistic-regression evaluations on shared LOUGO@70 folds.
 
-This is the linear-probe half of a matched pair. It and
-``plot_knn_depth_k.py`` sit at the same evaluation stage and read the same
-folds, differing only in the classifier laid over the embedding: L2 logistic
-regression at the declared C=0.1 here, distance-weighted kNN there, both on
-StandardScaler-ed features. Neither is selection-eligible -- a layer, a C or a
-k read off these folds is a sensitivity result under charter section 7. The
-estimator is named in the suptitle of both figures for that reason: side by
-side they are a statement about the *representation*, and that only holds if a
-reader can see that the evaluation did not change underneath them.
-
-This is the artifact that answers "which layer". The nested all-layer arm does
-not: the harness tunes per (node, fold), so that arm selects a layer separately
-for each of ~1,768 node-fold cells from an inner CV resting on as few as two
-positives, and it measures a selection rule rather than a representation. Here
-the layer is a property of the config, every point rests on all 52 folds and
-every node, and the spread across layers is the result.
-
-Reading. A flat profile means depth does not matter for this task, and the
-pinned final layer is as good a choice as any. A structured profile with an
-interior peak is positive evidence that the classifier uses learned
-representational features rather than reproducing sequence similarity.
-
-Colour: two model families as identity steps from plasma (validated at
-adjacent dE 40.0 protan / 43.1 normal on a light surface); the light step falls
-below 3:1 on white, so both series carry direct labels.
-
-    python code/viz/plot_layer_depth_profile.py \
-        --sweep data/ml/eval/layer_sweep_esmc_600m.tsv \
-        --sweep data/ml/eval/layer_sweep_esmc_6b.tsv \
-        --output results/figures/ml/04_results_deployment_and_close_homologs/layer_depth_profile.pdf
+Compare predictions from the pinned per-layer configurations. The profile is
+descriptive and does not select an operating point using held-out results.
+For the final depth analysis see the manuscript configuration-selection and
+model-evaluation figures.
 """
 from __future__ import annotations
 

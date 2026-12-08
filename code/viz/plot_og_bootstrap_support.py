@@ -1,24 +1,10 @@
 #!/usr/bin/env python3
-"""
-Plot FuncPred-OG bootstrap support from the annotation-masking analysis.
+"""Plot the annotation-masking support diagnostics for FuncPred-OG.
 
-Answers R2/R3 major comment #10: how confident is orthogroup-based transfer when
-characterized annotations are sparse? Characterized annotations are masked at
-random, FuncPred-OG is re-run on the remainder, and recovery of the masked
-substrate classes is measured across resamples.
-
-Panel A reports pooled support against the number of characterized members that
-survive masking in the query's orthogroup. Panel B reports the distribution of per-enzyme support,
-which is the per-prediction confidence value exposed in the web tool.
-
-Note on terminology: the summary JSON calls the surviving characterized members
-"donors" in the sense of annotation donors. That is unrelated to the acyl-donor
-prediction task, so the axis is labelled "surviving characterized members".
-
-Example:
-    python code/viz/plot_og_bootstrap_support.py \
-        --bootstrap-dir results/orthology/bootstrap \
-        --output results/figures/orthology/02_results_funcpred_og_and_transfer/og_bootstrap_support.pdf
+Display recovery versus the number of surviving characterized members and
+the distribution of per-enzyme support. In the input summary, "donors" means
+annotation sources, not acyl donors. This standalone diagnostic uses the
+earlier masking analysis rather than the primary matched transfer benchmark.
 """
 
 from __future__ import annotations

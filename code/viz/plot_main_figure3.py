@@ -24,6 +24,7 @@ OUTER_RADIUS_PT = 270
 
 
 def read_binary(path, tips=None):
+    """Read an iTOL binary annotation table and its display fields."""
     with path.open(newline='') as handle:
         rows = list(csv.reader(handle))
     split = rows.index(['DATA'])
@@ -40,6 +41,7 @@ def read_binary(path, tips=None):
 
 
 def read_ranges(path, tree, tips):
+    """Resolve iTOL range annotations to tree nodes and display colors."""
     with path.open(newline='') as handle:
         rows = list(csv.reader(handle, delimiter='\t'))
     for row in rows[rows.index(['DATA']) + 1:]:
@@ -51,11 +53,13 @@ def read_ranges(path, tree, tips):
 
 
 def xy(radius, angle):
+    """Convert polar tree coordinates to Cartesian coordinates."""
     return np.stack((radius * np.cos(angle), radius * np.sin(angle)), axis=-1)
 
 
 def draw_tree(ax, tree, paths, assay_labels=None, acceptor_order=None,
               assay_orthogroups=None):
+    """Render the rooted topology and aligned orthogroup and substrate annotation tracks."""
     terminals = tree.get_terminals()
     tips = {tip.name: tip for tip in terminals}
     if len(tips) != len(terminals):

@@ -1,3 +1,5 @@
+"""Check complete matrix parsing and preservation of the comparison population."""
+
 from __future__ import annotations
 
 import csv

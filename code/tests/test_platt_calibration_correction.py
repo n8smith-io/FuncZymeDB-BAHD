@@ -1,3 +1,5 @@
+"""Check score alignment and rank-preservation diagnostics for calibration."""
+
 from __future__ import annotations
 
 import sys

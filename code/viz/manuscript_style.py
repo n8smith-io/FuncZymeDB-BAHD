@@ -22,6 +22,7 @@ PANEL_REFERENCE = re.compile(r"(\([A-Z](?:(?:[–-]|,\s*)[A-Z])*\))")
 
 
 def style_axes(ax, grid="both"):
+    """Apply the manuscript spine and optional grid styling to an existing axis."""
     for spine in ax.spines.values():
         spine.set_visible(True)
         spine.set_color("black")
@@ -56,6 +57,7 @@ def paired_ci_label(lower, upper):
 
 
 def configure(font_dir=None):
+    """Register Arial font files, configure Matplotlib and return the selected font paths."""
     font_dir = Path(font_dir) if font_dir else ROOT / "scratch/figure5_review/arial"
     if font_dir.exists():
         for path in font_dir.iterdir():
@@ -158,6 +160,7 @@ def draw_caption_body(fig, value, x, y, width_inches, *, linespacing=1.15):
 
 
 def caption(fig, number, title, body, top=1.35, prefix="Figure"):
+    """Lay out the caption within the page and return its complete plain text."""
     if str(number).startswith("S") and str(number)[1:].isdigit():
         prefix, number = "Supplementary Figure", str(number)[1:]
     heading = f"{prefix} {number}: {title.rstrip('.')}."
@@ -168,6 +171,7 @@ def caption(fig, number, title, body, top=1.35, prefix="Figure"):
 
 
 def validate(fig):
+    """Check the rendered figure against the manuscript typography rules."""
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
     outside_ticks = set()
@@ -194,11 +198,13 @@ def validate(fig):
 
 
 def source_name(path):
+    """Return a repository-relative source path when possible."""
     path = Path(path).resolve()
     return str(path.relative_to(ROOT) if path.is_relative_to(ROOT) else path)
 
 
 def save(fig, path, metadata, caption_text, sources=(), dpi=300):
+    """Export the figure and companion metadata, caption and source checksums."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     normalize(fig)

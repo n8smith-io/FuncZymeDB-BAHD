@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Build Supplementary Figure 12 and File 9 from the archived LR deployment."""
+"""Render the separate preliminary species-score analysis (S12 and File 9).
+
+Read the saved numeric logistic deployment and curated taxonomic topology to
+produce the species-level report and accompanying workbook. This analysis is
+not included in the primary eleven-supplement submission bundle.
+"""
 from __future__ import annotations
 
 import argparse

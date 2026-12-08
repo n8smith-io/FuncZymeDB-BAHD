@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-plot_pca_from_cache.py
-
-Build PCA plots of BAHD function embeddings (donor-type + orthogroup) directly from the
+"""Build diagnostic PCA plots of BAHD function embeddings (donor-type + orthogroup) from the
 raw function-logit cache produced by ``code/ml/cache_func_logits.py``.
 
 Usage example:

@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-palette.py
-
-The single definition of figure colour for the whole project.
+"""The single definition of figure colour for the whole project.
 
 Every manuscript figure draws from **plasma**. That is a decision about the
 palette, not about the colormap argument of one plotting call: plasma is
@@ -331,7 +328,7 @@ def write_reference_sheets(outdir: Path | str) -> Dict[str, List[str]]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[1])
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--outdir",
         type=Path,

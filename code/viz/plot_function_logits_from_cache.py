@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-plot_function_logits_from_cache.py
-
-Generate interpretation figures from cached function logits using the v12 run
+"""Generate diagnostic figures from cached function logits using the earlier v12 run
 layout. By default this script writes a global argmax-token histogram for the
 selected function-logit variant. If an enzyme ID is provided, the output figure
 adds a side-by-side panel showing the residue-by-residue flattened softmax-logit

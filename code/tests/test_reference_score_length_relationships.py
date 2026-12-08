@@ -1,3 +1,5 @@
+"""Verify sequence lengths, score alignment and descriptive trend summaries."""
+
 from __future__ import annotations
 
 import sys

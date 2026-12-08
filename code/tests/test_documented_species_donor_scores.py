@@ -1,3 +1,5 @@
+"""Verify species normalization, grouping and score-summary calculations."""
+
 from __future__ import annotations
 
 import sys

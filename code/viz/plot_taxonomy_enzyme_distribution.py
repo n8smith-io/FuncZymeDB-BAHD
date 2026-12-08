@@ -1,33 +1,8 @@
 #!/usr/bin/env python3
-"""
-Where the characterized BAHD entries actually sit on the taxonomy.
+"""Summarize characterization density and taxonomic breadth by clade and family.
 
-Compares taxonomic breadth and characterization density: the species list spans land
-plants, but the entries pile up in a handful of families, Solanaceae above all.
-`plot_taxonomic_coverage_tree.py` makes the same argument on the cladogram; this
-figure makes it as a distribution, so the concentration can be quoted as a
-number rather than eyeballed off a tree.
-
-Panel A — one row per clade, ordered by characterized entries. Each row is
-segmented by family, and the segment fill is the plasma ramp on that family's
-entry count, so a bright segment is a family carrying the clade. Bar length is
-the clade total and colour is the family total: two different quantities, no
-redundant encoding. Clades whose families have no characterized entry have no
-bar at all, and are listed with what they do contain.
-
-Panel B — the same distribution as a concentration curve over all families in
-the dataset, against the diagonal a uniform distribution would follow.
-
-Both panels count *entries*, not species: an enzyme is the unit the database
-curates and the unit a model trains on.
-
-Example:
-    python code/viz/plot_taxonomy_enzyme_distribution.py \
-        --output results/figures/database/01_results_database_analysis/taxonomic_enzyme_distribution.svg
-
-Restrict to the 337 entries that carry a sequence and are therefore evaluated:
-    python code/viz/plot_taxonomy_enzyme_distribution.py \
-        --fasta data/database/BAHDv8.pfam.fa
+Read the species lineages and database counts, and export the distribution
+plots and their source tables. This is a standalone database diagnostic.
 """
 
 from __future__ import annotations

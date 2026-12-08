@@ -1,38 +1,9 @@
 #!/usr/bin/env python3
-"""
-Plot the taxonomic distribution of characterized BAHD entries on the constructed
-taxonomy.
+"""Plot the distribution of characterized BAHD entries across the reference taxonomy.
 
-Answers R2/R3 minor comment #2: the species list spans land-plant diversity, but
-the density of characterized entries across that span is strongly skewed. This
-panel complements Fig. 1A by making the skew visible instead of asserting
-breadth.
-
-The tree is the project's own constructed taxonomy
-(`data/orthology/BAHDv8_species_lineages.tsv`), not an inferred phylogeny. Each
-species carries a nested lineage CLADE8 -> CLADE1 -> ORDER -> FAMILY, where the
-trailing CLADE fields are NA for lineages that terminate above the eudicot
-sub-clade ranks. Tips are therefore the *deepest non-NA clade* of each species
-rather than a fixed rank: 25 tips, all labellable at print size, where the
-family level (84) and order level (50) are not.
-
-Two tracks are aligned to the tips:
-
-  1. characterized enzymes assigned to that clade, and
-  2. species sampled (>=1 characterized enzyme) out of species available in the
-     dataset.
-
-A clade can look well covered in track 1
-while resting on very few species -- Malvids draws 39 enzymes from 7 of its 15
-available species, 31 of them from Arabidopsis alone -- and clades with zero
-characterized entries are breadth the dataset claims but has no functional
-evidence behind.
-
-Example:
-    python code/viz/plot_taxonomic_coverage_tree.py \
-        --database data/database/BAHDv8.json \
-        --lineages data/orthology/BAHDv8_species_lineages.tsv \
-        --output results/figures/database/01_results_database_analysis/taxonomic_coverage_tree.pdf
+Build a display tree from the curated species lineages rather than an inferred
+sequence phylogeny. Align taxonomic coverage and characterization counts to
+the deepest resolved clades. This is a supporting view of database coverage.
 """
 
 from __future__ import annotations

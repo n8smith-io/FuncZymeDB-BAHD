@@ -1,3 +1,5 @@
+"""Check nested calibration contracts and cross-label score comparisons."""
+
 from __future__ import annotations
 
 import sys

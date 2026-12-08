@@ -3,7 +3,8 @@
 
 conda run -n fz python code/viz/plot_main_figure7.py
 
-The original production command also builds this layout. No models are fitted.
+The standalone assay-violin entry point can also build this layout. No models
+are fitted; the tracked panel manifest and source artwork identify the panels.
 Poppler and librsvg preserve the supplied chromatograms as vector artwork,
 including the raster spectrum insets already embedded in the source PDF.
 """

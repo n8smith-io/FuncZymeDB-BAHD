@@ -1,3 +1,5 @@
+"""Check the study candidate-table constraints and provenance."""
+
 from argparse import Namespace
 import json
 import sys

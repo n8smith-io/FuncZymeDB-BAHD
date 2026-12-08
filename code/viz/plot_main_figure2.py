@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Generate Figure 2 directly from numerical database inputs."""
+"""Render manuscript Figure 2: the donor–acceptor reaction network.
+
+Delegate counts and layout to manuscript_database.py. The fixed overlap
+annotation controls the placement of highlights, not the network weights.
+"""
 from manuscript_database import main
 
 if __name__ == "__main__":

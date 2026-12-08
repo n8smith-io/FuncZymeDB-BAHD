@@ -1,42 +1,10 @@
 #!/usr/bin/env python3
-"""
-The per-node Platt scaling map of a persisted LOUGO@70 evaluation run.
+"""Plot the per-label calibration maps for a persisted grouped evaluation.
 
-What the figure is for. `code/ml/calibration.py` fits one sigmoid per label node,
-so "the calibration" is not a single curve but one map per label node. Quoting
-one ECE hides the fact that the maps can disagree about direction: a negative
-slope reverses that node's raw ranking rather than merely rescaling it. That is
-the reason the
-charter's 2026-08-08 amendment moved rank metrics off the calibrated branch, and
-it is only visible if the maps are drawn.
-
-Panels.
-
-A-D  One deployment-map panel per label set: acceptor pathways, acceptor
-     superclasses, acceptor classes, and donor types. Each curve is drawn only
-     over the raw-score interval that node actually produced out of fold;
-     extending it further would show untested extrapolation.
-E    The maps as parameters -- slope against intercept. The slope<0 half-plane
-     is shaded; a point in it is a node whose out-of-fold scores are
-     anti-correlated with truth.
-F    Pooled acceptor reliability at each stage, which is what the ECE numbers
-     summarise.
-G    Every ECE in the run, for both tasks, in stage order.
-
-Colour. Support (positives per node) is the continuous quantity that explains
-the shape of this figure -- the negative slopes are concentrated in thinly
-supported nodes -- so it carries the plasma ramp in A, B and C. Direction is not
-a magnitude and is encoded by line style and marker, never by hue alone.
-
-Caveats that travel with these numbers. Negatives are incomplete (untested is
-not inactive), so a calibrated value is P(reported active), deflated in a
-class-dependent way, not P(active). The deployment ECE in panel E is measured on
-the rows its maps were fit on and is therefore optimistic; the cross-fitted
-value is the honest estimate for a new candidate.
-
-    python code/viz/plot_platt_calibration.py \
-        --run data/ml/results/<fixed-model-run> \
-        --output results/figures/ml/04_results_deployment_and_close_homologs/<model>_l<layer>_lr_platt_calibration_map.pdf
+Render each map only over the observed direct-score range; the sign of the
+slope identifies maps that reverse label rankings. Rank metrics use direct
+scores, not these calibrated scores. This diagnostic reads existing runs
+through calibration_source.py and does not refit the classifier.
 """
 from __future__ import annotations
 

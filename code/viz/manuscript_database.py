@@ -73,21 +73,25 @@ import og_narrowest_lineage_counts as orthology
 
 
 def axes(fig, x, y, w, h):
+    """Position an axis using inches on the US Letter manuscript page."""
     return fig.add_axes([x/8.5, y/11, w/8.5, h/11])
 
 
 def letter(fig, name, x, y):
+    """Place a panel identifier with a stable SVG ID."""
     fig.text(x/8.5, y/11, name, fontsize=16, fontweight='bold',
              fontstyle='italic', gid='panel-'+name)
 
 
 def table(output, suffix, rows):
+    """Write a panel's source table adjacent to its figure output."""
     frame = rows if isinstance(rows, pd.DataFrame) else pd.DataFrame(rows)
     frame.to_csv(output.with_name(output.stem+suffix+'.tsv'), sep='\t', index=False)
     return frame
 
 
 def sequence_bars(db, lineage, genome_list):
+    """Compute sequence-status counts by species and prepare the plotted groups."""
     refs, _ = summary._parse_phytozome_species_list(genome_list)
     groups = defaultdict(Counter)
     evidence = []
@@ -123,6 +127,7 @@ def sequence_bars(db, lineage, genome_list):
 
 
 def figure1(fig, args, db):
+    """Compose the database-coverage panels and their source tables."""
     bars, evidence, species_rows = sequence_bars(db,args.lineages,args.genomes)
     plotted_entries = sum(sum(counts.values()) for _, _, counts in bars)
     omitted_species = sum(row.phytozome14 and row.total == 1 for row in species_rows)
@@ -273,6 +278,7 @@ def figure1(fig, args, db):
 
 
 def reaction_graph(db, *, historical=False):
+    """Build the donor–acceptor graph from curated reaction and compound records."""
     superclass, primary = network.extract_superclass_lookup(db['compounds'])
     traits = network.extract_donor_traits(db['compounds'])
     allowed_donors = None
@@ -295,6 +301,7 @@ def reaction_graph(db, *, historical=False):
 
 
 def figure2_heatmap(graph, min_degree):
+    """Extract the heatmap data matrix and its display-order labels."""
     eligible = {n for n, d in graph.nodes(data=True)
                 if d['type'] == 'donor' and graph.degree(n) >= min_degree}
     if not eligible:
@@ -304,6 +311,7 @@ def figure2_heatmap(graph, min_degree):
 
 
 def reaction_edges(graph):
+    """Yield graph edge records with donor and acceptor roles made explicit."""
     for left, right, data in graph.edges(data=True):
         donor, acceptor = (left, right) if graph.nodes[left]['type'] == 'donor' else (right, left)
         yield dict(donor=donor, acceptor=acceptor, **data)
@@ -480,6 +488,7 @@ def donor_marker_color(info):
 
 
 def figure2(fig, args, graph, *, historical=False):
+    """Compose the reaction-network and heatmap panels from the calculated graph."""
     matrix, acceptors, donors = figure2_heatmap(graph, args.heatmap_min_degree)
     if not donors:
         raise ValueError(f'No donors meet the Figure 2 degree threshold of {args.heatmap_min_degree}')
@@ -737,6 +746,7 @@ def taxonomy_example(fig, args, ogs):
 
 
 def figure4(fig, args):
+    """Compose the orthogroup summaries and supplied experimental artwork."""
     ogs = orthology.load_orthogroups(args.og_db)
     lookup = orthology.build_lineage_lookup(args.lineages)
     counts, _, lineage_counts = orthology.count_ogs_by_lineage_level(ogs, lookup)

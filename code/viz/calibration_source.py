@@ -1,31 +1,13 @@
 #!/usr/bin/env python3
-"""
-calibration_source.py
+"""Recover calibration diagnostics from a completed evaluation.
 
-Reconstructs a run's calibration stage from persisted out-of-fold scores.
+Read persisted out-of-fold scores and folds, recover the independent
+per-label calibration stage, and compare the diagnostics to saved metrics.
+This supplies observed score ranges and maps for calibration plots.
 
-The Platt calibration panel uses the independent calibrated arrays that support
-the metrics. The optional roll-up network is explicitly counterfactual: it
-shows where a hypothetical max correction *would* change scores, and is not a
-primary reporting or deployment surface.
-
-Why reconstruct instead of read `metrics_<task>.json`: the metrics file carries
-the *scalars* (ECE, violation rate, per-node Platt coefficients) but not the
-calibrated score matrices, and both figures need the matrices -- the Platt panel
-needs each node's observed raw-score range, and the counterfactual network
-needs to know which descendant would be binding on each enzyme.
-`predictions_*.npz` plus `folds.json` is all that is required. The independent
-calibration and observed violation diagnostic are checked against the run's own
-metrics file by :func:`verify_against_metrics`.
-
-The primary stage order in `code/ml/run.py` and the charter is:
-
-    direct out-of-fold scores -> cross-fitted per-node Platt -> observed audit
-
-The counterfactual roll-up is calculated only inside this visualization helper.
-
-Nothing here re-fits a model or re-derives a fold; a run directory is read-only
-input.
+The optional roll-up visualization is counterfactual; it is not part of the
+primary reporting or deployment path. Evaluation run directories are read-only
+inputs, and no classifier or fold is recreated.
 """
 
 from __future__ import annotations

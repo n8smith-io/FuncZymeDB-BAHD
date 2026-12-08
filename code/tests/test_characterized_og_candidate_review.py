@@ -1,3 +1,5 @@
+"""Verify the characterized-OG review table and workbook formatting."""
+
 import csv
 import sys
 from zipfile import ZipFile

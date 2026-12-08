@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Compose Figure 6 from the cached LOUGO@70 and LOOCV evaluations."""
+"""Render manuscript Figure 6 from the fixed evaluation artifacts.
+
+Compare donor and acceptor AP under LOUGO@70 and LOOCV, summarize the depth
+sensitivity analysis, and draw the LOOCV superclass heatmap. Display the
+persisted estimates and intervals rather than fitting classifiers.
+"""
 import argparse
 import hashlib
 import json

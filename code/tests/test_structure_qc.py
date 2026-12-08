@@ -1,3 +1,5 @@
+"""Check structure parsing, store selection and residue-confidence validation."""
+
 from __future__ import annotations
 
 import json

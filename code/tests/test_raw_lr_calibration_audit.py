@@ -1,3 +1,5 @@
+"""Check calibration summaries, reliability bins and shared bootstrap draws."""
+
 from __future__ import annotations
 
 import sys

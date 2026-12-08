@@ -21,6 +21,7 @@ def display_superclass(label):
 
 
 def superclass_heatmap(report, *, guarded):
+    """Return mean held-out scores, per-cell records, metadata and the verified source archive."""
     from figure5_endpoint_stats import REGIMES, align
     from summary_figure_stats import REFERENCE, RES
 
@@ -83,6 +84,7 @@ def superclass_heatmap(report, *, guarded):
 
 
 def draw_superclass_heatmap(fig, frame, rect, colorbar_x, evaluation):
+    """Draw the score matrix and mark each row's highest mean score."""
     ax = fig.add_axes([rect[0] / 8.5, rect[1] / 11, rect[2] / 8.5, rect[3] / 11])
     labels = frame.index.tolist()
     size = len(labels)
@@ -124,6 +126,7 @@ def draw_superclass_heatmap(fig, frame, rect, colorbar_x, evaluation):
 
 
 def add_heatmap(fig, output, report, rect, colorbar_x, *, guarded, compact=False):
+    """Draw the selected evaluation heatmap and export its numerical source tables."""
     import manuscript_style as MS
 
     frame, cells, metadata, source = superclass_heatmap(report, guarded=guarded)

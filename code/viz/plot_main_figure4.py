@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Generate Figure 4 directly from numerical database inputs."""
+"""Render manuscript Figure 4: orthogroups and experimental evidence.
+
+Delegate group summaries and page composition to manuscript_database.py.
+Use the supplied assay artwork as a figure input, not a derived prediction.
+"""
 from manuscript_database import main
 
 if __name__ == "__main__":

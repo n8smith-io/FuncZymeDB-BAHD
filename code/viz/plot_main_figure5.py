@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Compose manuscript Figure 5 from persisted measurements, on US Letter.
+"""Render manuscript Figure 5 and the guarded superclass heatmap (S7).
 
-Run from the repository root:
-conda run -n fz python code/viz/plot_main_figure5.py
+Read persisted union-group measurements, applicability summaries and endpoint
+evaluation artifacts. Compose the homology-guard panels and export the
+LOUGO@70 superclass score heatmap separately.
 
-Requires installed Arial regular and bold italic fonts, or --font-dir pointing
-to Microsoft's Arial TTF files. The PDF embeds the fonts; SVG retains text.
-No models, folds, or calibrators are refitted. LOOCV intervals are aggregated
-from saved predictions with the existing group-bootstrap implementation.
+The script does not rerun grouping, model fitting or calibration. It requires
+Arial for manuscript PDF/SVG typography; see the visualization README for
+input preparation and rendering commands.
 """
 from __future__ import annotations
 

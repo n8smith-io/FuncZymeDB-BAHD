@@ -1,3 +1,5 @@
+"""Check residue pooling and sequence-position validation in feature caches."""
+
 from __future__ import annotations
 
 import sys

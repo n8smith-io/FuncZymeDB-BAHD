@@ -1,3 +1,5 @@
+"""Check completeness and aggregation of saved assay outcomes."""
+
 import sys
 from pathlib import Path
 
