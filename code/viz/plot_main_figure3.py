@@ -18,6 +18,7 @@ import matplotlib.pyplot as plt
 
 TREE_DIR = S.ROOT / 'results/phylogeny/manuscript_trees'
 ASSAY_TABLE = S.INPUTS / 'figure3/assay_annotations.tsv'
+DATABASE = S.ROOT / 'data/database/BAHDv8.pfam.og.json'
 REFERENCE_RADIUS_PT = 286
 OUTER_RADIUS_PT = 270
 
@@ -53,7 +54,8 @@ def xy(radius, angle):
     return np.stack((radius * np.cos(angle), radius * np.sin(angle)), axis=-1)
 
 
-def draw_tree(ax, tree, paths, assay_labels=None, acceptor_order=None):
+def draw_tree(ax, tree, paths, assay_labels=None, acceptor_order=None,
+              assay_orthogroups=None):
     terminals = tree.get_terminals()
     tips = {tip.name: tip for tip in terminals}
     if len(tips) != len(terminals):
@@ -94,7 +96,22 @@ def draw_tree(ax, tree, paths, assay_labels=None, acceptor_order=None):
              for node, level in height.items()}
 
     og_radius = 161.24 / REFERENCE_RADIUS_PT
-    og_ranges = sorted(read_ranges(paths['og_ranges'], tree, tips), key=lambda row: -height[row[0]])
+    og_ranges = list(read_ranges(paths['og_ranges'], tree, tips))
+    if assay_orthogroups:
+        # The prepared ranges use database tips only. Extend their white
+        # singleton label backgrounds to assayed members of the same OGs.
+        enzymes = json.loads(DATABASE.read_text())['enzymes']
+        singleton_ogs = {
+            enzymes[node.name]['orthology_data']['orthologous_group']
+            for node, color, _ in og_ranges
+            if node.is_terminal() and color == '#ffffff'
+        }
+        white_tips = {node.name for node, color, _ in og_ranges
+                      if node.is_terminal() and color == '#ffffff'}
+        og_ranges.extend((tips[name], '#ffffff', '')
+                         for name, og in assay_orthogroups.items()
+                         if og in singleton_ogs and name not in white_tips)
+    og_ranges.sort(key=lambda row: -height[row[0]])
     for node, color, _ in og_ranges:
         first, last = indices[node]
         inner = radii[node]
@@ -197,12 +214,14 @@ def main():
         inference = json.loads(tree_provenance.read_text())
         sources.append(tree_provenance)
     assay_labels = {}
+    assay_orthogroups = {}
     acceptor_order = None
     if args.assayed:
         with ASSAY_TABLE.open(newline='') as handle:
-            assay_labels = {row['id_in_tree']: row['plot_label']
-                            for row in csv.DictReader(handle, delimiter='\t')}
-        sources.append(ASSAY_TABLE)
+            assays = list(csv.DictReader(handle, delimiter='\t'))
+        assay_labels = {row['id_in_tree']: row['plot_label'] for row in assays}
+        assay_orthogroups = {row['id_in_tree']: row['orthogroup'] for row in assays}
+        sources.extend([ASSAY_TABLE, DATABASE])
         if args.itol_prefix is None:
             acceptor_reference = args.tree_dir / 'database/figure3_acceptor_categories.itol.txt'
             acceptor_order, _, _ = read_binary(acceptor_reference)
@@ -215,7 +234,7 @@ def main():
     ax = fig.add_axes([(308 - extent) / 612, (792 - 322.25 - extent) / 792,
                        2 * extent / 612, 2 * extent / 792])
     tips, fields, values, og_ranges, clade_ranges, supported = draw_tree(
-        ax, tree, paths, assay_labels, acceptor_order)
+        ax, tree, paths, assay_labels, acceptor_order, assay_orthogroups)
     if args.assayed:
         title = 'BAHD phylogeny with assayed enzymes'
         intro = (f'The maximum-likelihood tree includes {len(tips) - len(assay_labels)} database BAHDs '
@@ -228,10 +247,13 @@ def main():
     else:
         title = 'BAHD phylogeny and substrate annotations'
         intro = 'The radial tree shows the rooted IQ-TREE consensus.'
+    singleton_caption = ('mark orthogroups represented by a single database enzyme in Figure 3, '
+                         'including any newly assayed members.' if args.assayed else
+                         'mark single-tip orthogroups.')
     body = (f'{intro} The tree is rooted on the Chara braunii HQT-like sequence. The drawing does not show '
             'inferred branch lengths. Black circles mark support of at least 90% across 1,000 ultrafast '
             'bootstrap replicates. Colored sectors show database orthogroups and white label backgrounds '
-            'mark single-tip orthogroups. Inner rings indicate donor types and outer rings indicate NPClassifier acceptor categories.')
+            f'{singleton_caption} Inner rings indicate donor types and outer rings indicate NPClassifier acceptor categories.')
     caption = S.caption(fig, figure_number, title, body, top=1.95,
                         prefix='Supplementary Figure' if args.assayed else 'Figure')
     metadata = dict(figure=figure_number, supplementary=args.assayed, font_files=fonts,
@@ -241,6 +263,9 @@ def main():
                     assayed_tips=assay_labels,
                     n_og_ranges=len(og_ranges), clades=[label for _, _, label in clade_ranges],
                     rings={field: dict(Counter(map(str, values[:, i]))) for i, field in enumerate(fields)})
+    if args.assayed:
+        metadata['white_background_tips'] = sorted(node.name for node, color, _ in og_ranges
+                                                   if node.is_terminal() and color == '#ffffff')
     S.save(fig, output, metadata, caption, sources=sources, dpi=args.dpi)
     with output.with_name(output.stem + '_tip_annotations.tsv').open('w', newline='') as handle:
         writer = csv.writer(handle, delimiter='\t')
