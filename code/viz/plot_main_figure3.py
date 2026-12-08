@@ -197,7 +197,7 @@ def main():
     parser.add_argument('--dpi', type=int, default=300)
     args = parser.parse_args()
     variant = 'assayed' if args.assayed else 'database'
-    figure_number = 10 if args.assayed else 3
+    figure_number = 11 if args.assayed else 3
     prefix_name = 'supplementary_figure' if args.assayed else 'figure'
     filename = f'{prefix_name}{figure_number}.pdf'
     output = (args.output or S.OUT / filename).resolve()

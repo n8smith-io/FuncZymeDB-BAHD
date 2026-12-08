@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Supplementary Figure 11 and File 9 from the archived LR deployment."""
+"""Build Supplementary Figure 12 and File 9 from the archived LR deployment."""
 from __future__ import annotations
 
 import argparse
@@ -417,7 +417,7 @@ def render(path, root, tips, clades, species, cdf, tests, topology, representati
     adjusted = tests.loc[tests.test == "Training status, within orders"].iloc[0]
     phylo = tests.loc[tests.test == "Phylogenetic score-profile similarity"].iloc[0]
     caption = style.caption(
-        fig, "S11", "Taxonomic coverage and FuncPred-AI score distributions across plant species",
+        fig, "S12", "Taxonomic coverage and FuncPred-AI score distributions across plant species",
         "(A) The cladogram follows Supplementary File 4B. Tips are the deepest resolved clades. "
         "Purple bars show species with curated BAHD entries and the full bars show all listed species. "
         "(B, C) Raw logistic scores are pooled across exported labels and uncharacterized reference sequences. "
@@ -485,7 +485,7 @@ def write_workbook(path, clades, species, tests, profile, cdf, topology):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     preliminary = ROOT / "scratch/preliminary_species_activation"
-    parser.add_argument("--figure", type=Path, default=preliminary / "supplementary_figure11.pdf")
+    parser.add_argument("--figure", type=Path, default=preliminary / "supplementary_figure12.pdf")
     parser.add_argument("--workbook", type=Path,
                         default=preliminary / "Supp_File_9_species_and_activations.xlsx")
     args = parser.parse_args()

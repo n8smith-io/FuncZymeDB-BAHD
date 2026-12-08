@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Held-out superclass score heatmaps for Figure 5 and Supplementary Figure 6."""
+"""Held-out superclass score heatmaps for Figure 5 and Supplementary Figure 7."""
 from __future__ import annotations
 
 import hashlib

@@ -34,7 +34,7 @@ DISPLAY_METRICS = (("euclidean", "Euclidean distance"), ("cosine", "Cosine dista
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "results/manuscript_figures/supplementary_figure3.pdf")
+    parser.add_argument("--output", type=Path, default=ROOT / "results/manuscript_figures/supplementary_figure4.pdf")
     args = parser.parse_args()
     MS.configure()
     frames, sources, responses = {}, [], []
@@ -98,7 +98,7 @@ def main():
         "and the same leave-one-union-group-out folds at 70% identity, with standardization fitted on each training fold. "
         "Sampled neighborhood sizes are equally spaced. The dashed line marks the five neighbors used in the baseline."
     )
-    caption = MS.caption(fig, "S3", "Sensitivity of ESMC-600M kNN to neighborhood size",
+    caption = MS.caption(fig, "S4", "Sensitivity of ESMC-600M kNN to neighborhood size",
                          body, top=1.65)
     out = args.output
     out.parent.mkdir(parents=True, exist_ok=True)

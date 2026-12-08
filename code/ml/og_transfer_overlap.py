@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Render Supplementary Figure 1 on US Letter with its caption.
 
-Prepare the leave-one-enzyme-out statistics with code/ml/figure4_og_bootstrap.py,
-then run python code/ml/og_transfer_overlap.py to assemble panels A–D.
+Run python code/ml/og_transfer_overlap.py to assemble panels A–D.
 
 This is a set-based companion to ``transfer_ladder_panel.py``.  The ladder's
 primary estimand is labelwise nearest-positive macro AP, which is continuous
@@ -17,8 +16,7 @@ The label support rule follows the node-matched transfer ladder. The four
 regions partition the known query-label associations by
 whether each label is also present in either nearest neighbor.  The emitted
 tables retain the prediction-oriented diagnostics used by the companion
-analysis. Each label-level panel includes the paired enzyme-bootstrap
-comparison of the two transfer rules.
+analysis. Supplementary Figure 2 reports leave-one-enzyme-out performance.
 """
 
 from __future__ import annotations
@@ -42,10 +40,8 @@ VIZ_DIR = MODULE_DIR.parent / "viz"
 if str(VIZ_DIR) not in sys.path:
     sys.path.insert(0, str(VIZ_DIR))
 
-from manuscript_style import (FONT_SIZE, OUT, PAGE, PANEL_REFERENCE, PANEL_SIZE,  # noqa: E402
-                              configure, draw_caption_body, plt)
+from manuscript_style import FONT_SIZE, OUT, PAGE, PANEL_REFERENCE, PANEL_SIZE, configure, plt
 import manuscript_style as S
-from matplotlib.lines import Line2D
 from matplotlib.patches import Circle  # noqa: E402
 import palette as P  # noqa: E402
 import similarity  # noqa: E402
@@ -60,14 +56,13 @@ DEFAULT_FASTA = REPO_ROOT / "data/database/BAHDv8.pfam.fa"
 DEFAULT_GROUPS = RES / REFERENCE / "groups.tsv"
 DEFAULT_OUTPUT = REPO_ROOT / "data/ml/eval/og_transfer_true_positive_overlap"
 DEFAULT_FIGURE = OUT / "supplementary_figure1"
-DEFAULT_BOOTSTRAP = REPO_ROOT / "data/ml/eval/figure4_og_bootstrap/statistics.json"
-CAPTION_TITLE = "Supplementary Figure 1: Shared substrate labels and FuncPred-OG performance in FZ-BAHD."
+TITLE = "Substrate labels shared by characterized BAHD enzymes and their nearest sequence neighbors"
 
 ENDPOINTS = (
+    ("donor", "Donor type", "donor"),
     ("class", "Class", "acceptor"),
     ("superclass", "Superclass", "acceptor"),
     ("pathway", "Pathway", "acceptor"),
-    ("donor", "Donor-type", "donor"),
 )
 ARM_KEYS = ("within_og", "unrestricted")
 PANEL_LETTERS = "ABCD"
@@ -81,8 +76,6 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--groups", type=Path, default=DEFAULT_GROUPS)
     parser.add_argument("--output-prefix", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--figure-prefix", type=Path, default=DEFAULT_FIGURE)
-    parser.add_argument("--bootstrap-stats", type=Path, default=DEFAULT_BOOTSTRAP,
-                        help="Paired enzyme-bootstrap report from figure4_og_bootstrap.py.")
     parser.add_argument("--dpi", type=int, default=400)
     return parser.parse_args()
 
@@ -294,58 +287,24 @@ def draw_venn_panel(
     ax.axis("off")
 
 
-def og_bootstrap_panel(ax, level, report, method_colors, letter):
-    metrics = ['macro_aupr'] if level == 'donor' else ['macro_aupr', 'micro_aupr']
-    ax.set(xlim=(0, 1), ylim=(len(metrics) - .5, -.5))
-    ax.set_yticks(range(len(metrics)), [metric.split('_')[0].capitalize() + ' AP' for metric in metrics])
-    ax.tick_params(axis='y', length=0)
-    for i, metric in enumerate(metrics):
-        def matches(row):
-            return (row['endpoint'], row['metric']) == (level, metric)
-
-        rows = {r['method']: r for r in report['point_estimates'] if matches(r)}
-        for (method, color), offset in zip(method_colors.items(), (-.17, .17)):
-            r = rows[method]
-            S.draw_interval(ax, r['lower'], r['point'], r['upper'], i + offset,
-                            color, f'{letter}-{level}-{metric}-{method}')
-        ax.vlines(report['prevalence'][level], i-.43, i+.43, color='black', lw=.9, ls=(0, (3, 2)))
-        comparison, = [r for r in report['contrasts'] if matches(r)]
-        if [comparison['method_a'], comparison['method_b']] != list(method_colors):
-            raise ValueError('Unexpected direction of the FuncPred-OG paired contrast')
-        if comparison['ci_excludes_zero']:
-            transform = ax.get_yaxis_transform()
-            ax.plot([1.018, 1.038, 1.038, 1.018], [i-.17, i-.17, i+.17, i+.17],
-                    transform=transform, clip_on=False, color=P.INK, lw=.65)
-            ax.annotate(S.paired_ci_label(comparison['lower'], comparison['upper']),
-                        (1.038, i), xycoords=transform, xytext=(2, 0), textcoords='offset points',
-                        va='center', annotation_clip=False)
-    S.style_axes(ax, 'x')
-
-
-def caption_body(rows: Sequence[Mapping[str, Any]], report: Mapping[str, Any]) -> str:
-    panels = " ".join(
-        f"({letter}) {row['endpoint_label']} ({row['n_nodes']} labels, "
-        f"{row['n_truth_associations']} associations)."
-        for letter, row in zip(PANEL_LETTERS, rows)
-    )
+def caption_body(rows: Sequence[Mapping[str, Any]]) -> str:
+    panels = []
+    for letter, row in zip(PANEL_LETTERS, rows, strict=True):
+        endpoint = "Donor type" if row["endpoint"] == "donor" else "Acceptor " + row["endpoint"]
+        panels.append(f"({letter}) {endpoint} ({row['n_nodes']} labels, {row['n_truth_associations']} associations).")
     return (
-        f"For {report['n_enzymes']} characterized enzymes in FuncZymeDB-BAHD (FZ-BAHD), "
-        f"we evaluated three NPClassifier acceptor levels and donor type. {panels} "
-        "Left, counts of known enzyme–label associations shared with the highest-identity neighbor within the "
-        "orthogroup (OG), the highest-identity neighbor across FZ-BAHD, both, or neither. Areas scale with "
-        "the square root of the count. Right, average precision (AP) after withholding each enzyme’s annotations. "
-        "Both MMseqs2 searches used no minimum alignment coverage. Both transfer rules retain aligned within-OG "
-        "hits. FuncPred-OG also retains outside hits above the lowest within-OG identity, or one best hit if "
-        "no within-OG hit aligns. Each label receives the highest identity among retained hits carrying it, or zero "
-        "without one. Macro AP averages across labels and micro AP pools enzyme–label pairs. Dashed lines mark prevalence. "
-        f"Bands show 95% intervals from {report['n_boot']:,} paired resamples of held-out enzymes. Brackets show "
-        "paired 95% intervals for FuncPred-OG minus OG-only AP when they exclude zero."
+        f"Each observation pairs one of {rows[0]['n_enzymes']} characterized FZ-BAHD enzymes with one of its "
+        "known substrate labels. For each enzyme, we identified the highest-identity MMseqs2 hit among other "
+        "members of its orthogroup (OG) and the highest-identity hit among all other characterized enzymes. "
+        + " ".join(panels) +
+        " Acceptor labels follow the NPClassifier hierarchy. The overlapping circles count associations "
+        "for which the within-OG neighbor, unrestricted neighbor, or both carry the query label. The separate "
+        "circle counts associations recovered by neither search. A search with no aligned neighbor recovers "
+        "no labels. Region areas are proportional to the square root of the printed counts."
     )
 
 
-def make_figure(
-    rows: Sequence[Mapping[str, Any]], prefix: Path, dpi: int, caption: str, report: Mapping[str, Any]
-) -> list[Path]:
+def make_figure(rows, prefix, dpi, sources):
     configure()
     colors = P.plasma_middle_colors(2)
     max_circle_area = max(
@@ -358,35 +317,21 @@ def make_figure(
     )
     area_scale = 0.26 / sqrt(max_circle_area / pi)
     fig = plt.figure(figsize=PAGE)
-    method_colors = {'FuncPred-OG': P.plasma_middle_colors(3)[0],
-                     'OG-only transfer': P.plasma_colors(1, lo=.90, hi=.90)[0]}
-    fig.text(.25, .963, 'Labels shared with the nearest neighbor', ha='center', fontweight='bold')
-    fig.text(.705, .963, 'Leave-one-enzyme-out average precision', ha='center', fontweight='bold')
-    fig.legend(handles=[Line2D([], [], ls='', marker='o', color=color, label=method)
-                        for method, color in method_colors.items()], loc='center',
-               bbox_to_anchor=(.705, .94), ncol=2, frameon=False, handletextpad=.2)
     for i, (row, letter) in enumerate(zip(rows, PANEL_LETTERS, strict=True)):
-        top = .913 - .180 * i
-        level = row['endpoint']
-        label = 'Donor type' if level == 'donor' else 'Acceptor ' + row['endpoint_label']
-        fig.text(.055, top, letter, va='center', fontsize=PANEL_SIZE, fontweight='bold',
-                 fontstyle='italic', gid='panel-' + letter)
-        fig.text(.09, top, label, va='center', fontweight='bold')
-        venn = fig.add_axes([.073, top-.144, .365, .142])
+        column, grid_row = i % 2, i // 2
+        left, top = .055 + .46 * column, .91 - .25 * grid_row
+        fig.text(left, top, letter, va="top", fontsize=PANEL_SIZE, fontweight="bold",
+                 fontstyle="italic", gid="panel-" + letter)
+        venn = fig.add_axes([left + .015, top - .225, .415, .205])
         draw_venn_panel(venn, row, colors, area_scale)
-        height = .049 if level == 'donor' else .098
-        ax = fig.add_axes([.55, top-.073-height/2, .285, height])
-        og_bootstrap_panel(ax, level, report, method_colors, letter)
-    fig.text(.06, .194, CAPTION_TITLE, va="top", fontsize=FONT_SIZE, fontweight="bold")
-    draw_caption_body(fig, caption, .06, .176, .88 * PAGE[0], linespacing=1.2)
-    prefix.parent.mkdir(parents=True, exist_ok=True)
-    paths = []
-    for suffix in (".svg", ".pdf", ".png"):
-        path = prefix.with_suffix(suffix)
-        fig.savefig(path, dpi=dpi)
-        paths.append(path)
-    plt.close(fig)
-    return paths
+    body = caption_body(rows)
+    caption = S.caption(fig, "S1", TITLE, body, top=4.40)
+    S.save(fig, prefix.with_suffix(".pdf"), {"panels": rows}, caption, sources=sources, dpi=dpi)
+    # Preserve the original Markdown caption alongside the standard manuscript export.
+    heading = caption.removesuffix(body).strip()
+    markup = PANEL_REFERENCE.sub(r"**\1**", body)
+    prefix.with_suffix(".caption.md").write_text(f"**{heading}** {markup}\n", encoding="utf-8")
+    return [prefix.with_suffix(ext) for ext in (".svg", ".pdf", ".png")]
 
 
 def run(args: argparse.Namespace) -> Dict[str, Any]:
@@ -500,31 +445,14 @@ def run(args: argparse.Namespace) -> Dict[str, Any]:
     event_path = args.output_prefix.with_name(args.output_prefix.name + "_associations.tsv")
     metadata_path = args.output_prefix.with_suffix(".json")
     caption_path = args.figure_prefix.with_suffix(".caption.md")
-    report = json.loads(args.bootstrap_stats.read_text())
-    if (report["n_enzymes"] != dataset.n or report["enzymes_per_draw"] != dataset.n
-            or report["n_boot"] != 20_000 or report["resampling_unit"] != "held-out enzyme"
-            or any(report[stage]["coverage"] != 0 for stage in ("reference_search", "transfer_search"))):
-        raise ValueError("The bootstrap panels require matching enzyme counts, 20,000 enzyme-level draws and zero minimum coverage")
-    with np.load(args.bootstrap_stats.with_name("held_out_scores.npz")) as held:
-        if not np.array_equal(held["enzyme_ids"], dataset.enzyme_ids):
-            raise ValueError("Enzyme IDs differ between the overlap and bootstrap panels")
-        for level, _, task in ENDPOINTS:
-            space = spaces[task]
-            columns = endpoint_columns(space.node_names, level)
-            if not np.array_equal(held[level + "_labels"], np.asarray(space.node_names)[columns]):
-                raise ValueError(f"{level} label sets differ between the overlap and bootstrap panels")
-            if not np.array_equal(held[level + "_truth"], space.Y[:, columns]):
-                raise ValueError(f"{level} annotations differ between the overlap and bootstrap panels")
     write_tsv(summary_path, summary_rows)
     write_tsv(arm_path, arm_rows)
     write_tsv(event_path, event_rows)
-    caption = caption_body(summary_rows, report)
-    figure_paths = make_figure(summary_rows, args.figure_prefix, args.dpi, caption, report)
-    markdown_caption = PANEL_REFERENCE.sub(r"**\1**", caption)
-    caption_path.write_text(f"**{CAPTION_TITLE}** {markdown_caption}\n", encoding="utf-8")
+    figure_paths = make_figure(summary_rows, args.figure_prefix, args.dpi,
+                               [args.db, args.fasta, args.og_db, args.groups, summary_path, Path(__file__)])
 
     metadata = {
-        "status": "nearest_neighbor_label_overlap_and_held_out_annotation_transfer",
+        "status": "nearest_neighbor_label_overlap",
         "estimand": (
             "known enzyme-label associations shared with the single "
             "highest-identity eligible characterized neighbor"
@@ -540,9 +468,6 @@ def run(args: argparse.Namespace) -> Dict[str, Any]:
         ),
         "display_area_transform": "square_root_of_region_count",
         "n_enzymes": dataset.n,
-        "bootstrap_by_label_level": {"report": str(args.bootstrap_stats), "sha256": sha256(args.bootstrap_stats),
-                    "bootstrap": report["bootstrap"], "points": report["point_estimates"],
-                    "paired_differences": report["contrasts"]},
         "identity_params": {**similarity.PID_PARAMS, "coverage": 0.0},
         "inputs": {
             "db": str(args.db),

@@ -22,23 +22,24 @@ The first command renders a subset. The second renders Figures 1–6. Outputs un
 
 ## Supplementary figures
 
-The manuscript bundle contains the following ten supplementary figures. Run each script with `python` after preparing its source data.
+The manuscript bundle contains the following eleven supplementary figures. Run each script with `python` after preparing its source data.
 
 | Figure | Entry point | Analysis |
 | --- | --- | --- |
-| S1 | `code/ml/og_transfer_overlap.py` | Shared labels in OG-guided transfer. Run `code/ml/figure4_og_bootstrap.py` for its bootstrap statistics. |
-| S2 | `code/viz/plot_supplementary_representation_fdr.py` | Feature representations and multiple-comparison correction. |
-| S3 | `code/viz/plot_supplementary_knn_sensitivity.py` | Sensitivity to neighborhood size. |
-| S4–S5 | `code/viz/plot_supplementary_performance.py` | Donor-type and acceptor-superclass performance. |
-| S6 | `code/viz/plot_main_figure5.py` | Leave-one-enzyme-out comparison, written alongside Figure 5. |
-| S7 | `code/viz/plot_lougo_support_theilsen.py --require-loocv` | Relationship between label support and performance. |
-| S8 | `code/viz/plot_supplementary_configuration_selection.py` | Embedding layer and regularization. |
-| S9 | `code/viz/plot_unchar_species_prediction_coverage.py` | Coverage of uncharacterized proteins across species. |
-| S10 | `code/viz/plot_main_figure3.py --assayed` | Tree including the ten assayed proteins. |
+| S1 | `code/ml/og_transfer_overlap.py` | Overlap of known substrate labels with the two nearest-neighbor selections. |
+| S2 | `code/ml/plot_og_transfer_clades.py` | Aggregate and within-clade precision of individual ranked hits with paired enzyme-bootstrap intervals. Uses the held-out scores from `code/ml/figure4_og_bootstrap.py` and the annotated database tree from Figure 3. |
+| S3 | `code/viz/plot_supplementary_representation_fdr.py` | Feature representations and multiple-comparison correction. |
+| S4 | `code/viz/plot_supplementary_knn_sensitivity.py` | Sensitivity to neighborhood size. |
+| S5–S6 | `code/viz/plot_supplementary_performance.py` | Donor-type and acceptor-superclass performance. |
+| S7 | `code/viz/plot_main_figure5.py` | Leave-one-enzyme-out comparison, written alongside Figure 5. |
+| S8 | `code/viz/plot_lougo_support_theilsen.py --require-loocv` | Relationship between label support and performance. |
+| S9 | `code/viz/plot_supplementary_configuration_selection.py` | Embedding layer and regularization. |
+| S10 | `code/viz/plot_unchar_species_prediction_coverage.py` | Coverage of uncharacterized proteins across species. |
+| S11 | `code/viz/plot_main_figure3.py --assayed` | Tree including the ten assayed proteins. |
 
 ## Package the submission files
 
-`bundle_manuscript_figures.py` packages six main PDFs, ten supplementary PDFs, a cover page and eight Excel workbooks into `results/manuscript_figs_files.zip`. Prepare the figure PDFs and companion tables first. Place the eight curated workbooks at `scratch/revised_supplements/Supp_File_{1..8}_*.xlsx` and the original layout workbooks for Files 1–6 at `scratch/Supp_File_{1..6}_*.xlsx`. These spreadsheets are external inputs. The bundler replaces the revised workbooks with their formatted versions after validating the ZIP.
+`bundle_manuscript_figures.py` packages six main PDFs, eleven supplementary PDFs, a cover page and eight Excel workbooks into `results/manuscript_figs_files.zip`. Prepare the figure PDFs and companion tables first. Place the eight curated workbooks at `scratch/revised_supplements/Supp_File_{1..8}_*.xlsx` and the original layout workbooks for Files 1–6 at `scratch/Supp_File_{1..6}_*.xlsx`. These spreadsheets are external inputs. The bundler replaces the revised workbooks with their formatted versions after validating the ZIP.
 
 ```bash
 python code/viz/bundle_manuscript_figures.py

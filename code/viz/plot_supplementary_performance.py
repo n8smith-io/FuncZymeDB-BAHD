@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supplementary Figures S4–S5, paired LOUGO@70 comparisons, and audit tables.
+"""Supplementary Figures S5–S6, paired LOUGO@70 comparisons, and audit tables.
 
 conda run -n fz python code/viz/plot_supplementary_performance.py
 
@@ -41,7 +41,7 @@ from summary_figure_stats import (
 
 OUT = ROOT / 'results/manuscript_figures/supplementary_performance'
 LEVELS = ('superclass', 'donor')
-FIGURES = {'donor': (4, 'donor-type'), 'superclass': (5, 'acceptor superclass')}
+FIGURES = {'donor': (5, 'donor-type'), 'superclass': (6, 'acceptor superclass')}
 METRIC_LABELS = {
     'macro_aupr': 'Macro AP',
     'micro_aupr': 'Micro AP',
@@ -470,7 +470,7 @@ def main():
     parser.add_argument('--render-only', action='store_true')
     parser.add_argument('--sequence-nn-dir', type=Path, default=MANUSCRIPT_SEQUENCE_NN_DIR)
     parser.add_argument('--combined-pdf', action='store_true',
-                        help='Also export S4 and S5 together as supplementary_performance.pdf.')
+                        help='Also export S5 and S6 together as supplementary_performance.pdf.')
     args = parser.parse_args()
     sequence_nn_dir = args.sequence_nn_dir.resolve()
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -544,7 +544,7 @@ def main():
     metadata['render_source_sha256'] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     OUT.with_suffix('.json').write_text(json.dumps(metadata, indent=2)+'\n')
     print(comparisons.groupby(['endpoint', 'metric']).ci_excludes_zero.agg(['sum', 'count']).to_string(), flush=True)
-    print('Wrote supplementary_figure4.pdf, supplementary_figure5.pdf, and captions', flush=True)
+    print('Wrote supplementary_figure5.pdf, supplementary_figure6.pdf, and captions', flush=True)
 
 
 if __name__ == '__main__':

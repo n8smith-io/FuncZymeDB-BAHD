@@ -27,7 +27,7 @@ from manuscript_bootstrap import N_BOOT, draw_path
 from summary_figure_stats import REFERENCE, RES
 
 DATA = ROOT / "data/ml/eval/late_layer_bootstrap_current"
-FIGURE_NUMBER = 8
+FIGURE_NUMBER = 9
 DISPLAY_ENDPOINTS = (("donor", "Donor-type"), ("superclass", "Acceptor superclass"))
 COLORS = dict(zip((0.01, 0.1, 1.0), P.plasma_middle_colors(3)))
 STYLES = {0.01: ":", 0.1: "-", 1.0: "--"}

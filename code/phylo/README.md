@@ -1,6 +1,6 @@
 # BAHD phylogenies and sequence identity
 
-Figure 3 uses the Pfam-passing database sequences. Supplementary Figure 10 adds two OG-guided assay sequences and eight FuncPred-AI validation sequences. Each panel has its own alignment and maximum-likelihood tree. The build uses MAFFT `--auto`, IQ-TREE model selection, 1,000 ultrafast bootstrap replicates and seed 0. The manuscript runs used MAFFT 7.522 and IQ-TREE 3.0.1.
+Figure 3 uses the Pfam-passing database sequences. Supplementary Figure 11 adds two OG-guided assay sequences and eight FuncPred-AI validation sequences. Each panel has its own alignment and maximum-likelihood tree. The build uses MAFFT `--auto`, IQ-TREE model selection, 1,000 ultrafast bootstrap replicates and seed 0. The manuscript runs used MAFFT 7.522 and IQ-TREE 3.0.1.
 
 ## Build and render the two trees
 

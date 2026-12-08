@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Compute leave-one-enzyme-out transfer by substrate label level for Supplementary Figure 1.
+"""Compute leave-one-enzyme-out transfer by substrate label level for Supplementary Figure 2.
 
 From the project root, run python code/ml/figure4_og_bootstrap.py, then
-python code/ml/og_transfer_overlap.py.
+python code/ml/plot_og_transfer_clades.py.
 """
 import argparse
 from dataclasses import replace

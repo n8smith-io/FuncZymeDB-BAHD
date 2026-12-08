@@ -29,15 +29,16 @@ MAIN = {
 }
 SUPP = {
     1: "shared_labels",
-    2: "feature_separation",
-    3: "kNN_neighborhood_sensitivity",
-    4: "donor_type_model_comparison",
-    5: "acceptor_superclass_model_comparison",
-    6: "leave_one_enzyme_out_eval",
-    7: "label_support_vs_performance",
-    8: "embedding_layer_and_regularization",
-    9: "prediction_coverage_by_species",
-    10: "BAHD_tree_assayed_enzymes",
+    2: "transfer_performance_by_clade",
+    3: "feature_separation",
+    4: "kNN_neighborhood_sensitivity",
+    5: "donor_type_model_comparison",
+    6: "acceptor_superclass_model_comparison",
+    7: "leave_one_enzyme_out_eval",
+    8: "label_support_vs_performance",
+    9: "embedding_layer_and_regularization",
+    10: "prediction_coverage_by_species",
+    11: "BAHD_tree_assayed_enzymes",
 }
 
 

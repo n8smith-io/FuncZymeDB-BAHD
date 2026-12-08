@@ -241,8 +241,8 @@ def render(df, provenance, figure_number, font_dir, counts):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "results/manuscript_figures/supplementary_figure2.pdf")
-    parser.add_argument("--figure-number", default="S2")
+    parser.add_argument("--output", type=Path, default=ROOT / "results/manuscript_figures/supplementary_figure3.pdf")
+    parser.add_argument("--figure-number", default="S3")
     parser.add_argument("--font-dir", type=Path)
     args = parser.parse_args()
     dataset, features, provenance, sources = load_inputs()

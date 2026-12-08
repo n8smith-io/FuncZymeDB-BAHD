@@ -31,7 +31,7 @@ def main():
             or panel_d['line_bin_width'] != 2.5 or panel_d['tick_spacing'] != 10
             or panel_d['tick_label_spacing'] != 20):
         raise ValueError('Incorrect Euclidean histogram settings')
-    supplement = json.loads((out / 'supplementary_figure6.json').read_text())
+    supplement = json.loads((out / 'supplementary_figure7.json').read_text())
     guarded, unguarded = 'LOUGO@70', 'LOOCV (no homology guard)'
     main_panels = {'F': ('donor', 'macro_aupr', guarded),
                    'G': ('superclass', 'macro_aupr', guarded),
@@ -53,9 +53,9 @@ def main():
             raise ValueError(f'{regime} heatmap does not match the current benchmark')
     if (metadata['J']['rows'] != supplement['D']['rows']
             or metadata['J']['positive_enzymes_per_row'] != supplement['D']['positive_enzymes_per_row']):
-        raise ValueError('Figure 5 and Supplementary Figure 6 heatmap labels differ')
+        raise ValueError('Figure 5 and Supplementary Figure 7 heatmap labels differ')
     fonts = validate_panels('figure5', metadata, main_panels, 'ABCDEFGHIJ', out)
-    validate_panels('supplementary_figure6', supplement, supplement_panels, 'ABCD', out)
+    validate_panels('supplementary_figure7', supplement, supplement_panels, 'ABCD', out)
     build_path = out / 'build_manifest.json'
     build = json.loads(build_path.read_text()) if build_path.exists() else {'figures': []}
     entry = dict(figure=5, embedded_pdf_fonts=fonts, page_points=[612, 792],
@@ -68,7 +68,7 @@ def main():
         build['pending'] = [e for e in build['pending'] if e['figure'] != 5]
     build_path.write_text(json.dumps(build, indent=2) + '\n')
     n_contrasts = 4 * (len(main_panels) + len(supplement_panels))
-    print(f'Verified Figure 5 and Supplementary Figure 6 panel mappings, {n_contrasts} paired contrasts, '
+    print(f'Verified Figure 5 and Supplementary Figure 7 panel mappings, {n_contrasts} paired contrasts, '
           'unclipped CIs, and PDF/SVG exports.')
 
 

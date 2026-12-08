@@ -36,7 +36,7 @@ from summary_figure_stats import (
 from aggregate_summary import _model_class_size_trend, _theilsen_prediction_band
 import manuscript_style as MS
 
-OUT = ROOT / 'results/manuscript_figures/supplementary_figure7'
+OUT = ROOT / 'results/manuscript_figures/supplementary_figure8'
 CURRENT_LOOCV = ROOT / 'data/ml/eval/figure5_current_endpoints/manifest.json'
 KNN_LOOCV = ROOT / 'data/ml/eval/support_knn_loocv/manifest.json'
 LINE_STYLES = ['-', '-', '--', '-.', ':']
@@ -216,7 +216,7 @@ def main():
     parser.add_argument('--output-prefix', type=Path, default=OUT)
     parser.add_argument('--sequence-nn-dir', type=Path, default=MANUSCRIPT_SEQUENCE_NN_DIR)
     parser.add_argument('--n-bootstrap', type=int, default=2000)
-    parser.add_argument('--figure-number', default='S7')
+    parser.add_argument('--figure-number', default='S8')
     parser.add_argument('--font-dir', type=Path)
     parser.add_argument('--require-loocv', action='store_true',
                         help='Fail instead of rendering an explicitly pending panel B.')

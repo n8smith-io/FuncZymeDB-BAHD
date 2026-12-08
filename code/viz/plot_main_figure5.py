@@ -521,7 +521,7 @@ def supplementary_loocv(output, report, sources, dpi):
         f"{SEQUENCE_NN_CAPTION} "
         if report.get("sequence_nn_pid_params", {}).get("coverage") == 0 else ""
     )
-    caption = MS.caption(fig, "S6", "BAHD function prediction under leave-one-enzyme-out evaluation",
+    caption = MS.caption(fig, "S7", "BAHD function prediction under leave-one-enzyme-out evaluation",
                          "(A-C) Donor-type macro average precision (AP), acceptor-superclass macro AP, and acceptor-superclass "
                          "micro AP for ESMC-600M logistic regression "
                          "and four baselines. LR and both embedding kNN methods use ESMC-600M layer 35. Each of 337 enzymes was held out individually without homology exclusions. Points and bands show observed "
@@ -544,7 +544,7 @@ def main():
     parser.add_argument("--endpoint-stats", type=Path,
                         default=EVAL / "figure5_current_endpoints/statistics.json")
     parser.add_argument("--output", type=Path, default=MS.OUT / "figure5.pdf")
-    parser.add_argument("--supplementary-output", type=Path, help="Defaults to supplementary_figure6.pdf beside --output.")
+    parser.add_argument("--supplementary-output", type=Path, help="Defaults to supplementary_figure7.pdf beside --output.")
     parser.add_argument("--dpi", type=int, default=300)
     parser.add_argument("--bootstrap-jobs", type=int, default=1, help="Retained for CLI compatibility; endpoint statistics are cached.")
     args = parser.parse_args()
@@ -553,9 +553,9 @@ def main():
         if cached.exists():
             args.font_dir = cached
     fonts = configure_fonts(args.font_dir)
-    supplement = args.supplementary_output or args.output.with_name("supplementary_figure6.pdf")
+    supplement = args.supplementary_output or args.output.with_name("supplementary_figure7.pdf")
     if supplement.with_suffix("").resolve() == args.output.with_suffix("").resolve():
-        parser.error("Figure 5 and Supplementary Figure 6 need different output prefixes.")
+        parser.error("Figure 5 and Supplementary Figure 7 need different output prefixes.")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     union_path = SOURCE / "union_group_stats.json"
     app_path = ROOT / "data/ml/applicability_stats.json"

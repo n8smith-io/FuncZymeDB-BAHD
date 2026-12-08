@@ -106,10 +106,10 @@ CAPTIONS = {
         "(A) Model-minus-baseline differences in held-out macro-AP and acceptor-superclass micro-AP "
         "under LOUGO@70, with unadjusted paired 95% percentile intervals. "
         "(B) Donor-type macro-AP and acceptor-superclass macro-AP and micro-AP estimates with marginal "
-        "95% percentile intervals for Supplementary Figures 4 and 5. Both tables use 20,000 "
+        "95% percentile intervals for Supplementary Figures 5 and 6. Both tables use 20,000 "
         "bootstrap resamples of the 52 union groups. "
         "(C) Number and fraction of bootstrap draws in which each label had both positive and negative "
-        "enzymes and contributed to macro-AP. (D) Points in Supplementary Figure 7. Each row gives "
+        "enzymes and contributed to macro-AP. (D) Points in Supplementary Figure 8. Each row gives "
         "the positive enzyme count and held-out AP for one label and method under leave-one-union-group-out "
         "evaluation (LOUGO@70) or leave-one-enzyme-out cross-validation (LOOCV). (E) Theil–Sen slopes for AP per "
         "tenfold increase in positive count, with Spearman rank correlations between positive enzyme count "
@@ -128,7 +128,7 @@ CAPTIONS = {
         "Calibrated scores rank substrate labels; supported activity and prior occurrence in the OG "
         "are recorded separately. Earlier evidence calls are retained for provenance. "
         "(G) Substrates and ions for the Figure 6 chromatograms. (H) Evidence supporting the assay calls. "
-        "(I) Label-specific Platt calibration parameters. (J) Coverage by species in Supplementary Figure 9. "
+        "(I) Label-specific Platt calibration parameters. (J) Coverage by species in Supplementary Figure 10. "
         "Identical protein sequences count once per species. The stage3 columns give the final, mutually "
         "exclusive counts: characterized sequences take precedence (stage3_characterized). Among the remaining "
         "sequences, stage3_og_ai received both a FuncPred-OG annotation and a FuncPred-AI score, "
@@ -337,7 +337,7 @@ def format_benchmarks(book):
         if title in book:
             del book[title]
         sheet = book.create_sheet(title, book.index(book["7C_Label_retention"]) + 1 + index)
-        frame = pd.read_csv(figures / f"supplementary_figure7_{suffix}.tsv", sep="\t", keep_default_na=False)
+        frame = pd.read_csv(figures / f"supplementary_figure8_{suffix}.tsv", sep="\t", keep_default_na=False)
         sheet.append(list(frame.columns))
         for row in frame.itertuples(index=False, name=None):
             sheet.append(row)

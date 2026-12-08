@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Render Supplementary Figure 9 on US Letter with its caption.
+Render Supplementary Figure 10 on US Letter with its caption.
 
 Run from the repository root in the fz environment.
 
@@ -32,7 +32,7 @@ DEPLOYMENT_DIR = Path(
     "data/ml/deployments/56f957c2c612_corrected_platt_42b4df69afe1"
 )
 AI_TASKS = ("donor", "acceptor")
-FIGURE_NUMBER = 9
+FIGURE_NUMBER = 10
 CAPTION_TITLE = (
     f"Supplementary Figure {FIGURE_NUMBER}: "
     "Coverage of uncharacterized BAHD predictions by species and FuncPred method."
