@@ -31,11 +31,12 @@ docs/
 results/
 scratch/
 
-# Everything under data/ is generated and regenerable from code/, EXCEPT the
-# curated source files re-included below. Each level is ignored explicitly
+# Data outputs are ignored by default. Curated, pinned and study-specific
+# inputs are explicitly re-included below. Each level is ignored explicitly
 # (`data/<area>/*`) before its keepers are negated -- a bare `!data/*/` would
 # re-open the whole subtree.
 data/*
+!data/README.md
 
 # database: hand-curated activity, compound, and manual sequence tables, plus
 # reusable blank database templates and the duplicate-sequence merge log
@@ -109,6 +110,7 @@ data/reference/*
 # product, and every figure's category colors are read from it.
 !data/viz/
 data/viz/*
+!data/viz/README.md
 !data/viz/color_choices.json
 
 # Manuscript layout references, tree annotations and supplied assay artwork.

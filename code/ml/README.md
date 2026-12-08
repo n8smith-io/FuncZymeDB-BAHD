@@ -2,6 +2,23 @@
 
 The two prediction tasks are acyl donor type and acceptor function at NPClassifier pathway, superclass and class resolution. The principal grouped evaluation holds out the connected union of orthogroup membership and sequence clusters at 70% identity (LOUGO@70). Eligible labels have both positive and negative examples spanning at least two groups. Leave-one-enzyme-out evaluation (LOOCV) allows homologs in training.
 
+## Code organization
+
+Use `run.py` for configuration-driven evaluation and `deploy_logistic.py` for the selected numeric deployment. These entry points use the following reusable modules:
+
+| Module | Responsibility |
+| --- | --- |
+| `data.py`, `hierarchy.py` | Validate database snapshots and construct the separate donor and acceptor label matrices. |
+| `features.py`, `embed_esmc.py` | Load and align cached features to enzyme identifiers; generate ESMC embeddings. |
+| `similarity.py`, `splitters.py` | Construct the sequence clusters, orthogroup unions and persisted evaluation folds. |
+| `models.py`, `evaluation.py`, `multitask_mlp.py` | Build estimators and fit them within the declared train/test partitions. |
+| `metrics.py`, `calibration.py`, `viability.py` | Compute performance and uncertainty, evaluate score calibration and account for label eligibility. |
+| `provenance.py`, `paired_bootstrap.py` | Identify runs by configuration and preserve the paired evaluation inputs. |
+
+The YAML files in [configs/](configs/) define the operating points and data paths. Analysis scripts alongside the harness produce comparisons, sensitivity studies, candidate-review tables and manuscript statistics from completed runs. They are not required to load the database or score a query.
+
+The older pickle-based training and inference workflow (`train_function_classifier.py`, `utils.py`, `experiment_matrix.py`, `reporting.py` and [prediction/](prediction/README.md)) is retained for compatibility with its saved bundles. It is distinct from the grouped benchmark and numeric logistic deployment described below.
+
 ## Run a benchmark
 
 Start with the [OG-annotated database](../orthology/README.md) and family-filtered FASTA. Each configuration in `configs/` specifies the expected database, features, grouping and estimator. A content hash pins the training snapshot. Check the input paths and hashes before comparing a rebuild with a manuscript result.
@@ -27,6 +44,12 @@ The run writes fold assignments, out-of-fold predictions, metrics and a manifest
 The selected model uses ESMC-600M layer 33 with logistic regression. `deploy_logistic.py` fits on the characterized enzymes and exports numeric parameters. Per-label Platt maps come from matched fixed-model out-of-fold decision scores. The deployment produces ranked hypotheses for experimental follow-up.
 
 The exporter validates the source run against the [frozen selection record](selected_model.md). For the manuscript deployment the source run is `56f957c2c612`, the matched calibration run is `42b4df69afe1`, and the corrected calibrators are under `data/ml/eval/platt_calibration_correction/42b4df69afe1/`. These run artifacts and the reference embedding cache must be generated or supplied separately.
+
+## Output contracts
+
+A completed benchmark records the configuration, input hashes, feature provenance and group assignments. Prediction archives store the enzyme identifiers, label names, recorded binary labels and out-of-fold scores; consumers must align rows and columns by those identifiers. Labels or folds that cannot be evaluated are accounted for explicitly. Independent diagnostic runs must not be substituted for a matched evaluation when comparing methods.
+
+See the [data guide](../../data/README.md) for the distinction between tracked reference inputs and generated model artifacts. The [figure guide](../viz/README.md) identifies the analyses required to reproduce the manuscript as opposed to optional diagnostics.
 
 ## Cluster jobs
 

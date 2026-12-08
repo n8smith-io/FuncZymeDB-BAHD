@@ -1,6 +1,6 @@
 # Batch prediction with pickled models
 
-Use this workflow for existing donor and acceptor model bundles. For individual query FASTAs see [FuncPred](../../funcpred/README.md). For the numeric logistic deployment used in the manuscript see [model evaluation](../README.md).
+Use this compatibility workflow for existing donor and acceptor pickle bundles. Only load bundles from trusted sources. For individual query FASTAs see [FuncPred](../../funcpred/README.md). For the numeric logistic deployment used in the manuscript see [model evaluation](../README.md).
 
 | Step | Script | Input and output |
 | --- | --- | --- |

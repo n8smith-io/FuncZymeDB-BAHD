@@ -24,4 +24,4 @@ The two JSON outputs organize the same assignments by orthogroup and by enzyme. 
 | `concordance.py` | Compare search backends and audit recovery of reference assignments. |
 | `sparsity_evaluation.py` | Compare OG-restricted and unrestricted transfer at controlled levels of available annotation. |
 | `pid_annotate_og_db.py` | Add within-OG sequence identity summaries to the OG database. |
-| `bootstrap_support.py` | Estimate support for OG-level activity transfer. |
+| `bootstrap_support.py` | Reproduce the earlier masking-based OG support table used by the query interface. |

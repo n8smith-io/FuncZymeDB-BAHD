@@ -1,32 +1,45 @@
 # FuncZymeDB-BAHD
 
-FuncZymeDB-BAHD links experimentally characterized BAHD acyltransferases to their substrates, protein sequences and source publications. The repository contains the curated tables, code for predicting donor and acceptor preferences, and analyses behind the manuscript figures and supplementary files.
+FuncZymeDB-BAHD links experimentally characterized BAHD acyltransferases to their substrates, protein sequences and source publications. It includes the curated database, two approaches to function prediction (FuncPred-OG and FuncPred-AI), and the analyses that support the accompanying manuscript.
 
-## Explore the database
+## Start here
 
-Start with the [activity table](data/database/BAHDv8_activity_data.tsv) and [compound table](data/database/BAHDv8_compound_data.tsv). Each activity row is a publication-specific record. The same enzyme and substrate set can appear in several publications. Compounds can serve as donors, acceptors and products in different reactions. The [database README](code/database/README.md) explains record identifiers and how to build the searchable JSON and FASTA files.
+| If you want to… | Start with… |
+| --- | --- |
+| Browse the curated database | [Activity table](data/database/BAHDv8_activity_data.tsv) and [compound table](data/database/BAHDv8_compound_data.tsv) |
+| Rebuild the sequence-linked database | [Database build](code/database/README.md) |
+| Predict functions for a query FASTA | [FuncPred-OG and FuncPred-AI](code/funcpred/README.md) |
+| Review or reproduce the model benchmarks | [Function prediction and evaluation](code/ml/README.md) |
+| Reproduce the manuscript figures and tables | [Manuscript reproduction](code/viz/README.md) |
 
-For a different enzyme family, use the [FuncZymeDB template](https://github.com/n8smith-io/FuncZymeDB) and [starter tables](data/database/templates/FZ-YourEnz/README.md). The family profile, reference sequences, substrate labels and fitted models here are specific to BAHDs.
+The activity table contains publication-specific records, so several entries may describe the same enzyme or sequence. Compounds are reconciled across records and can serve as donors, acceptors or products in different reactions. See the database guide for the record identifiers and sequence links.
 
-## Run the analyses
+For another enzyme family, use the [FuncZymeDB template](https://github.com/n8smith-io/FuncZymeDB) and [starter tables](data/database/templates/FZ-YourEnz/README.md). The family profile, reference sequences, labels and fitted models in this repository are specific to BAHDs.
 
-Run commands from the repository root. Install the main Python environment with Conda.
+## Repository layout
+
+| Location | Purpose |
+| --- | --- |
+| [data/](data/README.md) | Curated source tables and reference inputs; generated datasets and model artifacts are written here locally. |
+| [code/](code/README.md) | Database construction, prediction, evaluation and supporting analyses. |
+| [code/viz/](code/viz/README.md), [data/viz/](data/viz/README.md) | Manuscript renderers, optional diagnostic plots, styles and curated figure inputs. These are not additional database sources or prediction interfaces. |
+| [code/tests/](code/tests/README.md) | Automated checks for data handling, models, evaluation and exports. |
+| `results/`, `scratch/` | Local generated reports, manuscript outputs and external working inputs; not tracked in Git. |
+
+Most users need only the curated tables or the database and prediction workflows. Figure-specific scripts, cluster jobs and supplementary analyses are retained for reproducibility, not as prerequisites for using the database.
+
+## Installation and workflow
+
+Run the commands in the workflow guides from the repository root. For the main Python environment:
 
 ```bash
 conda env create -f fz.yaml
 conda activate fz
 ```
 
-| Task | Where to start |
-| --- | --- |
-| Build the annotated enzyme database | [Curated tables → JSON and FASTA](code/database/README.md), [PF02458 membership](code/prot_fam_membership/README.md), [orthogroup assignment](code/orthology/README.md) |
-| Predict function for query sequences | [FuncPred-OG and FuncPred-AI](code/funcpred/README.md) |
-| Infer and annotate the manuscript trees | [Phylogenies](code/phylo/README.md) |
-| Prepare structural comparisons | [Structure retrieval, folding and Foldseek](code/structure/README.md) |
-| Train and evaluate classifiers | [Model benchmarks and selected deployment](code/ml/README.md) |
-| Render figures and assemble supplementary workbooks | [Figure inputs, scripts and bundle contents](code/viz/README.md) |
+The database workflow builds JSON and FASTA files from the curated tables, [screens sequences for BAHD membership](code/prot_fam_membership/README.md), then [maps passing sequences to orthogroups](code/orthology/README.md). The resulting annotated database supports the prediction and evaluation workflows. [Structure comparisons](code/structure/README.md) and [phylogenies](code/phylo/README.md) are separate analyses with additional dependencies.
 
-The checkout includes curated sequences, the Pfam profile, reference orthogroups and figure annotations. Database builds can fetch missing records from external services. Model evaluation additionally requires embedding caches and, for structural comparisons, folded structures. Fitted model bundles, assay workbooks, supplied Figure 7 artwork and the completed manuscript bundle are outside Git. Each guide identifies the inputs its commands expect. Optional executable and cache overrides are listed in [.env.example](.env.example).
+The checkout contains the curated sequence inputs, Pfam profile, orthogroup reference and figure annotations. Database builds can fetch missing records from external services. Generated database snapshots, embedding caches, fitted models, assay workbooks and some source artwork are not bundled in Git. Each workflow guide identifies its required inputs; optional executable and cache overrides are listed in [.env.example](.env.example).
 
 ## Verify a checkout
 
@@ -34,4 +47,4 @@ The checkout includes curated sequences, the Pfam profile, reference orthogroups
 python -m pytest -q code/tests -m "not study_inputs"
 ```
 
-With the generated databases, temporal partition, frozen candidate workbooks, model evaluation outputs and Arial fonts available, run `python -m pytest -q code/tests` for the full suite.
+To run the study-input-dependent checks as well, provide the generated databases, temporal partition, frozen candidate workbooks, evaluation outputs and Arial fonts, then run `python -m pytest -q code/tests`.

@@ -1,5 +1,7 @@
 # Protein structures and Foldseek comparisons
 
+This optional workflow provides structure inputs for the structural benchmark arms. The sequence-based query interfaces do not depend on a completed structure store.
+
 The structural benchmark uses a manifest linking enzyme identifiers to sequence hashes, a store of folded proteins and a Foldseek similarity matrix. Keep model-specific fold stores separate so that two models can supply structures for the same sequence.
 
 | Stage | Script | Input and output |

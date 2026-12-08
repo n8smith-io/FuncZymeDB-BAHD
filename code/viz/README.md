@@ -1,4 +1,8 @@
-# Manuscript figures and supplementary files
+# Manuscript reproduction
+
+This directory contains publication renderers and analysis diagnostics. It is not needed to browse the curated database or to run the [query interfaces](../funcpred/README.md). The [figure inputs](../../data/viz/README.md) are kept separate from the enzyme and compound tables.
+
+The entry points listed under **Main figures** and **Supplementary figures** reproduce the submission bundle. Other plotting scripts are optional diagnostic views or utilities used by those renderers; they are not additional manuscript requirements.
 
 Run the figure scripts from the repository root in the `fz` environment. Install Arial (regular, italic, bold and bold italic) and the Poppler command-line utilities. Figure 7 also uses `rsvg-convert`. The main runner accepts `--font-dir` for a local directory of Arial TTFs.
 
@@ -37,6 +41,27 @@ The manuscript bundle contains the following eleven supplementary figures. Run e
 | S9 | `code/viz/plot_supplementary_configuration_selection.py` | Embedding layer and regularization. |
 | S10 | `code/viz/plot_unchar_species_prediction_coverage.py` | Coverage of uncharacterized proteins across species. |
 | S11 | `code/viz/plot_main_figure3.py --assayed` | Tree including the ten assayed proteins. |
+
+## Rendering utilities and diagnostic plots
+
+The manuscript entry points share the following implementation modules:
+
+| Module | Responsibility |
+| --- | --- |
+| `manuscript_style.py`, `palette.py` | Page layout, typography, consistent category colors, source provenance and figure export. |
+| `manuscript_database.py`, `acceptor_superclass_donor_network.py` | Numerical database panels and reaction-network calculations used by Figures 1, 2 and 4. |
+| `plot_loocv_heatmap.py`, `calibration_source.py` | Held-out score summaries and calibration source checks used by the model figures. |
+| `plot_assay_prediction_violins.py` | Prediction and evidence tables used by Figure 7; also supports a standalone review view. |
+| `validate_figure5.py`, `manuscript_supplements.py` | Validate panel exports and format the supplementary workbooks for submission. |
+
+The remaining plots are supporting analyses, retained to make earlier evaluations and diagnostic results reproducible:
+
+- **Database and taxonomy:** `plot_taxonom*`, `color_palette.py`.
+- **Model evaluation:** `plot_applicability_domain.py`, `plot_endpoint_summary.py`, `plot_pid_union_group_schematic.py`, `plot_og_bootstrap_support.py`, `plot_mlp_architecture_panel.py`, `plot_*depth*.py`, `plot_late_layer_tolerance.py` and `plot_sensitivity_map.py`. The supplementary kNN renderer also uses the depth/k analysis helper.
+- **Score and feature diagnostics:** `plot_platt_calibration.py`, `plot_raw_lr_calibration_audit.py`, `plot_rollup_network.py` (counterfactual), `plot_pca_from_cache.py`, `plot_function_logits_from_cache.py`, `cross_label_results_heatmap.py`.
+- **Reference and assay diagnostics:** `plot_bahd_qc_*.py`, `plot_documented_species_donor_scores.py`, `plot_reference_score_length_relationships.py`, `plot_unchar_feature_timing_scatter.py`, `plot_assay_structure_reactions.py`.
+
+`plot_supplementary_species_activation.py` is a separate preliminary species analysis (S12/File 9); it is not included in the eleven-figure submission bundle. Some diagnostics expect outputs from earlier model runs, so check their module docstrings and `--help` before using them.
 
 ## Package the submission files
 
