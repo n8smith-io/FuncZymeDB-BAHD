@@ -134,9 +134,9 @@ CAPTIONS = {
         "are recorded separately. Earlier evidence calls are retained for provenance. "
         "(G) Substrates and ions for the Figure 7 chromatograms. (H) Evidence supporting the assay calls. "
         "(I) Label-specific Platt calibration parameters. (J) Coverage by species in Supplementary Figure 10. "
-        "Identical protein sequences count once per species. The stage3 columns give the final, mutually "
+        "Terminal stops are removed before identical proteins are counted once per species. The stage3 columns give the final, mutually "
         "exclusive counts: characterized sequences take precedence (stage3_characterized). Among the remaining "
-        "sequences, stage3_og_ai received both a FuncPred-OG annotation and a FuncPred-AI score, "
+        "sequences, stage3_og_ai received both a website MMseqs2 hit with associated compounds and a FuncPred-AI score, "
         "stage3_og_only received only an OG annotation, stage3_ai_only received only an AI score, and "
         "stage3_unknown received neither. stage3_total sums all five categories. An AI score counts as coverage "
         "regardless of its value."),
@@ -425,6 +425,16 @@ def finish_analysis_book(book, number):
         format_benchmarks(book)
     if number == 8:
         restore_selection_sheets(book)
+        if "8J_Species_coverage" in book:
+            sheet = book["8J_Species_coverage"]
+            counts = ORIGINALS.parent / "results/manuscript_figures/supplementary_figure10_counts.tsv"
+            with counts.open() as stream:
+                rows = csv.reader(stream, delimiter="\t")
+                if next(rows) != [c.value for c in sheet[1]]:
+                    raise ValueError("Supplementary File 8J header differs from the Figure S10 counts.")
+                sheet.delete_rows(2, sheet.max_row - 1)
+                for species, code, *values in rows:
+                    sheet.append([species, code, *map(int, values)])
         if "8F_Acceptor_outcomes" in book:
             update_column_labels(book["8F_Acceptor_outcomes"], {"evidence_source"},
                                  {f"Fig_EnzyAssay.pdf, Figure 6{p}": f"Fig_EnzyAssay.pdf, Figure 7{p}"

@@ -70,3 +70,5 @@ The remaining plots are supporting analyses, retained to make earlier evaluation
 ```bash
 python code/viz/bundle_manuscript_figures.py
 ```
+
+For S10, use the matched-threshold website release (review commit `ef6f827`). Copy the public master produced by `tools/funcpred-og/generate_species_predictions.py --regenerate-master` to `data/funcpred/og/website/reference_predictions.tsv`, or pass that master directly with `--og-tsv`. The figure uses the public MMseqs2 columns and validates the reference species against the OrthoFinder header.
