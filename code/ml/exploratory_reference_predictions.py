@@ -52,6 +52,7 @@ from deploy_logistic import (  # noqa: E402
 from data import apply_group_support_floor  # noqa: E402
 from evaluation import fit_final_models, materialize_fixed_representation  # noqa: E402
 from features import EmbeddingCache  # noqa: E402
+from orthogroup_lineage import lineage_metadata  # noqa: E402
 from hierarchy import NPClassifierHierarchy, split_node_key  # noqa: E402
 from similarity import PID_PARAMS, mmseqs_version, pairwise_alignment_evidence  # noqa: E402
 from transfer_baseline import nearest_positive_scores  # noqa: E402
@@ -61,13 +62,6 @@ DEFAULT_CHAR_FASTA = REPO_ROOT / "data/database/BAHDv8.pfam.fa"
 DEFAULT_UNCHAR_FASTA = REPO_ROOT / "data/orthology/unchar_BAHD.fa"
 DEFAULT_OG_DB = REPO_ROOT / "data/orthology/BAHDv8_OG.json"
 TASKS = ("acceptor", "donor")
-LINEAGE_DEPTH = {
-    "species": -3,
-    "genus": -2,
-    "family": -1,
-    "order": 0,
-    **{f"clade{i}": i for i in range(1, 9)},
-}
 ADVISOR_APPROVED_FASTA_IDS = {
     "Zmay_Zm00001eb179050_T001",
     "Vvin_GSVIVT01035902001",
@@ -153,33 +147,6 @@ def competition_ranks(values: np.ndarray) -> np.ndarray:
             rows[:, 0][tied], order[tied, column - 1]
         ]
     return ranks
-
-
-def lineage_metadata(og_db: dict[str, Any]) -> tuple[dict[str, str], dict[str, dict[str, Any]]]:
-    sequence_to_og = {
-        str(key): str(value["OG"])
-        for key, value in (og_db.get("og_map") or {}).items()
-        if isinstance(value, dict) and value.get("OG")
-    }
-    metadata: dict[str, dict[str, Any]] = {}
-    for og, entry in (og_db.get("orthogroups") or {}).items():
-        lineage = str(entry.get("narrowest_common_lineage") or "")
-        matching = [
-            level
-            for level in LINEAGE_DEPTH
-            if lineage and lineage in ((entry.get("lineages") or {}).get(level) or [])
-        ]
-        level = matching[0] if matching else ""
-        depth = LINEAGE_DEPTH.get(level, -99)
-        metadata[str(og)] = {
-            "og_narrowest_common_lineage": lineage,
-            "og_lineage_level": level,
-            "og_lineage_depth": depth,
-            "n_og_species": len(entry.get("species") or []),
-            "n_uncharacterized_og_members": len(entry.get("unchar_enz") or []),
-            "n_characterized_og_members": len(entry.get("char_enz") or []),
-        }
-    return sequence_to_og, metadata
 
 
 def pareto_mask(rows: list[dict[str, Any]]) -> np.ndarray:

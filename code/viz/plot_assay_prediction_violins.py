@@ -10,7 +10,7 @@ The default review background matches the frozen core-95% sequence/structure
 QC rule; production defaults to the documented eligible pool. The 100% alternative uses the full characterized-reference QC envelope;
 --background all restores the original unfiltered reference population.
 --background eligible reproduces the documented review pool: membership in
-either original review table, core_95pct_qc_pass = 1, and og_lineage_depth >= 0.
+either original review table, core_95pct_qc_pass = 1, and og_lineage_depth >= 0 under current reference taxonomy.
 The review layout includes all acceptor superclass heads. Eligible production
 restricts panel C to fitted positive-slope heads. Outcome rings are curated
 enzyme/superclass calls, not automatic target-match calls or donor validation.
@@ -52,6 +52,7 @@ PANEL = ROOT / "results/candidate_sets/characterized_og_donor_superclass_expansi
 OUT = ROOT / "results/figures/assay/acceptor_prediction_violins"
 sys.path.insert(0, str(ROOT / "code/ml"))
 from bahd_reference_qc import load_population_metrics, read_fasta  # noqa: E402
+from orthogroup_lineage import ORTHOLOGY_DB, lineage_metadata  # noqa: E402
 from candidate_review_workbook import candidate_is_common_review_option  # noqa: E402
 
 SPECIES = {
@@ -110,6 +111,8 @@ def select_background(args, ids):
             raise ValueError("Review tables must contain unique, nonoverlapping enzyme IDs.")
         if not set(review.fasta_id).issubset(set(ids)):
             raise ValueError("A documented review enzyme is missing from the predictions.")
+        _, groups = lineage_metadata(json.loads(ORTHOLOGY_DB.read_text()))
+        review["og_lineage_depth"] = [groups[og]["og_lineage_depth"] for og in review.orthogroup]
         review["documented_eligible"] = [
             candidate_is_common_review_option(row) for row in review.to_dict("records")
         ]
@@ -135,7 +138,8 @@ def select_background(args, ids):
             "eligible_by_cohort": review.loc[review.documented_eligible, "review_cohort"].value_counts().to_dict(),
             "review_qc_flags_match_recomputed": True,
             "exact_eligible_id_set_match": True,
-            "scope_note": "Documented common review eligibility before manual portfolio choices and functional-expansion prioritization.",
+            "scope_note": "Original review criteria reapplied using current reference taxonomy.",
+            "orthology_database_sha256": sha256(ORTHOLOGY_DB),
         }
     else:
         audit["included"] = (

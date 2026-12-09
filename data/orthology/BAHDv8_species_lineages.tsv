@@ -27,7 +27,7 @@ Boswellia serrata	Boswellia	serrata	NA	Bser	NA	NA	NA	Burseraceae	Sapindales	Malv
 Brachypodium distachyon	Brachypodium	distachyon	Brachypodium	Bdis	Bdist	bdi	Yes	Poaceae	Poales	NA	Commelinids	Monocots	Angiosperms	Tracheophytes	Embryophytes	Viridiplantae	Archaeplastida
 Brassica rapa	Brassica	rapa	Field mustard	Brap	Brapa	bra	Yes	Brassicaceae	Brassicales	Malvids	Rosids	Dicots	Angiosperms	Tracheophytes	Embryophytes	Viridiplantae	Archaeplastida
 Camellia sinensis	Camellia	sinensis	Tea	Csin	Csine	csi	Yes	Theaceae	Ericales	Sister Euasterids	Asterids	Dicots	Angiosperms	Tracheophytes	Embryophytes	Viridiplantae	Archaeplastida
-Cannabis sativa	Cannabis	sativa	Cannabis	Csat	Csati	csa	Yes	Cannabaceae	Rosales	Fabids	Rosids	Dicots	Angiosperms	Tracheophytes	Embryophytes	Viridiplantae	Archaeplastida
+Cannabis sativa	Cannabis	sativa	Cannabis	Csat	NA	NA	NA	Cannabaceae	Rosales	Fabids	Rosids	Dicots	Angiosperms	Tracheophytes	Embryophytes	Viridiplantae	Archaeplastida
 Capsicum annuum	Capsicum	annuum	Capsicum	Cann	Cannu	can	Yes	Solanaceae	Solanales	Lamiids	Asterids	Dicots	Angiosperms	Tracheophytes	Embryophytes	Viridiplantae	Archaeplastida
 Capsicum chinense	Capsicum	chinense	NA	Cchi	NA	NA	NA	Solanaceae	Solanales	Lamiids	Asterids	Dicots	Angiosperms	Tracheophytes	Embryophytes	Viridiplantae	Archaeplastida
 Capsicum spp.	Capsicum	spp.	NA	Cspp	NA	NA	NA	Solanaceae	Solanales	Lamiids	Asterids	Dicots	Angiosperms	Tracheophytes	Embryophytes	Viridiplantae	Archaeplastida
@@ -50,7 +50,7 @@ Coleus blumei	Coleus	blumei	NA	Cblu	NA	NA	NA	Lamiaceae	Lamiales	Lamiids	Asterids
 Corylus avellana	Corylus	avellana	Common hazel	Cave	Cavel	cav	Yes	Betulaceae	Fagales	Fabids	Rosids	Dicots	Angiosperms	Tracheophytes	Embryophytes	Viridiplantae	Archaeplastida
 Crocosmia x crocosmiiflora	Crocosmia	crocosmiiflora	NA	Ccro	NA	NA	NA	Iridaceae	Asparagales	NA	NA	Monocots	Angiosperms	Tracheophytes	Embryophytes	Viridiplantae	Archaeplastida
 Cucumis melo	Cucumis	melo	Melon	Cmel	Cmelo	cme	Yes	Cucurbitaceae	Cucurbitales	Fabids	Rosids	Dicots	Angiosperms	Tracheophytes	Embryophytes	Viridiplantae	Archaeplastida
-Cucumis sativus	Cucumis	sativus	NA	Csat	NA	NA	NA	Cucurbitaceae	Cucurbitales	Fabids	Rosids	Dicots	Angiosperms	Tracheophytes	Embryophytes	Viridiplantae	Archaeplastida
+Cucumis sativus	Cucumis	sativus	Cucumber	Csat	Csati	csa	Yes	Cucurbitaceae	Cucurbitales	Fabids	Rosids	Dicots	Angiosperms	Tracheophytes	Embryophytes	Viridiplantae	Archaeplastida
 Cymbopogon martinii	Cymbopogon	martinii	NA	Cmar	NA	NA	NA	Poaceae	Poales	NA	Commelinids	Monocots	Angiosperms	Tracheophytes	Embryophytes	Viridiplantae	Archaeplastida
 Cynara cardunculus	Cynara	cardunculus	NA	Ccar	NA	NA	NA	Asteraceae	Asterales	Campanulids	Asterids	Dicots	Angiosperms	Tracheophytes	Embryophytes	Viridiplantae	Archaeplastida
 Cynara cardunculus var. altilis	Cynara	cardunculus	NA	Ccar	NA	NA	NA	Asteraceae	Asterales	Campanulids	Asterids	Dicots	Angiosperms	Tracheophytes	Embryophytes	Viridiplantae	Archaeplastida

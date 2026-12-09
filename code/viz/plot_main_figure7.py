@@ -648,7 +648,9 @@ def build_figure7(args, data):
             text(fig, x - .25, y, letter, fontsize=16, fontweight="bold", fontstyle="italic", va="top")
         print_caption = MS.caption(fig, 7, "Predicted substrate activities and experimental validation",
             "(A) Calibration of donor and acceptor scores. Platt curves map sigmoid-transformed, held-out logistic regression scores to calibrated scores for the layer 33 ESMC-600M model used to score uncharacterized BAHDs. Color gives the number of positive enzymes per label. The diagonal marks equal scores and dotted curves have negative slopes. "
-            f"(B) Donor-type scores and (C) acceptor scores for the {len(stats)} superclasses with positive calibration slopes across {len(ids):,} BAHDs passing the candidate-review filters. Lines join separately calibrated donor scores. Numbers identify assayed enzymes. Black marks products supported by prior evidence or these assays. Gray marks activities lacking such support. Circles mark activities recorded in the orthogroup and triangles mark new activities. "
+            f"(B) Donor-type scores and (C) acceptor scores for the {len(stats)} superclasses with positive calibration slopes across {len(ids):,} BAHDs passing the candidate-review filters. Lines join separately calibrated donor scores. Numbers identify assayed enzymes. "
+            "Black symbols indicate donor types or acceptor superclasses supported by triplicate assays. Gray symbols indicate tested categories without a confirmed product. "
+            "Circles mark activities recorded in the orthogroup and triangles mark new activities. "
             "Product chromatograms show (D) G2 acetylation of isoquercitin, (E) G4 isobutyrylation of daidzin, (F) G6 benzoylation of daidzin, (G) G7 isobutyrylation of desoxycortone, (H) G8 palmitoylation of glycine and (I) G8 acetylation of spermidine. Pink and cyan traces show enzyme and empty-vector assays, respectively. Insets show product spectra. In C, † and * identify the G4 isoflavonoid and G8 small-peptide follow-ups outside the three highest-ranked predictions.", top=1.30)
         MS.normalize(fig)
         MS.validate(fig)

@@ -13,6 +13,7 @@ import json
 from math import isfinite
 from pathlib import Path
 import re
+import sys
 from textwrap import wrap
 
 from openpyxl import load_workbook
@@ -25,6 +26,10 @@ from openpyxl.worksheet.views import Selection
 
 ORIGINALS = Path(__file__).resolve().parents[2] / "scratch"
 DATABASE = ORIGINALS.parent / "data/database"
+sys.path.insert(0, str(ORIGINALS.parent / "code/ml"))
+from candidate_review_workbook import candidate_is_common_review_option
+from orthogroup_lineage import ORTHOLOGY_DB, lineage_metadata
+
 MOSS_OLD = "Physcomitrella patens"
 MOSS_NAME = "Physcomitrium patens"
 MOSS_NOTE = (f"The original publications used both '{MOSS_OLD}' and '{MOSS_NAME}'. "
@@ -116,13 +121,13 @@ CAPTIONS = {
         "and per-label AP. Fits pool donor types and acceptor superclasses within each method and evaluation. "
         "(F) Numerical checks of the bootstrap implementation against direct recalculation. "
         "(G) Definitions of benchmark metrics, paired differences and intervals."),
-    8: ("FuncPred-AI predictions, enzyme selection and assay results. (A) Original candidate review for "
+    8: ("FuncPred-AI predictions, enzyme selection and assay results. (A) Candidate review for "
         "orthogroups (OGs) without characterized members. The saved view applies sequence and structure "
         "quality filters and ranks candidates by their highest acceptor-superclass score. Green marks "
         "the five assayed proteins. Red marks the maize candidate replaced by wheat during ordering. "
-        "(B) Original review for OGs with characterized members, including predicted activities and "
+        "(B) Candidate review for OGs with characterized members, including predicted activities and "
         "activities already recorded in each OG. Three enzymes were selected to test potential new activities. "
-        "(C) Calibrated donor and acceptor scores for reference proteins and eligibility for review. "
+        "(C) Calibrated donor and acceptor scores for reference proteins. Tables A–C use the corrected reference taxonomy for OG lineages and review eligibility. "
         "(D) The eight selected enzymes and the donor and acceptor panels chosen for testing. "
         "(E) Donor-type outcomes. (F) Acceptor-superclass outcomes, including follow-up assays. "
         "Calibrated scores rank substrate labels; supported activity and prior occurrence in the OG "
@@ -364,6 +369,11 @@ REVIEW_BOOKS = {
 def restore_selection_sheets(book):
     """Restore the saved candidate-review sheets used in the published workbook."""
     directory = ORIGINALS.parent / "results/candidate_sets/characterized_og_donor_superclass_expansion"
+    with (DATABASE.parent / "orthology/BAHDv8_species_lineages.tsv").open() as stream:
+        reference_species = {r["FOUR_LETTER_NAME"]: r["BINOMIAL_NAME"]
+                             for r in csv.DictReader(stream, delimiter="\t") if r["GENOME_DOWNLOAD"] == "Yes"}
+    _, groups = lineage_metadata(json.loads(ORTHOLOGY_DB.read_text()))
+    eligible = set()
     for title, filename in REVIEW_BOOKS.items():
         source = load_workbook(directory / filename)
         original, = source.worksheets
@@ -379,16 +389,32 @@ def restore_selection_sheets(book):
             for key, dim in dims.items():
                 target[key] = copy(dim)
                 target[key].parent = sheet
+        header = [cell.value for cell in original[1]]
         styles = {}
         for row in original.iter_rows():
+            values = dict(zip(header, (cell.value for cell in row), strict=True))
+            if row[0].row > 1:
+                query = values["fasta_id"]
+                values.update(groups[values["orthogroup"]])
+                values["species"] = reference_species[query.split("_", 1)[0]]
+                if candidate_is_common_review_option(values):
+                    eligible.add(query)
+                if original.auto_filter.filterColumn:
+                    sheet.row_dimensions[row[0].row].hidden = query not in eligible
             for cell in row:
-                dest = sheet.cell(cell.row, cell.column, cell.value)
+                dest = sheet.cell(cell.row, cell.column, values[header[cell.column - 1]])
                 if cell.style_id not in styles:
                     for field in ("font", "fill", "border", "alignment", "number_format", "protection"):
                         setattr(dest, field, copy(getattr(cell, field)))
                     styles[cell.style_id] = dest._style
                 dest._style = styles[cell.style_id]
         source.close()
+    scores = book["8C_Reference_scores"]
+    columns = [cell.value for cell in scores[1]]
+    query_column = columns.index("fasta_id")
+    eligible_column = columns.index("eligible_for_review")
+    for row in scores.iter_rows(min_row=2):
+        row[eligible_column].value = row[query_column].value in eligible
 
 
 def finish_analysis_book(book, number):
@@ -407,7 +433,8 @@ def finish_analysis_book(book, number):
     for sheet in book:
         if sheet.title != "Legend" and sheet.title not in REVIEW_BOOKS:
             style_new_sheet(sheet)
-    set_caption(book, number)
+    if number != 8 or "8K_Substrate_panel" not in book:
+        set_caption(book, number)
 
 
 def add_compound_fields(records, curation):
