@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 # Report coverage across matched FASTA, AI summary and OG annotation records.
-# Pass all three input paths explicitly for a checkout; the defaults refer
-# to the earlier output layout. This is an optional reporting utility.
+# The AI columns in this utility count thresholded predictions. Figure S10 uses score availability.
 set -euo pipefail
 
-FASTA_PATH="${1:-BLAST_DB_all_BAHD/unchar_BAHD.fa}"
+FASTA_PATH="${1:-data/orthology/unchar_BAHD.fa}"
 AI_SUMMARY_TSV="${2:-ML/prediction/unchar_BAHD_predictions_all_species_esmc_seq_embed.sequence_summary.tsv}"
-OG_ANNOTATED_TSV="${3:-BAHDv8_FP_OG/work/outputs/uncharBAHD_FP_OG.annotated.tsv}"
+OG_ANNOTATED_TSV="${3:-data/funcpred/og/website/reference_predictions.tsv}"
 
 if [[ ! -f "$FASTA_PATH" ]]; then
   echo "ERROR: FASTA file not found: $FASTA_PATH" >&2
@@ -125,8 +124,12 @@ og_status_by_query: dict[str, set[str]] = {}
 
 with open(og_annotated_tsv, "r", encoding="utf-8", newline="") as handle:
     reader = csv.DictReader(handle, delimiter="\t")
-    query_col = get_col(reader.fieldnames, "Query", "query", "fasta_id")
-    status_col = get_col(reader.fieldnames, "Inference_Status", "inference_status")
+    query_col = get_col(reader.fieldnames, "QueryID", "Query", "query", "fasta_id")
+    if query_col == "QueryID":
+        get_col(reader.fieldnames, "HitID")
+        get_col(reader.fieldnames, "HitAssociatedCompounds")
+    else:
+        status_col = get_col(reader.fieldnames, "Inference_Status", "inference_status")
 
     for row in reader:
         query_id = (row.get(query_col) or "").strip()
@@ -136,7 +139,10 @@ with open(og_annotated_tsv, "r", encoding="utf-8", newline="") as handle:
             og_extra.add(query_id)
             continue
         og_seen.add(query_id)
-        status = (row.get(status_col) or "").strip()
+        if query_col == "QueryID":
+            status = "ok" if row["HitID"].strip() and row["HitAssociatedCompounds"].strip() else "no_annotation"
+        else:
+            status = (row.get(status_col) or "").strip()
         og_status_by_query.setdefault(query_id, set()).add(status)
         if status == "ok":
             og_ok.add(query_id)
@@ -204,7 +210,7 @@ print("\t".join(str(value) for value in wide_fields.values()))
 
 print("")
 print(
-    "Manuscript sentence values: "
+    "Thresholded AI summary: "
     f"{pct(len(ai_any), total)}% ({len(ai_any)}/{total}); "
     f"acceptor {len(ai_acceptor)} ({pct(len(ai_acceptor), total)}%); "
     f"donor {len(ai_donor)} ({pct(len(ai_donor), total)}%); "

@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import argparse
 import csv
-import json
+import sys
 from collections import defaultdict
 from pathlib import Path
 from typing import Mapping
@@ -26,19 +26,19 @@ from typing import Mapping
 import pandas as pd
 
 
-CODE_COLUMNS = (
-    "FOUR_LETTER_NAME",
-    "FIVE_LETTER_NAME",
-    "THREE_LETTER_NAME",
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "funcpred"))
+from reference_coverage import (
+    OG_TSV, group_hit_sequences, load_characterized_sequences, load_og_hits as website_og_hits,
+    load_species_mappings, load_unchar_sequences as group_reference_sequences, read_fasta,
+    species_from_fasta_id,
 )
-MISSING_TOKENS = {"", "NA", "N/A", "NONE", "NULL", "NAN"}
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--og-tsv",
-        default="data/funcpred/og/work/outputs/uncharBAHD_FP_OG.annotated.tsv",
+        default=OG_TSV,
         type=Path,
         help="Annotated FuncPred-OG TSV for the uncharacterized BAHD set.",
     )
@@ -61,7 +61,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--characterized-db",
-        default="data/database/BAHDv8.pfam.og.struct.json",
+        default="data/database/BAHDv8.pfam.og.json",
         type=Path,
         help="Characterized BAHD database JSON.",
     )
@@ -98,61 +98,6 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def normalize_sequence(sequence: str) -> str:
-    return "".join(str(sequence).split()).upper()
-
-
-def clean_text(value: object) -> str:
-    if value is None:
-        return ""
-    text = str(value).strip()
-    return "" if text.upper() in MISSING_TOKENS else text
-
-
-def read_fasta(path: Path) -> dict[str, str]:
-    records: dict[str, str] = {}
-    current_id: str | None = None
-    chunks: list[str] = []
-    with path.open("r", encoding="utf-8") as handle:
-        for raw_line in handle:
-            line = raw_line.strip()
-            if not line:
-                continue
-            if line.startswith(">"):
-                if current_id is not None:
-                    records[current_id] = normalize_sequence("".join(chunks))
-                current_id = line[1:].split()[0]
-                chunks = []
-                continue
-            chunks.append(line)
-    if current_id is not None:
-        records[current_id] = normalize_sequence("".join(chunks))
-    return records
-
-
-def load_species_mappings(path: Path) -> tuple[dict[str, str], dict[str, str]]:
-    code_to_species: dict[str, str] = {}
-    species_to_four: dict[str, str] = {}
-    with path.open("r", encoding="utf-8", newline="") as handle:
-        reader = csv.DictReader(handle, delimiter="\t")
-        for row in reader:
-            species = clean_text(row.get("BINOMIAL_NAME"))
-            if not species:
-                continue
-            four_letter = clean_text(row.get("FOUR_LETTER_NAME"))
-            if four_letter:
-                species_to_four.setdefault(species, four_letter)
-                code_to_species.setdefault(four_letter, species)
-            for column in CODE_COLUMNS:
-                code = clean_text(row.get(column))
-                if not code:
-                    continue
-                code_to_species.setdefault(code, species)
-                if len(code) > 4:
-                    code_to_species.setdefault(code[:4], species)
-    return code_to_species, species_to_four
-
-
 def load_orthogroup_species(
     orthogroups_tsv: Path,
     code_to_species: Mapping[str, str],
@@ -178,46 +123,8 @@ def load_orthogroup_species(
     return species
 
 
-def species_from_fasta_id(fasta_id: str, code_to_species: Mapping[str, str]) -> tuple[str | None, str]:
-    if "_" not in fasta_id:
-        return None, ""
-    prefix = fasta_id.split("_", 1)[0]
-    species = code_to_species.get(prefix)
-    return species, prefix
-
-
-def load_characterized_sequences(db_path: Path, fasta_path: Path) -> dict[str, set[str]]:
-    with db_path.open("r", encoding="utf-8") as handle:
-        db = json.load(handle)
-    fasta_sequences = read_fasta(fasta_path)
-    sequences_by_species: dict[str, set[str]] = defaultdict(set)
-    for enzyme in (db.get("enzymes") or {}).values():
-        species = clean_text(enzyme.get("organism"))
-        fasta_id = clean_text(enzyme.get("fasta_id"))
-        if not species or not fasta_id:
-            continue
-        sequence = fasta_sequences.get(fasta_id)
-        if sequence:
-            sequences_by_species[species].add(sequence)
-    return sequences_by_species
-
-
-def load_unchar_sequences(
-    fasta_path: Path,
-    code_to_species: Mapping[str, str],
-) -> tuple[dict[str, set[str]], dict[str, str], dict[str, str]]:
-    fasta_sequences = read_fasta(fasta_path)
-    sequences_by_species: dict[str, set[str]] = defaultdict(set)
-    query_to_sequence: dict[str, str] = {}
-    species_to_code: dict[str, str] = {}
-    for fasta_id, sequence in fasta_sequences.items():
-        species, prefix = species_from_fasta_id(fasta_id, code_to_species)
-        if not species:
-            continue
-        sequences_by_species[species].add(sequence)
-        query_to_sequence[fasta_id] = sequence
-        species_to_code.setdefault(species, prefix)
-    return sequences_by_species, query_to_sequence, species_to_code
+def load_unchar_sequences(fasta_path: Path, code_to_species: Mapping[str, str]):
+    return group_reference_sequences(read_fasta(fasta_path), code_to_species)
 
 
 def load_og_hits(
@@ -225,15 +132,12 @@ def load_og_hits(
     query_to_sequence: Mapping[str, str],
     code_to_species: Mapping[str, str],
 ) -> dict[str, set[str]]:
+    if "QueryID" in pd.read_csv(og_tsv, sep="\t", nrows=0).columns:
+        return website_og_hits(og_tsv, query_to_sequence, code_to_species)
+    # Explicitly supplied CLI exports have verbose status fields.
     df = pd.read_csv(og_tsv, sep="\t", usecols=["Query", "Inference_Status"])
-    og_hits: dict[str, set[str]] = defaultdict(set)
-    ok_queries = df.loc[df["Inference_Status"].astype(str) == "ok", "Query"].drop_duplicates()
-    for query_id in ok_queries.astype(str):
-        species, _ = species_from_fasta_id(query_id, code_to_species)
-        sequence = query_to_sequence.get(query_id)
-        if species and sequence:
-            og_hits[species].add(sequence)
-    return og_hits
+    hits = set(df.loc[df["Inference_Status"] == "ok", "Query"])
+    return group_hit_sequences(hits, query_to_sequence, code_to_species)
 
 
 def load_ai_hits(
