@@ -5,7 +5,7 @@ from pathlib import Path
 from openpyxl import Workbook
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "viz"))
-from manuscript_supplements import align_benchmark_language
+from manuscript_supplements import align_benchmark_language, align_supplement_language
 
 
 def test_benchmark_publication_metrics_and_labels_are_idempotent():
@@ -57,4 +57,33 @@ def test_benchmark_publication_metrics_and_labels_are_idempotent():
     assert all("recall_at_3" not in r for r in book["7G_Calculations"].values)
     first = {s.title: list(s.values) for s in book}
     align_benchmark_language(book)
+    assert {s.title: list(s.values) for s in book} == first
+
+
+def test_assay_compound_spelling_is_normalized_idempotently():
+    book = Workbook()
+    book.remove(book.active)
+    for name in ("8D_Selected_panel", "8E_Donor_outcomes", "8I_Calibration"):
+        book.create_sheet(name)
+    tables = {
+        "8F_Acceptor_outcomes": [("evidence",), ("Acetyl-isoquercitrin",)],
+        "8G_Chromatograms": [("acceptor", "quantifier_mz"), ("Isoquercitin", 300.0269)],
+        "8H_Assay_evidence": [
+            ("product", "note"),
+            ("Acetyl-isoquercitrin", "Tentative benzoyl-isoquercitrin signal"),
+        ],
+        "8K_Substrate_panel": [("acceptors",), ("Isoquercitin, Naringin",)],
+    }
+    for name, rows in tables.items():
+        sheet = book.create_sheet(name)
+        for row in rows:
+            sheet.append(row)
+    align_supplement_language(book, 8)
+    assert book["8F_Acceptor_outcomes"]["A2"].value == "Acetyl-isoquercetin"
+    assert list(book["8G_Chromatograms"].values)[1] == ("Isoquercetin", 300.0269)
+    assert list(book["8H_Assay_evidence"].values)[1] == (
+        "Acetyl-isoquercetin", "Tentative benzoyl-isoquercetin signal")
+    assert book["8K_Substrate_panel"]["A2"].value == "Isoquercetin, Naringin"
+    first = {s.title: list(s.values) for s in book}
+    align_supplement_language(book, 8)
     assert {s.title: list(s.values) for s in book} == first

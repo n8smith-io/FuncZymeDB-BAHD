@@ -651,7 +651,7 @@ def build_figure7(args, data):
             f"(B) Donor-type scores and (C) acceptor scores for the {len(stats)} superclasses with positive calibration slopes across {len(ids):,} BAHDs passing the candidate-review filters. Lines join separately calibrated donor scores. Numbers identify assayed enzymes. "
             "Black symbols indicate donor types or acceptor superclasses supported by triplicate assays. Gray symbols indicate tested categories without a confirmed product. "
             "Circles mark activities recorded in the orthogroup and triangles mark new activities. "
-            "Product chromatograms show (D) G2 acetylation of isoquercitin, (E) G4 isobutyrylation of daidzin, (F) G6 benzoylation of daidzin, (G) G7 isobutyrylation of desoxycortone, (H) G8 palmitoylation of glycine and (I) G8 acetylation of spermidine. Pink and cyan traces show enzyme and empty-vector assays, respectively. Insets show product spectra. In C, † and * identify the G4 isoflavonoid and G8 small-peptide follow-ups outside the three highest-ranked predictions.", top=1.30)
+            "Product chromatograms show (D) G2 acetylation of isoquercetin, (E) G4 isobutyrylation of daidzin, (F) G6 benzoylation of daidzin, (G) G7 isobutyrylation of desoxycortone, (H) G8 palmitoylation of glycine and (I) G8 acetylation of spermidine. Pink and cyan traces show enzyme and empty-vector assays, respectively. Insets show product spectra. In C, † and * identify the G4 isoflavonoid and G8 small-peptide follow-ups outside the three highest-ranked predictions.", top=1.30)
         MS.normalize(fig)
         MS.validate(fig)
         full_base = temp / "base.svg"

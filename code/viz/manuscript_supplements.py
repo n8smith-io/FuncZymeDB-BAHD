@@ -315,6 +315,17 @@ def align_supplement_language(book, number):
     elif number == 7:
         align_benchmark_language(book)
     elif number == 8:
+        # Normalize assay display names, including product names and prose
+        # notes in the externally supplied workbook. Keep source records intact.
+        for name in ("8F_Acceptor_outcomes", "8G_Chromatograms", "8H_Assay_evidence", "8K_Substrate_panel"):
+            if name not in book:
+                continue
+            for row in book[name].iter_rows():
+                for cell in row:
+                    if isinstance(cell.value, str):
+                        normalized = re.sub(r"\b([Ii])soquercit(?:rin|in)\b", r"\1soquercetin", cell.value)
+                        if normalized != cell.value:
+                            cell.value = normalized
         for name in ("8D_Selected_panel", "8E_Donor_outcomes", "8F_Acceptor_outcomes"):
             sheet = book[name]
             update_column_labels(sheet, {"candidate_panel"},

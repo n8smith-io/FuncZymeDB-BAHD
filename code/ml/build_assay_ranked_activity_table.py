@@ -112,7 +112,7 @@ def collect_evidence(workbook):
             })
 
     # Summary row 3 is the positive-mode corroboration of row 2, not a new activity.
-    add("Summary", [2, 3], [2], ALIPHATIC, "Confirmed", "Acetyl-isoquercitrin",
+    add("Summary", [2, 3], [2], ALIPHATIC, "Confirmed", "Acetyl-isoquercetin",
         "Both polarities; G2 minor peaks at RT 0.916 and 1.241 included, not separate activities")
     add("Summary", [4], [6], AROMATIC, "Confirmed", "Benzoyl-daidzin")
     add("Summary", [5], [6], ALIPHATIC, "Confirmed", "Isovaleryl-daidzin")
@@ -121,9 +121,9 @@ def collect_evidence(workbook):
         "Substantial background; 7x Vec")
     add("Summary", [8], [7], ALIPHATIC, "Probable", "DOC isobutyrate",
         "Proposed 21-O ester; 5x Vec with background")
-    add("Summary", [9], [2], ALIPHATIC, "Tentative", "Isobutyryl-isoquercitrin",
+    add("Summary", [9], [2], ALIPHATIC, "Tentative", "Isobutyryl-isoquercetin",
         "Weak; no MS/MS")
-    add("Summary", [10], [6], AROMATIC, "Tentative", "Benzoyl-isoquercitrin",
+    add("Summary", [10], [6], AROMATIC, "Tentative", "Benzoyl-isoquercetin",
         "Weak; no MS/MS")
     add("Summary", [11], [6], BOTH, "Tentative",
         "p-Coumaroyl-daidzin OR cinnamoyl-genistin OR benzoyl+acetyl-daidzin",
@@ -138,7 +138,7 @@ def collect_evidence(workbook):
     add("Summary", [15], [1, 8], ALIPHATIC, "Tentative", "Acetylagmatine",
         "Blank-contaminated; no MS/MS")
 
-    add("Candidate hits", [4], [6], ALIPHATIC, "Candidate", "Acetyl-isoquercitrin",
+    add("Candidate hits", [4], [6], ALIPHATIC, "Candidate", "Acetyl-isoquercetin",
         "Secondary G6 signal; G6 area 1012730; no MS/MS; not the confirmed G2 RT 1.076 peak")
     add("Candidate hits", [6], [4], ALIPHATIC, "Candidate", "Isovaleryl-naringin mass match",
         "3.8x Vec; co-elutes with substrate; no MS/MS")
@@ -156,7 +156,7 @@ def collect_evidence(workbook):
     add("Candidate hits", [32, 33, 34], [5, 8], AROMATIC, "Candidate",
         "Coniferyl+cinnamoyl OR cinnamyl+cinnamoyl OR cinnamyl+feruloyl",
         "One feature, three assignments; G5/G8 each about 105000 area; no MS/MS")
-    add("Candidate hits", [35, 36], [7], ALIPHATIC, "Candidate", "Trace acetyl-isoquercitrin",
+    add("Candidate hits", [35, 36], [7], ALIPHATIC, "Candidate", "Trace acetyl-isoquercetin",
         "Two adducts of one feature; MS/MS from G2, not G7; possible carryover")
     add("Candidate hits", [45], [8], ALIPHATIC, "Candidate",
         "Additional succinylspermidine peak", "4x Vec; no MS/MS")
