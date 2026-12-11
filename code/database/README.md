@@ -1,6 +1,6 @@
 # Enzyme database
 
-The [activity table](../../data/database/BAHDv8_activity_data.tsv) records enzymes, substrates and publications. A stable `INDEX` identifies each source record. Prefix 1 denotes the original manual curation, 2 denotes manually reviewed FuncFetch records, and 3 denotes subsequent manual collection. Publication dates for temporal evaluation are resolved separately. The [compound table](../../data/database/BAHDv8_compound_data.tsv) reconciles names, aliases and chemical identifiers.
+The [activity table](../../data/database/BAHDv8_activity_data.tsv) records enzymes, substrates and publications. A stable `INDEX` identifies each source record. Prefix 1 denotes the original manual curation, 2 denotes manually reviewed FuncFetch records, and 3 denotes subsequent manual collection. The [compound table](../../data/database/BAHDv8_compound_data.tsv) reconciles names, aliases and chemical identifiers.
 
 ## Record and identifier conventions
 

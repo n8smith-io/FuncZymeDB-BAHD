@@ -61,7 +61,7 @@ The remaining plots are supporting analyses, retained to make earlier evaluation
 - **Score and feature diagnostics:** `plot_platt_calibration.py`, `plot_raw_lr_calibration_audit.py`, `plot_rollup_network.py` (counterfactual), `plot_pca_from_cache.py`, `plot_function_logits_from_cache.py`, `cross_label_results_heatmap.py`.
 - **Reference and assay diagnostics:** `plot_bahd_qc_*.py`, `plot_documented_species_donor_scores.py`, `plot_reference_score_length_relationships.py`, `plot_unchar_feature_timing_scatter.py`, `plot_assay_structure_reactions.py`.
 
-`plot_supplementary_species_activation.py` is a separate preliminary species analysis (S12/File 9); it is not included in the eleven-figure submission bundle. Some diagnostics expect outputs from earlier model runs, so check their module docstrings and `--help` before using them.
+Some diagnostic scripts use outputs from earlier model runs. Their module docstrings and `--help` list the required inputs.
 
 ## Package the submission files
 

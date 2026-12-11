@@ -50,27 +50,15 @@ from common import (  # noqa: E402
 )
 
 
-FAMILY_CONFIG = {
-    "bahd": {
-        "model_bundle": REPO_ROOT
-        / "data"
-        / "ml"
-        / "results"
-        / "v12"
-        / "20260318_174804"
-        / "pickled_models"
-        / "battery_esmc_seq_embed_trained_models.pkl",
-    }
-}
-
-
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Predict BAHD donor and acceptor-class specificity with FuncPred-AI."
+        description="Score BAHD proteins with an existing ESMC pickle model from train_function_classifier.py."
     )
     parser.add_argument(
         "--family",
         default="bahd",
+        type=str.lower,
+        choices=["bahd"],
         help="Enzyme family to predict. Default: bahd",
     )
     parser.add_argument(
@@ -95,8 +83,9 @@ def parse_args():
     )
     parser.add_argument(
         "--model-bundle",
-        default=None,
-        help="Optional FuncPred-AI model bundle path. Must be the ESMC bundle.",
+        type=Path,
+        required=True,
+        help="Path to a trusted ESMC pickle model bundle.",
     )
     return parser.parse_args()
 
@@ -378,18 +367,12 @@ def resolve_output_paths(output_arg, input_path):
 def main():
     args = parse_args()
 
-    family_name = args.family.lower()
-    if family_name not in FAMILY_CONFIG:
-        print(f"Error: Unknown enzyme family '{family_name}'.", file=sys.stderr)
-        sys.exit(1)
-
     input_path = Path(args.input)
     if not input_path.exists():
         print(f"Error: Input file not found: {input_path}", file=sys.stderr)
         sys.exit(1)
 
-    config = FAMILY_CONFIG[family_name]
-    bundle_path = Path(args.model_bundle) if args.model_bundle else config["model_bundle"]
+    bundle_path = args.model_bundle
     if not bundle_path.exists():
         print(f"Error: FuncPred-AI model bundle not found: {bundle_path}", file=sys.stderr)
         sys.exit(1)
@@ -454,7 +437,7 @@ def main():
             "funcpred_ai",
             {
                 "time": datetime.utcnow().isoformat(),
-                "family": family_name,
+                "family": args.family,
                 "input": str(input_path),
                 "device": device,
                 "model_bundle": str(bundle_path),

@@ -1,6 +1,6 @@
 # Out-of-family controls
 
-The [verified panel](../../../data/ml/eval/out_of_family_panel.verified.fa) contains CAT-like proteins, other acyltransferases, unrelated proteins and shuffled controls. Its provenance and HMMER verification tables are tracked beside the FASTA. Score this fixed panel and an in-family reference with the same [FuncPred-AI bundle](../../funcpred/README.md).
+This optional diagnostic uses a [verified panel](../../../data/ml/eval/out_of_family_panel.verified.fa) of CAT-like proteins, other acyltransferases, unrelated proteins and shuffled controls. Its provenance and HMMER verification tables are tracked beside the FASTA. To reproduce the diagnostic with a saved pickle model, score the panel and an in-family reference with the same bundle using the [compatibility workflow](../prediction/README.md). The [manuscript benchmark](../README.md) evaluates characterized BAHDs.
 
 | Script | Purpose |
 | --- | --- |

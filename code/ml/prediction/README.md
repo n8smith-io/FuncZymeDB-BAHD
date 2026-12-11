@@ -1,6 +1,8 @@
 # Batch prediction with pickled models
 
-Use this compatibility workflow for existing donor and acceptor pickle bundles. Only load bundles from trusted sources. For individual query FASTAs see [FuncPred](../../funcpred/README.md). For the numeric logistic deployment used in the manuscript see [model evaluation](../README.md).
+Use this compatibility workflow for existing donor and acceptor pickle bundles from trusted sources. For the model used in the manuscript, see the [BAHD query guide](../../funcpred/README.md) and [numeric deployment](../README.md#selected-logistic-deployment).
+
+For a FASTA and an existing ESMC pickle bundle from `train_function_classifier.py`, run `python code/funcpred/FP_AI.py --input query.fa --model-bundle /path/to/model.pkl`. The script writes per-sequence and per-label TSVs under `data/funcpred/ai/work/`. For batches with other feature representations, use the steps below.
 
 | Step | Script | Input and output |
 | --- | --- | --- |

@@ -247,6 +247,8 @@ class Dataset:
                 "holdout_ids": list(self.holdout_ids),
                 "train_mixed_ids": list(self.holdout_ambiguous_ids),
                 "rule": (
+                    "all characterized enzymes included"
+                    if self.holdout_mode == "include" else
                     "every publication reporting any activity of the enzyme "
                     "appeared on or after the Crossref-verified literature "
                     "cutoff; see data/ml/holdout_partition.json (same artifact "
@@ -698,12 +700,11 @@ def load_dataset(
     if holdout not in ("exclude", "include"):
         raise ValueError(f"holdout must be 'exclude' or 'include', got {holdout!r}.")
 
-    holdout_all, ambiguous_all = resolve_holdout_ids(db)
-    present = set(enzyme_ids)
-    holdout_ids = [eid for eid in holdout_all if eid in present]
-    ambiguous_ids = [eid for eid in ambiguous_all if eid in present]
-
     if holdout == "exclude":
+        holdout_all, ambiguous_all = resolve_holdout_ids(db)
+        present = set(enzyme_ids)
+        holdout_ids = [eid for eid in holdout_all if eid in present]
+        ambiguous_ids = [eid for eid in ambiguous_all if eid in present]
         excluded = set(holdout_ids)
         train_ids = [eid for eid in enzyme_ids if eid not in excluded]
         if not train_ids:
@@ -711,6 +712,7 @@ def load_dataset(
     else:
         train_ids = list(enzyme_ids)
         holdout_ids = []
+        ambiguous_ids = []
 
     # Label spaces are built over the full population and then split by row, so
     # the two partitions are guaranteed to share a column definition.

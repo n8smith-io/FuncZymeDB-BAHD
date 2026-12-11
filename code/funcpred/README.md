@@ -1,24 +1,20 @@
 # Predict function for BAHD sequences
 
-The scripts in this directory are the query-facing interfaces. They do not require the manuscript renderers, assay artwork or supplementary tables. The two methods produce predictions for subsequent interpretation, not experimental activity measurements.
+To investigate a BAHD protein, open the [FuncZymeDB portal](https://tools.moghelab.org/funczymedb). Choose **FuncPred-OG** to inspect compounds reported for characterized relatives or **FuncPred-AI** to rank donor types and acceptor superclasses from sequence. The **Curated FuncPred Annotations** tab provides precomputed predictions by species.
 
 ## FuncPred-OG
 
-`FP_OG.py` accepts protein FASTA input, checks each sequence against PF02458.20 with HMMER, places the query against reference orthogroups and searches the characterized set for activity annotations. The output distinguishes same-OG hits from unrestricted neighbors. Queries below the Pfam threshold still receive search results.
-
-Build the [family-filtered and OG-annotated databases](../orthology/README.md) first. The CLI also loads the temporal partition at `data/ml/holdout_partition.json`. Generate it with `code/ml/holdout.py` using the matching database. The standard run excludes those held-out enzymes. Use `--include-test-set` to include them.
+For a local query, build the family-filtered FASTA and orthogroup databases first. From the repository root, run the following with HMMER and MMseqs2 on your path. The `--full-reference` flag makes every characterized BAHD available for annotation transfer. See the [orthogroup build guide](../orthology/README.md).
 
 ```bash
-python code/ml/holdout.py --db data/database/BAHDv8.pfam.og.json
-python code/funcpred/FP_OG.py --family bahd --input-type file --input query.fa
+python code/funcpred/FP_OG.py --input-type file --input query.fa \
+  --full-reference --output results/funcpred_og.tsv
 ```
+
+`PF02458_Check` reports whether the query passes the BAHD family profile. The search still runs for queries below the threshold. For a mapped query, FuncPred-OG retains aligned characterized members of its orthogroup and any outside hit with higher sequence identity than the weakest aligned member. If no group member aligns, it returns the best available characterized hit. Use `Characterized_Hit_OG_Match` and `Associated_Compounds` to interpret the evidence for each hit.
 
 ## FuncPred-AI
 
-`FP_AI.py` embeds a FASTA with ESMC-600M and applies the supplied ESMC pickled model bundle. It writes per-sequence, long-form and ranked TSVs under `data/funcpred/ai/work/`. Use `--skip-existing` to reuse query embeddings.
+Submit one or more BAHD protein sequences in FASTA format on the portal's **FuncPred-AI** tab to download ranked predictions. The manuscript model fits one logistic regression per label to mean-pooled ESMC-600M layer 33 embeddings (`C=0.1`). It was fitted on 337 characterized, PF02458-verified BAHD sequences. The rankings suggest substrate categories to test experimentally.
 
-```bash
-python code/funcpred/FP_AI.py --family bahd --input query.fa --model-bundle /path/to/battery_esmc_seq_embed_trained_models.pkl
-```
-
-Use only pickle files from a trusted source. This interface expects the bundle format written by `code/ml/train_function_classifier.py`. The manuscript's selected layer-33 logistic deployment uses numeric weights and matched calibration. See the [model and deployment guide](../ml/README.md).
+To reproduce the local fit and scoring, see the [numeric deployment command and required artifacts](../ml/README.md#selected-logistic-deployment). For older models saved by `train_function_classifier.py`, [the pickle compatibility guide](../ml/prediction/README.md) documents the separate interface.

@@ -48,6 +48,7 @@ from data import (  # noqa: E402
     assert_file_sha256,
     collect_holdout_ids,
     load_database,
+    load_dataset,
     og_orphan_mask,
     resolve_holdout_ids,
     select_nodes,
@@ -702,6 +703,23 @@ def test_unassigned_orthogroups_do_not_pool_under_the_union():
         ids, {"e1": "c1", "e2": "c2"}, ["NA", "NA"]
     )
     assert merged[0] != merged[1]
+
+
+def test_only_date_filtered_dataset_requires_partition(tmp_path, monkeypatch):
+    db_path = tmp_path / "BAHDv8.json"
+    db_path.write_text(json.dumps({"enzymes": {"query": {}}, "compounds": {}, "reactions": {}}))
+    fasta = tmp_path / "query.fa"
+    fasta.write_text(">query\nACDEFG\n")
+
+    def missing_partition(db):
+        raise FileNotFoundError("no saved partition")
+
+    monkeypatch.setattr("data.holdout_module.partition_ids", missing_partition)
+    dataset = load_dataset(db_path, fasta, apply_floor=False)
+    assert dataset.enzyme_ids == ["query"]
+    assert dataset.n_holdout == 0
+    with pytest.raises(FileNotFoundError, match="No temporal partition"):
+        load_dataset(db_path, fasta, holdout="exclude")
 
 
 @pytest.mark.study_inputs

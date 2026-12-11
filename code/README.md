@@ -9,7 +9,7 @@ The repository is a collection of Python modules, command-line scripts and repro
 | [database/](database/README.md) | Import curated activity and compound records, resolve sequence identifiers, and build the enzyme database. |
 | [prot_fam_membership/](prot_fam_membership/README.md) | Annotate BAHD family membership using the pinned Pfam profile. |
 | [orthology/](orthology/README.md) | Map sequences onto reference orthogroups and retain the assignment evidence. |
-| [funcpred/](funcpred/README.md) | Query-facing FuncPred-OG and FuncPred-AI interfaces. |
+| [funcpred/](funcpred/README.md) | Query guide for the web predictors and local FuncPred-OG search. |
 | [ml/](ml/README.md) | Feature caches, label construction, grouped evaluation, model comparisons and deployment. |
 | [structure/](structure/README.md) | Structure retrieval, fold stores, quality-control records and structural similarity for the structure-based analyses. |
 

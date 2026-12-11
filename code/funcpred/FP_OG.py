@@ -87,11 +87,13 @@ def parse_args():
         help="Threads for the similarity search. Default: 8",
     )
     parser.add_argument(
+        "--full-reference",
         "--include-test-set",
+        dest="include_test_set",
         action="store_true",
         help=(
-            "Include enzymes in the locked, date-verified holdout partition in hit selection. "
-            "Default behavior excludes them."
+            "Search the full characterized set. The default excludes the date-verified "
+            "holdout used in earlier evaluations."
         ),
     )
     parser.add_argument(
@@ -678,7 +680,7 @@ def main():
     reference_fasta = config["unchar_fasta"]
     og_json = load_json(config["og_json"])
     annotation_json = load_json(config["annotation_json"])
-    test_set_ids = collect_test_set_ids(annotation_json)
+    test_set_ids = collect_test_set_ids(annotation_json) if exclude_test or test_set_only else set()
     excluded_test_ids = test_set_ids if exclude_test else set()
     group_map = load_group_map(args.group_map) if args.group_map else None
 

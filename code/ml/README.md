@@ -17,11 +17,9 @@ Use `run.py` for configuration-driven evaluation and `deploy_logistic.py` for th
 
 The YAML files in [configs/](configs/) define the operating points and data paths. Analysis scripts alongside the harness produce comparisons, sensitivity studies, candidate-review tables and manuscript statistics from completed runs. They are not required to load the database or score a query.
 
-The older pickle-based training and inference workflow (`train_function_classifier.py`, `utils.py`, `experiment_matrix.py`, `reporting.py` and [prediction/](prediction/README.md)) is retained for compatibility with its saved bundles. It is distinct from the grouped benchmark and numeric logistic deployment described below.
-
 ## Run a benchmark
 
-Start with the [OG-annotated database](../orthology/README.md) and family-filtered FASTA. Each configuration in `configs/` specifies the expected database, features, grouping and estimator. A content hash pins the training snapshot. Check the input paths and hashes before comparing a rebuild with a manuscript result.
+Start with the [OG-annotated database](../orthology/README.md) and family-filtered FASTA. Each configuration in `configs/` specifies the expected database, features, grouping and estimator. A content hash pins the training snapshot. The example below evaluates the fixed final-layer (layer 35) logistic benchmark. The [selected deployment](#selected-logistic-deployment) uses layer 33.
 
 ```bash
 python code/ml/embed_esmc.py --model esmc_600m \
@@ -37,13 +35,24 @@ The run writes fold assignments, out-of-fold predictions, metrics and a manifest
 | Model selection and uncertainty | `global_configuration_lr.py` runs and assembles grouped configuration selection. `manuscript_bootstrap.py` supplies the common group draws for paired contrasts. |
 | Figures 5, 6 and S7 | `rebuild_figure5.py` prepares LOOCV predictions, computes the endpoint and late-layer bootstrap statistics, renders the figures and validates them. It requires the persisted reference evaluation and comparison scores, embedding caches and applicability summaries. See the [figure input guide](../viz/README.md). |
 | Assay interpretation | `build_assay_ranked_activity_table.py` joins the frozen panel, scored reference predictions and assay workbook. `assay_residue_contributions.py` decomposes linear predictions across contextual residue embeddings. |
-| Other prediction interfaces | [Batch prediction with pickled models](prediction/README.md) and [out-of-family controls](eval/README.md). |
 
 ## Selected logistic deployment
 
-The selected model uses ESMC-600M layer 33 with logistic regression. `deploy_logistic.py` fits on the characterized enzymes and exports numeric parameters. Per-label Platt maps come from matched fixed-model out-of-fold decision scores. The deployment produces ranked hypotheses for experimental follow-up.
+The selected model uses ESMC-600M layer 33 with logistic regression (`C=0.1`). `deploy_logistic.py` fits on all 337 characterized BAHD sequences and exports numeric parameters. Per-label Platt maps come from matched fixed-model out-of-fold decision scores. The deployment produces ranked hypotheses for experimental follow-up.
 
-The exporter validates the source run against the [frozen selection record](selected_model.md). For the manuscript deployment the source run is `56f957c2c612`, the matched calibration run is `42b4df69afe1`, and the corrected calibrators are under `data/ml/eval/platt_calibration_correction/42b4df69afe1/`. These run artifacts and the reference embedding cache must be generated or supplied separately.
+The exporter validates the source run against the [frozen selection record](selected_model.md). To reproduce scoring of the reference proteins, supply the pinned database and FASTA, the selected run, the matched fixed-model run, the corrected calibrators and the training and reference embedding caches. These are generated study artifacts. From a clean checkout with those inputs in place, write the deployment to a new directory.
+
+```bash
+python code/ml/deploy_logistic.py \
+  --run-dir data/ml/eval/bounded_global_lr/56f957c2c612 \
+  --calibration-run-dir data/ml/results/42b4df69afe1 \
+  --calibrator-dir data/ml/eval/platt_calibration_correction/42b4df69afe1 \
+  --reference-cache data/ml/embeddings/esmc_600m_layer33_reference.npz \
+  --out-dir data/ml/deployments/56f957c2c612_corrected_platt_42b4df69afe1 \
+  --device numpy
+```
+
+The output includes numeric weights and prediction matrices for donor and acceptor labels. For a new query FASTA, use the [FuncPred-AI web interface](https://tools.moghelab.org/funczymedb).
 
 ## Output contracts
 

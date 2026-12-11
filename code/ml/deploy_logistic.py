@@ -874,7 +874,9 @@ def build_deployment(
     calibrator_manifest = _json(calibrator_dir / "manifest.json")
     if calibrator_dir != calibration_run_dir:
         recorded_source = calibrator_manifest.get("source_run")
-        if recorded_source is None or Path(recorded_source).resolve() != calibration_run_dir:
+        # Run directories can move between checkouts. Match the run name and
+        # verify its manifest contents below.
+        if not recorded_source or Path(recorded_source).name != calibration_run_dir.name:
             raise ValueError(
                 "Corrected calibrator artifact does not name the matched OOF source run."
             )
